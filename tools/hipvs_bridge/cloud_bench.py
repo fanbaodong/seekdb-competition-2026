@@ -140,6 +140,14 @@ def fetch_and_build(hipcc, hipvs_root):
         if not fetch("tools/hipvs_bridge/%s" % name, os.path.join(BRIDGE_SRC, name)):
             sys.exit("FATAL: could not download %s. Upload all 5 bridge files to "
                      "%s and re-run." % (name, BRIDGE_SRC))
+    for name in FILES:  # Windows uploads may carry CRLF; normalize before use
+        p = os.path.join(BRIDGE_SRC, name)
+        with open(p, "rb") as f:
+            data = f.read()
+        if b"\r" in data:
+            with open(p, "wb") as f:
+                f.write(data.replace(b"\r\n", b"\n"))
+            print("stripped CR from %s" % name, flush=True)
     os.chmod(os.path.join(BRIDGE_SRC, "build.sh"), 0o755)
 
     step("3/7 build bridge + bench tools")
