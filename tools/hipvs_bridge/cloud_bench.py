@@ -2,10 +2,12 @@
 # -*- coding: utf-8 -*-
 """Radeon Cloud one-shot A/B GPU benchmark for the seekdb hipVS bridge.
 
-Upload this single file (or paste it into a Jupyter cell) on a seekdb-hipvs
-Radeon Cloud instance and run it. It will:
+Upload this file plus the 5 bridge files (build.sh, seekdb_cuvs_bridge.c/h,
+bench_cagra.cpp, test_persistence.cpp) into any writable directory on a
+seekdb-hipvs Radeon Cloud instance and run `python3 cloud_bench.py`. It will:
   1. sanity-check the GPU / ROCm / hipVS toolchain
-  2. download the bridge sources (pinned commit) from GitHub
+  2. use the uploaded bridge sources (pinned commit; network download only
+     as a last resort)
   3. build libseekdb_cuvs_bridge.so + test_persistence + bench_cagra
   4. run the persistence round-trip correctness test on the GPU
   5. generate synthetic 256d / 250k data (gaussian + clustered) and exact
@@ -38,11 +40,18 @@ MIRRORS = [
     "https://github.com/{repo}/raw/{ref}/{path}",
 ]
 
-WORK = os.path.expanduser("/workspace/cuvs-bench")
+# Location-agnostic: prefer $CUVS_BENCH_DIR, else the directory containing this
+# script (works even if the instance has no /workspace), else the cwd.
+if "__file__" in globals():
+    HERE = os.path.dirname(os.path.abspath(__file__))
+else:
+    HERE = os.getcwd()
+WORK = os.path.abspath(os.environ.get("CUVS_BENCH_DIR") or HERE)
 BRIDGE_SRC = os.path.join(WORK, "bridge-src")
 BRIDGE_OUT = os.path.join(WORK, "bridge")
 DATA = os.path.join(WORK, "data")
 RESULTS = {}
+print("work dir: %s" % WORK, flush=True)
 
 N, DIM = 250000, 256
 GT_NQ = 1000   # exact top-100 computed for the first 1000 queries
@@ -60,6 +69,14 @@ def fetch(path, dest):
     if os.path.isfile(dest) and os.path.getsize(dest) > 0:
         print("already present: %s (%d bytes)" % (dest, os.path.getsize(dest)), flush=True)
         return True
+    name = os.path.basename(path)
+    for cand in (os.path.join(HERE, name),
+                 os.path.join(HERE, "bridge-src", name),
+                 os.path.join(os.getcwd(), name)):
+        if os.path.isfile(cand) and os.path.getsize(cand) > 0:
+            print("using local copy: %s" % cand, flush=True)
+            shutil.copyfile(cand, dest)
+            return True
     for mirror in MIRRORS:
         url = mirror.format(repo=REPO, ref=COMMIT, path=path)
         try:
@@ -93,23 +110,27 @@ def env_check():
 
 def ensure_headers(hipvs_hdr):
     """The template may ship only the prebuilt lib, not the headers. Fall back
-    to a shallow clone of the FROZEN hipVS commit, or to a manually uploaded
-    cuvs/ header tree at /workspace/cuvs-bench/hipvs-frozen."""
+    to a manually uploaded cuvs/ header tree (extract cuvs-headers-frozen.zip
+    anywhere and point CUVS_BENCH_DIR at it, or upload next to this script),
+    or to a shallow clone of the FROZEN hipVS commit."""
     if os.path.isfile(hipvs_hdr):
         return "/opt/hipvs"
-    root = os.path.join(WORK, "hipvs-frozen")
-    if os.path.isfile(os.path.join(root, "cuvs", "core", "c_api.h")):
-        print("using manually uploaded headers at %s" % root, flush=True)
-        return root
+    for cand in (os.path.join(WORK, "hipvs-frozen"),
+                 os.path.join(HERE, "hipvs-frozen"), HERE):
+        if os.path.isfile(os.path.join(cand, "cuvs", "core", "c_api.h")):
+            print("using manually uploaded headers at %s" % cand, flush=True)
+            return cand
     try:
+        root = os.path.join(WORK, "hipvs-frozen")
         sh("git clone --depth 1 --branch %s "
            "https://github.com/AMD-Ecosystem/hipVS %s" % (HIPVS_FROZEN, root))
         if os.path.isfile(os.path.join(root, "cpp", "include", "cuvs", "core", "c_api.h")):
             return os.path.join(root, "cpp", "include")
     except Exception as exc:  # noqa: BLE001
         print("header fallback failed: %s" % exc, flush=True)
-    sys.exit("FATAL: hipVS headers missing. Upload the frozen cuvs/ include tree "
-             "(cpp/include/cuvs) to %s and re-run." % root)
+    sys.exit("FATAL: hipVS headers missing. Extract cuvs-headers-frozen.zip so "
+             "that a cuvs/ directory (with core/c_api.h) sits next to this "
+             "script or under %s, then re-run." % WORK)
 
 
 def fetch_and_build(hipcc, hipvs_root):
