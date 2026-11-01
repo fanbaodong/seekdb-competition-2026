@@ -174,8 +174,18 @@ def run_persistence():
 
 def make_data():
     step("5/7 synthetic data + exact ground truth")
-    import numpy as np
     os.makedirs(DATA, exist_ok=True)
+    # deterministic seed: reuse outputs from a previous run when complete
+    need = [("gauss_base.fvecs", N * (4 + 4 * DIM)),
+            ("clust_base.fvecs", N * (4 + 4 * DIM)),
+            ("query.fvecs", GT_NQ * (4 + 4 * DIM)),
+            ("gauss_gt.ivecs", GT_NQ * (4 + 4 * GT_K)),
+            ("clust_gt.ivecs", GT_NQ * (4 + 4 * GT_K))]
+    if all(os.path.isfile(os.path.join(DATA, f)) and
+           os.path.getsize(os.path.join(DATA, f)) == sz for f, sz in need):
+        print("data + gt already present, skipping generation", flush=True)
+        return
+    import numpy as np
     rng = np.random.default_rng(1234)
 
     def write_fvecs(path, arr):
