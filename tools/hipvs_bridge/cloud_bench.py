@@ -24,13 +24,19 @@ import sys
 import time
 import urllib.request
 
-BRANCH = "amd-v5-optimize"
 COMMIT = "297437439fa433c6e6a4ee0b10a4f24810dbf880"
 HIPVS_FROZEN = "f96a663d0a4441d6f5344bd3ef552b71ae7b370b"
-RAW = ("https://raw.githubusercontent.com/fanbaodong/seekdb-competition-2026/"
-       "%s/tools/hipvs_bridge") % COMMIT
+REPO = "fanbaodong/seekdb-competition-2026"
 FILES = ["build.sh", "seekdb_cuvs_bridge.c", "seekdb_cuvs_bridge.h",
          "bench_cagra.cpp", "test_persistence.cpp"]
+# raw.githubusercontent.com is unreachable from some instances; try mirrors in
+# order. Files already present on disk are reused as-is (manual upload path).
+MIRRORS = [
+    "https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}",
+    "https://fastly.jsdelivr.net/gh/{repo}@{ref}/{path}",
+    "https://raw.githubusercontent.com/{repo}/{ref}/{path}",
+    "https://github.com/{repo}/raw/{ref}/{path}",
+]
 
 WORK = os.path.expanduser("/workspace/cuvs-bench")
 BRIDGE_SRC = os.path.join(WORK, "bridge-src")
@@ -48,9 +54,23 @@ def sh(cmd, check=True, env=None):
     return subprocess.run(cmd, shell=True, check=check, env=env)
 
 
-def download(url, dest):
-    print("downloading %s" % url, flush=True)
-    urllib.request.urlretrieve(url, dest)
+def fetch(path, dest):
+    """Download `path` (relative to tools/hipvs_bridge) from the pinned commit
+    into `dest`, trying several mirrors. Reuses a local file if present."""
+    if os.path.isfile(dest) and os.path.getsize(dest) > 0:
+        print("already present: %s (%d bytes)" % (dest, os.path.getsize(dest)), flush=True)
+        return True
+    for mirror in MIRRORS:
+        url = mirror.format(repo=REPO, ref=COMMIT, path=path)
+        try:
+            print("trying %s" % url, flush=True)
+            with urllib.request.urlopen(url, timeout=90) as resp, open(dest, "wb") as f:
+                f.write(resp.read())
+            print("fetched %s" % url, flush=True)
+            return True
+        except Exception as exc:  # noqa: BLE001
+            print("  mirror failed (%s)" % exc, flush=True)
+    return False
 
 
 def step(msg):
@@ -73,22 +93,32 @@ def env_check():
 
 def ensure_headers(hipvs_hdr):
     """The template may ship only the prebuilt lib, not the headers. Fall back
-    to a shallow clone of the FROZEN hipVS commit (headers must match the
-    prebuilt lib, which was built from exactly this commit)."""
+    to a shallow clone of the FROZEN hipVS commit, or to a manually uploaded
+    cuvs/ header tree at /workspace/cuvs-bench/hipvs-frozen."""
     if os.path.isfile(hipvs_hdr):
         return "/opt/hipvs"
     root = os.path.join(WORK, "hipvs-frozen")
-    if not os.path.isdir(root):
+    if os.path.isfile(os.path.join(root, "cuvs", "core", "c_api.h")):
+        print("using manually uploaded headers at %s" % root, flush=True)
+        return root
+    try:
         sh("git clone --depth 1 --branch %s "
            "https://github.com/AMD-Ecosystem/hipVS %s" % (HIPVS_FROZEN, root))
-    return root
+        if os.path.isfile(os.path.join(root, "cpp", "include", "cuvs", "core", "c_api.h")):
+            return os.path.join(root, "cpp", "include")
+    except Exception as exc:  # noqa: BLE001
+        print("header fallback failed: %s" % exc, flush=True)
+    sys.exit("FATAL: hipVS headers missing. Upload the frozen cuvs/ include tree "
+             "(cpp/include/cuvs) to %s and re-run." % root)
 
 
 def fetch_and_build(hipcc, hipvs_root):
     step("2/7 fetch pinned bridge sources")
     os.makedirs(BRIDGE_SRC, exist_ok=True)
     for name in FILES:
-        download("%s/%s" % (RAW, name), os.path.join(BRIDGE_SRC, name))
+        if not fetch("tools/hipvs_bridge/%s" % name, os.path.join(BRIDGE_SRC, name)):
+            sys.exit("FATAL: could not download %s. Upload all 5 bridge files to "
+                     "%s and re-run." % (name, BRIDGE_SRC))
     os.chmod(os.path.join(BRIDGE_SRC, "build.sh"), 0o755)
 
     step("3/7 build bridge + bench tools")
