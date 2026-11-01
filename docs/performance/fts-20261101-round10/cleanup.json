@@ -1,0 +1,19 @@
+{
+  "removed_benchmark_groups": [
+    "/home/fbd2451702/round10-c1-fresh",
+    "/home/fbd2451702/round10-c2-fresh",
+    "/home/fbd2451702/round10-c3-fresh",
+    "/home/fbd2451702/round10-c3-confirm",
+    "/home/fbd2451702/round10-c4-fresh",
+    "/home/fbd2451702/round10-c4-confirm",
+    "/home/fbd2451702/round10-c5-fresh",
+    "/home/fbd2451702/round10-c5-confirm"
+  ],
+  "instance_count": 33,
+  "removed_catalog_diagnostic": "/home/fbd2451702/fts-round10-c5-dict",
+  "kept": [
+    "all reports, samples and source manifests",
+    "all candidate binaries",
+    "/home/fbd2451702/fts-round10-baseline correctness fixture"
+  ]
+}

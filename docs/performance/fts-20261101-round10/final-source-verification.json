@@ -1,0 +1,51 @@
+{
+  "checked_source_files": 6669,
+  "mismatches": [],
+  "final_implementation_files": [
+    "src/sql/engine/expr/ob_expr_tokenize.cpp",
+    "src/sql/engine/expr/ob_expr_tokenize.h",
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp",
+    "src/storage/fts/dict/ob_ft_dat_dict.h",
+    "src/storage/fts/dict/ob_ft_range_dict.cpp"
+  ],
+  "overlay_paths_including_explicit_reversions": {
+    "src/sql/engine/expr/ob_expr_tokenize.cpp": {
+      "before": "e33351c063f3910e56ca0c23f3a617076ebf92d2a796bb10a98d7f608422ae99",
+      "after": "0759db0b591a7304b93ea2c71f5f63af3515580b3f482cff126a2dde7adceec2"
+    },
+    "src/sql/engine/expr/ob_expr_tokenize.h": {
+      "before": "ceb2855de71304de72206e99eef3985026ccc7b12ce7816fd98e3c491cacd6f9",
+      "after": "871c25d1f8d5bf04d621ca36802c2a9ea5668c84352fc3b78805a85965a64171"
+    },
+    "src/storage/blocksstable/encoding/ob_string_diff_decoder.cpp": {
+      "before": "53449f1dc9bb2a6d3b1523d96430ff11a151367ee18369361d0f569a6a64310f",
+      "after": "53449f1dc9bb2a6d3b1523d96430ff11a151367ee18369361d0f569a6a64310f"
+    },
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp": {
+      "before": "2d76651b07d06df355d33950cc4145278279dd71343c944e295579af66463f6c",
+      "after": "5d1b398d647d370a3d463a477a7c389392c26f480c2e4828c4b4516ccb1aa983"
+    },
+    "src/storage/fts/dict/ob_ft_dat_dict.h": {
+      "before": "c0536ecefd5ea711495ef7355fd5dde2e487ea9b2c9341151a27c50a67f4ee56",
+      "after": "47c80dc492bb5540ed7493a2a9962ba0c585916ef02fe7063d2da69f0d2f5412"
+    },
+    "src/storage/fts/dict/ob_ft_range_dict.cpp": {
+      "before": "96a610d6c0b5e96693fd882919fd25733cf840345232e2eeba0bbedc8c272cf8",
+      "after": "40dca230c85f4e68bc64c63b63e07b0497ba53c7b2555b790f223334d5ef9347"
+    },
+    "src/storage/retrieval/ob_text_daat_iter.cpp": {
+      "before": "541b639071f751f5669c06e8c1a8774b1b2a5fcdc0fb98364858e15740996f8c",
+      "after": "541b639071f751f5669c06e8c1a8774b1b2a5fcdc0fb98364858e15740996f8c"
+    },
+    "src/storage/retrieval/ob_text_daat_iter.h": {
+      "before": "dd0d82f9a14267de6a86d84a19c67ee273aae4a4687ec5ed09ab5da57d410b0b",
+      "after": "dd0d82f9a14267de6a86d84a19c67ee273aae4a4687ec5ed09ab5da57d410b0b"
+    },
+    "unittest/storage/fts/test_dictionary_catalog.py": {
+      "before": null,
+      "after": "581ab4f95cd47f7771367092ebee52b3a90a03aeb9833591ec37b71929968055"
+    }
+  },
+  "benchmark_ci_build_configuration_unchanged": true,
+  "candidate_binary_sha256": "0eff82b8f8094f7947282fa81d895f5aa1d00d69437cad470d4aea18829ee097"
+}

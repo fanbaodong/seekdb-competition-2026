@@ -1,0 +1,14 @@
+{
+  "manifest_sha256": "cc1f83d2c7c04d3a4157c1e83d3b909ebe0d5f772a00c7fb97a4db876c0643cb",
+  "checked": 6669,
+  "changes": [
+    "src/sql/engine/expr/ob_expr_tokenize.cpp",
+    "src/sql/engine/expr/ob_expr_tokenize.h",
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp",
+    "src/storage/fts/dict/ob_ft_dat_dict.h",
+    "src/storage/fts/dict/ob_ft_range_dict.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate5",
+  "benchmark_ci_build_configuration_unchanged": true
+}

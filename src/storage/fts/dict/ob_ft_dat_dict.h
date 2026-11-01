@@ -153,6 +153,8 @@ private:
 
   int compact_code_map();
 
+  void compact_state_arrays();
+
   int encode(const ObString &word, ObFTWordCode &code, bool add);
 
 private:

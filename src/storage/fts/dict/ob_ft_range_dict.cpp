@@ -44,6 +44,25 @@ namespace oceanbase
 namespace storage
 {
 
+namespace
+{
+// Range boundaries are UTF8MB4_BIN strings, whose strnncoll compares unsigned
+// bytes and then length (no trailing-space padding). Avoid repeated charset
+// dispatch for each comparison in the first-character binary search.
+OB_INLINE int compare_range_character(const ObString &left, const ObString &right)
+{
+  if (OB_UNLIKELY(left.length() < 0 || right.length() < 0
+      || (left.length() > 0 && nullptr == left.ptr())
+      || (right.length() > 0 && nullptr == right.ptr()))) {
+    return ObCharset::strcmp(CS_TYPE_UTF8MB4_BIN, left, right);
+  }
+  const int64_t length = MIN(left.length(), right.length());
+  const int comparison = length == 0 ? 0 : MEMCMP(left.ptr(), right.ptr(), length);
+  return comparison != 0 ? comparison
+      : (left.length() < right.length() ? -1 : left.length() > right.length() ? 1 : 0);
+}
+}
+
 
 int ObFTRangeDict::build_cache_from_ik_dict(const ObFTDictDesc &desc, ObFTCacheRangeContainer &range_container)
 {
@@ -387,16 +406,14 @@ int ObFTRangeDict::find_first_char_range(const ObString &single_word, ObIFTDict 
     int64_t hi = range_dicts_.size();
     while (lo < hi) {
       const int64_t mid = lo + (hi - lo) / 2;
-      if (ObCharset::strcmp(ObCollationType::CS_TYPE_UTF8MB4_BIN,
-                            range_dicts_[mid].end_.get_word(), single_word) < 0) {
+      if (compare_range_character(range_dicts_[mid].end_.get_word(), single_word) < 0) {
         lo = mid + 1;
       } else {
         hi = mid;
       }
     }
     if (lo < range_dicts_.size()
-        && ObCharset::strcmp(ObCollationType::CS_TYPE_UTF8MB4_BIN,
-                              range_dicts_[lo].start_.get_word(), single_word) <= 0) {
+        && compare_range_character(range_dicts_[lo].start_.get_word(), single_word) <= 0) {
       dict = range_dicts_[lo].dict_;
       found = true;
     }
@@ -404,13 +421,9 @@ int ObFTRangeDict::find_first_char_range(const ObString &single_word, ObIFTDict 
   // Keep first-match behavior for any externally constructed cache whose
   // ranges overlap or arrive in an order unsuitable for binary search.
   for (int i = 0; !ordered_ranges_ && OB_SUCC(ret) && !found && i < range_dicts_.size(); ++i) {
-    if (ObCharset::strcmp(ObCollationType::CS_TYPE_UTF8MB4_BIN,
-                          range_dicts_[i].start_.get_word(),
-                          single_word)
+    if (compare_range_character(range_dicts_[i].start_.get_word(), single_word)
             <= 0
-        && ObCharset::strcmp(ObCollationType::CS_TYPE_UTF8MB4_BIN,
-                             range_dicts_[i].end_.get_word(),
-                             single_word)
+        && compare_range_character(range_dicts_[i].end_.get_word(), single_word)
                >= 0) {
       dict = range_dicts_[i].dict_;
       found = true;

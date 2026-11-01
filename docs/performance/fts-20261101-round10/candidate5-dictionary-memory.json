@@ -1,0 +1,9 @@
+{
+  "ranges": 8,
+  "original_states": 2526378,
+  "compact_states": 1798976,
+  "saved_bytes": 5819216,
+  "same_range_sizes_as_candidate4": true,
+  "note": "State arrays only; not total RSS or peak builder allocation.",
+  "state_array_reduction": 0.2879228682327031
+}

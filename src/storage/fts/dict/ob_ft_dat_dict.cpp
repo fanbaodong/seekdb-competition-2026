@@ -157,6 +157,12 @@ int ObFTDATBuilder<DATA_TYPE>::build_from_trie(ObFTTrie<DATA_TYPE> &trie)
               child_code = child_index.child_->dat_build_info_.code_;
               if (check[try_base + child_code] != 0) {
                 conflict = true;
+                // The first attempt must still assign codes to every child.
+                // Later attempts only test occupied slots; one collision is
+                // enough to reject this base without visiting other children.
+                if (!need_code) {
+                  break;
+                }
               }
             }
           }
@@ -214,6 +220,8 @@ int ObFTDATBuilder<DATA_TYPE>::build_from_trie(ObFTTrie<DATA_TYPE> &trie)
     } else if (OB_FAIL(trie.get_start_word(dat_->start_word_))) {
     } else if (OB_FAIL(trie.get_end_word(dat_->end_word_))) {
     } else if (OB_FAIL(compact_code_map())) {
+    } else {
+      compact_state_arrays();
     }
     LOG_INFO("build dat finished", K(dat_->start_word_.get_word()), K(dat_->end_word_.get_word()));
 
@@ -266,6 +274,41 @@ int ObFTDATBuilder<DATA_TYPE>::compact_code_map()
     }
   }
   return ret;
+}
+
+template <typename DATA_TYPE>
+void ObFTDATBuilder<DATA_TYPE>::compact_state_arrays()
+{
+  // The builder reserves six states per trie node. Only the populated prefix
+  // needs to be published in the immutable dictionary cache. A failed edge
+  // lookup also reads check[abs(base[state]) + code], so retain that entire
+  // transition envelope, not just the last occupied state.
+  if (0 == dat_->data_index_offset_ && 0 == dat_->data_offset_) {
+    const size_t old_size = dat_->array_size_;
+    const int32_t *base = reinterpret_cast<const int32_t *>(dat_->buff + dat_->base_offset_);
+    const int32_t *check = reinterpret_cast<const int32_t *>(dat_->buff + dat_->check_offset_);
+    size_t required = ObFTDAT::FIRST_INDEX + 1;
+    size_t largest_base = 1;
+    for (size_t i = 0; i < old_size; ++i) {
+      if (0 != base[i] || 0 != check[i]) {
+        required = MAX(required, i + 1);
+        const int64_t value = base[i];
+        largest_base = MAX(largest_base, static_cast<size_t>(value < 0 ? -value : value));
+      }
+    }
+    // Codes allocated by this builder range from 1 to next_code_ - 1.
+    required = MAX(required, largest_base + static_cast<size_t>(next_code_));
+    const size_t new_size = (required + 63) / 64 * 64;
+    if (new_size < old_size) {
+      const size_t saved_per_array = (old_size - new_size) * sizeof(int32_t);
+      const size_t new_check_offset = dat_->check_offset_ - saved_per_array;
+      MEMMOVE(dat_->buff + new_check_offset, check, new_size * sizeof(int32_t));
+      dat_->check_offset_ = new_check_offset;
+      dat_->array_size_ = new_size;
+      dat_->mem_block_size_ -= 2 * saved_per_array;
+      LOG_INFO("compacted immutable dictionary state arrays", K(old_size), K(new_size));
+    }
+  }
 }
 
 template <typename DATA_TYPE>
@@ -389,8 +432,21 @@ int ObArrayHashMap::find(const ObString &word, ObFTWordCode &code) const
   uint64_t index = power_of_two ? hash & (capacity - 1) : hash % capacity;
   for (uint64_t probes = 0; probes < capacity && header_.data[index].used; ++probes) {
     const ObFTSingleWord &stored = header_.data[index].word;
-    if (stored.word_len == word.length()
-        && (word.length() == 0 || MEMCMP(stored.word, word.ptr(), word.length()) == 0)) {
+    bool equal = stored.word_len == word.length();
+    if (equal) {
+      // Dictionary keys are usually one UTF-8 character. Constant copy sizes
+      // let the compiler compare unaligned bytes without a libc call. Keep
+      // the exact length check and the full comparison for other encodings.
+      switch (word.length()) {
+        case 0: break;
+        case 1: equal = stored.word[0] == word.ptr()[0]; break;
+        case 2: equal = MEMCMP(stored.word, word.ptr(), 2) == 0; break;
+        case 3: equal = MEMCMP(stored.word, word.ptr(), 3) == 0; break;
+        case 4: equal = MEMCMP(stored.word, word.ptr(), 4) == 0; break;
+        default: equal = MEMCMP(stored.word, word.ptr(), word.length()) == 0; break;
+      }
+    }
+    if (equal) {
       code = header_.data[index].code;
       ret = OB_SUCCESS;
       break;
