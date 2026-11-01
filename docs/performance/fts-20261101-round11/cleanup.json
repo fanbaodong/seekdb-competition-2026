@@ -1,0 +1,16 @@
+{
+  "removed_benchmark_groups": [
+    "/home/fbd2451702/round11-candidate1-fresh",
+    "/home/fbd2451702/round11-candidate2-fresh",
+    "/home/fbd2451702/round11-candidate5-fresh",
+    "/home/fbd2451702/round11-candidate5-confirm",
+    "/home/fbd2451702/round11-candidate6-fresh",
+    "/home/fbd2451702/round11-candidate6-confirm"
+  ],
+  "instance_count": 24,
+  "kept": [
+    "all reports, samples and source manifests",
+    "all candidate binaries",
+    "/home/fbd2451702/fts-round10-baseline correctness fixture"
+  ]
+}

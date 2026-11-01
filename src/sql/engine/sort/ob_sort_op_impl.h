@@ -468,6 +468,9 @@ public:
 
     int fast_check_status();
 
+    bool compare_rows(const ObChunkDatumStore::StoredRow *l,
+                      const ObChunkDatumStore::StoredRow *r, int64_t key_start);
+
     int64_t get_cnt() { return cnt_; }
 
     // for hash_based sort of partition by in window function

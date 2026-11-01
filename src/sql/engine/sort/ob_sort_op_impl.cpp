@@ -113,6 +113,180 @@ int compare_repeated_sort_key(const ObDatum &left, const ObDatum &right,
   }
   return OB_SUCCESS;
 }
+
+// Decorate a bounded in-memory run with the first string key's collation
+// prefix. Most comparisons then touch contiguous records, not two scattered
+// rows and their string allocations. Equal prefixes retain the full comparator.
+// No encoded key escapes this sort call or changes the stored row layout.
+bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
+                            ObSortOpImpl::Compare &comp, ObIAllocator &allocator)
+{
+  struct PrefixRow
+  {
+    ObChunkDatumStore::StoredRow *row;
+    unsigned char key[16];
+    uint32_t length;
+    bool complete;
+  };
+  // Bound additional work-area memory to 8 MiB; tiny/large runs and other key
+  // types use the existing sort. Allocation failure is an optional-path miss.
+  if (count < 256 || comp.cmp_start_ >= comp.cmp_end_ || OB_SUCCESS != comp.ret_) {
+    return false;
+  }
+  int64_t first = comp.cmp_start_;
+  // Partition/tablet keys can be constant within an in-memory run, although
+  // they are not constants in the plan. Prove equality with the plan's exact
+  // comparator once, instead of rediscovering it in every O(n log n) compare.
+  // Stop after four fields to bound preprocessing for long compound keys.
+  for (; first < comp.cmp_end_ && first < comp.cmp_start_ + 4; ++first) {
+    const int64_t field = comp.sort_collations_->at(first).field_idx_;
+    const ObDatumCmpFuncType compare = comp.sort_cmp_funs_->at(first).cmp_func_;
+    bool constant = true;
+    for (int64_t i = 1; constant && OB_SUCCESS == comp.ret_ && i < count; ++i) {
+      int comparison = 0;
+      if (OB_UNLIKELY((i & 8191) == 0
+          && OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status()))) {
+      } else if (OB_ISNULL(rows[0]) || OB_ISNULL(rows[i])) {
+        constant = false;
+      } else {
+        comp.ret_ = compare(rows[0]->cells()[field], rows[i]->cells()[field],
+                            comparison, comp.access_ctx_);
+        constant = comparison == 0;
+      }
+    }
+    if (!constant || OB_SUCCESS != comp.ret_) {
+      break;
+    }
+  }
+  if (OB_SUCCESS != comp.ret_ || first == comp.cmp_end_) {
+    return true;
+  }
+  // Expanding one source row into several index rows commonly preserves the
+  // leading document key. Verify that ordering before sorting only its equal
+  // key runs. This reduces n*log(n) comparisons to the sum of m*log(m) for
+  // each run, without assuming input order from a particular operator.
+  const ObSortFieldCollation &leading = comp.sort_collations_->at(first);
+  const ObDatumCmpFuncType leading_cmp = comp.sort_cmp_funs_->at(first).cmp_func_;
+  const auto compare_leading = [&](int64_t i, int &comparison) {
+    if (OB_UNLIKELY((i & 8191) == 0
+        && OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status()))) {
+    } else if (OB_ISNULL(rows[i - 1]) || OB_ISNULL(rows[i])) {
+      comp.ret_ = OB_INVALID_ARGUMENT;
+    } else {
+      comp.ret_ = leading_cmp(rows[i - 1]->cells()[leading.field_idx_],
+                             rows[i]->cells()[leading.field_idx_], comparison, comp.access_ctx_);
+    }
+  };
+  bool ordered = true;
+  for (int64_t i = 1; ordered && OB_SUCCESS == comp.ret_ && i < count; ++i) {
+    int comparison = 0;
+    compare_leading(i, comparison);
+    ordered = leading.is_ascending_ ? comparison <= 0 : comparison >= 0;
+  }
+  if (OB_SUCCESS != comp.ret_) {
+    return true;
+  } else if (ordered) {
+    int64_t begin = 0;
+    for (int64_t i = 1; OB_SUCCESS == comp.ret_ && i <= count; ++i) {
+      int comparison = 1;
+      if (i < count) {
+        compare_leading(i, comparison);
+      }
+      if (OB_SUCCESS == comp.ret_ && comparison != 0) {
+        if (i - begin > 1 && first + 1 < comp.cmp_end_) {
+          lib::ob_sort(rows + begin, rows + i, [&](const ObChunkDatumStore::StoredRow *l,
+                                                 const ObChunkDatumStore::StoredRow *r) {
+            return comp.compare_rows(l, r, first + 1);
+          });
+        }
+        begin = i;
+      }
+    }
+    return true;
+  }
+  const auto sort_remaining = [&]() {
+    if (first == comp.cmp_start_) {
+      return false;
+    }
+    lib::ob_sort(rows, rows + count, [&](const ObChunkDatumStore::StoredRow *l,
+                                       const ObChunkDatumStore::StoredRow *r) {
+      return comp.compare_rows(l, r, first);
+    });
+    return true;
+  };
+  if (count > (8L * 1024 * 1024) / sizeof(PrefixRow)) {
+    return sort_remaining();
+  }
+  const ObSortFieldCollation &collation = comp.sort_collations_->at(first);
+  const KeyCompareKind kind = classify_sort_key(comp.sort_cmp_funs_->at(first).cmp_func_);
+  if (kind == KeyCompareKind::ORIGINAL) {
+    return sort_remaining();
+  }
+  PrefixRow *keys = static_cast<PrefixRow *>(allocator.alloc(count * sizeof(PrefixRow)));
+  if (OB_ISNULL(keys)) {
+    return sort_remaining();
+  }
+  bool eligible = true;
+  for (int64_t i = 0; eligible && i < count; ++i) {
+    if (OB_UNLIKELY((i & 8191) == 0 && OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status()))) {
+      eligible = false;
+    } else if (OB_ISNULL(rows[i])) {
+      eligible = false;
+    } else {
+      const ObDatum &datum = rows[i]->cells()[collation.field_idx_];
+      PrefixRow &key = keys[i];
+      key.row = rows[i];
+      key.length = datum.len_;
+      if (datum.is_null() || datum.is_ext()) {
+        eligible = false;
+      } else if (kind == KeyCompareKind::BINARY_STRING) {
+        MEMSET(key.key, 0, sizeof(key.key));
+        if (datum.len_ > 0) {
+          MEMCPY(key.key, datum.ptr_, MIN(datum.len_, sizeof(key.key)));
+        }
+        key.complete = datum.len_ <= sizeof(key.key);
+      } else {
+        // GENERAL_CI weights are 16-bit big endian and use space padding.
+        // Invalid UTF-8 in the prefix must retain the original comparator.
+        // A truncated valid prefix is only a shortcut when prefixes differ.
+        bool valid = false;
+        const size_t length = ObCharset::sortkey(CS_TYPE_UTF8MB4_GENERAL_CI,
+            datum.len_ == 0 ? "" : datum.ptr_, datum.len_,
+            reinterpret_cast<char *>(key.key), sizeof(key.key), valid);
+        eligible = valid && length <= sizeof(key.key) && (length & 1) == 0;
+        key.complete = length < sizeof(key.key);
+        for (size_t j = length; eligible && j < sizeof(key.key); j += 2) {
+          key.key[j] = 0;
+          key.key[j + 1] = ' ';
+        }
+      }
+    }
+  }
+  if (eligible) {
+    lib::ob_sort(keys, keys + count, [&](const PrefixRow &l, const PrefixRow &r) {
+      if (OB_UNLIKELY(OB_SUCCESS != comp.ret_)) {
+        return l.row < r.row;
+      }
+      const int cmp = MEMCMP(l.key, r.key, sizeof(l.key));
+      if (cmp != 0) {
+        if (OB_UNLIKELY(OB_SUCCESS != (comp.ret_ = comp.fast_check_status()))) {
+          return l.row < r.row;
+        }
+        return collation.is_ascending_ ? cmp < 0 : cmp > 0;
+      }
+      const bool equal = l.complete && r.complete
+          && (kind != KeyCompareKind::BINARY_STRING || l.length == r.length);
+      return comp.compare_rows(l.row, r.row, equal ? first + 1 : first);
+    });
+    if (OB_SUCCESS == comp.ret_) {
+      for (int64_t i = 0; i < count; ++i) {
+        rows[i] = keys[i].row;
+      }
+    }
+  }
+  allocator.free(keys);
+  return eligible || OB_SUCCESS != comp.ret_ || sort_remaining();
+}
 } // namespace
 
 /************************************* start ObSortOpImpl *********************************/
@@ -493,6 +667,13 @@ bool ObSortOpImpl::Compare::operator()(
     const ObChunkDatumStore::StoredRow *l,
     const ObChunkDatumStore::StoredRow *r)
 {
+  return compare_rows(l, r, cmp_start_);
+}
+
+bool ObSortOpImpl::Compare::compare_rows(
+    const ObChunkDatumStore::StoredRow *l,
+    const ObChunkDatumStore::StoredRow *r, int64_t key_start)
+{
   bool less = false;
   int &ret = ret_;
   if (OB_UNLIKELY(OB_SUCCESS != ret)) {
@@ -515,7 +696,7 @@ bool ObSortOpImpl::Compare::operator()(
     const ObSortFieldCollation *collations = collation_data_;
     const ObSortCmpFunc *cmp_funcs = cmp_func_data_;
     int cmp = 0;
-    for (int64_t i = cmp_start_; 0 == cmp && i < cmp_end_ && OB_SUCC(ret); i++) {
+    for (int64_t i = key_start; 0 == cmp && i < cmp_end_ && OB_SUCC(ret); i++) {
       const ObSortFieldCollation& sort_collation = collations[i];
       const int64_t idx = sort_collation.field_idx_;
       const KeyCompareKind kind = i < CACHED_KEY_COUNT
@@ -1962,7 +2143,11 @@ int ObSortOpImpl::sort_inmem_data()
           comp_.enable_encode_sortkey_ = false;
           lib::ob_sort(&rows_->at(begin), &rows_->at(0) + rows_->count(), CopyableComparer(comp_));
         }
-      } else {
+      } else if (op_monitor_info_->otherstat_5_id_ != ObSqlMonitorStatIds::DDL_TASK_ID
+                 || !try_sort_index_run(&rows_->at(begin), rows_->count() - begin,
+                                       comp_, mem_context_->get_malloc_allocator())) {
+        // Keep ordinary query tie ordering unchanged. The optional run/prefix
+        // path is only used by the internal index-building DDL sort.
         lib::ob_sort(&rows_->at(begin), &rows_->at(0) + rows_->count(), CopyableComparer(comp_));
       }
       if (OB_SUCCESS != comp_.ret_) {

@@ -1,0 +1,196 @@
+{
+  "candidate": "candidate6",
+  "sql_suites": [
+    {
+      "name": "retrieval_binary_ids",
+      "statements": 18,
+      "rows": 111,
+      "reference": "validation-round2/baseline-binary-ids.json"
+    },
+    {
+      "name": "predicate_only_match",
+      "statements": 44,
+      "rows": 74,
+      "reference": "validation-20261030/baseline-regression.json"
+    },
+    {
+      "name": "document_local_tokens",
+      "statements": 26,
+      "rows": 28,
+      "reference": "validation-20261030/baseline-token-regression.json"
+    },
+    {
+      "name": "retrieval_sort_keys",
+      "statements": 24,
+      "rows": 3164,
+      "reference": "validation-round2/baseline-sort-keys.json"
+    },
+    {
+      "name": "sort_ascii_collation",
+      "statements": 14,
+      "rows": 508,
+      "reference": "validation-round3/baseline-sort-ascii.json"
+    },
+    {
+      "name": "cardinality_only_match",
+      "statements": 39,
+      "rows": 29,
+      "reference": "validation-round3/baseline-cardinality-final.json"
+    },
+    {
+      "name": "presence_batch_union",
+      "statements": 58,
+      "rows": 69,
+      "reference": "validation-round4/baseline-presence-batch.json"
+    },
+    {
+      "name": "encoded_sort_collation",
+      "statements": 14,
+      "rows": 508,
+      "reference": "validation-round4/reference-encoded-sort-collation.json"
+    },
+    {
+      "name": "retrieval_fixed_width_ids",
+      "statements": 19,
+      "rows": 104,
+      "reference": "validation-round5/baseline-retrieval_fixed_width_ids.json"
+    },
+    {
+      "name": "fts_build_batch_boundaries",
+      "statements": 49,
+      "rows": 28,
+      "reference": "validation-round5/baseline-fts_build_batch_boundaries.json"
+    },
+    {
+      "name": "string_diff_batch_payloads",
+      "statements": 28,
+      "rows": 782,
+      "reference": "validation-round5/baseline-string_diff_batch_payloads.json"
+    },
+    {
+      "name": "tokenize_dictionary_compaction",
+      "statements": 9,
+      "rows": 8,
+      "reference": "validation-round5/baseline-tokenize_dictionary_compaction.json"
+    },
+    {
+      "name": "fts_build_sstable_source",
+      "statements": 22,
+      "rows": 23,
+      "reference": "validation-round5/baseline-fts_build_sstable_source.json"
+    },
+    {
+      "name": "sort_compare_cache",
+      "statements": 14,
+      "rows": 157,
+      "reference": "validation-round5/baseline-sort_compare_cache.json"
+    },
+    {
+      "name": "sort_fixed_width_binary",
+      "statements": 10,
+      "rows": 121,
+      "reference": "validation-round6/baseline-sort_fixed_width_binary.json"
+    },
+    {
+      "name": "presence_sorted_runs",
+      "statements": 57,
+      "rows": 48,
+      "reference": "validation-round7/baseline-presence_sorted_runs.json"
+    },
+    {
+      "name": "fts_compact_doc_rows",
+      "statements": 51,
+      "rows": 226,
+      "reference": "validation-round9/baseline-fts_compact_doc_rows.json"
+    }
+  ],
+  "exact": {
+    "result_sets": 18,
+    "rows": 27851
+  },
+  "bmw": {
+    "queries": 88,
+    "rows": 155947,
+    "preexisting_errors": 4,
+    "reference": "baseline-fixed-stats-bmw.json"
+  },
+  "concurrent": {
+    "sessions": 8,
+    "checked": 3120,
+    "status": "PASS",
+    "per_session": [
+      390,
+      390,
+      390,
+      390,
+      390,
+      390,
+      390,
+      390
+    ]
+  },
+  "tokenize": {
+    "cases": 240,
+    "outcomes": 720
+  },
+  "dictionary": {
+    "cases": 2400,
+    "outcomes": 7200
+  },
+  "sort_prefix": {
+    "cases": 52,
+    "rows": 377727
+  },
+  "native": [
+    "cardinality_only_match.runner",
+    "compact_row_metadata.runner",
+    "document_local_tokens.runner",
+    "encoded_fulltext_build.runner",
+    "encoded_sort_collation.runner",
+    "fts_build_batch_boundaries.runner",
+    "fts_build_sstable_source.runner",
+    "fts_compact_doc_rows.runner",
+    "predicate_only_match.runner",
+    "presence_batch_union.runner",
+    "presence_sorted_runs.runner",
+    "retrieval_binary_ids.runner",
+    "retrieval_fixed_width_ids.runner",
+    "retrieval_sort_keys.runner",
+    "sort_ascii_collation.runner",
+    "sort_compare_cache.runner",
+    "sort_fixed_width_binary.runner",
+    "string_diff_batch_payloads.runner",
+    "tokenize_ascii_dispatch.runner",
+    "tokenize_character_lookup.runner",
+    "tokenize_dictionary_compaction.runner",
+    "tokenize_parameter_lifetime.runner",
+    "tokenize_streaming_states.runner"
+  ],
+  "evidence_sha256": {
+    "candidate6-bmw.json": "d186cda28e32efe55e4a11dd96388f8676156645dac14b05c28eea424dd5ffe4",
+    "candidate6-cardinality_only_match.json": "52574cc5c1fb4c9997ca5484674395793477e5f9fc40501caac0b90979b99ec2",
+    "candidate6-concurrent.json": "29df6016a4a98c3e84c137ece6d4bb9ebdda087649ec4ffdea324d428b2a845e",
+    "candidate6-dictionary.json": "3e2b31f8cc7bc4a2d334ac54903e4f38282ee9a6604f79d5e285c9b2827ffe1b",
+    "candidate6-document_local_tokens.json": "a065769a8fe8539590e1d1882fe0503d88a5c01449e2c959265bead4bd326eef",
+    "candidate6-encoded_sort_collation.json": "6cf2b5c879b8c5662888ebf6d0937046dfee7153cc8fa6e0333a6e6640fd0d30",
+    "candidate6-exact-before-stats.json": "d04241ef5dc9ed7dc95ebc0355fcae9293d9572b892a8aefc4b4c39318940efc",
+    "candidate6-exact.json": "d04241ef5dc9ed7dc95ebc0355fcae9293d9572b892a8aefc4b4c39318940efc",
+    "candidate6-fts_build_batch_boundaries.json": "a2d5932e7ee06bc7928835bc03004d3c78fe8dd08671cf2a52813889d9857dfb",
+    "candidate6-fts_build_sstable_source.json": "8d5132debf8cfe279e53217fd32bd681f51ff6c350feb427bdb07a3a54e4ca30",
+    "candidate6-fts_compact_doc_rows.json": "f5711c97e2a5dd098ea7f12c960cc9c4c19f8b777b8883942e8c8094ab821945",
+    "candidate6-predicate_only_match.json": "62215bae0a5911362b9ae479428a1ef7b71f11660ec9bcbec2810ca02a9d0089",
+    "candidate6-presence_batch_union.json": "7fd1711f26f331ef5ff8a8afd3863c8ad4ad5b9771fe3aedd4f75cf4c54439df",
+    "candidate6-presence_sorted_runs.json": "14ee784f71ae3c17d35e0d1643d6aac7076af680e8e209c54baebe5046c2a4d5",
+    "candidate6-retrieval_binary_ids.json": "4425e4b48002206a25ebbbc855bc0c4cb83fae657030541e984748a2a37d702e",
+    "candidate6-retrieval_fixed_width_ids.json": "87f7e9143b3c2b177db267cdebe748b575b4061d95a6ab542b946f01ec7cc286",
+    "candidate6-retrieval_sort_keys.json": "e955326ebb203b7fcb9c830c25ecd09a0ed940e94e56b91441e2f299d15c1bc2",
+    "candidate6-sort-prefix.json": "f8fd40e40aa3923ef6a6fe533c7a37be839c51d6ed36f5bb624543438391f79e",
+    "candidate6-sort_ascii_collation.json": "8c2306c69f8477266e5a81ea8f0e2c470838d221776864458177b3dd2938d66c",
+    "candidate6-sort_compare_cache.json": "ed92a10e150f7e1eb0a2b97cd49b75c7825550217c06c074b8ee8acd78ab7903",
+    "candidate6-sort_fixed_width_binary.json": "3dc88a64c91ec0fa446f09efbbe5e8584eab9a0bb53ecd12180f00c4140d3b96",
+    "candidate6-source-manifest.json": "ac6a13f5a23a7d6323feeea8e05990a1f5641a2b8f2e9b283092efbdebebb49e",
+    "candidate6-string_diff_batch_payloads.json": "62a28f95d6e4db134474417b5ead4c262c6c60c2802350980028cb5cadc3c10a",
+    "candidate6-tokenize.json": "c91e989cc7feedc8f379e16bedc56d24e231e93c55dd1347117b28e1da3231b9",
+    "candidate6-tokenize_dictionary_compaction.json": "89db365c4ce97910392a22065f3058f4e4bb116180552a8f07a1c471d413d958"
+  }
+}
