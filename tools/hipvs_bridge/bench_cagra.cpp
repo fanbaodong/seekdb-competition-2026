@@ -228,6 +228,7 @@ int main(int argc, char **argv)
   auto r_batch = recall_of(ids);
   std::printf("== batch recall@10: %.4f  recall@100: %.4f\n",
               r_batch.first, r_batch.second);
+  std::vector<unsigned> ids_batch = ids;
 
   long loop_nq = o.bench_nq < query_n ? o.bench_nq : query_n;
   t1 = now_s();
@@ -245,6 +246,17 @@ int main(int argc, char **argv)
   auto r_loop = recall_of(ids);
   std::printf("== loop recall@10: %.4f  recall@100: %.4f\n",
               r_loop.first, r_loop.second);
+
+  long diff_rows = 0, diff_els = 0;
+  for (long q = 0; q < loop_nq; ++q) {
+    bool any = false;
+    for (long j = 0; j < o.topk; ++j) {
+      if (ids[q * o.topk + j] != ids_batch[q * o.topk + j]) { ++diff_els; any = true; }
+    }
+    if (any) ++diff_rows;
+  }
+  std::printf("== loop vs batch: %ld/%ld rows differ, %ld elements\n",
+              diff_rows, loop_nq, diff_els);
 
   seekdb_cuvs_free(handle);
   return 0;

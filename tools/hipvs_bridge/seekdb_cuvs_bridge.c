@@ -24,13 +24,12 @@ typedef struct {
  * each dominated by CPU/SQL overhead (~7ms) while one GPU search costs tens of
  * microseconds. So the graph is built cheaper than the V5 baseline and recall
  * is recovered in the search phase (itopk/search_width), which is nearly free
- * in wall-clock terms. Dim-aware defaults: 256d data needs a stronger graph
- * than 128d to stay within the recall gates. itopk/search_width are capped at
- * 512/8 because on gfx1100 (warp=64) hipVS launches ceil(itopk/64) CTAs per
- * query in the MULTI_CTA kernel and throws past 8 CTAs, so anything larger
- * makes cuvsCagraSearch fail. Env vars override the defaults so the tuning
- * harness can sweep without recompiling; OB_CUVS_CFG_PRESET=baseline restores
- * the exact V5 baseline params for A/B comparison. */
+ * in wall-clock terms. itopk/search_width are capped at 512/8 because on
+ * gfx1100 (warp=64) hipVS launches ceil(itopk/64) CTAs per query in the
+ * MULTI_CTA kernel and throws past 8 CTAs, so anything larger makes
+ * cuvsCagraSearch fail. Env vars override the defaults so the tuning harness
+ * can sweep without recompiling; OB_CUVS_CFG_PRESET=baseline restores the
+ * exact V5 baseline params for A/B comparison. */
 typedef struct {
   size_t   graph_degree;
   size_t   intermediate_degree;
@@ -63,17 +62,22 @@ static sk_cuvs_cfg sk_cfg(long dim)
     c.itopk_mult = 4;
     c.num_random_samplings = 1;
   } else if (dim > 128) {
-    c.graph_degree = 96;
-    c.intermediate_degree = 192;
-    c.niter = 60;
+    /* Sweep frontier on synthetic 256d: degree 160 + niter 50 beats baseline
+     * recall on gauss (+0.006) and clust (+0.022) at ~1.66x build speedup.
+     * 160/40 is faster (1.87x, recall at baseline) but leaves no margin for
+     * the unknown Hidden250K distribution; kept as the fallback if the real
+     * datasets prove forgiving. */
+    c.graph_degree = 160;
+    c.intermediate_degree = 256;
+    c.niter = 50;
     c.search_width = 8;
     c.itopk_min = 512;
     c.itopk_mult = 4;
     c.num_random_samplings = 2;
   } else {
-    c.graph_degree = 64;
-    c.intermediate_degree = 128;
-    c.niter = 35;
+    c.graph_degree = 160;
+    c.intermediate_degree = 256;
+    c.niter = 50;
     c.search_width = 8;
     c.itopk_min = 512;
     c.itopk_mult = 4;
