@@ -122,6 +122,43 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
   ObDatum *output_ids = iter_param_->id_proj_expr_->locate_batch_datums(*iter_param_->eval_ctx_);
   bool scan_datums_restored = false;
   bool refill_needed = true;
+  struct HeadKey {
+    const ObDatum *datum_ = nullptr;
+    uint64_t first_ = 0;
+    uint64_t second_ = 0;
+    uint32_t width_ = 0;
+  };
+  HeadKey heads[DIMS];
+  const auto binary_word = [](const char *ptr) __attribute__((always_inline)) {
+    // Unsigned byte order, independent of host endianness and alignment. The
+    // fixed loop is folded into a word load/byte swap by the native compiler.
+    uint64_t value = 0;
+    for (int i = 0; i < 8; ++i) {
+      value = (value << 8) | static_cast<unsigned char>(ptr[i]);
+    }
+    return value;
+  };
+  const auto load_head = [&](int64_t i) __attribute__((always_inline)) {
+    HeadKey &key = heads[i];
+    const PresenceIdBatch &batch = presence_batches_[i];
+    key.datum_ = nullptr;
+    key.width_ = 0;
+    if (!batch.ended_ && batch.pos_ < batch.count_) {
+      key.datum_ = &batch.ids_[batch.pos_].get_datum_fast();
+      if (OB_UNLIKELY(key.datum_->is_null())) {
+        ret = OB_ERR_UNEXPECTED;
+      } else if (integer_id) {
+        key.first_ = key.datum_->get_uint64();
+      } else if (!key.datum_->is_ext()
+                 && (key.datum_->len_ == 8 || key.datum_->len_ == 16)) {
+        key.width_ = key.datum_->len_;
+        key.first_ = binary_word(key.datum_->ptr_);
+        if (key.width_ == 16) {
+          key.second_ = binary_word(key.datum_->ptr_ + 8);
+        }
+      }
+    }
+  };
   if (limit.is_valid() && output_row_cnt_ >= limit.limit_) {
     ret = OB_ITER_END;
   }
@@ -152,25 +189,32 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
       }
     }
     refill_needed = false;
+    for (int64_t i = 0; OB_SUCC(ret) && i < DIMS; ++i) {
+      load_head(i);
+    }
     // A fixed small fan-in needs only one comparison per remaining head.
     // Do not find a second minimum, allocate a winner list, or recheck refill
     // conditions for every emitted ID. Equal heads advance together.
     while (OB_SUCC(ret) && !refill_needed && count < real_capacity) {
-      const ObDatum *minimum = nullptr;
+      const HeadKey *minimum = nullptr;
       uint32_t equal_mask = 0;
       for (int64_t i = 0; OB_SUCC(ret) && i < DIMS; ++i) {
-        const PresenceIdBatch &batch = presence_batches_[i];
-        if (!batch.ended_) {
-          const ObDatum &head = batch.ids_[batch.pos_].get_datum_fast();
+        const HeadKey &head = heads[i];
+        if (nullptr != head.datum_) {
           int comparison = -1;
-          if (OB_UNLIKELY(head.is_null())) {
-            ret = OB_ERR_UNEXPECTED;
-          } else if (nullptr != minimum) {
+          if (nullptr != minimum) {
             if (integer_id) {
-              comparison = head.get_uint64() < minimum->get_uint64() ? -1
-                  : (head.get_uint64() > minimum->get_uint64() ? 1 : 0);
+              comparison = head.first_ < minimum->first_ ? -1
+                  : (head.first_ > minimum->first_ ? 1 : 0);
+            } else if (head.width_ != 0 && head.width_ == minimum->width_) {
+              comparison = head.first_ < minimum->first_ ? -1
+                  : (head.first_ > minimum->first_ ? 1 : 0);
+              if (comparison == 0 && head.width_ == 16) {
+                comparison = head.second_ < minimum->second_ ? -1
+                    : (head.second_ > minimum->second_ ? 1 : 0);
+              }
             } else {
-              ret = compare_binary_retrieval_id(head, *minimum, comparison, nullptr);
+              ret = compare_binary_retrieval_id(*head.datum_, *minimum->datum_, comparison, nullptr);
             }
           }
           if (comparison < 0) {
@@ -187,7 +231,7 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
       } else {
         ++input_row_cnt_;
         if (!limit.is_valid() || input_row_cnt_ > limit.offset_) {
-          output_ids[count++].set_datum(*minimum);
+          output_ids[count++].set_datum(*minimum->datum_);
           ++output_row_cnt_;
           if (limit.is_valid() && output_row_cnt_ >= limit.limit_) {
             ret = OB_ITER_END;
@@ -198,6 +242,11 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
             PresenceIdBatch &batch = presence_batches_[i];
             ++batch.pos_;
             refill_needed |= batch.pos_ == batch.count_;
+            // The other heads remain unchanged. Decode a key once when its
+            // cursor advances, instead of on every pairwise comparison.
+            if (OB_SUCC(ret)) {
+              load_head(i);
+            }
           }
         }
       }

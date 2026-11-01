@@ -1,0 +1,29 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 3K of event 'cpu-clock:u'
+# Event count (approx.): 6178356664
+#
+# Overhead  Command          Shared Object              Symbol
+# ........  ...............  .........................  ................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+     4.12%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::storage::ObArrayHashMap::find(oceanbase::common::ObString const&, int&) const
+     3.31%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::storage::ObFTDATReader<void>::match_with_hit(oceanbase::common::ObString const&, oceanbase::storage::ObDATrieHit const&, oceanbase::storage::ObDATrieHit&) const
+     1.75%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::storage::ObFTCacheDict::match(oceanbase::common::ObString const&, oceanbase::storage::ObDATrieHit&) const
+     1.27%  ReqWorker        libc.so.6                  [.] __memmove_avx_unaligned_erms
+     1.23%  ReqWorker        libc.so.6                  [.] __strlen_avx2
+     1.14%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::storage::ObFTRangeDict::find_first_char_range(oceanbase::common::ObString const&, oceanbase::storage::ObIFTDict*&) const
+     1.14%  TbltMetaUp0      [vdso]                     [.] __vdso_gettimeofday
+     1.10%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::common::PageArena<char, oceanbase::common::ModulePageAllocator>::_alloc_aligned(long, long)
+     0.97%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::storage::ObFTDATBuilder<void>::build_from_trie(oceanbase::storage::ObFTTrie<void>&)
+     0.88%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::storage::ObAddWord::groupby_word(oceanbase::storage::ObFTWord const&, long)
+     0.75%  ReqWorker        libc.so.6                  [.] __memcmp_avx2_movbe
+     0.75%  ReqWorker        seekdb-round11-candidate5  [.] oceanbase::common::ObArenaAllocator::alloc(long, oceanbase::lib::ObMemAttr const&)
+     0.71%  sql-nio-1        libc.so.6                  [.] epoll_wait
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

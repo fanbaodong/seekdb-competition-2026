@@ -1,0 +1,31 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cpu-clock:u'
+# Event count (approx.): 4204408784
+#
+# Overhead  Command         Shared Object              Symbol
+# ........  ..............  .........................  ..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+     1.33%  ReqWorker       libc.so.6                  [.] __strlen_avx2
+     1.24%  ReqWorker       seekdb-round11-candidate5  [.] oceanbase::omt::ObThWorker::worker(long&, long&, int&)
+     1.14%  ReqWorker       libc.so.6                  [.] __memmove_avx_unaligned_erms
+     1.10%  sql-nio-2       seekdb-round11-candidate5  [.] _RINvNtNtCs9k3SxhrAWiO_3std3sys9backtrace28___rust_begin_short_backtraceNCNCNvNtCs83mTycQP7D6_7sql_nio7reactor16nio_start_in_dirs_00uEB1f_
+     1.05%  ReqWorker       seekdb-round11-candidate5  [.] oceanbase::storage::ObAddWord::groupby_word(oceanbase::storage::ObFTWord const&, long)
+     1.00%  ReqWorker       libc.so.6                  [.] tolower
+     0.95%  ReqWorker       [vdso]                     [.] __vdso_gettimeofday
+     0.95%  ReqWorker       seekdb-round11-candidate5  [.] oceanbase::observer::ObMPQuery::process()
+     0.91%  ReqWorker       seekdb-round11-candidate5  [.] oceanbase::common::PageArena<char, oceanbase::common::ModulePageAllocator>::_alloc_aligned(long, long)
+     0.81%  ReqWorker       libc.so.6                  [.] printf_positional
+     0.76%  ReqWorker       seekdb-round11-candidate5  [.] ob_hash_sort_utf8mb4(ObCharsetInfo const*, unsigned char const*, unsigned long, unsigned long*, unsigned long*, bool, unsigned long (*)(void const*, unsigned long, unsigned long))
+     0.76%  sql-nio-2       libc.so.6                  [.] epoll_wait
+     0.71%  ReqWorker       seekdb-round11-candidate5  [.] oceanbase::common::ObArenaAllocator::alloc(long, oceanbase::lib::ObMemAttr const&)
+     0.71%  ReqWorker       seekdb-round11-candidate5  [.] oceanbase::sql::ObFastParserMysql::parse_next_token()
+     0.71%  sql-nio-2       seekdb-round11-candidate5  [.] oceanbase::common::SCondTemp<3>::signal(unsigned int, int, bool)
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

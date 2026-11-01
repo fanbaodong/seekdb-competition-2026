@@ -1,0 +1,10 @@
+{
+  "manifest_sha256": "c799bb5b9c327a62665ad8dcfdf002cae01d748c60df33639c8ee7cb9403dd37",
+  "checked": 6669,
+  "changes": [
+    "src/storage/retrieval/ob_text_daat_iter.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate1",
+  "benchmark_ci_build_configuration_unchanged": true
+}
