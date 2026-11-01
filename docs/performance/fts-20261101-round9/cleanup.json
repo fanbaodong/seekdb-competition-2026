@@ -1,0 +1,122 @@
+[
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-fresh/old1",
+    "bytes": 2282040678,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-fresh/new1",
+    "bytes": 2282052990,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-fresh/new2",
+    "bytes": 2282048882,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-fresh/old2",
+    "bytes": 2282040677,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-confirm/old1",
+    "bytes": 2282044778,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-confirm/new1",
+    "bytes": 2282036573,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-confirm/new2",
+    "bytes": 2282036571,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c1-confirm/old2",
+    "bytes": 2282044779,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-fresh/old1",
+    "bytes": 2282044782,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-fresh/new1",
+    "bytes": 2282044778,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-fresh/new2",
+    "bytes": 2282044778,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-fresh/old2",
+    "bytes": 2282048882,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-confirm/old1",
+    "bytes": 2282048885,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-confirm/new1",
+    "bytes": 2282044780,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-confirm/new2",
+    "bytes": 2282036571,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c2-confirm/old2",
+    "bytes": 2282048886,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-fresh/old1",
+    "bytes": 2282032470,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-fresh/new1",
+    "bytes": 2282036570,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-fresh/new2",
+    "bytes": 2282036571,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-fresh/old2",
+    "bytes": 2282044779,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-confirm/old1",
+    "bytes": 2282048882,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-confirm/new1",
+    "bytes": 2282032466,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-confirm/new2",
+    "bytes": 2282048883,
+    "removed": true
+  },
+  {
+    "absolute_path": "/home/fbd2451702/round9-c3-confirm/old2",
+    "bytes": 2282044780,
+    "removed": true
+  }
+]

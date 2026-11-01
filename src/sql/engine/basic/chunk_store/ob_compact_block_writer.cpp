@@ -188,13 +188,17 @@ int ObCompactBlockWriter::inner_add_row(const common::ObIArray<ObExpr*> &exprs, 
     ret = OB_ERR_UNEXPECTED;
   } else {
     T *var_offset_array = reinterpret_cast<T*>(row_info_.buf_ + HEAD_SIZE + row_info_.bitmap_size_);
-    for (int64_t i = 0; OB_SUCC(ret) && i < exprs.count(); i++) {
-      ObExpr *expr = exprs.at(i);
+    const int64_t expr_count = exprs.count();
+    ObExpr *const *expr_data = exprs.get_data();
+    const int32_t *column_lengths = row_meta_->column_length_.get_data();
+    for (int64_t i = 0; OB_SUCC(ret) && i < expr_count; i++) {
+      ObExpr *expr = expr_data[i];
       ObDatum *in_datum = NULL;
       if (OB_UNLIKELY(NULL == expr)) {
         // Set datum to NULL for NULL expr
         row_info_.bit_vec_->set(i);
-        if (row_meta_->column_length_[i] == 0)  {
+        OB_ASSERT(i < row_meta_->column_length_.count());
+        if (column_lengths[i] == 0)  {
           T tmp_offset = row_info_.var_offset_ - row_info_.data_offset_;
           MEMCPY(var_offset_array + row_info_.cur_var_offset_pos_, &tmp_offset, sizeof(T));
           row_info_.cur_var_offset_pos_ ++;
@@ -234,29 +238,36 @@ int ObCompactBlockWriter::inner_process_datum(const ObDatum &src_datum, const in
     T *var_offset_array = reinterpret_cast<T*>(row_info.buf_ + HEAD_SIZE + row_info.bitmap_size_);
     if (OB_ISNULL(row_info.bit_vec_) || cur_pos < 0 || cur_pos >= row_meta.col_cnt_) {
       ret = OB_INVALID_ARGUMENT;
-    } else if (src_datum.is_null()) {
-      row_info.bit_vec_->set(cur_pos);
-      if (row_meta.column_length_[cur_pos] == 0)  {
-        T tmp_offset = row_info.var_offset_ - row_info.data_offset_;
-        MEMCPY(var_offset_array + row_info.cur_var_offset_pos_, &tmp_offset, sizeof(T));
-        row_info.cur_var_offset_pos_ ++;
-      }
-    } else if (row_meta.column_length_[cur_pos] == 0) { // the column is variable size;
-      if (row_info.cur_var_offset_pos_ >= row_info.var_column_cnt_) {
-        ret = OB_ERR_UNEXPECTED;
-      } else {
-        T tmp_offset = row_info.var_offset_ - row_info.data_offset_;
-        MEMCPY(var_offset_array + row_info.cur_var_offset_pos_, &tmp_offset, sizeof(T));
-        MEMCPY(row_info.buf_ + row_info.var_offset_, src_datum.ptr_, src_datum.len_);
-        row_info.var_offset_ += src_datum.len_;
-        row_info.cur_var_offset_pos_ ++;
-      }
-    } else { // the column is fixed size;
-      if (src_datum.len_ != row_meta.column_length_[cur_pos]) {
-        ret = OB_ERR_UNEXPECTED;
-      } else {
-        MEMCPY(row_info.buf_ + row_info.data_offset_ + row_meta.column_offset_[cur_pos], src_datum.ptr_,
-             row_meta.column_length_[cur_pos]);
+    } else {
+      // Row metadata is immutable during a write. Read this column's length
+      // once, retaining the original array bound assertion after validation.
+      OB_ASSERT(cur_pos < row_meta.column_length_.count());
+      const int32_t column_len = row_meta.column_length_.get_data()[cur_pos];
+      if (src_datum.is_null()) {
+        row_info.bit_vec_->set(cur_pos);
+        if (column_len == 0)  {
+          T tmp_offset = row_info.var_offset_ - row_info.data_offset_;
+          MEMCPY(var_offset_array + row_info.cur_var_offset_pos_, &tmp_offset, sizeof(T));
+          row_info.cur_var_offset_pos_ ++;
+        }
+      } else if (column_len == 0) { // the column is variable size;
+        if (row_info.cur_var_offset_pos_ >= row_info.var_column_cnt_) {
+          ret = OB_ERR_UNEXPECTED;
+        } else {
+          T tmp_offset = row_info.var_offset_ - row_info.data_offset_;
+          MEMCPY(var_offset_array + row_info.cur_var_offset_pos_, &tmp_offset, sizeof(T));
+          MEMCPY(row_info.buf_ + row_info.var_offset_, src_datum.ptr_, src_datum.len_);
+          row_info.var_offset_ += src_datum.len_;
+          row_info.cur_var_offset_pos_ ++;
+        }
+      } else { // the column is fixed size;
+        if (src_datum.len_ != column_len) {
+          ret = OB_ERR_UNEXPECTED;
+        } else {
+          OB_ASSERT(cur_pos < row_meta.column_offset_.count());
+          const int32_t column_offset = row_meta.column_offset_.get_data()[cur_pos];
+          MEMCPY(row_info.buf_ + row_info.data_offset_ + column_offset, src_datum.ptr_, column_len);
+        }
       }
     }
   }
@@ -275,11 +286,16 @@ int ObCompactBlockWriter::get_row_stored_size(const common::ObIArray<ObExpr*> &e
 
   ObExpr *expr = nullptr;
   common::ObDatum *datum = nullptr;
-  for (int64_t i = 0; OB_SUCC(ret) && i < exprs.count(); ++i) {
-    if (row_meta.column_length_[i] != 0) {
-      data_size += row_meta.column_length_[i];
+  const int64_t expr_count = exprs.count();
+  ObExpr *const *expr_data = exprs.get_data();
+  const int32_t *column_lengths = row_meta.column_length_.get_data();
+  for (int64_t i = 0; OB_SUCC(ret) && i < expr_count; ++i) {
+    OB_ASSERT(i < row_meta.column_length_.count());
+    const int32_t column_len = column_lengths[i];
+    if (column_len != 0) {
+      data_size += column_len;
     } else {
-      expr = exprs.at(i);
+      expr = expr_data[i];
       if (OB_ISNULL(expr)) {
       } else if (OB_FAIL(expr->eval(ctx, datum))) {
       } else if (OB_ISNULL(datum)) {
@@ -314,9 +330,12 @@ int ObCompactBlockWriter::get_row_stored_size(const ObChunkDatumStore::StoredRow
 
   ObExpr *expr = nullptr;
   common::ObDatum *datum = nullptr;
+  const int32_t *column_lengths = row_meta.column_length_.get_data();
   for (int64_t i = 0; OB_SUCC(ret) && i < sr.cnt_; ++i) {
-    if (row_meta.column_length_[i] != 0) {
-      data_size +=  row_meta.column_length_[i];
+    OB_ASSERT(i < row_meta.column_length_.count());
+    const int32_t column_len = column_lengths[i];
+    if (column_len != 0) {
+      data_size += column_len;
     } else if (!sr.cells()[i].is_null()) {
       data_size += sr.cells()[i].len_;
     }
@@ -344,9 +363,12 @@ int ObCompactBlockWriter::get_row_stored_size(const blocksstable::ObStorageDatum
   int64_t bit_map_size = sql::ObBitVector::memory_size(row_meta.col_cnt_);
   int64_t data_size = 0;
   int64_t offset_size = 0;
+  const int32_t *column_lengths = row_meta.column_length_.get_data();
   for (int64_t i = 0; i < column_count; ++i) {
-    if (row_meta.column_length_[i] != 0) {
-      data_size += row_meta.column_length_[i];
+    OB_ASSERT(i < row_meta.column_length_.count());
+    const int32_t column_len = column_lengths[i];
+    if (column_len != 0) {
+      data_size += column_len;
     } else {
       if (!storage_datums[i].is_null()) {
         data_size += storage_datums[i].len_;

@@ -1,0 +1,127 @@
+set names utf8mb4;
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'beng');
+tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'beng')
+["123", "delta", "gamma", "zeta", "456", "alpha", "789", "epsilon", "theta", "abc", "xyz", "eta", "beta"]
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'beng', '[{"additional_args":[{"min_token_size":1},{"max_token_size":84}]},{"output":"all"}]');
+tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'beng', '[{"additional_args":[{"min_token_size":1},{"max_token_size":84}]},{"output":"all"}]')
+{"tokens": [{"123": 1}, {"delta": 1}, {"gamma": 1}, {"zeta": 1}, {"456": 1}, {"alpha": 1}, {"789": 1}, {"epsilon": 1}, {"theta": 1}, {"abc": 1}, {"xyz": 1}, {"eta": 1}, {"beta": 1}], "doc_len": 13}
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'ik');
+tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'ik')
+["delta", "gamma", "zeta", "eta-theta_123+456", "alpha", "epsilon", "789@abc#xyz", "beta"]
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'ik', '[{"output":"all"}]');
+tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'ik', '[{"output":"all"}]')
+{"tokens": [{"delta": 1}, {"gamma": 1}, {"zeta": 1}, {"eta-theta_123+456": 1}, {"alpha": 1}, {"epsilon": 1}, {"789@abc#xyz": 1}, {"beta": 1}], "doc_len": 8}
+select tokenize('Alpha', 'beng', '[{"output":"all"}]');
+tokenize('Alpha', 'beng', '[{"output":"all"}]')
+{"tokens": [{"alpha": 1}], "doc_len": 1}
+select tokenize('alpha,', 'beng', '[{"output":"all"}]');
+tokenize('alpha,', 'beng', '[{"output":"all"}]')
+{"tokens": [{"alpha": 1}], "doc_len": 1}
+select tokenize(' ,.;:!?_-+=@#$%^&*()[]{}<>/|', 'beng', '[{"output":"all"}]');
+tokenize(' ,.;:!?_-+=@#$%^&*()[]{}<>/|', 'beng', '[{"output":"all"}]')
+{"tokens": [], "doc_len": 0}
+select tokenize(' ,.;:!?_-+=@#$%^&*()[]{}<>/|', 'ik', '[{"output":"all"}]');
+tokenize(' ,.;:!?_-+=@#$%^&*()[]{}<>/|', 'ik', '[{"output":"all"}]')
+{"tokens": [], "doc_len": 0}
+select tokenize('', 'beng', '[{"output":"all"}]');
+tokenize('', 'beng', '[{"output":"all"}]')
+{"tokens": [], "doc_len": 0}
+select tokenize('', 'ik', '[{"output":"all"}]');
+tokenize('', 'ik', '[{"output":"all"}]')
+{"tokens": [], "doc_len": 0}
+select tokenize(null, 'beng', '[{"output":"all"}]');
+tokenize(null, 'beng', '[{"output":"all"}]')
+{"tokens": [], "doc_len": 0}
+select tokenize(null, 'ik', '[{"output":"all"}]');
+ERROR 0A000: ik with the binary charset is not supported
+select tokenize(cast(null as char character set utf8mb4), 'ik', '[{"output":"all"}]');
+tokenize(cast(null as char character set utf8mb4), 'ik', '[{"output":"all"}]')
+{"tokens": [], "doc_len": 0}
+select tokenize(convert(concat(char(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15), 'Alpha', char(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,127), 'BETA') using utf8mb4), 'beng', '[{"output":"all"}]');
+tokenize(convert(concat(char(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15), 'Alpha', char(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,127), 'BETA') using utf8mb4), 'beng', '[{"output":"all"}]')
+{"tokens": [{"alpha": 1}, {"beta": 1}], "doc_len": 2}
+select tokenize(convert(concat(char(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15), 'Alpha', char(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,127), 'BETA') using utf8mb4), 'ik', '[{"output":"all"}]');
+tokenize(convert(concat(char(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15), 'Alpha', char(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,127), 'BETA') using utf8mb4), 'ik', '[{"output":"all"}]')
+{"tokens": [{"alpha": 1}, {"beta": 1}], "doc_len": 2}
+select tokenize(convert(concat('ab', char(0), 'CD', char(9), '中国', char(10), 'EF😀gh', char(13), 'ij', char(127)) using utf8mb4), 'beng');
+tokenize(convert(concat('ab', char(0), 'CD', char(9), '中国', char(10), 'EF😀gh', char(13), 'ij', char(127)) using utf8mb4), 'beng')
+["中国", "ef😀gh"]
+select tokenize(convert(concat('ab', char(0), 'CD', char(9), '中国', char(10), 'EF😀gh', char(13), 'ij', char(127)) using utf8mb4), 'ik');
+tokenize(convert(concat('ab', char(0), 'CD', char(9), '中国', char(10), 'EF😀gh', char(13), 'ij', char(127)) using utf8mb4), 'ik')
+["ab", "ef", "中国", "gh", "ij", "cd"]
+select tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'beng', '[{"additional_args":[{"min_token_size":1},{"max_token_size":84}]},{"output":"all"}]');
+tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'beng', '[{"additional_args":[{"min_token_size":1},{"max_token_size":84}]},{"output":"all"}]')
+{"tokens": [{"straße": 1}, {"ａｂｃ１２３": 1}, {"ef😀gh": 1}, {"mnéop": 1}, {"ab中国cd": 1}, {"xyz": 1}, {"ij𠮷kl": 1}], "doc_len": 7}
+select tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]');
+tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]')
+{"tokens": [{"ab": 1}, {"ef": 1}, {"中国": 1}, {"gh": 1}, {"ａｂｃ１２３": 1}, {"mn": 1}, {"op": 1}, {"ij": 1}, {"kl": 1}, {"xyz": 1}, {"e": 1}, {"cd": 1}, {"stra": 1}], "doc_len": 13}
+select tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]');
+tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]')
+{"tokens": [{"ab": 1}, {"ef": 1}, {"中国": 1}, {"gh": 1}, {"ａｂｃ１２３": 1}, {"mn": 1}, {"op": 1}, {"ij": 1}, {"１２３": 1}, {"kl": 1}, {"ａｂｃ": 1}, {"xyz": 1}, {"e": 1}, {"cd": 1}, {"stra": 1}], "doc_len": 15}
+select tokenize('Alpha ALPHA alpha 中国😀beta' collate utf8mb4_bin, 'beng', '[{"output":"all"}]');
+tokenize('Alpha ALPHA alpha 中国😀beta' collate utf8mb4_bin, 'beng', '[{"output":"all"}]')
+{"tokens": [{"alpha": 3}, {"中国😀beta": 1}], "doc_len": 4}
+select tokenize('Alpha ALPHA alpha 中国😀beta' collate utf8mb4_general_ci, 'beng', '[{"output":"all"}]');
+tokenize('Alpha ALPHA alpha 中国😀beta' collate utf8mb4_general_ci, 'beng', '[{"output":"all"}]')
+{"tokens": [{"中国😀beta": 1}, {"alpha": 3}], "doc_len": 4}
+select tokenize(convert('Alpha_123+456;THE about Beta' using binary), 'beng', '[{"output":"all"}]');
+tokenize(convert('Alpha_123+456;THE about Beta' using binary), 'beng', '[{"output":"all"}]')
+{"tokens": [{"Alpha": 1}, {"Beta": 1}, {"123": 1}, {"456": 1}], "doc_len": 4}
+select tokenize(convert('ABC中国😀DEF' using utf16), 'ik', '[{"output":"all"}]');
+ERROR 42000: Unknown character set: 'utf16'
+select tokenize(convert('ABC中国😀DEF' using utf16le), 'ik', '[{"output":"all"}]');
+ERROR 42000: Unknown character set: 'utf16le'
+select tokenize(convert('ABC中国😀DEF' using utf16), 'beng', '[{"output":"all"}]');
+ERROR 42000: Unknown character set: 'utf16'
+select tokenize(convert('ABC中国😀DEF' using utf16le), 'beng', '[{"output":"all"}]');
+ERROR 42000: Unknown character set: 'utf16le'
+select tokenize(_utf8mb4 X'4142FF4344', 'beng', '[{"output":"all"}]');
+ERROR HY000: Invalid utf8mb4 character string: 'FF4344'
+select tokenize(_utf8mb4 X'4142FF4344', 'ik', '[{"output":"all"}]');
+ERROR HY000: Invalid utf8mb4 character string: 'FF4344'
+select tokenize('ABC中国😀DEF', 'beng', '[{"output":"all"}]');
+tokenize('ABC中国😀DEF', 'beng', '[{"output":"all"}]')
+{"tokens": [{"abc中国😀def": 1}], "doc_len": 1}
+select tokenize('ABC中国😀DEF', 'ik', '[{"output":"all"}]');
+tokenize('ABC中国😀DEF', 'ik', '[{"output":"all"}]')
+{"tokens": [{"中国": 1}, {"def": 1}, {"abc": 1}], "doc_len": 3}
+select tokenize('ABC12.5公斤 三十六万 3.14kg 一千公里 １２３平方公里 a中华人民共和国b 南京市长江大桥 研究生命起源', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]');
+tokenize('ABC12.5公斤 三十六万 3.14kg 一千公里 １２３平方公里 a中华人民共和国b 南京市长江大桥 研究生命起源', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]')
+{"tokens": [{"b": 1}, {"三十六万": 1}, {"a": 1}, {"研究": 1}, {"中华人民共和国": 1}, {"长江大桥": 1}, {"3.14kg": 1}, {"一千公里": 1}, {"生命": 1}, {"起源": 1}, {"abc12.5公斤": 1}, {"１２３平方公里": 1}, {"南京市": 1}], "doc_len": 13}
+select tokenize('ABC12.5公斤 三十六万 3.14kg 一千公里 １２３平方公里 a中华人民共和国b 南京市长江大桥 研究生命起源', 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]');
+tokenize('ABC12.5公斤 三十六万 3.14kg 一千公里 １２３平方公里 a中华人民共和国b 南京市长江大桥 研究生命起源', 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]')
+{"tokens": [{"大桥": 1}, {"b": 1}, {"三十六万": 1}, {"kg": 1}, {"a": 1}, {"共和": 1}, {"中华人民": 1}, {"方公里": 1}, {"人民": 1}, {"人民共和国": 1}, {"华人": 1}, {"公里": 2}, {"里": 2}, {"3.14": 1}, {"研究": 1}, {"共和国": 1}, {"公斤": 1}, {"中华人民共和国": 1}, {"长江大桥": 1}, {"12.5": 1}, {"3.14kg": 1}, {"abc": 1}, {"abc12.5": 1}, {"生命": 1}, {"方": 1}, {"平方公里": 1}, {"１２３": 1}, {"六万": 1}, {"十六": 1}, {"中华": 1}, {"起源": 1}, {"南京": 1}, {"斤": 1}, {"市长": 1}, {"一千": 1}, {"长江": 1}, {"研究生": 1}, {"国": 1}, {"南京市": 1}, {"平方": 1}], "doc_len": 42}
+drop table if exists tokenize_ascii_dispatch;
+create table tokenize_ascii_dispatch(id int primary key, content varchar(4096), parser_name varchar(16), properties varchar(1024));
+insert into tokenize_ascii_dispatch values
+(1, repeat('Alpha___BETA,中国😀gamma! ', 60), 'beng', '[{"output":"all"}]'),
+(2, repeat('ABC12.5公斤 中国😀南京市长江大桥。', 60), 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]'),
+(3, repeat('ABC12.5公斤 中国😀南京市长江大桥。', 60), 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]'),
+(4, '...  ', 'beng', '[{"output":"all"}]'),
+(5, '', 'ik', '[{"output":"all"}]'),
+(6, null, 'ik', '[{"output":"all"}]'),
+(7, 'a中华人民共和国b 😀 ＡＢＣ １２３', 'ik', '[{"output":"all"}]');
+select id, tokenize(content, parser_name, properties) as tokens from tokenize_ascii_dispatch order by id;
+id	tokens
+1	{"tokens": [{"alpha": 60}, {"中国😀gamma": 60}, {"beta": 60}], "doc_len": 180}
+2	{"tokens": [{"市": 60}, {"桥": 60}, {"长江大桥": 60}, {"南京市": 60}, {"斤": 60}, {"长": 60}, {"江": 60}, {"abc12.5公斤": 60}, {"南": 60}, {"公": 60}, {"国": 60}, {"中国": 60}, {"京": 60}, {"大": 60}, {"中": 60}], "doc_len": 900}
+3	{"tokens": [{"南京": 60}, {"市长": 60}, {"市": 60}, {"长江": 60}, {"abc": 60}, {"桥": 60}, {"长江大桥": 60}, {"南京市": 60}, {"斤": 120}, {"长": 60}, {"江": 60}, {"公斤": 60}, {"南": 60}, {"公": 60}, {"国": 60}, {"中国": 60}, {"京": 60}, {"12.5": 60}, {"大": 60}, {"abc12.5": 60}, {"中": 60}, {"大桥": 60}], "doc_len": 1380}
+4	{"tokens": [], "doc_len": 0}
+5	{"tokens": [], "doc_len": 0}
+6	{"tokens": [], "doc_len": 0}
+7	{"tokens": [{"a": 1}, {"１２３": 1}, {"b": 1}, {"ａｂｃ": 1}, {"中华人民共和国": 1}], "doc_len": 5}
+select id, tokenize(content, parser_name, properties) as tokens from tokenize_ascii_dispatch order by id desc;
+id	tokens
+7	{"tokens": [{"a": 1}, {"１２３": 1}, {"b": 1}, {"ａｂｃ": 1}, {"中华人民共和国": 1}], "doc_len": 5}
+6	{"tokens": [], "doc_len": 0}
+5	{"tokens": [], "doc_len": 0}
+4	{"tokens": [], "doc_len": 0}
+3	{"tokens": [{"南京": 60}, {"市长": 60}, {"市": 60}, {"长江": 60}, {"abc": 60}, {"桥": 60}, {"长江大桥": 60}, {"南京市": 60}, {"斤": 120}, {"长": 60}, {"江": 60}, {"公斤": 60}, {"南": 60}, {"公": 60}, {"国": 60}, {"中国": 60}, {"京": 60}, {"12.5": 60}, {"大": 60}, {"abc12.5": 60}, {"中": 60}, {"大桥": 60}], "doc_len": 1380}
+2	{"tokens": [{"市": 60}, {"桥": 60}, {"长江大桥": 60}, {"南京市": 60}, {"斤": 60}, {"长": 60}, {"江": 60}, {"abc12.5公斤": 60}, {"南": 60}, {"公": 60}, {"国": 60}, {"中国": 60}, {"京": 60}, {"大": 60}, {"中": 60}], "doc_len": 900}
+1	{"tokens": [{"alpha": 60}, {"中国😀gamma": 60}, {"beta": 60}], "doc_len": 180}
+select tokenize('Alpha中国😀Beta', 'ik', '[{"additional_args":[{"ik_mode":"invalid"}]}]');
+ERROR HY000: Incorrect arguments to the ik_mode should be max_word or smart
+select tokenize('Alpha中国😀Beta', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]');
+tokenize('Alpha中国😀Beta', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]')
+{"tokens": [{"中国": 1}, {"alpha": 1}, {"beta": 1}], "doc_len": 3}
+drop table tokenize_ascii_dispatch;

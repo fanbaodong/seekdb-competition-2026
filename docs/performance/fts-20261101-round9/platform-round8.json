@@ -1,0 +1,19 @@
+{
+  "submission": {"time": "2026-10-30 22:07", "repository": "https://github.com/fanbaodong/seekdb-competition-2026", "branch": "competition/12-fts-round8", "commit": "ab563e4f7b5d27bb306b260fed19ceb1c35d1e85", "status": "执行成功", "score": 37.458},
+  "metrics": {
+    "batch": 500.0, "build_beng_en_sec": 2.124, "build_ik_all_sec": 5.656,
+    "build_ik_content_sec": 6.63, "build_total_sec": 14.415,
+    "fts_mean_improvement": 0.3745836023051945, "fts_raw_score": 74.91672046103889,
+    "git_dirty": 1.0, "query_beng_avg_ms": 0.4254, "query_beng_hits": 11000.0,
+    "query_beng_stdev_ms": 0.0003, "query_cn_avg_ms": 0.2917, "query_cn_hits": 8001.0,
+    "query_cn_stdev_ms": 0.007, "query_limit_avg_ms": 0.1024, "query_limit_hits": 20.0,
+    "query_limit_stdev_ms": 0.001, "query_mixed_avg_ms": 0.3343, "query_mixed_hits": 7332.0,
+    "query_mixed_stdev_ms": 0.0098, "query_rounds": 200.0,
+    "raw_load_rows_per_sec": 83682.0, "raw_load_sec": 0.239, "rounds": 3000.0,
+    "rows": 20000.0, "samples": 3.0, "select1_avg_ms": 0.0276,
+    "select1_stdev_ms": 0.0005, "skip_load": 0.0,
+    "tokenize_beng_avg_ms": 0.0375, "tokenize_beng_median_ms": 0.0376,
+    "tokenize_beng_stdev_ms": 0.0001, "tokenize_ik_avg_ms": 0.0625,
+    "tokenize_ik_median_ms": 0.0625, "tokenize_ik_stdev_ms": 0.0001, "warmup": 30.0
+  }
+}

@@ -23,6 +23,7 @@
 #include "sql/das/ob_das_dml_ctx_define.h"
 #include "data_plane/fts/ob_fts_parser_helper.h"
 #include "data_plane/fts/ob_fts_doc_word_scan.h"
+#include "data_plane/blocksstable/ob_datum_row.h"
 #include "data_plane/fts/ob_fts_parser_helper.h"
 #include "share/geo/ob_srs_provider.h"
 
@@ -48,15 +49,20 @@ public:
       const common::ObString &parser_properties);
   int segment(const common::ObObjMeta &ft_obj_meta, const ObDatum &doc_id, const common::ObString &fulltext);
   int get_next_row(blocksstable::ObDatumRow *&row);
-  int64_t get_remaining_row_count() const { return rows_.count() - row_idx_; }
+  int64_t get_remaining_row_count() const { return row_count_ - row_idx_; }
   void reset();
   void reuse();
   TO_STRING_KV(K_(row_idx), K_(is_fts_index_aux), K_(helper), K_(is_inited),
-               "row_count", rows_.count());
+               K_(row_count));
 private:
+  static constexpr int64_t FTS_COLUMN_COUNT = 4;
   lib::MemoryContext merge_memctx_;
-  ObDomainIndexRow rows_;
-  uint64_t row_idx_;
+  // All four datums of every word remain live until the document is consumed.
+  // Only the row wrapper is reused; batched consumers may borrow datum bytes.
+  blocksstable::ObStorageDatum *word_datums_;
+  blocksstable::ObDatumRow current_row_;
+  int64_t row_count_;
+  int64_t row_idx_;
   bool is_fts_index_aux_;
   storage::ObFTParseHelper helper_;
   bool is_inited_;

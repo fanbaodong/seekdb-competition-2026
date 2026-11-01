@@ -1,0 +1,75 @@
+# ASCII run scanning and fixed IK processor dispatch must preserve token order,
+# term frequencies, doc_len, charset fallbacks and recovery after failed input.
+set names utf8mb4;
+
+# Leading/trailing delimiter runs, punctuation, case normalization and stopwords.
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'beng');
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'beng', '[{"additional_args":[{"min_token_size":1},{"max_token_size":84}]},{"output":"all"}]');
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'ik');
+select tokenize('  ...Alpha,beta;GAMMA!delta?epsilon:zeta/eta-theta_123+456=789@ABC#xyz$  ', 'ik', '[{"output":"all"}]');
+select tokenize('Alpha', 'beng', '[{"output":"all"}]');
+select tokenize('alpha,', 'beng', '[{"output":"all"}]');
+select tokenize(' ,.;:!?_-+=@#$%^&*()[]{}<>/|', 'beng', '[{"output":"all"}]');
+select tokenize(' ,.;:!?_-+=@#$%^&*()[]{}<>/|', 'ik', '[{"output":"all"}]');
+select tokenize('', 'beng', '[{"output":"all"}]');
+select tokenize('', 'ik', '[{"output":"all"}]');
+select tokenize(null, 'beng', '[{"output":"all"}]');
+--error 1235
+select tokenize(null, 'ik', '[{"output":"all"}]');
+select tokenize(cast(null as char character set utf8mb4), 'ik', '[{"output":"all"}]');
+
+# Every ASCII control character, followed by a token ending exactly at EOF.
+select tokenize(convert(concat(char(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15), 'Alpha', char(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,127), 'BETA') using utf8mb4), 'beng', '[{"output":"all"}]');
+select tokenize(convert(concat(char(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15), 'Alpha', char(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,127), 'BETA') using utf8mb4), 'ik', '[{"output":"all"}]');
+select tokenize(convert(concat('ab', char(0), 'CD', char(9), '中国', char(10), 'EF😀gh', char(13), 'ij', char(127)) using utf8mb4), 'beng');
+select tokenize(convert(concat('ab', char(0), 'CD', char(9), '中国', char(10), 'EF😀gh', char(13), 'ij', char(127)) using utf8mb4), 'ik');
+
+# Repeated fast/generic transitions and non-ASCII case/word classification.
+select tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'beng', '[{"additional_args":[{"min_token_size":1},{"max_token_size":84}]},{"output":"all"}]');
+select tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]');
+select tokenize('AB中国CD,EF😀gh ij𠮷KL MNéOP STRAßE ＡＢＣ１２３ xyz', 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]');
+select tokenize('Alpha ALPHA alpha 中国😀beta' collate utf8mb4_bin, 'beng', '[{"output":"all"}]');
+select tokenize('Alpha ALPHA alpha 中国😀beta' collate utf8mb4_general_ci, 'beng', '[{"output":"all"}]');
+select tokenize(convert('Alpha_123+456;THE about Beta' using binary), 'beng', '[{"output":"all"}]');
+
+# Preserve SQL-level charset/invalid-byte errors observed on the baseline.
+# UTF16 is currently rejected by SQL conversion; it does not exercise the
+# parser's retained UTF16 surrogate processor directly.
+--error 1115
+select tokenize(convert('ABC中国😀DEF' using utf16), 'ik', '[{"output":"all"}]');
+--error 1115
+select tokenize(convert('ABC中国😀DEF' using utf16le), 'ik', '[{"output":"all"}]');
+--error 1115
+select tokenize(convert('ABC中国😀DEF' using utf16), 'beng', '[{"output":"all"}]');
+--error 1115
+select tokenize(convert('ABC中国😀DEF' using utf16le), 'beng', '[{"output":"all"}]');
+--error 1300
+select tokenize(_utf8mb4 X'4142FF4344', 'beng', '[{"output":"all"}]');
+--error 1300
+select tokenize(_utf8mb4 X'4142FF4344', 'ik', '[{"output":"all"}]');
+select tokenize('ABC中国😀DEF', 'beng', '[{"output":"all"}]');
+select tokenize('ABC中国😀DEF', 'ik', '[{"output":"all"}]');
+
+# Quantifiers must still run after the letter processor and before CJK.
+select tokenize('ABC12.5公斤 三十六万 3.14kg 一千公里 １２３平方公里 a中华人民共和国b 南京市长江大桥 研究生命起源', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]');
+select tokenize('ABC12.5公斤 三十六万 3.14kg 一千公里 １２３平方公里 a中华人民共和国b 南京市长江大桥 研究生命起源', 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]');
+
+# Dynamic rows reuse the expression while keeping parser/mode state separate.
+--disable_warnings
+drop table if exists tokenize_ascii_dispatch;
+--enable_warnings
+create table tokenize_ascii_dispatch(id int primary key, content varchar(4096), parser_name varchar(16), properties varchar(1024));
+insert into tokenize_ascii_dispatch values
+ (1, repeat('Alpha___BETA,中国😀gamma! ', 60), 'beng', '[{"output":"all"}]'),
+ (2, repeat('ABC12.5公斤 中国😀南京市长江大桥。', 60), 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]'),
+ (3, repeat('ABC12.5公斤 中国😀南京市长江大桥。', 60), 'ik', '[{"additional_args":[{"ik_mode":"max_word"}]},{"output":"all"}]'),
+ (4, '...  ', 'beng', '[{"output":"all"}]'),
+ (5, '', 'ik', '[{"output":"all"}]'),
+ (6, null, 'ik', '[{"output":"all"}]'),
+ (7, 'a中华人民共和国b 😀 ＡＢＣ １２３', 'ik', '[{"output":"all"}]');
+select id, tokenize(content, parser_name, properties) as tokens from tokenize_ascii_dispatch order by id;
+select id, tokenize(content, parser_name, properties) as tokens from tokenize_ascii_dispatch order by id desc;
+--error ER_WRONG_ARGUMENTS
+select tokenize('Alpha中国😀Beta', 'ik', '[{"additional_args":[{"ik_mode":"invalid"}]}]');
+select tokenize('Alpha中国😀Beta', 'ik', '[{"additional_args":[{"ik_mode":"smart"}]},{"output":"all"}]');
+drop table tokenize_ascii_dispatch;

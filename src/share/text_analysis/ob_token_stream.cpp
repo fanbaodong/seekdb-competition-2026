@@ -18,6 +18,7 @@
 
 #include "share/text_analysis/ob_token_stream.h"
 #include "share/rc/ob_server_runtime.h"
+#include "lib/charset/ob_charset.h"
 
 namespace oceanbase
 {
@@ -95,10 +96,29 @@ int ObTextWhitespaceTokenizer::get_next(ObDatum &next_token, int64_t &token_freq
   } else {
     const char *doc = input_doc_->ptr_;
     const uint32_t doc_len = get_input_buf_len();
+    // ASCII bytes are single characters in UTF-8. Consume consecutive ASCII
+    // runs without calling the multibyte-length dispatcher for every byte.
+    // Use the original charset classification table, not a new delimiter rule.
+    const unsigned char *ascii_ctype = nullptr;
+    if (ObCharset::charset_type_by_coll(static_cast<ObCollationType>(cs_->number))
+            == CHARSET_UTF8MB4 && nullptr != cs_->ctype) {
+      ascii_ctype = cs_->ctype + 1;
+    }
+    constexpr unsigned char delimiter_mask = _MY_SPC | _MY_CTR | _MY_PNT;
     int64_t token_len = 0;
     // to next non-whitespace pos
     while (OB_SUCC(ret) && found_delimiter()) {
-      const int64_t c_len = ob_mbcharlen_ptr(cs_, doc + trav_pos_, doc + doc_len);
+      int64_t c_len = 0;
+      if (nullptr != ascii_ctype && static_cast<unsigned char>(doc[trav_pos_]) < 0x80) {
+        int64_t pos = trav_pos_;
+        do {
+          ++pos;
+        } while (pos < doc_len && static_cast<unsigned char>(doc[pos]) < 0x80
+                 && 0 != (ascii_ctype[static_cast<unsigned char>(doc[pos])] & delimiter_mask));
+        c_len = pos - trav_pos_;
+      } else {
+        c_len = ob_mbcharlen_ptr(cs_, doc + trav_pos_, doc + doc_len);
+      }
       trav_pos_ += c_len;
       if (trav_pos_ >= doc_len || 0 == c_len) {// if char is invalid, just skip the rest of document
         iter_end_ = true;
@@ -112,7 +132,18 @@ int ObTextWhitespaceTokenizer::get_next(ObDatum &next_token, int64_t &token_freq
 
     // to next whitespace pos
     while (OB_SUCC(ret) && !found_delimiter()) {
-      const int64_t c_len = ob_mbcharlen_ptr(cs_, doc + trav_pos_, doc + doc_len);
+      int64_t c_len = 0;
+      if (nullptr != ascii_ctype && static_cast<unsigned char>(doc[trav_pos_]) < 0x80) {
+        int64_t pos = trav_pos_;
+        do {
+          ++pos;
+        } while (pos < doc_len && static_cast<unsigned char>(doc[pos]) < 0x80
+                 && 0 == (ascii_ctype[static_cast<unsigned char>(doc[pos])] & delimiter_mask));
+        c_len = pos - trav_pos_;
+      } else {
+        // Retain the old high-byte/invalid-sequence handling exactly.
+        c_len = ob_mbcharlen_ptr(cs_, doc + trav_pos_, doc + doc_len);
+      }
       trav_pos_ += c_len;
       token_len += c_len;
       if (trav_pos_ >= doc_len || 0 == c_len) {

@@ -1,0 +1,58 @@
+{
+  "src/share/text_analysis/ob_token_stream.cpp": {
+    "before": "9078d3848071e055819265a6da947f2eefaa4c0179f248a9c153e1cf45610470",
+    "after": "4738e58fc3402cc945939f6e087654899d032e3301ca6eb9f24019205810211f"
+  },
+  "src/sql/das/ob_das_domain_utils.cpp": {
+    "before": "b1227549f90f090ef1cc97d30570f1110449949be64ac848715de4324fb784c5",
+    "after": "3fc9fc65cb9e9e613b8dd6ebe836fed8d85f2d931bad7578a05fc72b1b10fe64"
+  },
+  "src/sql/das/ob_das_domain_utils.h": {
+    "before": "1f7564dd1adb2881c893ea68c8e46355028c66a434e535c5a357db0f50110650",
+    "after": "7193976f4c49bf3e6b05429911e9cda6534d077089dd27f901b2053187a30e8a"
+  },
+  "src/sql/engine/basic/chunk_store/ob_compact_block_reader.cpp": {
+    "before": "7f39048274ccdce4a126ae65e057b87ebd0ce680e7c7b1802a5fe11e60af38d3",
+    "after": "120a7d8f5ae7a258dab24618324c69db2d5aef974412e28b35e0696adfd8c8df"
+  },
+  "src/sql/engine/basic/chunk_store/ob_compact_block_writer.cpp": {
+    "before": "fb53d3f8dd183d9238eeb2fcd53ac0c29e21bbbb27cff965ac034bd55f8d57bc",
+    "after": "d317c4adfc1a99a4d5ac7acc1539294996ef86c068fd9ce3536a27a30efe6d9f"
+  },
+  "src/sql/engine/expr/ob_expr_tokenize.cpp": {
+    "before": "e33351c063f3910e56ca0c23f3a617076ebf92d2a796bb10a98d7f608422ae99",
+    "after": "e33351c063f3910e56ca0c23f3a617076ebf92d2a796bb10a98d7f608422ae99"
+  },
+  "src/storage/fts/ob_ik_ft_parser.cpp": {
+    "before": "709ea5d87699259b06762a966f66788c3eb55fb1d870cf2632ba0d5070a9a738",
+    "after": "885b4ba6b190e1cb0d85f7522eab3cba1684cb0eb16e3a49c4a27c86a832d2c6"
+  },
+  "src/storage/fts/ob_ik_ft_parser.h": {
+    "before": "87f4e6dd3c5beb4acaed3eb79b1cf42f13b35bf8ac8de8f1fca181fe69476f5c",
+    "after": "8e83bd9e74e8414f7a3864a965c5dbd20ab826d317a12ffdc50053d05d7cb658"
+  },
+  "tools/deploy/mysql_test/test_suite/fts_index/r/mysql/compact_row_metadata.result": {
+    "before": null,
+    "after": "36ae3ba021213014425e9e4799628fe3dfd5db16179461cbdef625ad5cf50e0d"
+  },
+  "tools/deploy/mysql_test/test_suite/fts_index/r/mysql/fts_compact_doc_rows.result": {
+    "before": null,
+    "after": "72c82f5923c32213fd11ce9e32db3c41b47bbb9a400f6f5d430324f29cedccba"
+  },
+  "tools/deploy/mysql_test/test_suite/fts_index/r/mysql/tokenize_ascii_dispatch.result": {
+    "before": null,
+    "after": "5c40e9ff91051b8fea4c4cb25a0ecf383d94bbe4c6086f4b6d465c579ffc6b3f"
+  },
+  "tools/deploy/mysql_test/test_suite/fts_index/t/compact_row_metadata.test": {
+    "before": null,
+    "after": "24fb8d13b927d69a27571f6cb11bdfade538173690c30003f74049b77c4a2edf"
+  },
+  "tools/deploy/mysql_test/test_suite/fts_index/t/fts_compact_doc_rows.test": {
+    "before": null,
+    "after": "d2a3acde85063be23116881a8525acd7015ba6b64a5f73480a9fc90a1f275ed9"
+  },
+  "tools/deploy/mysql_test/test_suite/fts_index/t/tokenize_ascii_dispatch.test": {
+    "before": null,
+    "after": "55790b8e41fd05f674c4f29d8a81a3e17efa81bb33065de84d0d1ec408cc764a"
+  }
+}

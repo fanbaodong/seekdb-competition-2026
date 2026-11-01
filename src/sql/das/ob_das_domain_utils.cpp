@@ -44,7 +44,9 @@ ObExprOperatorType ObFTIndexRowCache::FTS_INDEX_EXPR_TYPE[] = {T_FUN_SYS_WORD_SE
 ObExprOperatorType ObFTIndexRowCache::FTS_DOC_WORD_EXPR_TYPE[] = {T_FUN_SYS_DOC_ID, T_FUN_SYS_WORD_SEGMENT, T_FUN_SYS_WORD_COUNT, T_FUN_SYS_DOC_LENGTH};
 
 ObFTIndexRowCache::ObFTIndexRowCache()
-  : rows_(),
+  : word_datums_(nullptr),
+    current_row_(),
+    row_count_(0),
     row_idx_(0),
     is_fts_index_aux_(true),
     helper_(),
@@ -69,6 +71,7 @@ int ObFTIndexRowCache::init(
     ret = OB_INIT_TWICE;
   } else if (OB_FAIL(CURRENT_CONTEXT->CREATE_CONTEXT(merge_memctx_, param))) {
   } else if (OB_FAIL(helper_.init(&(merge_memctx_->get_arena_allocator()), parser_name, parser_properties))) {
+  } else if (OB_FAIL(current_row_.init(merge_memctx_->get_arena_allocator(), FTS_COLUMN_COUNT))) {
   } else {
     row_idx_ = 0;
     is_fts_index_aux_ = is_fts_index_aux;
@@ -88,17 +91,47 @@ int ObFTIndexRowCache::segment(const common::ObObjMeta &ft_obj_meta,
   if (OB_UNLIKELY(!is_inited_)) {
     ret = OB_NOT_INIT;
   } else if (FALSE_IT(reuse())) {
-  } else if (OB_FAIL(ObDASDomainUtils::generate_fulltext_word_rows(merge_memctx_->get_arena_allocator(),
-                                                                   &helper_,
-                                                                   ft_obj_meta,
-                                                                   doc_id_datum,
-                                                                   fulltext,
-                                                                   is_fts_index_aux_,
-                                                                   rows_))) {
+  } else if (OB_UNLIKELY(!ft_obj_meta.is_valid())) {
+    ret = OB_INVALID_ARGUMENT;
+  } else if (fulltext.empty()) {
+    ret = OB_ITER_END;
   } else {
-    row_idx_ = 0;
+    // Keep the same bucket sizing and iteration order as the general DML row
+    // generator. This DDL-only cache need not construct an ObDatumRow (with its
+    // allocator and sixteen inline datums) for each four-column word row.
+    constexpr int64_t MAX_WORD_BUCKET = 997;
+    const int64_t bucket_count = MIN(MAX(fulltext.length() / 10, 2), MAX_WORD_BUCKET);
+    ObFTWordMap word_map;
+    int64_t doc_length = 0;
+    ObIAllocator &allocator = merge_memctx_->get_arena_allocator();
+    if (OB_FAIL(word_map.create(bucket_count, common::ObMemAttr("FTWordMap")))) {
+    } else if (OB_FAIL(helper_.segment(ft_obj_meta, fulltext.ptr(), fulltext.length(),
+                                      doc_length, word_map))) {
+    } else if (word_map.empty()) {
+      ret = OB_ITER_END;
+    } else if (word_map.size() > INT64_MAX / FTS_COLUMN_COUNT / sizeof(blocksstable::ObStorageDatum)) {
+      ret = OB_SIZE_OVERFLOW;
+    } else {
+      const int64_t datum_count = word_map.size() * FTS_COLUMN_COUNT;
+      void *buf = allocator.alloc(datum_count * sizeof(blocksstable::ObStorageDatum));
+      if (OB_ISNULL(buf)) {
+        ret = OB_ALLOCATE_MEMORY_FAILED;
+      } else {
+        word_datums_ = new (buf) blocksstable::ObStorageDatum[datum_count];
+        const int64_t word_idx = is_fts_index_aux_ ? 0 : 1;
+        const int64_t doc_id_idx = is_fts_index_aux_ ? 1 : 0;
+        for (ObFTWordMap::const_iterator iter = word_map.begin(); iter != word_map.end(); ++iter) {
+          blocksstable::ObStorageDatum *datums = word_datums_ + row_count_ * FTS_COLUMN_COUNT;
+          datums[word_idx].set_datum(iter->first.get_word());
+          datums[doc_id_idx].shallow_copy_from_datum(doc_id_datum);
+          datums[2].set_uint(iter->second);
+          datums[3].set_uint(doc_length);
+          ++row_count_;
+        }
+      }
+    }
   }
-  LOG_TRACE("word segment", K(ret), K(row_idx_), K(rows_.count()), K(doc_id_datum), K(fulltext));
+  LOG_TRACE("word segment", K(ret), K(row_idx_), K(row_count_), K(doc_id_datum), K(fulltext));
   return ret;
 }
 
@@ -107,19 +140,24 @@ int ObFTIndexRowCache::get_next_row(blocksstable::ObDatumRow *&row)
   int ret = OB_SUCCESS;
   if (OB_UNLIKELY(!is_inited_)) {
     ret = OB_NOT_INIT;
-  } else if (row_idx_ >= rows_.count()) {
+  } else if (row_idx_ >= row_count_) {
     ret = OB_ITER_END;
   } else {
-    row = (rows_[row_idx_]);
+    // The wrapper is consumed immediately by TableScan. Its backing datums are
+    // distinct for every word and survive subsequent get_next_row() calls.
+    current_row_.storage_datums_ = word_datums_ + row_idx_ * FTS_COLUMN_COUNT;
+    row = &current_row_;
     ++row_idx_;
   }
-  LOG_TRACE("get next row", K(ret), KPC(row), K(row_idx_), K(rows_.count()));
+  LOG_TRACE("get next row", K(ret), KPC(row), K(row_idx_), K(row_count_));
   return ret;
 }
 
 void ObFTIndexRowCache::reset()
 {
-  rows_.reset();
+  current_row_.reset();
+  word_datums_ = nullptr;
+  row_count_ = 0;
   row_idx_ = 0;
   is_fts_index_aux_ = true;
   helper_.reset();
@@ -132,7 +170,11 @@ void ObFTIndexRowCache::reset()
 
 void ObFTIndexRowCache::reuse()
 {
-  rows_.reuse();
+  // Drop borrowed pointers before reclaiming the document arena. Do not call
+  // current_row_.reuse(): it would write through the old document's datums.
+  current_row_.storage_datums_ = nullptr;
+  word_datums_ = nullptr;
+  row_count_ = 0;
   row_idx_ = 0;
   if (OB_NOT_NULL(merge_memctx_)) {
     merge_memctx_->reset_remain_one_page();

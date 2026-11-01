@@ -90,16 +90,22 @@ int ObCompactBlockReader::get_stored_row(ObChunkDatumStore::StoredRow *&sr)
     ret = OB_ERR_UNEXPECTED;
   } else {
     const T *offset_array = reinterpret_cast<const T *>(row_info_.buf_ + HEAD_SIZE + row_info_.bitmap_size_);
+    // The metadata arrays remain fixed for this row; borrow them only within
+    // this call, keeping each original column bound assertion below.
+    const int32_t *column_lengths = row_meta_->column_length_.get_data();
+    const int32_t *column_offsets = row_meta_->column_offset_.get_data();
     for (int64_t i = 0; OB_SUCC(ret) && i < row_meta_->col_cnt_; i++) {
+      OB_ASSERT(i < row_meta_->column_length_.count());
+      const int32_t column_len = column_lengths[i];
       ObDatum *cur_datum = reinterpret_cast<ObDatum *>(sr->payload_ + i * sizeof(ObDatum));
       uint32_t len = 0;
       char *tmp_ptr = reinterpret_cast<char *>(sr) + row_info_.cur_data_ptr_;
       if (row_info_.bit_vec_->at(i)) {
         cur_datum->set_null();
-        if (row_meta_->column_length_[i] == 0) {
+        if (column_len == 0) {
           row_info_.cur_var_offset_pos_ ++;
         }
-      } else if (row_meta_->column_length_[i] == 0) {
+      } else if (column_len == 0) {
         T offset = offset_array[row_info_.cur_var_offset_pos_];
         if (row_info_.cur_var_offset_pos_ < row_info_.var_column_cnt_) {
           len = offset_array[row_info_.cur_var_offset_pos_ +  1] - offset;
@@ -116,8 +122,9 @@ int ObCompactBlockReader::get_stored_row(ObChunkDatumStore::StoredRow *&sr)
           row_info_.cur_var_offset_pos_ ++;
         }
       } else {
-        int32_t offset = row_meta_->column_offset_[i];
-        len = row_meta_->column_length_[i];
+        OB_ASSERT(i < row_meta_->column_offset_.count());
+        int32_t offset = column_offsets[i];
+        len = column_len;
         cur_datum->pack_ = len;
         MEMCPY(tmp_ptr, row_info_.buf_ + row_info_.fix_offset_ + offset, len);
         cur_datum->ptr_ = tmp_ptr;

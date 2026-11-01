@@ -1,0 +1,162 @@
+# Shared compact-row metadata must preserve fixed and variable datums, signed
+# values and NULL positions across byte boundaries. The codec hints make the
+# legacy sort eligible for compact storage; they do not prove spill or a
+# particular reader/writer branch was reached. Record results on the old binary.
+SET NAMES utf8mb4;
+SET @compact_meta_saved_time_zone = @@session.time_zone;
+SET SESSION time_zone = '+00:00';
+--disable_warnings
+DROP TABLE IF EXISTS fts_compact_meta;
+--enable_warnings
+CREATE TABLE fts_compact_meta(
+  id INT PRIMARY KEY,
+  grp INT,
+  si8 TINYINT,
+  ui8 TINYINT UNSIGNED,
+  si16 SMALLINT,
+  ui16 SMALLINT UNSIGNED,
+  si32 INT,
+  ui32 INT UNSIGNED,
+  si64 BIGINT,
+  ui64 BIGINT UNSIGNED,
+  day_v DATE,
+  time_v TIME(6),
+  datetime_v DATETIME(6),
+  timestamp_v TIMESTAMP(6) NULL DEFAULT NULL,
+  decimal_v DECIMAL(30,8),
+  float_v FLOAT,
+  double_v DOUBLE,
+  char_v CHAR(8) COLLATE utf8mb4_bin,
+  string_v VARCHAR(256) COLLATE utf8mb4_general_ci,
+  binary_v VARBINARY(32),
+  bits_v BIT(9),
+  text_v LONGTEXT COLLATE utf8mb4_bin,
+  blob_v LONGBLOB,
+  tail_v VARCHAR(32) COLLATE utf8mb4_bin
+);
+INSERT INTO fts_compact_meta(id,grp) VALUES
+(1,0),(2,0),(3,0),(4,1),(5,1),(6,1),
+(7,2),(8,2),(9,2),(10,3),(11,3),(12,3);
+UPDATE fts_compact_meta SET
+  si8=IF(MOD(id,3)=0,NULL,id-7),
+  ui8=IF(MOD(id,4)=0,NULL,id*17),
+  si16=IF(MOD(id,5)=0,NULL,id*123-1000),
+  ui16=IF(MOD(id,3)=1,NULL,id*501),
+  si32=IF(MOD(id,4)=1,NULL,id*100003-500000),
+  ui32=IF(MOD(id,5)=1,NULL,id*100003),
+  si64=IF(MOD(id,3)=2,NULL,id*10000000007-50000000000),
+  ui64=IF(MOD(id,4)=2,NULL,id*10000000007),
+  day_v=IF(MOD(id,5)=2,NULL,DATE_ADD('2024-02-25',INTERVAL id DAY)),
+  time_v=IF(MOD(id,3)=0,NULL,'12:34:56.123456'),
+  datetime_v=IF(MOD(id,4)=0,NULL,'2024-02-29 23:59:59.123456'),
+  timestamp_v=IF(MOD(id,5)=0,NULL,'2024-02-29 01:02:03.654321'),
+  decimal_v=IF(MOD(id,3)=1,NULL,(id-6)*1234567.89012345),
+  float_v=IF(MOD(id,4)=1,NULL,(id-6)*0.125),
+  double_v=IF(MOD(id,5)=1,NULL,(id-6)*0.0625),
+  char_v=IF(MOD(id,3)=2,NULL,CONCAT('c',id)),
+  string_v=IF(MOD(id,4)=2,NULL,CONCAT('数据库-',id)),
+  binary_v=IF(MOD(id,5)=2,NULL,UNHEX(CONCAT('00',LPAD(HEX(id),2,'0'),'FF00'))),
+  bits_v=IF(MOD(id,3)=0,NULL,id*17),
+  text_v=IF(MOD(id,4)=0,NULL,CONCAT('short text ',id)),
+  blob_v=IF(MOD(id,5)=0,NULL,UNHEX(CONCAT('00FF',LPAD(HEX(id),2,'0')))),
+  tail_v=IF(MOD(id,3)=1,NULL,CONCAT('tail-',id));
+
+# Minimum/maximum integers and distinct empty, zero, NULL and embedded-NUL data.
+UPDATE fts_compact_meta SET si8=-128,ui8=255,si16=-32768,ui16=65535,
+  si32=-2147483648,ui32=4294967295,
+  si64=CAST('-9223372036854775808' AS SIGNED),
+  ui64=CAST('18446744073709551615' AS UNSIGNED),day_v='1000-01-01',
+  time_v='-838:59:59.000000',datetime_v='1000-01-01 00:00:00.000001',
+  timestamp_v='2000-01-01 00:00:01.000001',decimal_v=-9999999999999999999999.12345678,
+  float_v=-1.25e10,double_v=-1.25e100,char_v='A ',string_v='Résumé',
+  binary_v=X'00000000000000000000000000000000',bits_v=511,
+  text_v='汉字😀',blob_v=X'00FF000100',tail_v='after-column-23' WHERE id=1;
+UPDATE fts_compact_meta SET si8=NULL,ui8=NULL,si16=NULL,ui16=NULL,
+  si32=NULL,ui32=NULL,si64=NULL,ui64=NULL,day_v=NULL,time_v=NULL,
+  datetime_v=NULL,timestamp_v=NULL,decimal_v=NULL,float_v=NULL,double_v=NULL,
+  char_v=NULL,string_v=NULL,binary_v=NULL,bits_v=NULL,text_v=NULL,
+  blob_v=NULL,tail_v=NULL WHERE id=2;
+UPDATE fts_compact_meta SET si8=0,ui8=0,si16=0,ui16=0,si32=0,ui32=0,
+  si64=0,ui64=0,day_v='1970-01-01',time_v='00:00:00.000000',
+  datetime_v='1970-01-01 00:00:00.000000',timestamp_v='2000-01-01 00:00:01',
+  decimal_v=0,float_v=0,double_v=0,char_v='',string_v='',binary_v=X'',
+  bits_v=0,text_v='',blob_v=X'',tail_v='' WHERE id=3;
+UPDATE fts_compact_meta SET si8=127,si16=32767,si32=2147483647,
+  si64=CAST('9223372036854775807' AS SIGNED),ui64=0,day_v='9999-12-31',
+  time_v='838:59:59.000000',datetime_v='9999-12-31 23:59:59.999999',
+  timestamp_v='2037-12-31 23:59:59.999999',decimal_v=9999999999999999999999.12345678,
+  float_v=0.000125,double_v=1.25e-100,char_v='B',string_v='resume',
+  binary_v=X'80000000000000000000000000000001',bits_v=256,
+  text_v=CONVERT(X'61006220' USING utf8mb4),blob_v=X'FF000080',tail_v='z' WHERE id=4;
+
+# The same wide sort under both codecs checks all nullable payload positions.
+SELECT /*+ OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','none') */
+  id,grp,si8,ui8,si16,ui16,si32,ui32,si64,ui64,day_v,time_v,datetime_v,
+  timestamp_v,decimal_v,float_v,double_v,HEX(char_v),HEX(string_v),
+  HEX(binary_v),HEX(bits_v),HEX(text_v),HEX(blob_v),HEX(tail_v)
+FROM fts_compact_meta
+ORDER BY grp DESC,si8,ui8 DESC,si16,ui16 DESC,si32,ui32 DESC,si64,ui64 DESC,
+  day_v,time_v DESC,datetime_v,timestamp_v DESC,decimal_v,float_v DESC,double_v,
+  char_v,string_v,binary_v,bits_v,text_v,blob_v,tail_v,id;
+SELECT /*+ OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','zstd') */
+  id,grp,si8,ui8,si16,ui16,si32,ui32,si64,ui64,day_v,time_v,datetime_v,
+  timestamp_v,decimal_v,float_v,double_v,HEX(char_v),HEX(string_v),
+  HEX(binary_v),HEX(bits_v),HEX(text_v),HEX(blob_v),HEX(tail_v)
+FROM fts_compact_meta
+ORDER BY grp DESC,si8,ui8 DESC,si16,ui16 DESC,si32,ui32 DESC,si64,ui64 DESC,
+  day_v,time_v DESC,datetime_v,timestamp_v DESC,decimal_v,float_v DESC,double_v,
+  char_v,string_v,binary_v,bits_v,text_v,blob_v,tail_v,id;
+
+# Change column order and widths between operators, including top-N/offset.
+SELECT /*+ OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','zstd') */
+  id,HEX(tail_v),double_v,ui64,si64,HEX(binary_v),decimal_v,time_v,day_v,
+  ui8,si8,ui16,si16,ui32,si32,datetime_v,timestamp_v,float_v,
+  HEX(char_v),HEX(string_v),HEX(bits_v),HEX(text_v),HEX(blob_v)
+FROM fts_compact_meta
+ORDER BY string_v COLLATE utf8mb4_bin DESC,binary_v,decimal_v DESC,
+  datetime_v,time_v,si64,ui64,id LIMIT 7 OFFSET 3;
+SELECT /*+ NO_USE_HASH_AGGREGATION OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','zstd') */
+  grp,COUNT(*),COUNT(si8),COUNT(ui64),COUNT(timestamp_v),COUNT(decimal_v),
+  COUNT(text_v),MIN(si64),MAX(ui64),SUM(decimal_v),
+  SUM(OCTET_LENGTH(text_v)),SUM(OCTET_LENGTH(blob_v))
+FROM fts_compact_meta GROUP BY grp ORDER BY grp;
+SELECT /*+ OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','zstd') */
+  id,grp,ROW_NUMBER() OVER(PARTITION BY grp ORDER BY string_v,binary_v,si64,id) AS rn,
+  DENSE_RANK() OVER(ORDER BY day_v,time_v,decimal_v) AS dr,
+  LAG(si64) OVER(PARTITION BY grp ORDER BY id) AS previous_signed,
+  LEAD(ui64) OVER(PARTITION BY grp ORDER BY id) AS next_unsigned,
+  FIRST_VALUE(string_v) OVER(PARTITION BY grp ORDER BY decimal_v,id) AS first_string,
+  SUM(decimal_v) OVER(PARTITION BY grp ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS running_decimal
+FROM fts_compact_meta ORDER BY id;
+
+# Source payloads below and above 65535 bytes do not produce large output.
+# Whether a LOB is inline or a locator depends on the selected physical plan.
+UPDATE fts_compact_meta SET string_v=REPEAT('a',255),text_v=REPEAT('x',65535),blob_v=REPEAT(X'00FF',32768) WHERE id=5;
+UPDATE fts_compact_meta SET string_v=REPEAT('b',256),text_v=REPEAT('y',65536),blob_v=REPEAT(X'8000',35000) WHERE id=6;
+UPDATE fts_compact_meta SET string_v='多字节😀',text_v=REPEAT('数据库',8000),blob_v=REPEAT(X'FF0001',24000),tail_v=NULL WHERE id=7;
+# The LIMIT/NO_MERGE boundary projects raw LOBs from the inner sort; compute
+# printable lengths and checksums outside it, rather than sorting checksums.
+SELECT /*+ NO_MERGE(s) */
+  id,OCTET_LENGTH(text_v),CRC32(text_v),OCTET_LENGTH(blob_v),CRC32(blob_v),
+  OCTET_LENGTH(string_v),HEX(tail_v),si64,ui64,decimal_v
+FROM (SELECT /*+ OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','none') */
+  id,text_v,blob_v,string_v,binary_v,si64,ui64,decimal_v,tail_v
+  FROM fts_compact_meta
+  ORDER BY text_v,blob_v,string_v,binary_v,si64,ui64,decimal_v,id LIMIT 11 OFFSET 1) s
+ORDER BY id;
+SELECT /*+ NO_MERGE(s) */
+  id,OCTET_LENGTH(text_v),CRC32(text_v),OCTET_LENGTH(blob_v),CRC32(blob_v),
+  OCTET_LENGTH(string_v),HEX(tail_v),si64,ui64,decimal_v
+FROM (SELECT /*+ OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','zstd') */
+  id,text_v,blob_v,string_v,binary_v,si64,ui64,decimal_v,tail_v
+  FROM fts_compact_meta
+  ORDER BY text_v,blob_v,string_v,binary_v,si64,ui64,decimal_v,id LIMIT 11 OFFSET 1) s
+ORDER BY id;
+
+# A correlated sort reuses its execution context across distinct NULL patterns.
+SELECT o.id,(SELECT /*+ NO_UNNEST OPT_PARAM('ENABLE_NEWSORT','false') OPT_PARAM('SPILL_COMPRESSION_CODEC','zstd') */
+  s.id FROM fts_compact_meta s WHERE s.grp=o.grp
+  ORDER BY s.text_v,s.blob_v,s.decimal_v,s.ui64,s.id LIMIT 1) AS first_id
+FROM fts_compact_meta o WHERE o.id IN(1,4,7,10) ORDER BY o.id;
+DROP TABLE fts_compact_meta;
+SET SESSION time_zone = @compact_meta_saved_time_zone;

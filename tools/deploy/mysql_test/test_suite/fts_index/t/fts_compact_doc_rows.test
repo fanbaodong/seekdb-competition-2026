@@ -1,0 +1,72 @@
+# A compact build cache must retain each word's frequency, document length and
+# string bytes while the same ObDatumRow wrapper advances through a document.
+# Record this result on the original implementation; compare full, unrounded
+# relevance values and all matching IDs, not only counts or a top-k prefix.
+SET NAMES utf8mb4;
+SET @compact_saved_group_concat_max_len = @@session.group_concat_max_len;
+SET SESSION group_concat_max_len = 1000000;
+--disable_warnings
+DROP TABLE IF EXISTS fts_compact_docs;
+DROP TABLE IF EXISTS fts_compact_sstable;
+DROP TABLE IF EXISTS fts_compact_digits;
+--enable_warnings
+CREATE TABLE fts_compact_digits(n INT PRIMARY KEY);
+INSERT INTO fts_compact_digits VALUES(0),(1),(2),(3),(4),(5),(6),(7),(8),(9);
+SELECT GROUP_CONCAT(CONCAT('longtokenprefix',CHAR(97+a.n),CHAR(97+b.n),CHAR(97+c.n)) ORDER BY a.n,b.n,c.n SEPARATOR ' ') INTO @compact_words FROM fts_compact_digits a CROSS JOIN fts_compact_digits b CROSS JOIN fts_compact_digits c WHERE a.n*100+b.n*10+c.n<257;
+CREATE TABLE fts_compact_docs(id INT PRIMARY KEY, title VARCHAR(128) COLLATE utf8mb4_general_ci, content LONGTEXT COLLATE utf8mb4_general_ci);
+# Consecutive documents have 0, 1, 2 and more than 256 distinct terms, unequal
+# frequencies, long token strings, out-row text, and independent NULL fields.
+INSERT INTO fts_compact_docs VALUES
+  (1,NULL,NULL),
+  (2,'',''),
+  (3,'alpha','alpha'),
+  (4,'beta beta','alpha alpha beta'),
+  (5,NULL,CONCAT(@compact_words,' gamma gamma gamma')),
+  (6,'数据库 alpha',CONCAT(@compact_words,' ',@compact_words,' alpha alpha alpha alpha alpha beta')),
+  (7,'数据库 全文 检索',NULL),
+  (8,'longtokenprefixaaa alpha',REPEAT('longtokenprefixaaa alpha beta beta ',11)),
+  (9,'alpha 数据库 数据库',CONCAT(@compact_words,' ',@compact_words,' ',@compact_words,' beta beta beta beta beta beta beta alpha'));
+ALTER TABLE fts_compact_docs ADD FULLTEXT INDEX ft_content(content) WITH PARSER beng;
+ALTER TABLE fts_compact_docs ADD FULLTEXT INDEX ft_all(title,content) WITH PARSER ik;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ id,MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') AS score FROM fts_compact_docs WHERE MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ id,MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') AS score FROM fts_compact_docs WHERE MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',7) */ id,MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') AS score FROM fts_compact_docs WHERE MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') ORDER BY id;
+SELECT id,MATCH(content) AGAINST('+longtokenprefixaaa -gamma' IN BOOLEAN MODE) AS score FROM fts_compact_docs WHERE MATCH(content) AGAINST('+longtokenprefixaaa -gamma' IN BOOLEAN MODE) ORDER BY id;
+SELECT id,MATCH(title,content) AGAINST('+alpha -gamma' IN BOOLEAN MODE) AS score FROM fts_compact_docs WHERE MATCH(title,content) AGAINST('+alpha -gamma' IN BOOLEAN MODE) ORDER BY id;
+SELECT id FROM fts_compact_docs WHERE MATCH(content) AGAINST('nonexistentcompactword') ORDER BY id;
+# DML retains the separate general row-generation path. Mix its entries with
+# bulk-built postings, including deleting an old document and replacing a LOB.
+UPDATE fts_compact_docs SET content=NULL WHERE id=5;
+UPDATE fts_compact_docs SET title='gamma',content='beta gamma gamma' WHERE id=6;
+UPDATE fts_compact_docs SET content='longtokenprefixaaa alpha alpha alpha' WHERE id=2;
+DELETE FROM fts_compact_docs WHERE id=3;
+INSERT INTO fts_compact_docs VALUES(10,'数据库 beta',CONCAT(@compact_words,' alpha alpha beta beta beta beta'));
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ id,MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') AS score FROM fts_compact_docs WHERE MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') ORDER BY id;
+SELECT id,MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') AS score FROM fts_compact_docs WHERE MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') ORDER BY id;
+SELECT id,MATCH(content) AGAINST('+longtokenprefixaaa -gamma' IN BOOLEAN MODE) AS score FROM fts_compact_docs WHERE MATCH(content) AGAINST('+longtokenprefixaaa -gamma' IN BOOLEAN MODE) ORDER BY id;
+ALTER TABLE fts_compact_docs DROP INDEX ft_content;
+ALTER TABLE fts_compact_docs ADD FULLTEXT INDEX ft_content(content) WITH PARSER beng;
+ALTER TABLE fts_compact_docs DROP INDEX ft_all;
+ALTER TABLE fts_compact_docs ADD FULLTEXT INDEX ft_all(title,content) WITH PARSER ik;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ id,MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') AS score FROM fts_compact_docs WHERE MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') ORDER BY id;
+SELECT id,MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') AS score FROM fts_compact_docs WHERE MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') ORDER BY id;
+# CTAS plus a primary-key rebuild materializes a source SSTable, so compact
+# FTS output is also exercised above a scalar storage document/doc-id scan.
+CREATE TABLE fts_compact_sstable(id INT, title VARCHAR(128) COLLATE utf8mb4_general_ci, content LONGTEXT COLLATE utf8mb4_general_ci) AS SELECT a.n*10+b.n AS id, CASE WHEN MOD(a.n*10+b.n,9)=0 THEN NULL ELSE CONCAT('数据库 alpha ',REPEAT('beta ',a.n+1)) END AS title, CASE WHEN b.n=0 THEN NULL WHEN b.n=1 THEN '' WHEN b.n=2 THEN CONCAT(@compact_words,' ',REPEAT('alpha ',a.n+1),' gamma') ELSE CONCAT(REPEAT('alpha ',b.n),REPEAT('beta ',a.n+1),' longtokenprefixaaa') END AS content FROM fts_compact_digits a CROSS JOIN fts_compact_digits b WHERE a.n<4;
+ALTER TABLE fts_compact_sstable ADD PRIMARY KEY(id);
+SELECT COUNT(*) AS source_documents FROM fts_compact_sstable;
+ALTER TABLE fts_compact_sstable ADD FULLTEXT INDEX ft_content(content) WITH PARSER beng;
+ALTER TABLE fts_compact_sstable ADD FULLTEXT INDEX ft_all(title,content) WITH PARSER ik;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ id,MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') AS score FROM fts_compact_sstable WHERE MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ id,MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') AS score FROM fts_compact_sstable WHERE MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') ORDER BY id;
+SELECT id,MATCH(content) AGAINST('+longtokenprefixaaa -gamma' IN BOOLEAN MODE) AS score FROM fts_compact_sstable WHERE MATCH(content) AGAINST('+longtokenprefixaaa -gamma' IN BOOLEAN MODE) ORDER BY id;
+UPDATE fts_compact_sstable SET content='alpha alpha longtokenprefixcfg' WHERE id=0;
+UPDATE fts_compact_sstable SET title=NULL,content='' WHERE id=12;
+DELETE FROM fts_compact_sstable WHERE id=7;
+INSERT INTO fts_compact_sstable VALUES(44,'数据库',CONCAT(@compact_words,' alpha beta beta'));
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ id,MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') AS score FROM fts_compact_sstable WHERE MATCH(content) AGAINST('longtokenprefixaaa longtokenprefixcfg alpha beta') ORDER BY id;
+SELECT id,MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') AS score FROM fts_compact_sstable WHERE MATCH(title,content) AGAINST('数据库 alpha longtokenprefixaaa') ORDER BY id;
+DROP TABLE fts_compact_docs;
+DROP TABLE fts_compact_sstable;
+DROP TABLE fts_compact_digits;
+SET SESSION group_concat_max_len = @compact_saved_group_concat_max_len;

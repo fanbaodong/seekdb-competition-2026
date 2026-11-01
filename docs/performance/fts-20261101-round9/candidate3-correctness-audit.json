@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "candidate": "round9-candidate3",
+  "audit_method": "Offline independent equality checks against reference JSON and byte-for-byte native mysqltest .result files. No SQL, service, build, profile recording or timing workload was executed.",
+  "status": "PASS",
+  "counting_scope": "Tracked test statements/outcomes only. Includes DDL/DML inside 17 SQL groups and 23 native suites, and repeated native execution of overlapping suites. Excludes harness-only setup/teardown and 11 EXPLAIN commands. Historical initial C1 mismatch is not included in C3 totals. Native result rows are transcript data lines after the column header.",
+  "accepted_totals": {
+    "result_sets": 11718,
+    "result_rows": 207143,
+    "tracked_test_sql_statements": 12281,
+    "baseline_expected_sql_errors": 14,
+    "unexpected_sql_errors": 0
+  },
+  "sql_regression": {
+    "groups": 17,
+    "sql_statements": 496,
+    "result_sets": 252,
+    "result_rows": 5988,
+    "sql_errors": 0,
+    "groups_detail": [
+      {
+        "name": "retrieval_binary_ids",
+        "sql_statements": 18,
+        "result_sets": 11,
+        "result_rows": 111,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round2/baseline-binary-ids.json",
+        "artifact_sha256": "51b2b818380cee0c679c313bb6d1de5f3f5f5d5ee4b48bbfad22c9eee7221ade"
+      },
+      {
+        "name": "predicate_only_match",
+        "sql_statements": 44,
+        "result_sets": 27,
+        "result_rows": 74,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-20261030/baseline-regression.json",
+        "artifact_sha256": "e9eba76addd65397fb8a703102beedfb7ec58dd54d02ee75890c9547e9f7f192"
+      },
+      {
+        "name": "document_local_tokens",
+        "sql_statements": 26,
+        "result_sets": 19,
+        "result_rows": 28,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-20261030/baseline-token-regression.json",
+        "artifact_sha256": "22f267b9459e5426be8c4462ad4dfa055302649385e40089a8b3c0135e1d5b77"
+      },
+      {
+        "name": "retrieval_sort_keys",
+        "sql_statements": 24,
+        "result_sets": 13,
+        "result_rows": 3164,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round2/baseline-sort-keys.json",
+        "artifact_sha256": "f67be3e68d6dc9bbc4557a0acfbe12b433a0dc1971bd54639b9a693f50e8b0d8"
+      },
+      {
+        "name": "sort_ascii_collation",
+        "sql_statements": 14,
+        "result_sets": 4,
+        "result_rows": 508,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round3/baseline-sort-ascii.json",
+        "artifact_sha256": "0c2f3a8a65a0e50a7a7e02d79109d9a0112fdfcae313c1e097e1155938607510"
+      },
+      {
+        "name": "cardinality_only_match",
+        "sql_statements": 39,
+        "result_sets": 26,
+        "result_rows": 29,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round3/baseline-cardinality-final.json",
+        "artifact_sha256": "3c8b35e213c2cab177a0becb0db87ec86421ecf5dadbfce37a73cc5aee2d5035"
+      },
+      {
+        "name": "presence_batch_union",
+        "sql_statements": 58,
+        "result_sets": 35,
+        "result_rows": 69,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round4/baseline-presence-batch.json",
+        "artifact_sha256": "ae2de2fd15c14057190258033b2928ee67652f5d39bb888625801d7c1858c648"
+      },
+      {
+        "name": "encoded_sort_collation",
+        "sql_statements": 14,
+        "result_sets": 4,
+        "result_rows": 508,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round4/reference-encoded-sort-collation.json",
+        "artifact_sha256": "84a284c217136bb318c76f1bbbe02839a9e911a5564730cd055506d9c909159d"
+      },
+      {
+        "name": "retrieval_fixed_width_ids",
+        "sql_statements": 19,
+        "result_sets": 11,
+        "result_rows": 104,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round5/baseline-retrieval_fixed_width_ids.json",
+        "artifact_sha256": "57d428c0c98f0b3f8ac2f4249efb9e60a46ebdce268226a56b84ab1ac7cdc558"
+      },
+      {
+        "name": "fts_build_batch_boundaries",
+        "sql_statements": 49,
+        "result_sets": 12,
+        "result_rows": 28,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round5/baseline-fts_build_batch_boundaries.json",
+        "artifact_sha256": "a374a41ce3f25acd3721436deeedbc8970cd5ea1c53d42745bc630b55c95f94b"
+      },
+      {
+        "name": "string_diff_batch_payloads",
+        "sql_statements": 28,
+        "result_sets": 11,
+        "result_rows": 782,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round5/baseline-string_diff_batch_payloads.json",
+        "artifact_sha256": "a13fa25c2de61516e5cbdf58627bf883f97773c32c028332583da02c07259a1b"
+      },
+      {
+        "name": "tokenize_dictionary_compaction",
+        "sql_statements": 9,
+        "result_sets": 8,
+        "result_rows": 8,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round5/baseline-tokenize_dictionary_compaction.json",
+        "artifact_sha256": "4d6cfcd7b38ce73398a023b7237205b50d012f2cc1c77e93c027767afada2b02"
+      },
+      {
+        "name": "fts_build_sstable_source",
+        "sql_statements": 22,
+        "result_sets": 7,
+        "result_rows": 23,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round5/baseline-fts_build_sstable_source.json",
+        "artifact_sha256": "85ed000cf91de38c1c67b068cbe3019f960a895a9c1cc5100561b4ed32b2db39"
+      },
+      {
+        "name": "sort_compare_cache",
+        "sql_statements": 14,
+        "result_sets": 8,
+        "result_rows": 157,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round5/baseline-sort_compare_cache.json",
+        "artifact_sha256": "0738175e23bc125f8525c0876b9489fe4290a4c7fa636acf166ac40cb8e2a9a0"
+      },
+      {
+        "name": "sort_fixed_width_binary",
+        "sql_statements": 10,
+        "result_sets": 5,
+        "result_rows": 121,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round6/baseline-sort_fixed_width_binary.json",
+        "artifact_sha256": "8d6a63c3161d0e024bbb1246bc49d126280e8318254245eaea673aea80bb6832"
+      },
+      {
+        "name": "presence_sorted_runs",
+        "sql_statements": 57,
+        "result_sets": 34,
+        "result_rows": 48,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round7/baseline-presence_sorted_runs.json",
+        "artifact_sha256": "40b08c56b1400f5e4505b84578c0e9549da9282c5e2abc4ee12a43f7e946cdee"
+      },
+      {
+        "name": "fts_compact_doc_rows",
+        "sql_statements": 51,
+        "result_sets": 17,
+        "result_rows": 226,
+        "sql_errors": 0,
+        "matches_reference": true,
+        "reference": "validation-round9/baseline-fts_compact_doc_rows.json",
+        "artifact_sha256": "05b9c605526b15be123c92fc6cbc57c02078558a7e27c3e0096af129ea4b9171"
+      }
+    ]
+  },
+  "exact_unrounded_score_and_order": {
+    "sql_statements": 18,
+    "result_sets": 18,
+    "result_rows": 27851,
+    "sql_errors": 0,
+    "matches_reference": true,
+    "reference": "baseline-restarted-exact.json",
+    "artifact_sha256": "d04241ef5dc9ed7dc95ebc0355fcae9293d9572b892a8aefc4b4c39318940efc"
+  },
+  "bmw_exact_float_bits_and_order": {
+    "sql_statements": 88,
+    "result_sets": 84,
+    "result_rows": 155947,
+    "expected_sql_errors": 4,
+    "errors": {
+      "weighted_terms/count_offset": {
+        "errno": 1235,
+        "message": "no score expr is not supported"
+      },
+      "weighted_field/count_offset": {
+        "errno": 1235,
+        "message": "no score expr is not supported"
+      },
+      "unit_weight/count_offset": {
+        "errno": 1235,
+        "message": "no score expr is not supported"
+      },
+      "minimum_match/count_offset": {
+        "errno": 1235,
+        "message": "no score expr is not supported"
+      }
+    },
+    "matches_reference": true,
+    "reference": "baseline-restarted-bmw.json",
+    "explain_plans_saved": 11,
+    "artifact_sha256": "e0441d0b84bd2f6e7efdc6d41004111fdbdde58dcac937b93d5e90815a5a7323"
+  },
+  "concurrent_tokenize": {
+    "sessions": 8,
+    "checked": 3120,
+    "status": "PASS",
+    "per_session": [
+      390,
+      390,
+      390,
+      390,
+      390,
+      390,
+      390,
+      390
+    ],
+    "result_sets": 3120,
+    "result_rows": 3120,
+    "sql_errors": 0,
+    "artifact_sha256": "29df6016a4a98c3e84c137ece6d4bb9ebdda087649ec4ffdea324d428b2a845e",
+    "verification_limit": "Existing harness reports all 3120 comparisons passed; per-query concurrent raw result sets were not separately persisted."
+  },
+  "native_mysqltest": {
+    "suites": 23,
+    "sql_statements": 639,
+    "result_sets": 324,
+    "result_rows": 6317,
+    "expected_sql_errors": 10,
+    "unexpected_errors": 0,
+    "all_runner_files_ok": true,
+    "all_transcripts_byte_identical_to_result_files": true,
+    "suites_detail": [
+      {
+        "name": "predicate_only_match",
+        "sql_statements": 44,
+        "result_sets": 27,
+        "result_rows": 74,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "3eccc38670cb8d253ffcd04460ad1372cd4fe81e3ba51d16f899d002c343953b"
+      },
+      {
+        "name": "document_local_tokens",
+        "sql_statements": 26,
+        "result_sets": 19,
+        "result_rows": 28,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "bc7a9bf0d8465c62e5d4b5dacf7a973eb994a32b0a5b289ff24d57f753228a0c"
+      },
+      {
+        "name": "retrieval_binary_ids",
+        "sql_statements": 18,
+        "result_sets": 11,
+        "result_rows": 111,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "e225d2036b43e61155628d084aaef6f5bd36a4042b81e80e461ef5bcd1cedc68"
+      },
+      {
+        "name": "retrieval_sort_keys",
+        "sql_statements": 24,
+        "result_sets": 13,
+        "result_rows": 3164,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "5bf41cc6336a58cffa2f5375816313b55720e036d1b5cda4d394ced93668989d"
+      },
+      {
+        "name": "sort_ascii_collation",
+        "sql_statements": 14,
+        "result_sets": 4,
+        "result_rows": 508,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "7c33b0b6c053e824437de9c601aaf28ad0e1347072dc31c73252f54be28e7837"
+      },
+      {
+        "name": "cardinality_only_match",
+        "sql_statements": 39,
+        "result_sets": 26,
+        "result_rows": 29,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "c9038c9466020f1df18a0151a9428572a35e6952243c8676c8d517e7e97032a8"
+      },
+      {
+        "name": "tokenize_parameter_lifetime",
+        "sql_statements": 12,
+        "result_sets": 5,
+        "result_rows": 17,
+        "expected_sql_errors": 1,
+        "exact_result_file_match": true,
+        "log_sha256": "86a0e82eced8472cda858cd4d528515a754457073a718ce9d56407d49e5d76fc"
+      },
+      {
+        "name": "presence_batch_union",
+        "sql_statements": 58,
+        "result_sets": 35,
+        "result_rows": 69,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "83bfa9f1e2e063a801ba1d757c0627befc074d91b1f2efee8dca9898e39bb2d2"
+      },
+      {
+        "name": "tokenize_streaming_states",
+        "sql_statements": 17,
+        "result_sets": 12,
+        "result_rows": 14,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "b846959cd801372fe932bc315f13e611092214b77709a72babfa68946afa0ac4"
+      },
+      {
+        "name": "encoded_sort_collation",
+        "sql_statements": 14,
+        "result_sets": 4,
+        "result_rows": 508,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "3f59ed57c7634caac6461fb3d29df2daa8fde235df961c4e667ec9f880c29e60"
+      },
+      {
+        "name": "encoded_fulltext_build",
+        "sql_statements": 31,
+        "result_sets": 7,
+        "result_rows": 163,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "f9f06088ae5be526fcc1be600a09935b4c8f283d09cca9472b606c373bbcd11b"
+      },
+      {
+        "name": "retrieval_fixed_width_ids",
+        "sql_statements": 19,
+        "result_sets": 11,
+        "result_rows": 104,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "cbad80535136622b382fb4ac44615915495db78ffced9521bfb846ffe95cb5f1"
+      },
+      {
+        "name": "fts_build_batch_boundaries",
+        "sql_statements": 49,
+        "result_sets": 12,
+        "result_rows": 28,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "1916c599c3022de4431a372751053a876fcafa605ab6b05fa31b7756de3fc434"
+      },
+      {
+        "name": "string_diff_batch_payloads",
+        "sql_statements": 28,
+        "result_sets": 11,
+        "result_rows": 782,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "29cacc6a042205cce393cec2cd2edebc48c1b1ffa63c923ade1c0df2941d2c78"
+      },
+      {
+        "name": "tokenize_dictionary_compaction",
+        "sql_statements": 9,
+        "result_sets": 8,
+        "result_rows": 8,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "acf806d8a44c9882f8a7de5f3c798d475ff86f94d14b46db80a1d1800adb6118"
+      },
+      {
+        "name": "fts_build_sstable_source",
+        "sql_statements": 22,
+        "result_sets": 7,
+        "result_rows": 23,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "a9deaced6617ad3e8314fef71f416eedc1355395cccf91cf9dc6da05bc1f0b61"
+      },
+      {
+        "name": "sort_compare_cache",
+        "sql_statements": 14,
+        "result_sets": 8,
+        "result_rows": 157,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "568c022e7a4e21ca4ec7ee42a4b4e72598817665c4db08bc045d90c328751ff2"
+      },
+      {
+        "name": "sort_fixed_width_binary",
+        "sql_statements": 10,
+        "result_sets": 5,
+        "result_rows": 121,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "98c3e7bc6b49f20537f1ed19700424e217d22bd73542a346ece1b1b0fc730b82"
+      },
+      {
+        "name": "presence_sorted_runs",
+        "sql_statements": 57,
+        "result_sets": 34,
+        "result_rows": 48,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "8bafeb1ee726aa7bf6cbb20e8bae74081a055316cda93d00b218351fc42c318e"
+      },
+      {
+        "name": "tokenize_character_lookup",
+        "sql_statements": 17,
+        "result_sets": 11,
+        "result_rows": 21,
+        "expected_sql_errors": 1,
+        "exact_result_file_match": true,
+        "log_sha256": "691a6e856347e4d54fd08caf4016e469883f0accc473ba073f05965f01ffbe88"
+      },
+      {
+        "name": "fts_compact_doc_rows",
+        "sql_statements": 51,
+        "result_sets": 17,
+        "result_rows": 226,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "72c82f5923c32213fd11ce9e32db3c41b47bbb9a400f6f5d430324f29cedccba"
+      },
+      {
+        "name": "tokenize_ascii_dispatch",
+        "sql_statements": 42,
+        "result_sets": 29,
+        "result_rows": 41,
+        "expected_sql_errors": 8,
+        "exact_result_file_match": true,
+        "log_sha256": "5c40e9ff91051b8fea4c4cb25a0ecf383d94bbe4c6086f4b6d465c579ffc6b3f"
+      },
+      {
+        "name": "compact_row_metadata",
+        "sql_statements": 24,
+        "result_sets": 8,
+        "result_rows": 73,
+        "expected_sql_errors": 0,
+        "exact_result_file_match": true,
+        "log_sha256": "36ae3ba021213014425e9e4799628fe3dfd5db16179461cbdef625ad5cf50e0d",
+        "exact_original_baseline_log_match": true,
+        "coverage_limit": "Codec hints make compact storage eligible but do not prove spilling. Large LOB values may be stored as locators, so this SQL test alone does not prove the uint32 offset branch executes."
+      }
+    ]
+  },
+  "tokenize_differential": [
+    {
+      "name": "tokenize",
+      "corpus_strings": 240,
+      "sql_statements": 720,
+      "result_sets": 720,
+      "result_rows": 720,
+      "expected_sql_errors": 0,
+      "corpus_sha256": "057e03446cb66648a487aedf392c51a1475369b3596bb884ec142a4ef923238f",
+      "exact_json_or_error_match": true,
+      "reference": "baseline-tokenize.json",
+      "artifact_sha256": "c91e989cc7feedc8f379e16bedc56d24e231e93c55dd1347117b28e1da3231b9"
+    },
+    {
+      "name": "dictionary",
+      "corpus_strings": 2400,
+      "sql_statements": 7200,
+      "result_sets": 7200,
+      "result_rows": 7200,
+      "expected_sql_errors": 0,
+      "corpus_sha256": "a14c3f5e5f155f9ba6b44139cdbdc159dabfaf0b51bd2b6490227d17731a0a6e",
+      "exact_json_or_error_match": true,
+      "reference": "baseline-dictionary.json",
+      "artifact_sha256": "3e2b31f8cc7bc4a2d334ac54903e4f38282ee9a6604f79d5e285c9b2827ffe1b"
+    }
+  ],
+  "reference_snapshot_history": {
+    "first_observed_log": "candidate1-validation.log",
+    "initial_reference": "baseline-exact.json",
+    "restarted_reference": "baseline-restarted-exact.json",
+    "c1_failed_result_groups_against_initial_reference": [
+      "en",
+      "en_top20",
+      "en_scores20",
+      "mixed",
+      "mixed_top20",
+      "mixed_scores20",
+      "content",
+      "content_top20",
+      "content_scores20"
+    ],
+    "c1_initial_and_postrestart_outputs_identical": true,
+    "c1_and_c3_match_restarted_reference": true,
+    "interpretation": "The initial C1 score comparison failed against the original baseline snapshot. Its unchanged output exactly matched the separately recorded restarted baseline. C3 uses that explicitly named restarted reference; the original mismatch is retained rather than silently overwritten. This offline audit does not independently establish the database-state cause.",
+    "original_reference_sha256": "75fbb4f2e9ac68c7adc36b32ac2bbcad7cebcdf7f8be5e09fc3568c91047768b",
+    "restarted_reference_sha256": "d04241ef5dc9ed7dc95ebc0355fcae9293d9572b892a8aefc4b4c39318940efc"
+  },
+  "evidence_log": {
+    "file": "candidate3-validation.log",
+    "sha256": "c84c31281e07f1fc56b2c4796b23b2951a78f35a95b5f0b90962b64b3c87f213",
+    "final_marker": "CANDIDATE_CORRECTNESS_PASS",
+    "failure_markers": []
+  },
+  "binary_manifest": "706dc74e9ef5546a0fbe7d47a757352664375b63bfa595522b54216778b770e5  /home/fbd2451702/fts-build-setup/seekdb-round9-candidate3",
+  "limitations": [
+    "Exact scores and BMW use the separately recorded restarted baseline; the initial C1 reference transition is preserved in reference_snapshot_history.",
+    "Concurrent raw per-query values were not persisted; the existing harness validates them before emitting PASS.",
+    "Compact-row metadata SQL tests do not by themselves prove actual spilling or 32-bit compact-row offsets; LOB locator representation depends on the physical plan.",
+    "Native expected errors preserve existing unsupported/invalid-input behavior and are not test failures.",
+    "These local correctness results do not establish a competition-platform score or correctness for every possible input."
+  ]
+}
