@@ -1,0 +1,82 @@
+{
+  "scope": "candidate bridge persistence smoke, 10000x32 and 10000x64; not SQL profiler or official gate",
+  "dispatches": 771,
+  "distinct_kernels": 15,
+  "kernels": [
+    {
+      "name": "_ZN4cuvs9neighbors5cagra6detail5graph12_GLOBAL__N_119kern_make_rev_graphIjEEvPKT_PS6_Pjjj.kd",
+      "dispatches": 320,
+      "total_ns": 1813726
+    },
+    {
+      "name": "_ZN4cuvs9neighbors10nn_descent6detailL20add_rev_edges_kernelIiEEvPKT_PS4_iP15HIP_vector_typeIiLj2EE.kd",
+      "dispatches": 200,
+      "total_ns": 10439752
+    },
+    {
+      "name": "_ZN4raft6linalg6detailL10map_kernelILi4ELb0EfmNS_8const_opIfEEJEEEvPT1_T2_T3_DpPKT4_.kd",
+      "dispatches": 102,
+      "total_ns": 512643
+    },
+    {
+      "name": "_ZN4cuvs9neighbors10nn_descent6detailL17local_join_kernelILi512EiNS2_12InternalID_tIiEEN4raft11identity_opEEEvPKT0_SA_PK15HIP_vector_typeIiLj2EESA_SA_SE_iPK6__halfiPT1_PfiPiSK_16cuvsDistanceTypeT2_mm.kd",
+      "dispatches": 100,
+      "total_ns": 216902766
+    },
+    {
+      "name": "__amd_rocclr_fillBufferAligned.kd",
+      "dispatches": 14,
+      "total_ns": 143481
+    },
+    {
+      "name": "__amd_rocclr_copyBuffer.kd",
+      "dispatches": 14,
+      "total_ns": 68081
+    },
+    {
+      "name": "_ZN4cuvs9neighbors5cagra6detailL39standard_dataset_descriptor_init_kernelIL16cuvsDistanceType0ELj8ELj128EfjfEEvPNS2_25dataset_descriptor_base_tIT2_T3_T4_EEPKS6_S7_jj.kd",
+      "dispatches": 4,
+      "total_ns": 16800
+    },
+    {
+      "name": "_ZN4cuvs9neighbors5cagra6detail17single_cta_searchL13search_kernelILj512ELj64ELj0ENS2_25dataset_descriptor_base_tIfjfEENS0_9filtering18none_sample_filterEEEvmPNT2_10DISTANCE_TEjPKS9_PKNS9_6DATA_TEPKNS9_7INDEX_TEjjmSJ_jPSH_jjjjPjjjjT3_.kd",
+      "dispatches": 4,
+      "total_ns": 5752665
+    },
+    {
+      "name": "_ZN4raft6linalg6detailL10map_kernelILi8ELb0E6__halfmNS_8const_opIS3_EEJEEEvPT1_T2_T3_DpPKT4_.kd",
+      "dispatches": 2,
+      "total_ns": 8280
+    },
+    {
+      "name": "_ZN4raft6linalg6detailL10map_kernelILi4ELb0EimNS_8const_opIiEEJEEEvPT1_T2_T3_DpPKT4_.kd",
+      "dispatches": 2,
+      "total_ns": 5520
+    },
+    {
+      "name": "_ZN4raft6linalg6detailL10map_kernelILi4ELb0EilNS_8const_opIiEEJEEEvPT1_T2_T3_DpPKT4_.kd",
+      "dispatches": 2,
+      "total_ns": 9160
+    },
+    {
+      "name": "_ZN4cuvs9neighbors5cagra6detail5graph12_GLOBAL__N_19kern_sortIfjLi8EEEvPKT_T0_jPS9_jj16cuvsDistanceType.kd",
+      "dispatches": 2,
+      "total_ns": 1422886
+    },
+    {
+      "name": "_ZN4cuvs9neighbors5cagra6detail5graph12_GLOBAL__N_110kern_pruneILi1024EjEEvPKT0_jjjjjPhPjPm.kd",
+      "dispatches": 2,
+      "total_ns": 282501012
+    },
+    {
+      "name": "_ZN4cuvs9neighbors10nn_descent6detailL22preprocess_data_kernelIfEEvPKT_P6__halfiPfm16cuvsDistanceType.kd",
+      "dispatches": 2,
+      "total_ns": 37520
+    },
+    {
+      "name": "__amd_rocclr_initHeap.kd",
+      "dispatches": 1,
+      "total_ns": 7560
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "local offline SQL regression, not official scoring",
+  "rows": 10000,
+  "dim": 128,
+  "queries": 100,
+  "observer_sha256": "1bd28448f4d85d49bbe0bbfc173ba04e1bf9b1dd14063310e2de2067f4707254",
+  "bridge_sha256": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6",
+  "cpu": {
+    "ddl_and_first_query_seconds": 2.7347137751057744,
+    "recall_at_10": 0.639,
+    "qps_top10": 3491.8437275269284,
+    "recall_at_100": 0.6495,
+    "qps_top100": 1549.0770110510732
+  },
+  "gpu": {
+    "ddl_and_first_query_seconds": 5.479746914003044,
+    "recall_at_10": 1.0,
+    "qps_top10": 154.0697190524132,
+    "recall_at_100": 1.0,
+    "qps_top100": 149.51244948753055
+  },
+  "restart": {
+    "gpu_ids_equal": true,
+    "cpu_query_ok": true
+  },
+  "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+}

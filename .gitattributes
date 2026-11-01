@@ -10,3 +10,6 @@
 *.i filter=codeformat
 *.ic filter=codeformat
 *.js filter=codeformat
+
+# Preserve collected validation evidence byte-for-byte on Windows checkouts.
+docs/gpu-vector-index-hipvs-cuvs/validation/results/20261102/** -text

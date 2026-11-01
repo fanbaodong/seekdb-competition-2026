@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "scope": "local offline SQL regression, not official scoring",
+  "rows": 10000,
+  "dim": 128,
+  "queries": 100,
+  "observer_sha256": "d60b3d675de4a5a045327ef86bbc7175394b041ca953dfe1d5c41ec1b772ac5c",
+  "bridge_sha256": "824673065246cbb00d97e23fbe20386320734a8514b4f557fa2d1b78d6803999",
+  "cpu": {
+    "ddl_and_first_query_seconds": 2.7342395978048444,
+    "recall_at_10": 0.639,
+    "qps_top10": 3486.4219722593316
+  },
+  "gpu": {
+    "ddl_and_first_query_seconds": 6.103165394626558,
+    "recall_at_10": 1.0,
+    "qps_top10": 491.08329060590324,
+    "recall_at_100": 1.0,
+    "qps_top100": 424.9978662371895
+  },
+  "restart": {},
+  "version": "5.7.25-OceanBase seekdb-v1.4.0.0",
+  "stage": "vsag query top10",
+  "error": "Traceback (most recent call last):\n  File \"/workspace/seekdb_hipvs_notebook/validate_offline_sql.py\", line 159, in main\n    assert recall >= 0.85, f'{library} local recall at {k} too low: {recall}'\n           ^^^^^^^^^^^^^^\nAssertionError: vsag local recall at 10 too low: 0.639\n"
+}
