@@ -25,9 +25,12 @@ typedef struct {
  * microseconds. So the graph is built cheaper than the V5 baseline and recall
  * is recovered in the search phase (itopk/search_width), which is nearly free
  * in wall-clock terms. Dim-aware defaults: 256d data needs a stronger graph
- * than 128d to stay within the recall gates. Env vars override the defaults so
- * the tuning harness can sweep without recompiling; OB_CUVS_CFG_PRESET=baseline
- * restores the exact V5 baseline params for A/B comparison. */
+ * than 128d to stay within the recall gates. itopk/search_width are capped at
+ * 512/8 because on gfx1100 (warp=64) hipVS launches ceil(itopk/64) CTAs per
+ * query in the MULTI_CTA kernel and throws past 8 CTAs, so anything larger
+ * makes cuvsCagraSearch fail. Env vars override the defaults so the tuning
+ * harness can sweep without recompiling; OB_CUVS_CFG_PRESET=baseline restores
+ * the exact V5 baseline params for A/B comparison. */
 typedef struct {
   size_t   graph_degree;
   size_t   intermediate_degree;
@@ -63,17 +66,17 @@ static sk_cuvs_cfg sk_cfg(long dim)
     c.graph_degree = 96;
     c.intermediate_degree = 192;
     c.niter = 60;
-    c.search_width = 10;
-    c.itopk_min = 1024;
-    c.itopk_mult = 8;
+    c.search_width = 8;
+    c.itopk_min = 512;
+    c.itopk_mult = 4;
     c.num_random_samplings = 2;
   } else {
     c.graph_degree = 64;
     c.intermediate_degree = 128;
     c.niter = 35;
     c.search_width = 8;
-    c.itopk_min = 1024;
-    c.itopk_mult = 8;
+    c.itopk_min = 512;
+    c.itopk_mult = 4;
     c.num_random_samplings = 2;
   }
   c.graph_degree         = (size_t)sk_env_l("OB_CUVS_GRAPH_DEGREE", (long)c.graph_degree);
@@ -157,6 +160,9 @@ int seekdb_cuvs_search(void* handle, const float* query, long nq, long topk,
       sk_cuvs_cfg cfg = sk_cfg(h->dim);
       size_t itopk = (size_t)topk * cfg.itopk_mult;
       if (itopk < cfg.itopk_min) itopk = cfg.itopk_min;
+      /* gfx1100: >8 CTAs per query throws in hipVS' MULTI_CTA kernel */
+      if (itopk > 512) itopk = 512;
+      if (cfg.search_width > 8) cfg.search_width = 8;
       if (sp->itopk_size < itopk) sp->itopk_size = itopk;
       sp->search_width = cfg.search_width;
       sp->num_random_samplings = cfg.num_random_samplings;

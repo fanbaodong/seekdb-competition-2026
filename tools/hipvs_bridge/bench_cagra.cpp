@@ -20,6 +20,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <utility>
 #include <vector>
 
 struct Options {
@@ -203,6 +204,31 @@ int main(int argc, char **argv)
   std::printf("== batch search: nq=%ld %.3f s -> %.1f QPS (GPU batch)\n",
               o.bench_nq, batch_s, o.bench_nq / batch_s);
 
+  long check_nq = o.bench_nq < query_n ? o.bench_nq : query_n;
+  long k100 = gt_k < 100 ? gt_k : 100;
+  auto recall_of = [&](const std::vector<unsigned> &res) {
+    long hits10 = 0, hits100 = 0;
+    for (long q = 0; q < check_nq; ++q) {
+      for (long j = 0; j < 10; ++j) {
+        uint32_t got = res[q * o.topk + j];
+        for (long g = 0; g < 10; ++g) {
+          if (gt[q * gt_k + g] == got) { ++hits10; break; }
+        }
+      }
+      for (long j = 0; j < k100; ++j) {
+        uint32_t got = res[q * o.topk + j];
+        for (long g = 0; g < k100; ++g) {
+          if (gt[q * gt_k + g] == got) { ++hits100; break; }
+        }
+      }
+    }
+    return std::make_pair((double)hits10 / (check_nq * 10.0),
+                          (double)hits100 / (check_nq * k100));
+  };
+  auto r_batch = recall_of(ids);
+  std::printf("== batch recall@10: %.4f  recall@100: %.4f\n",
+              r_batch.first, r_batch.second);
+
   long loop_nq = o.bench_nq < query_n ? o.bench_nq : query_n;
   t1 = now_s();
   for (long q = 0; q < loop_nq; ++q) {
@@ -216,26 +242,9 @@ int main(int argc, char **argv)
   std::printf("== single-query loop: nq=%ld %.3f s -> %.1f QPS (per-row shape)\n",
               loop_nq, loop_s, loop_nq / loop_s);
 
-  long hits10 = 0, hits100 = 0;
-  long check_nq = o.bench_nq < query_n ? o.bench_nq : query_n;
-  long k100 = gt_k < 100 ? gt_k : 100;
-  for (long q = 0; q < check_nq; ++q) {
-    for (long j = 0; j < 10; ++j) {
-      uint32_t got = ids[q * o.topk + j];
-      for (long g = 0; g < 10; ++g) {
-        if (gt[q * gt_k + g] == got) { ++hits10; break; }
-      }
-    }
-    for (long j = 0; j < k100; ++j) {
-      uint32_t got = ids[q * o.topk + j];
-      for (long g = 0; g < k100; ++g) {
-        if (gt[q * gt_k + g] == got) { ++hits100; break; }
-      }
-    }
-  }
-  std::printf("== recall@10: %.4f  recall@100: %.4f\n",
-              (double)hits10 / (check_nq * 10.0),
-              (double)hits100 / (check_nq * k100));
+  auto r_loop = recall_of(ids);
+  std::printf("== loop recall@10: %.4f  recall@100: %.4f\n",
+              r_loop.first, r_loop.second);
 
   seekdb_cuvs_free(handle);
   return 0;

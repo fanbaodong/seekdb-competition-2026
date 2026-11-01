@@ -253,9 +253,12 @@ def run_bench(tag, preset, base_name):
             out["batch_qps"] = float(line.split()[-4])
         if line.startswith("== single-query loop:"):
             out["single_qps"] = float(line.split()[-4])
-        if "recall@10:" in line:
+        if "batch recall@10:" in line:
             out["recall10"] = float(line.split("recall@10:")[1].split()[0])
             out["recall100"] = float(line.split("recall@100:")[1].split()[0])
+        if "loop recall@10:" in line:
+            out["loop_recall10"] = float(line.split("recall@10:")[1].split()[0])
+            out["loop_recall100"] = float(line.split("recall@100:")[1].split()[0])
     RESULTS[tag + "_" + base_name] = out
     return out
 

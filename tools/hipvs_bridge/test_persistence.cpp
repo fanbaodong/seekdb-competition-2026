@@ -36,9 +36,14 @@ static int check_roundtrip(const std::vector<float> &vectors, long count, long d
       return 9;
     }
   }
-  // shape mismatch must be rejected
-  void *invalid = seekdb_cuvs_load(graph.data(), count - 1, degree, vectors.data(), dimension);
-  if (invalid) { seekdb_cuvs_free(invalid); return 10; }
+  // shape mismatch must be rejected; the raw-pointer API can only detect an
+  // invalid degree (wrong n is guarded by seekdb's snapshot header check)
+  void *invalid = seekdb_cuvs_load(graph.data(), count, 0, vectors.data(), dimension);
+  if (invalid) {
+    std::fprintf(stderr, "invalid shape (degree=0) was accepted\n");
+    seekdb_cuvs_free(invalid);
+    return 10;
+  }
   if (ids[0] != 0 || std::fabs(dist[0]) > 0.0001f) return 11;
   std::printf("roundtrip: n=%ld dim=%ld degree=%ld top1=%u distance=%g\n",
               count, dimension, degree, ids[0], dist[0]);
