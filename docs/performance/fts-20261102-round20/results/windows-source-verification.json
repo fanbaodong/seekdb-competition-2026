@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "6df16890f1cc5a19af549a220532cc85c4b8202f59b61f0b579d77e92e38c4df",
+  "checked": 6670,
+  "changes": [
+    "src/sql/engine/aggregate/ob_aggregate_processor.cpp",
+    "src/storage/retrieval/ob_text_daat_iter.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate2",
+  "benchmark_ci_build_configuration_unchanged": true
+}

@@ -3269,6 +3269,26 @@ int ObAggregateProcessor::prepare_aggr_result(const ObChunkDatumStore::StoredRow
   return ret;
 }
 
+namespace
+{
+uint16_t count_selected_rows(const ObAggregateProcessor::ObSelector &selector)
+{
+  // This selector already contains the selected indices. Repeated indices,
+  // if present, are counted once per entry, just as in its iterator interface.
+  return selector.count_;
+}
+
+uint16_t count_selected_rows(const ObAggregateProcessor::ObBatchRowsSlice &selector)
+{
+  // COUNT(*) has no per-row expression or NULL check. Count the unfiltered
+  // positions directly, masking both ends of a partial bitmap word. An empty
+  // slice must not access the skip vector (which may have no allocated words).
+  return selector.begin_pos_ >= selector.end_pos_ ? 0
+      : selector.end_pos_ - selector.begin_pos_
+          - selector.brs_->skip_->accumulate_bit_cnt(selector.begin_pos_, selector.end_pos_);
+}
+} // namespace
+
 template <typename T>
 int ObAggregateProcessor::process_aggr_batch_result(
     const ObIArray<ObExpr *> *param_exprs,
@@ -3281,11 +3301,7 @@ int ObAggregateProcessor::process_aggr_batch_result(
   if (NULL != param_exprs && param_exprs->empty()) {
     if (T_FUN_COUNT == aggr_fun) {
       //count asterisk(*) case: null is counted
-      uint16_t row_count = 0;
-      for (auto it = selector.begin(); it < selector.end(); selector.next(it)) {
-        ++row_count;
-      }
-      aggr_cell.add_row_count(row_count);
+      aggr_cell.add_row_count(count_selected_rows(selector));
     } else if (T_FUN_GROUP_ID == aggr_fun) {
       // do nothing
     } else {

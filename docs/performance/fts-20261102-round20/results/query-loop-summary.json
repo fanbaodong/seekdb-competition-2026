@@ -1,0 +1,22 @@
+{
+  "query_cn": {
+    "baseline_ms": 0.19272343304894293,
+    "candidate_ms": 0.17141257639903215,
+    "relative_improvement": 0.11057740261662319
+  },
+  "query_beng": {
+    "baseline_ms": 0.277463793883928,
+    "candidate_ms": 0.230245175278267,
+    "relative_improvement": 0.17017938789308873
+  },
+  "query_mixed": {
+    "baseline_ms": 0.2038641366460878,
+    "candidate_ms": 0.17644929276785765,
+    "relative_improvement": 0.13447605022271703
+  },
+  "query_limit": {
+    "baseline_ms": 0.06279842334657182,
+    "candidate_ms": 0.053325484720213964,
+    "relative_improvement": 0.15084675890792065
+  }
+}

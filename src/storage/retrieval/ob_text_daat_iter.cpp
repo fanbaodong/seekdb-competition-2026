@@ -202,6 +202,17 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
       constexpr int layout = decltype(layout_tag)::value;
       constexpr bool limited = decltype(limited_tag)::value;
       bool layout_changed = false;
+      // No child is refilled in this loop. Keep cursors and counters local so
+      // projecting an ObDatum cannot force them to be reloaded through the
+      // iterator/output aliases for every posting. Publish them on every exit,
+      // including a layout transition or an invalid datum.
+      int64_t positions[DIMS];
+      for (int64_t i = 0; i < DIMS; ++i) {
+        positions[i] = presence_batches_[i].pos_;
+      }
+      int64_t produced = count;
+      int64_t consumed = input_row_cnt_;
+      int64_t emitted = output_row_cnt_;
       const auto compare_key = [](const HeadKey &left, const HeadKey &right)
           __attribute__((always_inline)) {
         int comparison = left.first_ < right.first_ ? -1
@@ -214,7 +225,7 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
         }
         return comparison;
       };
-      while (OB_SUCC(ret) && !refill_needed && !layout_changed && count < real_capacity) {
+      while (OB_SUCC(ret) && !refill_needed && !layout_changed && produced < real_capacity) {
         const int comparison01 = compare_key(heads[0], heads[1]);
         int64_t minimum_index = comparison01 <= 0 ? 0 : 1;
         uint32_t equal_mask = (comparison01 <= 0 ? 1U : 0U)
@@ -228,22 +239,23 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
             equal_mask |= 4U;
           }
         }
-        ++input_row_cnt_;
-        if (!limited || input_row_cnt_ > limit.offset_) {
-          output_ids[count++].set_datum(*heads[minimum_index].datum_);
-          ++output_row_cnt_;
-          if (limited && output_row_cnt_ >= limit.limit_) {
+        ++consumed;
+        if (!limited || consumed > limit.offset_) {
+          output_ids[produced++].set_datum(*heads[minimum_index].datum_);
+          ++emitted;
+          if (limited && emitted >= limit.limit_) {
             ret = OB_ITER_END;
           }
         }
-        for (int64_t i = 0; i < DIMS; ++i) {
+        const auto advance = [&](auto index_tag) __attribute__((always_inline)) {
+          constexpr int64_t i = decltype(index_tag)::value;
           if ((equal_mask & (1U << i)) != 0) {
             PresenceIdBatch &batch = presence_batches_[i];
-            ++batch.pos_;
-            refill_needed |= batch.pos_ == batch.count_;
-            if (OB_SUCC(ret) && batch.pos_ < batch.count_) {
+            const int64_t position = ++positions[i];
+            refill_needed |= position == batch.count_;
+            if (OB_SUCC(ret) && position < batch.count_) {
               HeadKey &key = heads[i];
-              key.datum_ = &batch.ids_[batch.pos_].get_datum_fast();
+              key.datum_ = &batch.ids_[position].get_datum_fast();
               if (OB_UNLIKELY(key.datum_->is_null())) {
                 ret = OB_ERR_UNEXPECTED;
               } else if constexpr (layout == 0) {
@@ -257,13 +269,25 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
                 // Binary IDs may legally have different lengths within the
                 // same batch. Rebuild this head and finish with the general
                 // comparator, preserving extend-datum and mixed-width order.
+                batch.pos_ = position;
                 load_head(i);
                 layout_changed = true;
               }
             }
           }
+        };
+        advance(std::integral_constant<int64_t, 0>{});
+        advance(std::integral_constant<int64_t, 1>{});
+        if constexpr (DIMS == 3) {
+          advance(std::integral_constant<int64_t, 2>{});
         }
       }
+      for (int64_t i = 0; i < DIMS; ++i) {
+        presence_batches_[i].pos_ = positions[i];
+      }
+      count = produced;
+      input_row_cnt_ = consumed;
+      output_row_cnt_ = emitted;
     };
     const auto dispatch_fixed_heads = [&](auto layout_tag)
         __attribute__((always_inline)) {

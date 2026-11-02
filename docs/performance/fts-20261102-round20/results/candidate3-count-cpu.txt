@@ -1,0 +1,25 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 5K of event 'cpu-clock:u'
+# Event count (approx.): 10112224368
+#
+# Overhead  Command          Shared Object              Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# ........  ...............  .........................  ................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    22.55%  ReqWorker        seekdb-round20-candidate3  [.] int oceanbase::storage::ObTextDaaTIter::get_fixed_presence_union_rows<3l>(long, long&)
+     9.29%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::storage::ObTextRetrievalDaaTTokenIter::save_docids()
+     8.05%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::blocksstable::ObStringDiffDecoder::batch_decode(oceanbase::blocksstable::ObColumnDecoderCtx const&, oceanbase::blocksstable::ObIRowIndex const*, int const*, char const**, long, oceanbase::common::ObDatum*) const
+     2.83%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::storage::ObBlockBatchedRowStore::get_row_ids(oceanbase::blocksstable::ObIMicroBlockReader*, long&, long, long&, bool, oceanbase::storage::ObFilterResult const&)
+     2.64%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::storage::ObTextDaaTIter::project_presence_results(long)
+     2.46%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::sql::ObExpr::locate_datums_for_update(oceanbase::sql::ObEvalCtx&, long) const
+     1.37%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::sql::ObOperator::get_next_batch(long, oceanbase::sql::ObBatchRows const*&)
+     1.07%  ReqWorker        seekdb-round20-candidate3  [.] oceanbase::sql::ObDocIdExt::ObDocIdExt()
+     0.73%  ReqWorker        libc.so.6                  [.] __memmove_avx_unaligned_erms
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

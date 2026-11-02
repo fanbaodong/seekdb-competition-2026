@@ -1,0 +1,25 @@
+{
+  "decision": "Reject C3; restore C2 source",
+  "metrics": {
+    "query_cn": {
+      "candidate2_ms": 0.16251855084394468,
+      "candidate3_ms": 0.16419063112860183,
+      "relative_improvement": -0.010288550297637977
+    },
+    "query_beng": {
+      "candidate2_ms": 0.23128153027048232,
+      "candidate3_ms": 0.2403891763889179,
+      "relative_improvement": -0.03937904642789358
+    },
+    "query_mixed": {
+      "candidate2_ms": 0.17931654050900964,
+      "candidate3_ms": 0.19112770638053514,
+      "relative_improvement": -0.06586768759869122
+    },
+    "query_limit": {
+      "candidate2_ms": 0.053397220843988985,
+      "candidate3_ms": 0.05468199999692539,
+      "relative_improvement": -0.02406078692166691
+    }
+  }
+}

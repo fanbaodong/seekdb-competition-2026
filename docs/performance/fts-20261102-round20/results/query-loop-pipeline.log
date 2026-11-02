@@ -1,0 +1,13 @@
+Running as unit: seekdb-fts-round10.service
+1
+{"query_cn": 0.19583873442671673, "query_beng": 0.27838292832408723, "query_mixed": 0.2041307783090613, "query_limit": 0.06975223113032471}
+Running as unit: seekdb-fts-round10.service
+1
+{"query_cn": 0.16892506166995092, "query_beng": 0.2261443427899697, "query_mixed": 0.17162703941317484, "query_limit": 0.05127292110248366}
+Running as unit: seekdb-fts-round10.service
+1
+{"query_cn": 0.1739000911281134, "query_beng": 0.23434600776656428, "query_mixed": 0.18127154612254043, "query_limit": 0.05537804833794426}
+Running as unit: seekdb-fts-round10.service
+1
+{"query_cn": 0.18960813167116913, "query_beng": 0.27654465944376877, "query_mixed": 0.2035974949831143, "query_limit": 0.055844615562818944}
+QUERY_LOOP_PASS

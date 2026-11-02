@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS checks=342692 exact_helper_extraction=true\n",
+  "stderr": "",
+  "helpers_sha256": "c56e2c6c89dd81b66243ad2b315cfcefe59501e64fa01d431a170b6b26f302e5",
+  "bitmap_sha256": "c5639bdde41d8001e66bb398091d11801ea3db5cd36499a12b9e09c48570d4cf",
+  "sanitizers": "address,undefined"
+}

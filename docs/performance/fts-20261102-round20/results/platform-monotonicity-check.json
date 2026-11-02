@@ -1,0 +1,53 @@
+{
+  "prior_platform_mean": 0.4838384756910722,
+  "new_platform_mean": 0.4773202311466453,
+  "metrics": {
+    "build_ik_all_sec": {
+      "round18": 4.855,
+      "round19": 4.653,
+      "relative_improvement": 0.04160659114315157
+    },
+    "build_ik_content_sec": {
+      "round18": 3.627,
+      "round19": 3.524,
+      "relative_improvement": 0.028398125172318656
+    },
+    "build_beng_en_sec": {
+      "round18": 1.823,
+      "round19": 1.821,
+      "relative_improvement": 0.0010970927043335577
+    },
+    "tokenize_ik_avg_ms": {
+      "round18": 0.0554,
+      "round19": 0.0529,
+      "relative_improvement": 0.04512635379061358
+    },
+    "tokenize_beng_avg_ms": {
+      "round18": 0.0373,
+      "round19": 0.0356,
+      "relative_improvement": 0.04557640750670244
+    },
+    "query_cn_avg_ms": {
+      "round18": 0.239,
+      "round19": 0.2363,
+      "relative_improvement": 0.011297071129707015
+    },
+    "query_beng_avg_ms": {
+      "round18": 0.3291,
+      "round19": 0.3226,
+      "relative_improvement": 0.019750835612275974
+    },
+    "query_mixed_avg_ms": {
+      "round18": 0.2564,
+      "round19": 0.2554,
+      "relative_improvement": 0.003900156006240274
+    },
+    "query_limit_avg_ms": {
+      "round18": 0.0974,
+      "round19": 0.0971,
+      "relative_improvement": 0.0030800821355235763
+    }
+  },
+  "fixed_positive_baseline_monotonicity_violated": true,
+  "conclusion": "All nine lower-is-better metrics decreased, yet the reported score decreased. This cannot occur under one fixed positive baseline and the documented monotone formula; the exact platform cause is unknown."
+}

@@ -262,6 +262,21 @@ int main() {
       integers.streams[i].push_back(number(uint64_t(1)<<63)); integers.streams[i].push_back(number(UINT64_MAX));
     }
     cases.push_back(integers);
+    // Exercise local cursor/counter write-back with long tie sequences,
+    // highly unequal stream lengths and repeated changes in the winning head.
+    for (int pattern = 0; pattern < 3; ++pattern) {
+      Case ties; ties.name = "cursor-writeback-" + std::to_string(pattern);
+      ties.streams.resize(3);
+      for (uint64_t n = 0; n < 257; ++n) {
+        for (int i = 0; i < 3; ++i) {
+          if (pattern == 0 || (pattern == 1 && n % 3 == static_cast<unsigned>(i))
+              || (pattern == 2 && (i == 0 || n < static_cast<unsigned>(i * 19)))) {
+            ties.streams[i].push_back(binary(n, 16));
+          }
+        }
+      }
+      cases.push_back(ties);
+    }
     Case empty=cases.front(); empty.name="empty-child"; empty.streams[1].clear(); cases.push_back(empty);
     Case all_empty=cases.front(); all_empty.name="all-empty"; for(auto &s:all_empty.streams)s.clear();cases.push_back(all_empty);
     Case extended=cases.front(); extended.name="extended-max";
@@ -282,6 +297,15 @@ int main() {
       for(int dims:{2,3}) for(int64_t batch:{1,2,7,256}) for(int64_t cap:{1,7,64}) {
         if(which==2&&batch==256) continue;
         if(dims==2) compare<2>(bad,batch,cap,0,-1); else compare<3>(bad,batch,cap,0,-1); ++checked;
+      }
+    }
+    // An error after advancing either a tied or a unique head must publish
+    // exactly the same partial counters/cursors as the previous implementation.
+    for (int child = 0; child < 3; ++child) for (int position : {1, 7, 23}) {
+      Case bad = cases.front(); bad.name = "cursor-writeback-error"; bad.oracle = false;
+      bad.streams[child][position].null = true; bad.expected_error = OB_ERR_UNEXPECTED;
+      for (int64_t batch : {1, 3, 31, 256}) for (int64_t cap : {1, 7, 64}) {
+        compare<3>(bad, batch, cap, 0, -1); ++checked;
       }
     }
     if(!extended_calls)throw std::runtime_error("extended comparator was not reached");

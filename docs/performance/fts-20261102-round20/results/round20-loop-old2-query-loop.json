@@ -1,0 +1,83 @@
+{
+  "label": "round20-loop-old2",
+  "mode": "supplementary stored-procedure loop; not official scoring",
+  "benchmark_script_sha256": "596ea5d1c0038e666b78aa94bef22d2dfb87ffc9e84dbc7e2a1da1f746424462",
+  "metrics": {
+    "query_cn": {
+      "query": "SELECT COUNT(*) FROM fts_large_bench.docs WHERE MATCH(title, content) AGAINST('全文索引 分词器');",
+      "rounds": 200,
+      "warmup": 30,
+      "samples_sec": [
+        0.03761727598612197,
+        0.038578365987632424,
+        0.03885053802514449,
+        0.03485001000808552,
+        0.0366559489921201,
+        0.03996722100418992,
+        0.03634182800306007,
+        0.0366137939854525,
+        0.041819655016297475
+      ],
+      "hits_per_query": 8001,
+      "mean_ms": 0.18960813167116913,
+      "median_ms": 0.18808637993060984
+    },
+    "query_beng": {
+      "query": "SELECT COUNT(*) FROM fts_large_bench.docs WHERE MATCH(title_en, content_en) AGAINST('database performance audit');",
+      "rounds": 200,
+      "warmup": 30,
+      "samples_sec": [
+        0.05692698000348173,
+        0.05607632297324017,
+        0.0549265320005361,
+        0.054846193990670145,
+        0.05500950798159465,
+        0.05357978600659408,
+        0.05289551502210088,
+        0.05957810199470259,
+        0.053941447025863454
+      ],
+      "hits_per_query": 11000,
+      "mean_ms": 0.27654465944376877,
+      "median_ms": 0.2746326600026805
+    },
+    "query_mixed": {
+      "query": "SELECT COUNT(*) FROM fts_large_bench.docs WHERE MATCH(title, content) AGAINST('OceanBase 稳定 database');",
+      "rounds": 200,
+      "warmup": 30,
+      "samples_sec": [
+        0.04249769699526951,
+        0.04002229799516499,
+        0.04252262998488732,
+        0.038447578001068905,
+        0.040034853998804465,
+        0.0405925200029742,
+        0.03980937899905257,
+        0.037711760989623144,
+        0.04483677400276065
+      ],
+      "hits_per_query": 7332,
+      "mean_ms": 0.2035974949831143,
+      "median_ms": 0.20017426999402232
+    },
+    "query_limit": {
+      "query": "SELECT COUNT(*) FROM (SELECT id FROM fts_large_bench.docs WHERE MATCH(content) AGAINST('倒排索引 tokenizer') LIMIT 20) t;",
+      "rounds": 200,
+      "warmup": 30,
+      "samples_sec": [
+        0.0106747770041693,
+        0.010741160018369555,
+        0.012889837002148852,
+        0.010955050005577505,
+        0.011751515994546935,
+        0.010648383002262563,
+        0.010739490971900523,
+        0.011471145000541583,
+        0.010648949013557285
+      ],
+      "hits_per_query": 20,
+      "mean_ms": 0.055844615562818944,
+      "median_ms": 0.05370580009184778
+    }
+  }
+}
