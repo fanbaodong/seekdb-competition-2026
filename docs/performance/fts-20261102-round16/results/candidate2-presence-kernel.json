@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "reference": {
+      "kernel": "846ecd7475cca8ab1bd405810ea5b331a6360cd378adfcde5c4dfbd68c8953c9",
+      "comparator": "63a9a7782062ed55709116eb9c9da3a4529ade105530b1619592256ff4c4c7bd"
+    },
+    "candidate": {
+      "kernel": "e65239ce27f0a5cc07740c5afa8511ec6b61554ead343f06185ce1febd66931a",
+      "comparator": "63a9a7782062ed55709116eb9c9da3a4529ade105530b1619592256ff4c4c7bd"
+    }
+  },
+  "reference_ref": "dff4cd5c9b01b3ffd73b4e451294c97288fb3a7b",
+  "reference_source": null,
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "sanitizers": true,
+  "exit_code": 0,
+  "stdout": "PASS cases=4674 extended_comparator_calls=624 exact_template_extraction=true refill_poison=true oracle=true\n",
+  "stderr": ""
+}

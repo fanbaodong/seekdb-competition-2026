@@ -1,0 +1,16 @@
+{
+  "selected": "candidate1",
+  "reference_commit": "dff4cd5c9b01b3ffd73b4e451294c97288fb3a7b",
+  "reason": "C2 did not establish added benefit in all-sample direct ABBA; retain the smaller C1 implementation. Timing noise is present, so no causal regression claim is made.",
+  "direct_comparison_categories": {
+    "build": -0.025955784418291755,
+    "tokenize": -0.14575364002041324,
+    "query": -0.08596508262505648
+  },
+  "direct_comparison_mean": -0.08589150235458716,
+  "withdrawn_files": [
+    "src/storage/retrieval/ob_text_daat_iter.cpp",
+    "unittest/storage/fts/presence_merge_kernel_fixture.cpp.in"
+  ],
+  "reused_exact_tested_binary": true
+}

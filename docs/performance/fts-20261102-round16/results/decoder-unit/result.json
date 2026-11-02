@@ -1,0 +1,8 @@
+{
+  "source_sha256": "36418082ae26cb4badbba0b2dd4bd3afcecc908143bf258b1f47e3ce75e4a18b",
+  "extracted_block_sha256": "87bd5657a74e4eb1dbe97aee920e8956072ac3e99381d4afa5a5fab14002ea41",
+  "results": {
+    "normal": "PASS cases=12000 decoded_rows=1186800",
+    "sanitized": "PASS cases=12000 decoded_rows=1186800"
+  }
+}

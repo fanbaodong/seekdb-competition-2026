@@ -19,6 +19,7 @@
 #include "ob_string_diff_decoder.h"
 
 #include "ob_raw_decoder.h"
+#include <type_traits>
 
 namespace oceanbase
 {
@@ -160,16 +161,22 @@ int ObStringDiffDecoder::batch_decode(
     // Fill string data
     const uint16_t string_size = header_->string_size_;
     const static uint16_t min_buf_size = 128;
-    const int64_t buf_size = std::max(string_size, min_buf_size);
+    const bool short_fixed_batch = ctx.is_fix_length() && !header_->is_hex_packing()
+        && string_size <= min_buf_size && header_->diff_desc_cnt_ <= min_buf_size && row_cap > 1;
+    // Each datum owns only string_size bytes. Keep 16-byte alignment between
+    // short cells instead of spreading 16-byte IDs over 128-byte slots.
+    // The allocation remains batch-owned; other decoder paths are unchanged.
+    const int64_t buf_size = short_fixed_batch
+        ? std::max<int64_t>(16, (static_cast<int64_t>(string_size) + 15) & ~15L)
+        : std::max(string_size, min_buf_size);
     char *buf = nullptr;
     if (OB_FAIL(ret)) {
     } else if (OB_ISNULL(buf = static_cast<char *>(ctx.allocator_->alloc(buf_size * row_cap)))) {
       ret = OB_ALLOCATE_MEMORY_FAILED;
-    } else if (ctx.is_fix_length() && !header_->is_hex_packing()
-        && string_size <= min_buf_size && header_->diff_desc_cnt_ <= min_buf_size && row_cap > 1) {
+    } else if (short_fixed_batch) {
       // Short fixed-width cells share one segment layout. Decode that layout
       // once per batch, then initialize and patch each non-null row together.
-      // Keep the original 128-byte allocation stride and datum ownership.
+      // Keep datum ownership and the original descriptor interpretation.
       char common_template[min_buf_size] = {};
       uint16_t dest_offsets[min_buf_size];
       uint16_t source_offsets[min_buf_size];
@@ -190,6 +197,38 @@ int ObStringDiffDecoder::batch_decode(
         dest_offset += desc.count_;
       }
       const bool has_nulls = ctx.has_extend_value();
+      // Dispatch once per batch for a single changed run in a 16-byte cell.
+      // These layouts include document IDs but are not tied to an index or
+      // benchmark. Every row is still decoded and null datums are preserved.
+      if (string_size == 16 && patch_count == 1) {
+        const auto decode_single_patch = [&](auto length_tag) {
+          constexpr int length = decltype(length_tag)::value;
+          for (int64_t i = 0; i < row_cap; ++i) {
+            if (!has_nulls || !datums[i].is_null()) {
+              char *dest = buf + i * buf_size;
+              const unsigned char *source = col_data + data_offset + row_ids[i] * header_->length_;
+              MEMCPY(dest, common_template, 16);
+              MEMCPY(dest + dest_offsets[0], source + source_offsets[0], length);
+              datums[i].pack_ = string_size;
+              datums[i].ptr_ = dest;
+            }
+          }
+        };
+        switch (lengths[0]) {
+#define DECODE_SINGLE_PATCH(N) case N: decode_single_patch(std::integral_constant<int, N>{}); return ret
+          DECODE_SINGLE_PATCH(1);
+          DECODE_SINGLE_PATCH(2);
+          DECODE_SINGLE_PATCH(3);
+          DECODE_SINGLE_PATCH(4);
+          DECODE_SINGLE_PATCH(5);
+          DECODE_SINGLE_PATCH(6);
+          DECODE_SINGLE_PATCH(7);
+          DECODE_SINGLE_PATCH(8);
+          DECODE_SINGLE_PATCH(16);
+#undef DECODE_SINGLE_PATCH
+          default: break;
+        }
+      }
       for (int64_t i = 0; i < row_cap; ++i) {
         if (!has_nulls || !datums[i].is_null()) {
           char *dest = buf + i * buf_size;

@@ -1,0 +1,23 @@
+{
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "cmake": {
+    "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+    "CMAKE_CXX_COMPILER": "/home/fbd2451702/seekdb-fts-task/deps/3rd/usr/local/oceanbase/devtools/bin/clang++-17"
+  },
+  "cpu": {
+    "Architecture:": "x86_64",
+    "CPU(s):": "28",
+    "Model name:": "Intel(R) Core(TM) i7-14700HX",
+    "Hypervisor vendor:": "Microsoft"
+  },
+  "compiler": "clang version 17.0.6 (git@gitlab.oceanbase-dev.com:oceanbase-ce-publish/ob-deps.git e363299bcdda429f8e7c00590d1dfeac7656ad3c)",
+  "build_jobs": 2,
+  "server_port": 2895,
+  "memory_budget": "2G",
+  "datafile_size": "2G",
+  "datafile_maxsize": "4G",
+  "log_disk_size": "4G",
+  "enable_async_syslog": false,
+  "benchmark_reference_commit": "dff4cd5c9b01b3ffd73b4e451294c97288fb3a7b",
+  "note": "Official scripts unchanged. Runs use identical configuration, native WSL seekdb, and fresh per-run data directories."
+}

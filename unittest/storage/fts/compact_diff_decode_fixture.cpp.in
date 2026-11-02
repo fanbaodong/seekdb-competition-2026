@@ -1,0 +1,94 @@
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <functional>
+#include <iostream>
+#include <random>
+#include <type_traits>
+#include <vector>
+#define OB_SUCCESS 0
+#define OB_ALLOCATE_MEMORY_FAILED -4013
+#define OB_FAIL(x) ((ret=(x))!=0)
+#define OB_ISNULL(x) ((x)==nullptr)
+#define MEMCPY std::memcpy
+struct Datum { int pack_=777; const char *ptr_=nullptr; bool null=false; bool is_null() const{return null;} };
+struct Desc { bool diff_; uint8_t count_; };
+struct ObStringDiffHeader {
+  struct LeftToRight {};
+  uint16_t string_size_=0, diff_desc_cnt_=0, length_=0;
+  std::vector<Desc> diff_descs_;
+  std::vector<char> common;
+  const char *common_data() const{return common.data();}
+  bool is_hex_packing() const{return false;}
+  template<class Predicate> void copy_string(LeftToRight,Predicate predicate,const char *data,char *dest) const {
+    size_t offset=0, src=0;
+    for(auto segment:diff_descs_) {
+      if(predicate(segment.diff_)) {
+        std::memcpy(dest+offset,data+src,segment.count_); src+=segment.count_;
+      }
+      offset+=segment.count_;
+    }
+  }
+};
+struct Allocator {
+  void *memory=nullptr; bool fail=false; size_t bytes=0;
+  void *alloc(size_t n){bytes=n;return fail?nullptr:(memory=std::malloc(n));}
+  ~Allocator(){std::free(memory);}
+};
+struct Context { Allocator *allocator_; bool nulls=false;
+  bool has_extend_value() const{return nulls;}
+  bool is_fix_length() const{return true;}
+};
+int decode(const ObStringDiffHeader *header_,const Context &ctx,const unsigned char *col_data,
+           const int32_t *row_ids,int64_t row_cap,Datum *datums) {
+  int ret=0; const int64_t data_offset=0;
+/* PRODUCTION_BLOCK */
+}
+int main(){
+  std::mt19937 rng(20261102); size_t cases=0,checked=0;
+  for(int width: {0,1,2,3,7,8,15,16,17,31,32,63,64,127,128}) {
+    for(int shape=0;shape<40;++shape) {
+      ObStringDiffHeader header; header.string_size_=width;
+      std::vector<unsigned char> changed(width);
+      for(int i=0;i<width;++i) {
+        changed[i]=shape==0?0:shape==1?1:shape<19?(i>=width/2 && i<std::min(width,width/2+shape-2)):rng()%2;
+      }
+      // Derive metadata from an independent per-byte change mask.
+      for(int i=0;i<width;) {
+        int end=i+1; while(end<width && changed[end]==changed[i] && end-i<127)++end;
+        header.diff_descs_.push_back({bool(changed[i]),uint8_t(end-i)});i=end;
+      }
+      header.diff_desc_cnt_=header.diff_descs_.size();
+      std::vector<char> common_full(width);
+      for(int i=0;i<width;++i){common_full[i]=char(rng());if(changed[i])++header.length_;else header.common.push_back(common_full[i]);}
+      for(int cap: {2,3,31,128,1024}) for(bool nulls:{false,true}) for(bool fail:{false,true}) {
+        const int stored_rows=cap+3;
+        std::vector<std::vector<char>> expected(stored_rows,std::vector<char>(width));
+        std::vector<unsigned char> cells(std::max(1,stored_rows*header.length_)); size_t pos=0;
+        for(int row=0;row<stored_rows;++row)for(int col=0;col<width;++col){
+          char value=changed[col]?char(rng()):common_full[col]; expected[row][col]=value;
+          if(changed[col])cells[pos++]=static_cast<unsigned char>(value);
+        }
+        std::vector<int32_t> ids(cap); std::vector<Datum> datums(cap);
+        for(int i=0;i<cap;++i){ids[i]=rng()%stored_rows;datums[i].null=nulls && i%3==0;}
+        Allocator alloc;alloc.fail=fail;Context ctx{&alloc,nulls};
+        int result=decode(&header,ctx,cells.data(),ids.data(),cap,datums.data());
+        assert(result==(fail?OB_ALLOCATE_MEMORY_FAILED:0));
+        for(int i=0;i<cap;++i){
+          if(fail||datums[i].null){assert(datums[i].ptr_==nullptr && datums[i].pack_==777);}
+          else {
+            assert(datums[i].pack_==width);
+            assert(datums[i].ptr_>=static_cast<char*>(alloc.memory));
+            assert(datums[i].ptr_+width<=static_cast<char*>(alloc.memory)+alloc.bytes);
+            if(width)assert(std::memcmp(datums[i].ptr_,expected[ids[i]].data(),width)==0);
+            ++checked;
+          }
+        }
+        ++cases;
+      }
+    }
+  }
+  std::cout<<"PASS cases="<<cases<<" decoded_rows="<<checked<<"\n";
+}

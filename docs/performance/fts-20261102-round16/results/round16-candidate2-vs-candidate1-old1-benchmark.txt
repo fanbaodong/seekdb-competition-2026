@@ -1,0 +1,44 @@
+========================================
+FTS Large Benchmark Report
+========================================
+timestamp:              2026-11-02 15:45:37
+label:                  round16-candidate2-vs-candidate1-old1
+git_head:               e6bfff547
+git_dirty:              1
+rows:                   20000
+batch:                  500
+rounds:                 3000
+query_rounds:           200
+samples:                3
+warmup:                 30
+skip_load:              0
+----------------------------------------
+select1_avg_ms:         0.1101
+select1_stdev_ms:       0.0188
+raw_load_sec:           0.532
+raw_load_rows_per_sec:  37594.0
+build_ik_all_sec:       5.475
+build_ik_content_sec:   3.733
+build_beng_en_sec:      2.131
+build_total_sec:        11.356
+----------------------------------------
+tokenize_ik_avg_ms:     0.1606
+tokenize_ik_median_ms:  0.1578
+tokenize_ik_stdev_ms:   0.0067
+tokenize_beng_avg_ms:   0.1309
+tokenize_beng_median_ms:0.1307
+tokenize_beng_stdev_ms: 0.0031
+----------------------------------------
+query_cn_hits:          8001
+query_cn_avg_ms:        0.3949
+query_cn_stdev_ms:      0.0164
+query_beng_hits:        11000
+query_beng_avg_ms:      0.4924
+query_beng_stdev_ms:    0.0171
+query_mixed_hits:       7332
+query_mixed_avg_ms:     0.3915
+query_mixed_stdev_ms:   0.0028
+query_limit_hits:       20
+query_limit_avg_ms:     0.2439
+query_limit_stdev_ms:   0.0051
+========================================

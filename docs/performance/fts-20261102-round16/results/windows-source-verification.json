@@ -1,0 +1,10 @@
+{
+  "manifest_sha256": "04d03d6447e5fba259cdbc9ccfb8db488c06889e7d2518c2e131f50b5af39288",
+  "checked": 6670,
+  "changes": [
+    "src/storage/blocksstable/encoding/ob_string_diff_decoder.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate1",
+  "benchmark_ci_build_configuration_unchanged": true
+}
