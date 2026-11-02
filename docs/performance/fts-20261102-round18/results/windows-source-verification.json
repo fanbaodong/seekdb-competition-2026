@@ -1,0 +1,15 @@
+{
+  "manifest_sha256": "916ef14dcbae32b6eca431897ccf4aba65e22074c945337868ec57c64da40cc6",
+  "checked": 6670,
+  "changes": [
+    "src/oblib/common/json_type/ob_json_bin.cpp",
+    "src/storage/fts/ik/ob_ik_letter_processor.cpp",
+    "src/storage/fts/ik/ob_ik_processor.cpp",
+    "src/storage/fts/ik/ob_ik_processor.h",
+    "src/storage/fts/utils/unicode_utils.cpp",
+    "src/storage/fts/utils/unicode_utils.h"
+  ],
+  "mismatches": [],
+  "label": "candidate5",
+  "benchmark_ci_build_configuration_unchanged": true
+}

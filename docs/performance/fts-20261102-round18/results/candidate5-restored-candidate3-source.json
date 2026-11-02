@@ -1,0 +1,25 @@
+{
+  "selected_source": "candidate3",
+  "rebuilt_as": "candidate5",
+  "verified_source_paths": [
+    "src/oblib/common/json_type/ob_json_bin.cpp",
+    "src/sql/engine/sort/ob_sort_op.cpp",
+    "src/sql/engine/sort/ob_sort_op_impl.cpp",
+    "src/storage/blocksstable/encoding/ob_string_diff_decoder.cpp",
+    "src/storage/ddl/ob_ddl_common_storage_impl.cpp",
+    "src/storage/fts/dict/dictionary_char_lookup.h",
+    "src/storage/fts/dict/ob_ft_cache_dict.h",
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp",
+    "src/storage/fts/dict/ob_ft_dat_dict.h",
+    "src/storage/fts/dict/ob_ft_range_dict.cpp",
+    "src/storage/fts/ik/ob_ik_letter_processor.cpp",
+    "src/storage/fts/ik/ob_ik_processor.cpp",
+    "src/storage/fts/ik/ob_ik_processor.h",
+    "src/storage/fts/ob_beng_ft_parser.cpp",
+    "src/storage/fts/ob_beng_ft_parser.h",
+    "src/storage/fts/utils/unicode_utils.cpp",
+    "src/storage/fts/utils/unicode_utils.h",
+    "src/storage/retrieval/ob_text_daat_iter.cpp"
+  ],
+  "reason": "The 1.5 KiB per-tokenizer cache erased the reproducible IK batch improvement; keep the simpler no-cache implementation."
+}

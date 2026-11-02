@@ -1,0 +1,7 @@
+{
+  "candidate3_sha256": "28918b04757e1a66d5dbb1424be35dbca0932edc3dc4fb6afeb42c9f50aa7758",
+  "candidate5_sha256": "28918b04757e1a66d5dbb1424be35dbca0932edc3dc4fb6afeb42c9f50aa7758",
+  "binary_identical": true,
+  "production_source_equivalence": "candidate5-restored-candidate3-source.json",
+  "note": "Final rebuilt artifact is tested separately as candidate5; all timings of the same selected production source are retained."
+}

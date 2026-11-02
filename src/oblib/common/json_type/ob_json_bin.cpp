@@ -328,6 +328,23 @@ int ObJsonBin::get_array_element(uint64_t index, ObIJsonBase *&value) const
   ObJsonBin *new_bin = NULL;
 
   if (OB_FAIL(check_valid_array_op(index))) {
+  } else if (is_seek_only_ && get_vertype() == ObJBVerType::J_ARRAY_V0 && index <= INT32_MAX) {
+    // The current array header is already parsed. Reading an element directly
+    // avoids cloning and parsing that same parent for every array entry. Keep
+    // the ordinary path for update cursors, which need their ancestor stack.
+    ObIAllocator *allocator = value != nullptr ? value->get_allocator() : allocator_;
+    void *buf = value;
+    if (buf == nullptr && allocator == nullptr) {
+      ret = OB_ERR_NULL_VALUE;
+    } else if (buf == nullptr && OB_ISNULL(buf = allocator->alloc(sizeof(ObJsonBin)))) {
+      ret = OB_ALLOCATE_MEMORY_FAILED;
+    } else {
+      new_bin = new (buf) ObJsonBin(allocator);
+      if (OB_FAIL(get_value(static_cast<int>(index), *new_bin))) {
+      } else {
+        value = new_bin;
+      }
+    }
   } else if (OB_FAIL(create_new_binary(value, new_bin))) {
   } else if (! is_seek_only_ && OB_FAIL(new_bin->node_stack_.copy(this->node_stack_))) {
   } else if (OB_FAIL(new_bin->element(index))) {

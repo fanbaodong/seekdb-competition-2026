@@ -1,0 +1,17 @@
+{
+  "removed_benchmark_groups": [
+    "/home/fbd2451702/round18-c1-a",
+    "/home/fbd2451702/round18-c2-a",
+    "/home/fbd2451702/round18-c3-a",
+    "/home/fbd2451702/round18-c3-b",
+    "/home/fbd2451702/round18-c4-a",
+    "/home/fbd2451702/round18-c4-b",
+    "/home/fbd2451702/round18-c5-a"
+  ],
+  "instance_count": 28,
+  "kept": [
+    "all reports, samples and source manifests",
+    "all candidate binaries",
+    "/home/fbd2451702/fts-round10-baseline correctness fixture"
+  ]
+}

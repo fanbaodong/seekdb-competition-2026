@@ -1,0 +1,28 @@
+{
+  "reference_ref": "d180fa16b82a609fa3c1142b6376faf354c48f7c",
+  "sanitized": true,
+  "functions": [
+    "is_unicode_cn_number",
+    "is_alpha",
+    "is_arabic",
+    "check_high_surrogate",
+    "check_high_private_use_surrogate",
+    "check_low_surrogate",
+    "check_letter_connector",
+    "check_num_connector",
+    "check_ignore_as_single",
+    "is_chinese",
+    "is_other_cjk",
+    "is_surrogate",
+    "is_convertable_fullwidth"
+  ],
+  "codepoints": 1114116,
+  "comparisons": 14483508,
+  "result": "PASS 14483508 predicate comparisons",
+  "sources_sha256": {
+    "old_h": "7a38abb5608dd730a0eb2172bbe99a46b1820e342195a52d3d21eec15e59ce16",
+    "new_h": "6febd479c2f07a537b587b935789ed3043e14ef1ef8a2853fd7609a2349366ef",
+    "old_cpp": "df5f75ea6d16c4284359c5fb34f9acf757c66b0018a19b0a0d684accf3cca8e2",
+    "new_cpp": "c928a4221edcb13c8ce143558494561e6b4de090099a0f05d8d0d8d1a0bf8865"
+  }
+}

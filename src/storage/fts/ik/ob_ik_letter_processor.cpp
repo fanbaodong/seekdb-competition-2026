@@ -37,7 +37,12 @@ int ObIKLetterProcessor::do_process(TokenizeContext &ctx,
                                     const ObFTCharUtil::CharType type)
 {
   int ret = OB_SUCCESS;
-  if (OB_FAIL(process_english_letter(ctx, ch, char_len, type))) {
+  // A non-letter cannot start any of these three scanners. Pending tokens
+  // must still take the ordinary path so punctuation/end-of-input flushes them.
+  if (type != ObFTCharUtil::CharType::ENGLISH_LETTER
+      && type != ObFTCharUtil::CharType::ARABIC_LETTER
+      && english_start_ == -1 && arabic_start_ == -1 && mix_start_ == -1) {
+  } else if (OB_FAIL(process_english_letter(ctx, ch, char_len, type))) {
   } else if (OB_FAIL(process_arabic_letter(ctx, ch, char_len, type))) {
   } else if (OB_FAIL(process_mix_letter(ctx, ch, char_len, type))) {
   }
