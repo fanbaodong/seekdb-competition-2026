@@ -1,0 +1,28 @@
+{
+  "pid": 11437,
+  "observer": "/workspace/amd-round2-baovrgh1/source/build_release/src/observer/seekdb",
+  "maps": [
+    "7009c1beb000-7009da0b7000 r--p 00000000 00:27d 98062189                  /opt/hipvs/lib/libcuvs.so",
+    "7009da0b7000-7009db4c6000 r-xp 184cb000 00:27d 98062189                  /opt/hipvs/lib/libcuvs.so",
+    "7009db4c6000-7009db503000 r--p 198d9000 00:27d 98062189                  /opt/hipvs/lib/libcuvs.so",
+    "7009db503000-7009db51e000 rw-p 19915000 00:27d 98062189                  /opt/hipvs/lib/libcuvs.so",
+    "7009dd1c4000-7009dd209000 r--p 00000000 00:27d 54533359                  /opt/rocm-7.2.4/lib/llvm/lib/libomp.so",
+    "7009dd209000-7009dd2b4000 r-xp 00044000 00:27d 54533359                  /opt/rocm-7.2.4/lib/llvm/lib/libomp.so",
+    "7009dd2b4000-7009dd2b6000 r--p 000ee000 00:27d 54533359                  /opt/rocm-7.2.4/lib/llvm/lib/libomp.so",
+    "7009dd2b6000-7009dd2bc000 rw-p 000ef000 00:27d 54533359                  /opt/rocm-7.2.4/lib/llvm/lib/libomp.so",
+    "7009dd2c6000-7009dd31e000 r--p 00000000 00:27d 98062190                  /opt/hipvs/lib/libcuvs_c.so",
+    "7009dd31e000-7009dd3a5000 r-xp 00057000 00:27d 98062190                  /opt/hipvs/lib/libcuvs_c.so",
+    "7009dd3a5000-7009dd3a7000 r--p 000dd000 00:27d 98062190                  /opt/hipvs/lib/libcuvs_c.so",
+    "7009dd3a7000-7009dd3aa000 rw-p 000de000 00:27d 98062190                  /opt/hipvs/lib/libcuvs_c.so",
+    "7009dd6bc000-7009dd6c0000 r--p 00000000 07:01 4597475                    /workspace/amd-round2-baovrgh1/bridge-final/libseekdb_cuvs_bridge.so",
+    "7009dd6c0000-7009dd6c7000 r-xp 00003000 07:01 4597475                    /workspace/amd-round2-baovrgh1/bridge-final/libseekdb_cuvs_bridge.so",
+    "7009dd6c7000-7009dd6c8000 r--p 00009000 07:01 4597475                    /workspace/amd-round2-baovrgh1/bridge-final/libseekdb_cuvs_bridge.so",
+    "7009dd6c8000-7009dd6c9000 rw-p 00009000 07:01 4597475                    /workspace/amd-round2-baovrgh1/bridge-final/libseekdb_cuvs_bridge.so"
+  ],
+  "libraries": {
+    "/opt/hipvs/lib/libcuvs.so": "5ccf012af5923c687cd2d22149740a410ca69e0aa51223a6386ba6fc129c967a",
+    "/opt/rocm-7.2.4/lib/llvm/lib/libomp.so": "874e24cdfe2c07b8d9bde7f2723983b7d0123917f10697204d6f77d4ba9e1055",
+    "/opt/hipvs/lib/libcuvs_c.so": "b63211897276e0a6911bb534fe77c8b0b59f31c50af1df2f108845f06ad46ebf",
+    "/workspace/amd-round2-baovrgh1/bridge-final/libseekdb_cuvs_bridge.so": "356ed4e5d399d3fb3e9d9438e8a09201838d42f061db93f1909439a371f80542"
+  }
+}

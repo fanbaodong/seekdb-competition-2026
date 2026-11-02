@@ -1,0 +1,13 @@
+== dataset: n=250000 dim=128 nq=4096 gt_k=100 topk=0 bench_nq=4096
+== build: 10.781 s
+== bridge build plus first query: 10.805327 s (not SQL DDL timing)
+== graph degree: 160
+== snapshot: graph=160000000 bytes, d2h 0.006 s, load 0.011 s
+SNAPSHOT {"graph_bytes":160000000,"copy_seconds":0.006462975,"load_seconds":0.011384547,"first_query_ids_equal":true}
+== top10: batch 0.201466 s 20331.019 QPS recall 0.999951; single 8.994237 s 455.403 QPS recall 0.999976
+METRIC {"topk":10,"nq":4096,"build_s":10.781229649,"build_first_query_s":10.805326967,"batch_seconds":0.201465551,"batch_qps":20331.019244047,"batch_recall":0.999951172,"single_seconds":8.994236706,"single_qps":455.402735548,"single_recall":0.999975586,"batch_loop_differing_rows":9,"batch_loop_differing_ids":15}
+== top100: batch 0.144518 s 28342.527 QPS recall 0.999976; single 8.925051 s 458.933 QPS recall 0.999978
+METRIC {"topk":100,"nq":4096,"build_s":10.781229649,"build_first_query_s":10.805326967,"batch_seconds":0.144517814,"batch_qps":28342.526724126,"batch_recall":0.999975586,"single_seconds":8.925050885,"single_qps":458.932957672,"single_recall":0.999978027,"batch_loop_differing_rows":687,"batch_loop_differing_ids":1488}
+== single-query loop: nq=4096 8.925 s -> 458.9 QPS (Top-100 per-row shape)
+== batch recall@10: 1.0000  recall@100: 1.0000
+== loop recall@10: 1.0000  recall@100: 1.0000

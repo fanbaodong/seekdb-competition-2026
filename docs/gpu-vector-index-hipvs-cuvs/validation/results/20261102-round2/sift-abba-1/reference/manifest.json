@@ -1,0 +1,29 @@
+{
+  "input": {
+    "rows": 250000,
+    "dim": 128,
+    "queries": 4096,
+    "topk": 100,
+    "reference_version": 2,
+    "ordering": "distance_then_id",
+    "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+    "base.f32": {
+      "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c",
+      "bytes": 128000000
+    },
+    "queries.f32": {
+      "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04",
+      "bytes": 2097152
+    }
+  },
+  "reference_sha256": "d1f3e23a4d5e8775c46d691244b1f439851911377546b4725b57a3b8025ccef3",
+  "reference_bytes": 1654784,
+  "blas_threads": {
+    "OPENBLAS_NUM_THREADS": "16",
+    "MKL_NUM_THREADS": "16",
+    "BLIS_NUM_THREADS": "16",
+    "OMP_NUM_THREADS": "16",
+    "VECLIB_MAXIMUM_THREADS": "16",
+    "NUMEXPR_NUM_THREADS": "16"
+  }
+}

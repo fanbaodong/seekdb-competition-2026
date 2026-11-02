@@ -40,6 +40,20 @@ the server. The maintained bridge source and build entry point are under
 tools/hipvs_bridge/build.sh /work/bridge/libseekdb_cuvs_bridge.so
 ```
 
+The bridge configures the fixed hipVS LLVM OpenMP runtime once at process
+startup. It limits host teams to the smaller of CPU affinity, readable cgroup
+CPU quotas, and any lower user thread limit. By default, idle OpenMP workers
+sleep instead of consuming a container's CPU quota while GPU work completes.
+Explicit `OMP_WAIT_POLICY`, `KMP_LIBRARY`, or `KMP_BLOCKTIME` choices are kept.
+This is process-wide host scheduling; it does not change CAGRA graph/search
+parameters, initialize a GPU, or cache an index before DDL.
+
+`host_cpu_runtime.cpp` is compiled as host C++ and links the same LLVM `libomp`
+as hipVS. Do not load a second OpenMP implementation or repeatedly reconfigure
+the runtime during concurrent builds. `OB_CUVS_HOST_THREADS_AUTO=0` disables
+the startup policy for local diagnostics. Late `dlopen` after unrelated OpenMP
+roots have started is outside the supported startup configuration.
+
 The bridge exports:
 
 ```text

@@ -1,0 +1,1 @@
+host_cpu_budget: PASS; live affinity=128 quota=16 threads=16

@@ -6,6 +6,8 @@ Upload next to the bridge dir and run:  python3 make_data128.py
 """
 import os
 import sys
+import json
+from exact_ground_truth import exact_topk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.abspath(os.environ.get("CUVS_BENCH_DIR") or HERE)
@@ -19,9 +21,13 @@ OUT = [("gauss128_base.fvecs", N * (4 + 4 * DIM)),
        ("query128.fvecs", GT_NQ * (4 + 4 * DIM)),
        ("gauss128_gt.ivecs", GT_NQ * (4 + 4 * GT_K)),
        ("clust128_gt.ivecs", GT_NQ * (4 + 4 * GT_K))]
+META = os.path.join(DATA, 'truth128-v2.json')
+EXPECTED = {'version': 2, 'ordering': 'distance_then_id', 'rows': N,
+            'dim': DIM, 'queries': GT_NQ, 'topk': GT_K, 'seed': 1234}
 
-if all(os.path.isfile(os.path.join(DATA, f)) and
-       os.path.getsize(os.path.join(DATA, f)) == sz for f, sz in OUT):
+if (os.path.isfile(META) and json.load(open(META)) == EXPECTED and
+    all(os.path.isfile(os.path.join(DATA, f)) and
+       os.path.getsize(os.path.join(DATA, f)) == sz for f, sz in OUT)):
     print("128d data + gt already present, nothing to do", flush=True)
     sys.exit(0)
 
@@ -57,19 +63,10 @@ write_fvecs(os.path.join(DATA, "clust128_base.fvecs"), clust)
 write_fvecs(os.path.join(DATA, "query128.fvecs"), query)
 
 print("computing ground truth (%d queries x top-%d)..." % (GT_NQ, GT_K), flush=True)
-bs = 64
 for name, arr in (("gauss128", gauss), ("clust128", clust)):
-    gt = np.empty((GT_NQ, GT_K), dtype=np.int32)
-    arr64 = arr.astype(np.float64)
-    b2 = np.einsum("ij,ij->i", arr64, arr64)
-    for s in range(0, GT_NQ, bs):
-        qb = query[s:s + bs].astype(np.float64)
-        d2 = b2[None, :] - 2.0 * (qb @ arr64.T)
-        d2 += np.einsum("ij,ij->i", qb, qb)[:, None]
-        idx = np.argpartition(d2, GT_K - 1, axis=1)[:, :GT_K]
-        gt[s:s + bs] = idx.astype(np.int32)
-        if s % 256 == 0:
-            print("  gt %s %d/%d" % (name, s, GT_NQ), flush=True)
+    gt = exact_topk(arr, query, GT_K)
     write_ivecs(os.path.join(DATA, name + "_gt.ivecs"), gt)
     print("  gt %s done" % name, flush=True)
+with open(META, 'w') as stream:
+    json.dump(EXPECTED, stream, sort_keys=True)
 print("128d data ready", flush=True)

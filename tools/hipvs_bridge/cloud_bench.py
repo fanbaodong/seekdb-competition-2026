@@ -2,12 +2,12 @@
 # -*- coding: utf-8 -*-
 """Radeon Cloud one-shot A/B GPU benchmark for the seekdb hipVS bridge.
 
-Upload this file plus the 5 bridge files (build.sh, seekdb_cuvs_bridge.c/h,
-bench_cagra.cpp, test_persistence.cpp) into any writable directory on a
+Upload this file, exact_ground_truth.py, plus the 7 bridge files (build.sh,
+seekdb_cuvs_bridge.c/h, host_cpu_budget.h, host_cpu_runtime.cpp,
+bench_cagra.cpp, test_persistence.cpp) into a writable directory on a
 seekdb-hipvs Radeon Cloud instance and run `python3 cloud_bench.py`. It will:
   1. sanity-check the GPU / ROCm / hipVS toolchain
-  2. use the uploaded bridge sources (pinned commit; network download only
-     as a last resort)
+  2. require explicitly uploaded bridge sources (no network fallback)
   3. build libseekdb_cuvs_bridge.so + test_persistence + bench_cagra
   4. run the persistence round-trip correctness test on the GPU
   5. generate synthetic 256d / 250k data (gaussian + clustered) and exact
@@ -19,26 +19,16 @@ seekdb-hipvs Radeon Cloud instance and run `python3 cloud_bench.py`. It will:
 Budget: ~10-20 minutes end to end on a gfx1100-class GPU.
 """
 import json
+import hashlib
 import os
 import shutil
 import subprocess
 import sys
 import time
-import urllib.request
+from exact_ground_truth import exact_topk
 
-COMMIT = "297437439fa433c6e6a4ee0b10a4f24810dbf880"
-HIPVS_FROZEN = "f96a663d0a4441d6f5344bd3ef552b71ae7b370b"
-REPO = "fanbaodong/seekdb-competition-2026"
 FILES = ["build.sh", "seekdb_cuvs_bridge.c", "seekdb_cuvs_bridge.h",
-         "bench_cagra.cpp", "test_persistence.cpp"]
-# raw.githubusercontent.com is unreachable from some instances; try mirrors in
-# order. Files already present on disk are reused as-is (manual upload path).
-MIRRORS = [
-    "https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}",
-    "https://fastly.jsdelivr.net/gh/{repo}@{ref}/{path}",
-    "https://raw.githubusercontent.com/{repo}/{ref}/{path}",
-    "https://github.com/{repo}/raw/{ref}/{path}",
-]
+         "host_cpu_budget.h", "host_cpu_runtime.cpp", "bench_cagra.cpp", "test_persistence.cpp"]
 
 # Location-agnostic: prefer $CUVS_BENCH_DIR, else the directory containing this
 # script (works even if the instance has no /workspace), else the cwd.
@@ -51,7 +41,6 @@ BRIDGE_SRC = os.path.join(WORK, "bridge-src")
 BRIDGE_OUT = os.path.join(WORK, "bridge")
 DATA = os.path.join(WORK, "data")
 RESULTS = {}
-print("work dir: %s" % WORK, flush=True)
 
 N, DIM = 250000, 256
 GT_NQ = 1000   # exact top-100 computed for the first 1000 queries
@@ -64,29 +53,15 @@ def sh(cmd, check=True, env=None):
 
 
 def fetch(path, dest):
-    """Download `path` (relative to tools/hipvs_bridge) from the pinned commit
-    into `dest`, trying several mirrors. Reuses a local file if present."""
-    if os.path.isfile(dest) and os.path.getsize(dest) > 0:
-        print("already present: %s (%d bytes)" % (dest, os.path.getsize(dest)), flush=True)
-        return True
+    """Copy only explicitly provided local sources, never fetch production code."""
     name = os.path.basename(path)
     for cand in (os.path.join(HERE, name),
-                 os.path.join(HERE, "bridge-src", name),
-                 os.path.join(os.getcwd(), name)):
+                 os.path.join(HERE, "bridge-src", name)):
         if os.path.isfile(cand) and os.path.getsize(cand) > 0:
             print("using local copy: %s" % cand, flush=True)
-            shutil.copyfile(cand, dest)
+            if os.path.realpath(cand) != os.path.realpath(dest):
+                shutil.copyfile(cand, dest)
             return True
-    for mirror in MIRRORS:
-        url = mirror.format(repo=REPO, ref=COMMIT, path=path)
-        try:
-            print("trying %s" % url, flush=True)
-            with urllib.request.urlopen(url, timeout=90) as resp, open(dest, "wb") as f:
-                f.write(resp.read())
-            print("fetched %s" % url, flush=True)
-            return True
-        except Exception as exc:  # noqa: BLE001
-            print("  mirror failed (%s)" % exc, flush=True)
     return False
 
 
@@ -109,36 +84,18 @@ def env_check():
 
 
 def ensure_headers(hipvs_hdr):
-    """The template may ship only the prebuilt lib, not the headers. Fall back
-    to a manually uploaded cuvs/ header tree (extract cuvs-headers-frozen.zip
-    anywhere and point CUVS_BENCH_DIR at it, or upload next to this script),
-    or to a shallow clone of the FROZEN hipVS commit."""
+    """Require the organizer-provided fixed hipVS installation."""
     if os.path.isfile(hipvs_hdr):
         return "/opt/hipvs"
-    for cand in (os.path.join(WORK, "hipvs-frozen"),
-                 os.path.join(HERE, "hipvs-frozen"), HERE):
-        if os.path.isfile(os.path.join(cand, "cuvs", "core", "c_api.h")):
-            print("using manually uploaded headers at %s" % cand, flush=True)
-            return cand
-    try:
-        root = os.path.join(WORK, "hipvs-frozen")
-        sh("git clone --depth 1 --branch %s "
-           "https://github.com/AMD-Ecosystem/hipVS %s" % (HIPVS_FROZEN, root))
-        if os.path.isfile(os.path.join(root, "cpp", "include", "cuvs", "core", "c_api.h")):
-            return os.path.join(root, "cpp", "include")
-    except Exception as exc:  # noqa: BLE001
-        print("header fallback failed: %s" % exc, flush=True)
-    sys.exit("FATAL: hipVS headers missing. Extract cuvs-headers-frozen.zip so "
-             "that a cuvs/ directory (with core/c_api.h) sits next to this "
-             "script or under %s, then re-run." % WORK)
+    sys.exit('FATAL: fixed hipVS headers missing under /opt/hipvs/include; restore the official workspace')
 
 
 def fetch_and_build(hipcc, hipvs_root):
-    step("2/7 fetch pinned bridge sources")
+    step("2/7 require explicit local bridge sources")
     os.makedirs(BRIDGE_SRC, exist_ok=True)
     for name in FILES:
         if not fetch("tools/hipvs_bridge/%s" % name, os.path.join(BRIDGE_SRC, name)):
-            sys.exit("FATAL: could not download %s. Upload all 5 bridge files to "
+            sys.exit("FATAL: local source %s missing. Upload all bridge files to "
                      "%s and re-run." % (name, BRIDGE_SRC))
     for name in FILES:  # Windows uploads may carry CRLF; normalize before use
         p = os.path.join(BRIDGE_SRC, name)
@@ -149,6 +106,10 @@ def fetch_and_build(hipcc, hipvs_root):
                 f.write(data.replace(b"\r\n", b"\n"))
             print("stripped CR from %s" % name, flush=True)
     os.chmod(os.path.join(BRIDGE_SRC, "build.sh"), 0o755)
+    RESULTS['source_sha256'] = {}
+    for name in FILES:
+        with open(os.path.join(BRIDGE_SRC, name), 'rb') as stream:
+            RESULTS['source_sha256'][name] = hashlib.sha256(stream.read()).hexdigest()
 
     step("3/7 build bridge + bench tools")
     os.makedirs(BRIDGE_OUT, exist_ok=True)
@@ -161,6 +122,9 @@ def fetch_and_build(hipcc, hipvs_root):
 
 def ld_env():
     env = dict(os.environ)
+    for name in list(env):
+        if name.startswith('OB_CUVS_'):
+            del env[name]
     env["LD_LIBRARY_PATH"] = "%s:/opt/hipvs/lib:/opt/rocm/lib" % BRIDGE_OUT
     return env
 
@@ -181,8 +145,12 @@ def make_data():
             ("query.fvecs", GT_NQ * (4 + 4 * DIM)),
             ("gauss_gt.ivecs", GT_NQ * (4 + 4 * GT_K)),
             ("clust_gt.ivecs", GT_NQ * (4 + 4 * GT_K))]
-    if all(os.path.isfile(os.path.join(DATA, f)) and
-           os.path.getsize(os.path.join(DATA, f)) == sz for f, sz in need):
+    meta = os.path.join(DATA, 'truth256-v2.json')
+    expected = {'version': 2, 'ordering': 'distance_then_id', 'rows': N,
+                'dim': DIM, 'queries': GT_NQ, 'topk': GT_K, 'seed': 1234}
+    if (os.path.isfile(meta) and json.load(open(meta)) == expected and
+        all(os.path.isfile(os.path.join(DATA, f)) and
+            os.path.getsize(os.path.join(DATA, f)) == sz for f, sz in need)):
         print("data + gt already present, skipping generation", flush=True)
         return
     import numpy as np
@@ -220,21 +188,12 @@ def make_data():
 
     # exact top-100 for the first GT_NQ queries, float64 precision, in blocks
     print("computing ground truth (%d queries x top-%d)..." % (GT_NQ, GT_K), flush=True)
-    bs = 64
     for name, arr in (("gauss", gauss), ("clust", clust)):
-        gt = np.empty((GT_NQ, GT_K), dtype=np.int32)
-        arr64 = arr.astype(np.float64)
-        b2 = np.einsum("ij,ij->i", arr64, arr64)
-        for s in range(0, GT_NQ, bs):
-            qb = query[s:s + bs].astype(np.float64)
-            d2 = b2[None, :] - 2.0 * (qb @ arr64.T)
-            d2 += np.einsum("ij,ij->i", qb, qb)[:, None]
-            idx = np.argpartition(d2, GT_K - 1, axis=1)[:, :GT_K]
-            gt[s:s + bs] = idx.astype(np.int32)
-            if s % 256 == 0:
-                print("  gt %s %d/%d" % (name, s, GT_NQ), flush=True)
+        gt = exact_topk(arr, query, GT_K)
         write_ivecs(os.path.join(DATA, name + "_gt.ivecs"), gt)
         print("  gt %s done" % name, flush=True)
+    with open(meta, 'w') as stream:
+        json.dump(expected, stream, sort_keys=True)
     del gauss, clust, query
 
 
@@ -252,28 +211,26 @@ def run_bench(tag, preset, base_name):
         sys.stdout.write(r.stderr)
         RESULTS[tag + "_" + base_name] = "FAIL"
         return None
-    out = {}
+    out = {'queries': {}}
     for line in r.stdout.splitlines():
         line = line.strip()
         if line.startswith("== build:"):
             out["build_s"] = float(line.split(":")[1].rstrip("s").strip())
         if line.startswith("== graph degree:"):
             out["degree"] = int(line.split(":")[1])
-        if line.startswith("== batch search:"):
-            out["batch_qps"] = float(line.split()[-4])
-        if line.startswith("== single-query loop:"):
-            out["single_qps"] = float(line.split()[-4])
-        if "batch recall@10:" in line:
-            out["recall10"] = float(line.split("recall@10:")[1].split()[0])
-            out["recall100"] = float(line.split("recall@100:")[1].split()[0])
-        if "loop recall@10:" in line:
-            out["loop_recall10"] = float(line.split("recall@10:")[1].split()[0])
-            out["loop_recall100"] = float(line.split("recall@100:")[1].split()[0])
+        if line.startswith('SNAPSHOT '):
+            out['snapshot'] = json.loads(line[len('SNAPSHOT '):])
+        if line.startswith('METRIC '):
+            metric = json.loads(line[len('METRIC '):])
+            out['queries'][str(metric['topk'])] = metric
+    if set(out['queries']) != {'10', '100'}:
+        raise RuntimeError('benchmark did not report independent Top-10 and Top-100 metrics')
     RESULTS[tag + "_" + base_name] = out
     return out
 
 
 def main():
+    print("work dir: %s" % WORK, flush=True)
     t0 = time.time()
     hipcc, hipvs_hdr = env_check()
     hipvs_root = ensure_headers(hipvs_hdr)
@@ -286,9 +243,14 @@ def main():
         run_bench("tuned", False, base_name)
     step("7/7 summary")
     RESULTS["elapsed_s"] = round(time.time() - t0, 1)
-    RESULTS["commit"] = COMMIT
+    RESULTS['scope'] = 'synthetic bridge benchmark, not official SQL scoring'
+    RESULTS['tool_sha256'] = {}
+    for name in ('cloud_bench.py', 'exact_ground_truth.py'):
+        with open(os.path.join(HERE, name), 'rb') as stream:
+            RESULTS['tool_sha256'][name] = hashlib.sha256(stream.read()).hexdigest()
+    RESULTS['status'] = 'FAIL' if any(value == 'FAIL' for value in RESULTS.values()) else 'PASS'
     print(json.dumps(RESULTS, indent=2, default=str), flush=True)
-    return 0
+    return 0 if RESULTS['status'] == 'PASS' else 1
 
 
 if __name__ == "__main__":

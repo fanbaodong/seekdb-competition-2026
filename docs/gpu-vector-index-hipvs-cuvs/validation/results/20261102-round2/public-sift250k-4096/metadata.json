@@ -1,0 +1,60 @@
+{
+  "purpose": "Public development surrogate, not verified competition evaluation dataset",
+  "created_utc": "2026-11-02T00:50:08.346214+00:00",
+  "source_url": "https://ann-benchmarks.com/sift-128-euclidean.hdf5",
+  "source_bytes": 525128288,
+  "source_sha256": "dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984",
+  "metric": "squared_euclidean",
+  "dimensions": 128,
+  "export_dependencies": {
+    "h5py": "3.16.0",
+    "numpy": "2.5.4"
+  },
+  "ground_truth": "NOT INCLUDED. Recompute exact GT against exported 250000 base rows. Source 1M neighbors/distances are not used.",
+  "files": [
+    {
+      "file": "base.f32",
+      "source_dataset": "train",
+      "source_shape": [
+        1000000,
+        128
+      ],
+      "source_dtype": "float32",
+      "selection": {
+        "row_start_inclusive": 0,
+        "row_end_exclusive": 250000,
+        "columns": "all"
+      },
+      "shape": [
+        250000,
+        128
+      ],
+      "dtype": "little-endian IEEE754 float32",
+      "layout": "C contiguous row-major raw binary; no header",
+      "bytes": 128000000,
+      "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c"
+    },
+    {
+      "file": "queries.f32",
+      "source_dataset": "test",
+      "source_shape": [
+        10000,
+        128
+      ],
+      "source_dtype": "float32",
+      "selection": {
+        "row_start_inclusive": 0,
+        "row_end_exclusive": 4096,
+        "columns": "all"
+      },
+      "shape": [
+        4096,
+        128
+      ],
+      "dtype": "little-endian IEEE754 float32",
+      "layout": "C contiguous row-major raw binary; no header",
+      "bytes": 2097152,
+      "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04"
+    }
+  ]
+}

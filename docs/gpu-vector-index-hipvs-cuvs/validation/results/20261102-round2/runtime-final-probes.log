@@ -1,0 +1,9 @@
+constructor budget=2 OMP_NUM_THREADS=2 OMP_WAIT_POLICY=PASSIVE main_max=2 main_blocktime=0 preinit_max=2
+new std::thread actual OpenMP team=2 max=2 blocktime=0
+host_cpu_runtime actual LLVM probe: PASS
+constructor budget=16 OMP_NUM_THREADS=40 OMP_WAIT_POLICY=unset main_max=40 main_blocktime=200 preinit_max=40
+new std::thread actual OpenMP team=40 max=40 blocktime=200
+host_cpu_runtime actual LLVM probe: PASS
+constructor budget=2 OMP_NUM_THREADS=2 OMP_WAIT_POLICY=unset main_max=2 main_blocktime=7 preinit_max=2
+new std::thread actual OpenMP team=2 max=2 blocktime=7
+host_cpu_runtime actual LLVM probe: PASS

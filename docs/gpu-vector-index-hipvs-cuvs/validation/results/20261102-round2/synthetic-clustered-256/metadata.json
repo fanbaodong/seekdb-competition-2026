@@ -1,0 +1,47 @@
+{
+  "scope": "local synthetic data only; cannot replace or predict Hidden250K",
+  "dataset_label": "synthetic clustered 256d",
+  "kind": "clustered",
+  "seed": 20261102,
+  "rows": 250000,
+  "queries": 4096,
+  "dim": 256,
+  "dtype": "little-endian FP32",
+  "generation_block_rows": 2048,
+  "numpy_version": "2.4.6",
+  "bit_generator": "PCG64",
+  "query_generation": "independent SeedSequence child; fresh draws, never selected from base rows",
+  "seed_spawn_keys": {
+    "centers": [
+      0
+    ],
+    "base": [
+      1
+    ],
+    "queries": [
+      2
+    ]
+  },
+  "distribution": {
+    "centers": 1000,
+    "center_uniform_range": [
+      -1.0,
+      1.0
+    ],
+    "center_assignment": "independent uniform choice per vector",
+    "noise_stddev": 0.35
+  },
+  "created_utc": "2026-11-02T01:14:17.714683+00:00",
+  "files": {
+    "base.f32": {
+      "bytes": 256000000,
+      "sha256": "dcf5f32e3bfdbb89d0e38c9028f4753ce2c11f00d1fe83df8b12cc2c95686cce"
+    },
+    "queries.f32": {
+      "bytes": 4194304,
+      "sha256": "cbb90d47fac1598c9ec21201d09566f6a581aa90583625cd5427301d4af5d7bf"
+    }
+  },
+  "generator_sha256": "9465f35c3c27b7077ed401396d5e7e7a4e1097f0a08fdb533529d097a3668b09",
+  "elapsed_seconds": 0.962409342173487
+}

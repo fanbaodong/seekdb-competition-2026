@@ -1,0 +1,2 @@
+# Preserve original evidence bytes, including logs and platform newlines.
+* -text -whitespace

@@ -1,0 +1,42 @@
+{
+  "scope": "local synthetic data only; cannot replace or predict Hidden250K",
+  "dataset_label": "synthetic gaussian 256d",
+  "kind": "gaussian",
+  "seed": 20261102,
+  "rows": 250000,
+  "queries": 4096,
+  "dim": 256,
+  "dtype": "little-endian FP32",
+  "generation_block_rows": 2048,
+  "numpy_version": "2.4.6",
+  "bit_generator": "PCG64",
+  "query_generation": "independent SeedSequence child; fresh draws, never selected from base rows",
+  "seed_spawn_keys": {
+    "centers": [
+      0
+    ],
+    "base": [
+      1
+    ],
+    "queries": [
+      2
+    ]
+  },
+  "distribution": {
+    "normal_mean": 0.0,
+    "normal_stddev": 1.0
+  },
+  "created_utc": "2026-11-02T01:10:57.761511+00:00",
+  "files": {
+    "base.f32": {
+      "bytes": 256000000,
+      "sha256": "6e4e8090d7c8ccd6c18a6e1430561a08eac0c4cf61f445eca37d5597c6a3dbb9"
+    },
+    "queries.f32": {
+      "bytes": 4194304,
+      "sha256": "f1d3cbc4551458c90dea3ba7beb54020170641ca2cf14d59a91f210a04751cdd"
+    }
+  },
+  "generator_sha256": "9465f35c3c27b7077ed401396d5e7e7a4e1097f0a08fdb533529d097a3668b09",
+  "elapsed_seconds": 0.9278181809931993
+}

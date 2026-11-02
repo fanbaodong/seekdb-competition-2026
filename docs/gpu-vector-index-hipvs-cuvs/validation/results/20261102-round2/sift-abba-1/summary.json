@@ -1,0 +1,610 @@
+{
+  "scope": "public SIFT250K local bridge ABBA comparison; not SQL or official scoring",
+  "baseline_kind": "previously passed candidate without new runtime policy, not frozen V5",
+  "started_utc": "2026-11-02T01:04:15.647777+00:00",
+  "cases": [
+    {
+      "name": "baseline-1",
+      "status": "COMPLETED",
+      "parameters": {
+        "OB_CUVS_BUILD_ALGO": "nn_descent",
+        "OB_CUVS_GRAPH_DEGREE": "160",
+        "OB_CUVS_INTERMEDIATE_DEGREE": "256",
+        "OB_CUVS_NNDESCENT_NITER": "50",
+        "OB_CUVS_ITOPK_MIN": "512",
+        "OB_CUVS_ITOPK_MULT": "4",
+        "OB_CUVS_SEARCH_WIDTH": "8",
+        "OB_CUVS_NUM_RANDOM_SAMPLINGS": "2"
+      },
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round2-baovrgh1/bridge",
+      "command": [
+        "/workspace/amd-round2-baovrgh1/bridge/bench_cagra",
+        "--base",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round2-baovrgh1/sift-abba-1/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/baseline-1.stdout.log",
+      "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/baseline-1.stderr.log",
+      "wall_seconds": 44.75161389168352,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 469045523,
+        "user_usec": 402401548,
+        "system_usec": 66643974,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 4285,
+        "nr_throttled": 84,
+        "throttled_usec": 328570629,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 836276463,
+        "user_usec": 638062421,
+        "system_usec": 198214041,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 4733,
+        "nr_throttled": 297,
+        "throttled_usec": 1651768148,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 367230940,
+        "user_usec": 235660873,
+        "system_usec": 131570067,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 448,
+        "nr_throttled": 213,
+        "throttled_usec": 1323197519,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 25.687632687,
+          "build_first_query_s": 25.712749884,
+          "batch_seconds": 0.26142507,
+          "batch_qps": 15667.969410954,
+          "batch_recall": 0.999951172,
+          "single_seconds": 9.036929312,
+          "single_qps": 453.251304565,
+          "single_recall": 0.999926758,
+          "batch_loop_differing_rows": 10,
+          "batch_loop_differing_ids": 19
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 25.687632687,
+          "build_first_query_s": 25.712749884,
+          "batch_seconds": 0.145419656,
+          "batch_qps": 28166.756161056,
+          "batch_recall": 0.999970703,
+          "single_seconds": 8.938594854,
+          "single_qps": 458.237571667,
+          "single_recall": 0.999963379,
+          "batch_loop_differing_rows": 728,
+          "batch_loop_differing_ids": 1551
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 160000000,
+          "copy_seconds": 0.006476776,
+          "load_seconds": 0.013271471,
+          "first_query_ids_equal": true
+        }
+      ]
+    },
+    {
+      "name": "candidate-1",
+      "status": "COMPLETED",
+      "parameters": {
+        "OB_CUVS_BUILD_ALGO": "nn_descent",
+        "OB_CUVS_GRAPH_DEGREE": "160",
+        "OB_CUVS_INTERMEDIATE_DEGREE": "256",
+        "OB_CUVS_NNDESCENT_NITER": "50",
+        "OB_CUVS_ITOPK_MIN": "512",
+        "OB_CUVS_ITOPK_MULT": "4",
+        "OB_CUVS_SEARCH_WIDTH": "8",
+        "OB_CUVS_NUM_RANDOM_SAMPLINGS": "2"
+      },
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round2-baovrgh1/bridge-runtime",
+      "command": [
+        "/workspace/amd-round2-baovrgh1/bridge-runtime/bench_cagra",
+        "--base",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round2-baovrgh1/sift-abba-1/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/candidate-1.stdout.log",
+      "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/candidate-1.stderr.log",
+      "wall_seconds": 29.709487644955516,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 836277463,
+        "user_usec": 638063421,
+        "system_usec": 198214041,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 4733,
+        "nr_throttled": 297,
+        "throttled_usec": 1651768148,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 912473252,
+        "user_usec": 704393270,
+        "system_usec": 208079982,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 5030,
+        "nr_throttled": 298,
+        "throttled_usec": 1652769849,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 76195789,
+        "user_usec": 66329849,
+        "system_usec": 9865941,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 297,
+        "nr_throttled": 1,
+        "throttled_usec": 1001701,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 10.781229649,
+          "build_first_query_s": 10.805326967,
+          "batch_seconds": 0.201465551,
+          "batch_qps": 20331.019244047,
+          "batch_recall": 0.999951172,
+          "single_seconds": 8.994236706,
+          "single_qps": 455.402735548,
+          "single_recall": 0.999975586,
+          "batch_loop_differing_rows": 9,
+          "batch_loop_differing_ids": 15
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 10.781229649,
+          "build_first_query_s": 10.805326967,
+          "batch_seconds": 0.144517814,
+          "batch_qps": 28342.526724126,
+          "batch_recall": 0.999975586,
+          "single_seconds": 8.925050885,
+          "single_qps": 458.932957672,
+          "single_recall": 0.999978027,
+          "batch_loop_differing_rows": 687,
+          "batch_loop_differing_ids": 1488
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 160000000,
+          "copy_seconds": 0.006462975,
+          "load_seconds": 0.011384547,
+          "first_query_ids_equal": true
+        }
+      ]
+    },
+    {
+      "name": "candidate-2",
+      "status": "COMPLETED",
+      "parameters": {
+        "OB_CUVS_BUILD_ALGO": "nn_descent",
+        "OB_CUVS_GRAPH_DEGREE": "160",
+        "OB_CUVS_INTERMEDIATE_DEGREE": "256",
+        "OB_CUVS_NNDESCENT_NITER": "50",
+        "OB_CUVS_ITOPK_MIN": "512",
+        "OB_CUVS_ITOPK_MULT": "4",
+        "OB_CUVS_SEARCH_WIDTH": "8",
+        "OB_CUVS_NUM_RANDOM_SAMPLINGS": "2"
+      },
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round2-baovrgh1/bridge-runtime",
+      "command": [
+        "/workspace/amd-round2-baovrgh1/bridge-runtime/bench_cagra",
+        "--base",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round2-baovrgh1/sift-abba-1/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/candidate-2.stdout.log",
+      "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/candidate-2.stderr.log",
+      "wall_seconds": 28.959653994999826,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 912473642,
+        "user_usec": 704393270,
+        "system_usec": 208080372,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 5030,
+        "nr_throttled": 298,
+        "throttled_usec": 1652769849,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 991097975,
+        "user_usec": 773379920,
+        "system_usec": 217718055,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 5320,
+        "nr_throttled": 300,
+        "throttled_usec": 1655273939,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 78624333,
+        "user_usec": 68986650,
+        "system_usec": 9637683,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 290,
+        "nr_throttled": 2,
+        "throttled_usec": 2504090,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 9.826636903,
+          "build_first_query_s": 9.851256337,
+          "batch_seconds": 0.203195834,
+          "batch_qps": 20157.893584841,
+          "batch_recall": 0.999951172,
+          "single_seconds": 9.043398188,
+          "single_qps": 452.927087237,
+          "single_recall": 0.999975586,
+          "batch_loop_differing_rows": 10,
+          "batch_loop_differing_ids": 19
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 9.826636903,
+          "build_first_query_s": 9.851256337,
+          "batch_seconds": 0.145297027,
+          "batch_qps": 28190.528596011,
+          "batch_recall": 0.999960938,
+          "single_seconds": 8.978046839,
+          "single_qps": 456.223950865,
+          "single_recall": 0.999968262,
+          "batch_loop_differing_rows": 717,
+          "batch_loop_differing_ids": 1561
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 160000000,
+          "copy_seconds": 0.006487775,
+          "load_seconds": 0.011385455,
+          "first_query_ids_equal": true
+        }
+      ]
+    },
+    {
+      "name": "baseline-2",
+      "status": "COMPLETED",
+      "parameters": {
+        "OB_CUVS_BUILD_ALGO": "nn_descent",
+        "OB_CUVS_GRAPH_DEGREE": "160",
+        "OB_CUVS_INTERMEDIATE_DEGREE": "256",
+        "OB_CUVS_NNDESCENT_NITER": "50",
+        "OB_CUVS_ITOPK_MIN": "512",
+        "OB_CUVS_ITOPK_MULT": "4",
+        "OB_CUVS_SEARCH_WIDTH": "8",
+        "OB_CUVS_NUM_RANDOM_SAMPLINGS": "2"
+      },
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round2-baovrgh1/bridge",
+      "command": [
+        "/workspace/amd-round2-baovrgh1/bridge/bench_cagra",
+        "--base",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round2-baovrgh1/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round2-baovrgh1/sift-abba-1/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/baseline-2.stdout.log",
+      "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/baseline-2.stderr.log",
+      "wall_seconds": 46.67667644796893,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 991098413,
+        "user_usec": 773380358,
+        "system_usec": 217718055,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 5320,
+        "nr_throttled": 300,
+        "throttled_usec": 1655273939,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 1387167919,
+        "user_usec": 1026704677,
+        "system_usec": 360463242,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 5786,
+        "nr_throttled": 530,
+        "throttled_usec": 3447779602,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 396069506,
+        "user_usec": 253324319,
+        "system_usec": 142745187,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 466,
+        "nr_throttled": 230,
+        "throttled_usec": 1792505663,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 27.437985534,
+          "build_first_query_s": 27.462842583,
+          "batch_seconds": 0.231397401,
+          "batch_qps": 17701.149541684,
+          "batch_recall": 0.999975586,
+          "single_seconds": 9.248264996,
+          "single_qps": 442.893883515,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 12,
+          "batch_loop_differing_ids": 23
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 27.437985534,
+          "build_first_query_s": 27.462842583,
+          "batch_seconds": 0.145639745,
+          "batch_qps": 28124.19095153,
+          "batch_recall": 0.999968262,
+          "single_seconds": 8.929568971,
+          "single_qps": 458.70075177,
+          "single_recall": 0.999970703,
+          "batch_loop_differing_rows": 718,
+          "batch_loop_differing_ids": 1595
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 160000000,
+          "copy_seconds": 0.006469573,
+          "load_seconds": 0.011376054,
+          "first_query_ids_equal": true
+        }
+      ]
+    }
+  ],
+  "graph_reuse": false,
+  "order": [
+    "baseline-1",
+    "candidate-1",
+    "candidate-2",
+    "baseline-2"
+  ],
+  "limitations": [
+    "No Hidden250K",
+    "No SQL DDL lifecycle timing",
+    "No official frozen-baseline score",
+    "No GPU profiler or resource gate verdict"
+  ],
+  "input": {
+    "rows": 250000,
+    "dim": 128,
+    "queries": 4096,
+    "topk": 100,
+    "reference_version": 2,
+    "ordering": "distance_then_id",
+    "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+    "base.f32": {
+      "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c",
+      "bytes": 128000000
+    },
+    "queries.f32": {
+      "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04",
+      "bytes": 2097152
+    }
+  },
+  "preparation": {
+    "command": [
+      "/opt/venv/bin/python3",
+      "/workspace/amd-round2-baovrgh1/round2-tools/fullscale_compare.py",
+      "--prepare-only",
+      "--prepare-worker",
+      "--data-dir",
+      "/workspace/amd-round2-baovrgh1/public-sift250k-4096",
+      "--output",
+      "/workspace/amd-round2-baovrgh1/sift-abba-1/reference"
+    ],
+    "timeout_seconds": 900.0,
+    "exit_code": 0,
+    "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/prepare.stdout.log",
+    "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/prepare.stderr.log",
+    "status": "COMPLETED",
+    "wall_seconds": 12.931346958968788,
+    "blas_threads": {
+      "OPENBLAS_NUM_THREADS": "16",
+      "MKL_NUM_THREADS": "16",
+      "BLIS_NUM_THREADS": "16",
+      "OMP_NUM_THREADS": "16",
+      "VECLIB_MAXIMUM_THREADS": "16",
+      "NUMEXPR_NUM_THREADS": "16"
+    },
+    "cleared_environment_names": []
+  },
+  "reference": "/workspace/amd-round2-baovrgh1/sift-abba-1/reference/exact-top100.ivecs",
+  "binaries": {
+    "baseline": {
+      "bench": "/workspace/amd-round2-baovrgh1/bridge/bench_cagra",
+      "bench_sha256": "bbdd08dc4baa80072ee4ce134a15e6fcc52dfe347d3ff0a805cc0f69311c1367",
+      "bridge": "/workspace/amd-round2-baovrgh1/bridge/libseekdb_cuvs_bridge.so",
+      "bridge_sha256": "03a06d16d9f14e4a7e3c87f1d4855115f02f3eb36e465f9dbd02ce3e488c6d35",
+      "loader_check": {
+        "command": [
+          "ldd",
+          "/workspace/amd-round2-baovrgh1/bridge/bench_cagra"
+        ],
+        "timeout_seconds": 30.0,
+        "exit_code": 0,
+        "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/baseline-ldd.stdout.log",
+        "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/baseline-ldd.stderr.log",
+        "status": "COMPLETED",
+        "wall_seconds": 0.015984172001481056
+      }
+    },
+    "candidate": {
+      "bench": "/workspace/amd-round2-baovrgh1/bridge-runtime/bench_cagra",
+      "bench_sha256": "6e6a052a7fd2bd216b35c478f1ab97ee605513ca03cc3bac030fd054a2cc7534",
+      "bridge": "/workspace/amd-round2-baovrgh1/bridge-runtime/libseekdb_cuvs_bridge.so",
+      "bridge_sha256": "57ee45686ab2c1e9d18aaddfbed79e503ea0e7ec37b47fd10cc9d897b465090a",
+      "loader_check": {
+        "command": [
+          "ldd",
+          "/workspace/amd-round2-baovrgh1/bridge-runtime/bench_cagra"
+        ],
+        "timeout_seconds": 30.0,
+        "exit_code": 0,
+        "stdout_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/candidate-ldd.stdout.log",
+        "stderr_file": "/workspace/amd-round2-baovrgh1/sift-abba-1/candidate-ldd.stderr.log",
+        "status": "COMPLETED",
+        "wall_seconds": 0.015791482757776976
+      }
+    }
+  },
+  "elapsed_seconds": 163.16618203790858,
+  "comparison": {
+    "status": "COMPLETE",
+    "gates": "local recall and harness ID/snapshot checks only",
+    "recall_pass": true,
+    "pairs": [
+      {
+        "baseline": "baseline-1",
+        "candidate": "candidate-1",
+        "build_call_ratio": 2.38262550036513,
+        "build_first_query_ratio": 2.3796364480712158,
+        "single_query_ratio_geomean": 1.003130793360851,
+        "recall_deltas": {
+          "single_top10": 4.882800000005627e-05,
+          "batch_top10": 0.0,
+          "single_top100": 1.46480000000615e-05,
+          "batch_top100": 4.883000000011073e-06
+        },
+        "recall_checks": {
+          "single_top10_minimum": true,
+          "single_top10_baseline_delta": true,
+          "batch_top10_minimum": true,
+          "batch_top10_baseline_delta": true,
+          "single_top100_minimum": true,
+          "single_top100_baseline_delta": true,
+          "batch_top100_minimum": true,
+          "batch_top100_baseline_delta": true
+        },
+        "recall_pass": true
+      },
+      {
+        "baseline": "baseline-2",
+        "candidate": "candidate-2",
+        "build_call_ratio": 2.7922050855082863,
+        "build_first_query_ratio": 2.787750277074127,
+        "single_query_ratio_geomean": 1.008529533538553,
+        "recall_deltas": {
+          "single_top10": -2.4413999999972624e-05,
+          "batch_top10": -2.4413999999972624e-05,
+          "single_top100": -2.4410000000196774e-06,
+          "batch_top100": -7.32400000003075e-06
+        },
+        "recall_checks": {
+          "single_top10_minimum": true,
+          "single_top10_baseline_delta": true,
+          "batch_top10_minimum": true,
+          "batch_top10_baseline_delta": true,
+          "single_top100_minimum": true,
+          "single_top100_baseline_delta": true,
+          "batch_top100_minimum": true,
+          "batch_top100_baseline_delta": true
+        },
+        "recall_pass": true
+      }
+    ],
+    "build_first_query_ratio_geomean": 2.5756226756740253,
+    "single_query_ratio_geomean": 1.005826541261652
+  },
+  "status": "COMPLETE"
+}

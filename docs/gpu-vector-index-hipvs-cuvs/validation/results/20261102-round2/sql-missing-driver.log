@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/amd-round2-baovrgh1/source/docs/gpu-vector-index-hipvs-cuvs/validation/validate_offline_sql.py", line 22, in <module>
+    import pymysql
+ModuleNotFoundError: No module named 'pymysql'
