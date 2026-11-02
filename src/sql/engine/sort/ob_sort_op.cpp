@@ -332,7 +332,11 @@ int ObSortOp::scan_all_then_sort_batch()
 {
   int ret = OB_SUCCESS;
   SMART_VAR(ObCompactStore, cache_store) {
-    if (OB_FAIL(cache_store.init(16 * 1024,
+    // Use the same bounded staging budget as the scalar prescan. A 16 KiB
+    // budget is smaller than one normal store block and forces each completed
+    // block through spill compression before it is read back for sorting.
+    // Keep the spill path and prescan ordering for PX progress and large inputs.
+    if (OB_FAIL(cache_store.init(2 * 1024 * 1024,
         ObCtxIds::DEFAULT_CTX_ID, "SORT_CACHE_CTX", true/*enable dump*/, 0, true,
         MY_SPEC.compress_type_, &MY_SPEC.all_exprs_))) {
     } else if (OB_FAIL(cache_store.alloc_dir_id())) {

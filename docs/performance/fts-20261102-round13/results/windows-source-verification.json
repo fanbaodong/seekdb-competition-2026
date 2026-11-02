@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "f9705448f30e6a76cab7492517a95036bcf818a4d8b994a7cc492ed43adfd7f4",
+  "checked": 6670,
+  "changes": [
+    "src/oblib/lib/checksum/ob_crc64.cpp",
+    "src/sql/engine/sort/ob_sort_op.cpp",
+    "src/storage/fts/dict/dictionary_char_lookup.h",
+    "src/storage/fts/dict/ob_ft_cache_dict.cpp",
+    "src/storage/fts/dict/ob_ft_cache_dict.h",
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp",
+    "src/storage/fts/dict/ob_ft_dat_dict.h",
+    "src/storage/fts/dict/ob_ft_dict.h",
+    "src/storage/fts/dict/ob_ft_range_dict.cpp",
+    "src/storage/fts/dict/ob_ft_range_dict.h",
+    "src/storage/fts/ik/ob_ik_cjk_processor.cpp",
+    "src/storage/retrieval/ob_text_daat_iter.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate4",
+  "benchmark_ci_build_configuration_unchanged": true
+}

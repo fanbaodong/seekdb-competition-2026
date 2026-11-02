@@ -371,6 +371,53 @@ __attribute__((target("sse4.2")))
 #endif
 uint64_t crc64_sse42(uint64_t uCRC64, const char* buf, int64_t len)
 {
+#if defined(__GNUC__) && defined(__x86_64__)
+  uint64_t crc = uCRC64;
+  if (NULL != buf && len > 0) {
+    // CRC32Q accepts unaligned data on x86. Load only bytes inside this input;
+    // memcpy also keeps the reads visible to the compiler without aliasing or
+    // alignment assumptions. Peeling to alignment costs up to seven serial
+    // CRC instructions for short storage keys.
+    auto consume_quadword = [&]() {
+      uint64_t value;
+      __builtin_memcpy(&value, buf, sizeof(value));
+      asm("crc32q %1, %0" : "+r"(crc) : "r"(value));
+      buf += sizeof(value);
+      len -= sizeof(value);
+    };
+    while (len >= 32) {
+      consume_quadword();
+      consume_quadword();
+      consume_quadword();
+      consume_quadword();
+    }
+    while (len >= 8) {
+      consume_quadword();
+    }
+    uint32_t tail_crc = static_cast<uint32_t>(crc);
+    if (len >= 4) {
+      uint32_t value;
+      __builtin_memcpy(&value, buf, sizeof(value));
+      asm("crc32l %1, %0" : "+r"(tail_crc) : "r"(value));
+      buf += sizeof(value);
+      len -= sizeof(value);
+    }
+    if (len >= 2) {
+      uint16_t value;
+      __builtin_memcpy(&value, buf, sizeof(value));
+      asm("crc32w %1, %0" : "+r"(tail_crc) : "r"(value));
+      buf += sizeof(value);
+      len -= sizeof(value);
+    }
+    if (len > 0) {
+      const uint8_t value = static_cast<uint8_t>(*buf);
+      asm("crc32b %1, %0" : "+r"(tail_crc) : "r"(value));
+    }
+    crc = tail_crc;
+  }
+  return crc;
+#else
+
   uint64_t crc = uCRC64;
 
   if (NULL != buf && len > 0) {
@@ -395,6 +442,7 @@ uint64_t crc64_sse42(uint64_t uCRC64, const char* buf, int64_t len)
   }
 
   return crc;
+#endif
 }
 
 uint64_t crc64_sse42_manually(uint64_t crc, const char *buf, int64_t len)

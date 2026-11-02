@@ -1,0 +1,292 @@
+// Test doubles around an automatically extracted production merge template.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+#include <limits>
+#include <random>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <type_traits>
+#include <vector>
+#define OB_INLINE inline
+#define OB_SUCCESS 0
+#define OB_ITER_END 1
+#define OB_ERR_UNEXPECTED -2
+#define OB_SUCC(v) ((v) == OB_SUCCESS)
+#define OB_FAIL(v) ((ret = (v)) != OB_SUCCESS)
+#define OB_UNLIKELY(v) (v)
+#define OB_LIKELY(v) (v)
+#define MIN(a,b) std::min((a),(b))
+#define MEMCMP std::memcmp
+#define OB_ASSERT assert
+
+struct Audit { bool borrowed = false; bool detached = false; int refills = 0; };
+struct ObDatum {
+  const char *ptr_ = nullptr;
+  uint32_t len_ = 0;
+  bool null_ = false;
+  int ext_ = 0;
+  Audit *audit_ = nullptr;
+  bool is_null() const { return null_; }
+  bool is_ext() const { return ext_ != 0; }
+  uint64_t get_uint64() const { uint64_t v; std::memcpy(&v, ptr_, 8); return v; }
+  void set_datum(const ObDatum &other) {
+    Audit *saved = audit_; *this = other; audit_ = saved;
+    if (audit_) audit_->borrowed = true;
+  }
+};
+namespace common {
+constexpr int ObUInt64Type = 1;
+struct ObDatumAccessContext {};
+struct ObLimitParam {
+  int64_t offset_ = 0, limit_ = -1;
+  bool is_valid() const { return limit_ != -1; }
+};
+}
+constexpr int ObVarcharType = 2, CS_TYPE_BINARY = 3;
+static int extended_calls = 0;
+// The production helper delegates extended datums to the external type
+// comparator. This test double models ordered min/max sentinels and an
+// injected comparator error; it does not claim to test the full datum library.
+int extension_compare(const ObDatum &a, const ObDatum &b, int &out,
+                      const common::ObDatumAccessContext *) {
+  ++extended_calls;
+  if (a.ext_ == 2 || b.ext_ == 2) return -77;
+  if (a.ext_ || b.ext_) { out = (a.ext_ > b.ext_) - (a.ext_ < b.ext_); return 0; }
+  throw std::runtime_error("unexpected extension-comparator call");
+}
+struct BasicFuncs { decltype(&extension_compare) null_first_cmp_ = extension_compare; };
+struct ObDatumFuncs {
+  static BasicFuncs *get_basic_func(int, int) { static BasicFuncs b; return &b; }
+};
+struct Value {
+  std::string bytes;
+  uint64_t integer = 0;
+  bool null = false;
+  int ext = 0;
+};
+Value binary(uint64_t v, int width) {
+  Value result;
+  result.bytes.assign(width, '\0');
+  for (int i = 0; i < 8; ++i) result.bytes[i] = static_cast<char>(v >> (56 - i * 8));
+  return result;
+}
+Value number(uint64_t v) { Value r; r.integer = v; return r; }
+std::string repr(const Value &v, bool integer) {
+  if (v.null) return "NULL";
+  if (v.ext) return "EXT" + std::to_string(v.ext);
+  if (integer) return "U" + std::to_string(v.integer);
+  constexpr char hex[] = "0123456789abcdef";
+  std::string result = "B";
+  for (unsigned char c : v.bytes) { result += hex[c >> 4]; result += hex[c & 15]; }
+  return result;
+}
+std::string repr(const ObDatum &d, bool integer) {
+  Value v; v.null = d.null_; v.ext = d.ext_;
+  if (!v.null && !v.ext) {
+    if (integer) v.integer = d.get_uint64();
+    else v.bytes.assign(d.ptr_, d.len_);
+  }
+  return repr(v, integer);
+}
+bool less_value(const Value &a, const Value &b, bool integer) {
+  if (a.ext || b.ext) return a.ext < b.ext;
+  if (integer) return a.integer < b.integer;
+  return std::lexicographical_compare(a.bytes.begin(), a.bytes.end(), b.bytes.begin(), b.bytes.end(),
+      [](unsigned char x, unsigned char y) { return x < y; });
+}
+struct ObDocIdExt {
+  std::array<char, 40> bytes{};
+  ObDatum datum;
+  const ObDatum &get_datum_fast() const { return datum; }
+};
+struct ObTextRetrievalDaaTTokenIter {
+  std::vector<Value> input;
+  std::vector<ObDocIdExt> cache;
+  Audit *audit;
+  bool integer;
+  size_t position = 0;
+  int64_t batch_size;
+  int fail_after = -1;
+  int calls = 0;
+  ObTextRetrievalDaaTTokenIter(std::vector<Value> in, Audit *a, bool ints, int64_t size)
+    : input(std::move(in)), cache(size), audit(a), integer(ints), batch_size(size) {}
+  int get_next_doc_id_batch(const ObDocIdExt *&ids, int64_t &count) {
+    if (audit->borrowed) throw std::runtime_error("refill after borrowing an output datum");
+    if (!audit->detached) throw std::runtime_error("refill before restoring scan datums");
+    ++audit->refills;
+    // Reuse and poison the same addresses on EVERY refill, including EOF.
+    for (auto &slot : cache) { slot.bytes.fill(static_cast<char>(0xd7)); slot.datum = {}; }
+    ids = nullptr; count = 0;
+    if (calls++ == fail_after) return -78;
+    if (position == input.size()) return OB_ITER_END;
+    count = std::min<int64_t>(batch_size, input.size() - position);
+    for (int64_t i = 0; i < count; ++i) {
+      const auto &v = input[position++]; auto &slot = cache[i];
+      // Deliberately unaligned pointers exercise unaligned binary word loads.
+      char *dest = slot.bytes.data() + 1;
+      slot.datum.ptr_ = dest; slot.datum.null_ = v.null; slot.datum.ext_ = v.ext;
+      slot.datum.len_ = integer ? 8 : v.bytes.size();
+      if (integer) std::memcpy(dest, &v.integer, 8);
+      else { assert(v.bytes.size() < slot.bytes.size()); std::memcpy(dest, v.bytes.data(), v.bytes.size()); }
+    }
+    ids = cache.data(); return OB_SUCCESS;
+  }
+};
+struct EvalCtx {};
+struct IdExpr {
+  struct Meta { int type_ = ObVarcharType; } datum_meta_;
+  std::vector<ObDatum> output;
+  Audit *audit;
+  IdExpr(int64_t size, Audit *a) : output(size), audit(a) { for (auto &d : output) d.audit_ = a; }
+  ObDatum *locate_batch_datums(EvalCtx &) { return output.data(); }
+  ObDatum *locate_datums_for_update(EvalCtx &, int64_t) { audit->detached = true; return output.data(); }
+};
+struct IterParam { int64_t max_batch_size_; common::ObLimitParam *limit_param_; IdExpr *id_proj_expr_; EvalCtx *eval_ctx_; };
+struct DimIters {
+  std::vector<ObTextRetrievalDaaTTokenIter *> tokens;
+  ObTextRetrievalDaaTTokenIter *at(int64_t i) { return tokens.at(i); }
+};
+// BEGIN_ITERATOR_DECL
+struct ObTextDaaTIter {
+  struct PresenceIdBatch { const ObDocIdExt *ids_ = nullptr; int64_t pos_ = 0, count_ = 0; bool ended_ = false; };
+  std::array<PresenceIdBatch, 3> presence_batches_{};
+  IterParam *iter_param_;
+  DimIters *dim_iters_;
+  int64_t input_row_cnt_ = 0, output_row_cnt_ = 0;
+  int projections_ = 0;
+  void project_presence_results(int64_t count) { assert(count > 0); ++projections_; }
+  template <int64_t DIMS> int get_fixed_presence_union_rows(int64_t capacity, int64_t &count);
+};
+// END_ITERATOR_DECL
+// EXTRACTED_REFERENCE
+// EXTRACTED_CANDIDATE
+struct Case {
+  std::string name;
+  std::vector<std::vector<Value>> streams;
+  bool integer = false;
+  int expected_error = 0;
+  bool oracle = true;
+  int injected_child = -1;
+};
+struct Result { std::vector<std::string> rows; std::vector<int64_t> trace; };
+template <class Iter, int DIMS>
+Result execute(const Case &test, int64_t batch, int64_t output_batch, int64_t offset, int64_t limit) {
+  Audit audit;
+  IdExpr expr(output_batch, &audit); expr.datum_meta_.type_ = test.integer ? common::ObUInt64Type : ObVarcharType;
+  EvalCtx ctx;
+  common::ObLimitParam lim; lim.limit_ = limit; lim.offset_ = offset;
+  IterParam param{output_batch, &lim, &expr, &ctx};
+  DimIters dims;
+  std::vector<ObTextRetrievalDaaTTokenIter> tokens; tokens.reserve(DIMS);
+  for (int i = 0; i < DIMS; ++i) tokens.emplace_back(test.streams[i], &audit, test.integer, batch);
+  for (int i = 0; i < DIMS; ++i) { dims.tokens.push_back(&tokens[i]); if (i == test.injected_child) tokens[i].fail_after = 1; }
+  Iter iter; iter.iter_param_ = &param; iter.dim_iters_ = &dims;
+  Result result;
+  int final_ret = 0;
+  for (int calls = 0; calls < 10000; ++calls) {
+    audit.borrowed = false; audit.detached = false;
+    int64_t count = -1;
+    const int ret = iter.template get_fixed_presence_union_rows<DIMS>(output_batch, count);
+    result.trace.insert(result.trace.end(), {ret, count, iter.input_row_cnt_, iter.output_row_cnt_});
+    if (ret == OB_SUCCESS) {
+      if (count <= 0) throw std::runtime_error("non-progressing successful batch");
+      for (int64_t i = 0; i < count; ++i) result.rows.push_back(repr(expr.output[i], test.integer));
+    } else { final_ret = ret; break; }
+    if (calls == 9999) throw std::runtime_error("merge did not terminate");
+  }
+  if (test.expected_error && final_ret != test.expected_error) throw std::runtime_error("missing expected error");
+  if (!test.expected_error && final_ret != OB_ITER_END) throw std::runtime_error("unexpected terminal error");
+  if (test.oracle && !test.expected_error) {
+    std::vector<Value> values;
+    for (int i = 0; i < DIMS; ++i) values.insert(values.end(), test.streams[i].begin(), test.streams[i].end());
+    std::sort(values.begin(), values.end(), [&](const Value &a, const Value &b) { return less_value(a,b,test.integer); });
+    std::vector<std::string> expected;
+    for (const auto &v : values) { const auto s = repr(v,test.integer); if (expected.empty() || expected.back() != s) expected.push_back(s); }
+    if (limit >= 0) {
+      const size_t begin = std::min<size_t>(offset, expected.size());
+      const size_t end = begin + std::min<size_t>(limit, expected.size() - begin);
+      expected = std::vector<std::string>(expected.begin()+begin, expected.begin()+end);
+    }
+    if (result.rows != expected) throw std::runtime_error("sorted-set oracle mismatch");
+  }
+  return result;
+}
+template <int DIMS>
+void compare(const Case &test, int64_t batch, int64_t cap, int64_t offset, int64_t limit) {
+  const auto baseline = execute<reference::ObTextDaaTIter,DIMS>(test,batch,cap,offset,limit);
+  const auto candidate = execute<candidate::ObTextDaaTIter,DIMS>(test,batch,cap,offset,limit);
+  if (baseline.rows != candidate.rows || baseline.trace != candidate.trace) throw std::runtime_error("reference trace differs");
+}
+int main() {
+  int checked = 0;
+  try {
+    std::vector<Case> cases;
+    for (int width : {8,16}) {
+      for (bool mixed : {false,true}) {
+        Case test; test.name = std::string("binary-")+std::to_string(width)+(mixed?"-mixed":"-fixed"); test.streams.resize(3);
+        for (int i = 0; i < 3; ++i) test.streams[i].push_back(binary(0,width));
+        for (uint64_t n=1;n<97;++n) {
+          int w = mixed ? std::array<int,7>{width,8,9,16,17,24,32}[n%7] : width;
+          Value v=binary(n,w);
+          for(int i=0;i<3;++i) if (n%5==0 || n%3==static_cast<unsigned>(i)) test.streams[i].push_back(v);
+          if (mixed) test.streams[(n+1)%3].push_back(binary(n,w==8?16:8));
+        }
+        for (int i=0;i<3;++i) { test.streams[i].push_back(binary(uint64_t(1)<<63,width)); test.streams[i].push_back(binary(UINT64_MAX,width)); }
+        for(auto &stream:test.streams) {
+          std::sort(stream.begin(),stream.end(),[](const Value &a,const Value &b) {return less_value(a,b,false);});
+        }
+        cases.push_back(test);
+      }
+    }
+    for(int width:{8,16}) {
+      Case transition; transition.name="transition-"+std::to_string(width)+"-to-"+std::to_string(width+1);
+      transition.streams.resize(3);
+      for(auto &stream:transition.streams) stream.push_back(binary(0,width));
+      // Equal binary prefixes with different lengths are DISTINCT document IDs.
+      transition.streams[0].push_back(binary(1,width+1));
+      transition.streams[1].push_back(binary(1,width));
+      transition.streams[2].push_back(binary(1,width+1));
+      for(auto &stream:transition.streams) stream.push_back(binary(2,width));
+      cases.push_back(transition);
+    }
+    Case integers; integers.name="uint64"; integers.integer=true; integers.streams.resize(3);
+    for(int i=0;i<3;++i) {
+      integers.streams[i].push_back(number(0));
+      for(uint64_t n=1;n<101;++n) if(n%3==static_cast<unsigned>(i)||n%7==0) integers.streams[i].push_back(number(n));
+      integers.streams[i].push_back(number(uint64_t(1)<<63)); integers.streams[i].push_back(number(UINT64_MAX));
+    }
+    cases.push_back(integers);
+    Case empty=cases.front(); empty.name="empty-child"; empty.streams[1].clear(); cases.push_back(empty);
+    Case all_empty=cases.front(); all_empty.name="all-empty"; for(auto &s:all_empty.streams)s.clear();cases.push_back(all_empty);
+    Case extended=cases.front(); extended.name="extended-max";
+    Value max=binary(UINT64_MAX,8); max.ext=1;
+    for(auto &s:extended.streams) {s.push_back(max);}
+    cases.push_back(extended);
+    for(const auto &test:cases) for(int dims:{2,3}) for(int64_t batch:{1,2,3,7,31,256}) for(int64_t cap:{1,2,7,64})
+      for(auto page:std::array<std::array<int64_t,2>,8>{{{0,-1},{0,0},{0,1},{1,7},{17,33},{96,20},{120,9},{400,9}}}) {
+        try {
+          if(dims==2) compare<2>(test,batch,cap,page[0],page[1]); else compare<3>(test,batch,cap,page[0],page[1]); ++checked;
+        } catch(const std::exception &e) { throw std::runtime_error(test.name+" dims="+std::to_string(dims)+" batch="+std::to_string(batch)+" cap="+std::to_string(cap)+" offset="+std::to_string(page[0])+" limit="+std::to_string(page[1])+": "+e.what()); }
+      }
+    for(int which=0;which<3;++which) {
+      Case bad=cases.front(); bad.name="error"; bad.oracle=false;
+      if(which==0) {bad.streams[0][1].null=true; bad.expected_error=OB_ERR_UNEXPECTED;}
+      else if(which==1) {bad.streams[0][1].ext=2; bad.expected_error=-77;}
+      else {bad.injected_child=1;bad.expected_error=-78;}
+      for(int dims:{2,3}) for(int64_t batch:{1,2,7,256}) for(int64_t cap:{1,7,64}) {
+        if(which==2&&batch==256) continue;
+        if(dims==2) compare<2>(bad,batch,cap,0,-1); else compare<3>(bad,batch,cap,0,-1); ++checked;
+      }
+    }
+    if(!extended_calls)throw std::runtime_error("extended comparator was not reached");
+    std::cout<<"PASS cases="<<checked<<" extended_comparator_calls="<<extended_calls
+             <<" exact_template_extraction=true refill_poison=true oracle=true\n";
+    return 0;
+  } catch(const std::exception &e) {std::cerr<<"FAIL after "<<checked<<" cases: "<<e.what()<<'\n';return 1;}
+}

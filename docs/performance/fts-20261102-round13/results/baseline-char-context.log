@@ -1,0 +1,3 @@
+Running as unit: seekdb-fts-round10.service
+1
+PASS: serial outcomes: 56 concurrent exact comparisons: 1792

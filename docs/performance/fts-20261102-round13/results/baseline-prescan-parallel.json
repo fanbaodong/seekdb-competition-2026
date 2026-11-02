@@ -1,0 +1,334 @@
+{
+  "rows_per_table": 16384,
+  "workers": 2,
+  "reports": [
+    {
+      "table": "left_docs",
+      "ddl": [
+        {
+          "sql": "CREATE INDEX ix_mixed ON left_docs(v,k,id)",
+          "elapsed_sec": 0.5531291769875679
+        },
+        {
+          "sql": "ALTER TABLE left_docs ADD FULLTEXT INDEX ft_all(title,content) WITH PARSER ik",
+          "elapsed_sec": 4.860193549015094
+        },
+        {
+          "sql": "ALTER TABLE left_docs ADD FULLTEXT INDEX ft_content(content) WITH PARSER beng",
+          "elapsed_sec": 5.8421237069997005
+        }
+      ],
+      "results": [
+        {
+          "phase": "after_build",
+          "sql": "SELECT /*+ INDEX(t ix_mixed) */ id,HEX(v),HEX(k) FROM left_docs t ORDER BY v,k,id",
+          "rows": 16384,
+          "sha256": "c5f59af57e03be81d4cd3d99af9021d2204274b1a4fbc6ba4fe57e4c351c0fb3"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE content IS NULL ORDER BY id",
+          "rows": 529,
+          "sha256": "434fa4b16d7460fbc4b7cfecf7fe7255d0f447eab4d2d477a75882efd4120559"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(title,content) AGAINST('数据库 alpha') ORDER BY id",
+          "rows": 16327,
+          "sha256": "a162fa018e07269a2594d6219de79fb3dc4caeb64683440a93c811c91ee9883f"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(title,content) AGAINST('+数据库 -omega' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 16327,
+          "sha256": "a162fa018e07269a2594d6219de79fb3dc4caeb64683440a93c811c91ee9883f"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id",
+          "rows": 15309,
+          "sha256": "4c28b474278a87c0a142fbe6d2eb1878794d978990a22314bf0db908abaa68de"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('+omega +alpha' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('lexaaaaa lexbbaaa longpayload') ORDER BY id",
+          "rows": 414,
+          "sha256": "18277880edcb204e2487c35970769a9f63a1793ee21430ea2c7d8b2b20be2c7e"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('alpha') ORDER BY id LIMIT 257 OFFSET 511",
+          "rows": 257,
+          "sha256": "72e4d82611b4c76767858cf81a34bc246d83f8972deac005a22397888e024595"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT /*+ INDEX(t ix_mixed) */ id,HEX(v),HEX(k) FROM left_docs t ORDER BY v,k,id",
+          "rows": 15673,
+          "sha256": "ab1c8eaa6a9eefe0c2a963298823180712a20c2ad688e4d39d2690ce1d134c79"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE content IS NULL ORDER BY id",
+          "rows": 460,
+          "sha256": "7ccbe84c677b14399fcb69bdd067e5a8704a9d1bf41b9876336cf4348a7bdfd9"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(title,content) AGAINST('数据库 alpha') ORDER BY id",
+          "rows": 15623,
+          "sha256": "4c416a29f044abc59f7f236c8ba8c742932ea6ad5139dfc85b0baeb5d545d180"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(title,content) AGAINST('+数据库 -omega' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 14198,
+          "sha256": "3592cb088c5cb671f41d3851315701fc51dc9572efbd24e9a81680959d665ac9"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id",
+          "rows": 14738,
+          "sha256": "69320d2bdfec268377d191a04d934a618247e06437c82f801ddeb3c49e34b93d"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('+omega +alpha' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 1425,
+          "sha256": "e8ee12f8f233919d702aa1d33c90c4f41aa999c729d27a5f59e5698df7c775fd"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('lexaaaaa lexbbaaa longpayload') ORDER BY id",
+          "rows": 358,
+          "sha256": "4f7a37e56b80d7d38b9670abe71e6de4b55da56c9d27fb0c07e84dbc9a45ca33"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('alpha') ORDER BY id LIMIT 257 OFFSET 511",
+          "rows": 257,
+          "sha256": "eaef83b59f64c3e9f692386b226092dd59d3ededd1c0a955a60ce7063aa84611"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT /*+ INDEX(t ix_mixed) */ id,HEX(v),HEX(k) FROM left_docs t ORDER BY v,k,id",
+          "rows": 15673,
+          "sha256": "ab1c8eaa6a9eefe0c2a963298823180712a20c2ad688e4d39d2690ce1d134c79"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE content IS NULL ORDER BY id",
+          "rows": 460,
+          "sha256": "7ccbe84c677b14399fcb69bdd067e5a8704a9d1bf41b9876336cf4348a7bdfd9"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(title,content) AGAINST('数据库 alpha') ORDER BY id",
+          "rows": 15623,
+          "sha256": "4c416a29f044abc59f7f236c8ba8c742932ea6ad5139dfc85b0baeb5d545d180"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(title,content) AGAINST('+数据库 -omega' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 14198,
+          "sha256": "3592cb088c5cb671f41d3851315701fc51dc9572efbd24e9a81680959d665ac9"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id",
+          "rows": 14738,
+          "sha256": "69320d2bdfec268377d191a04d934a618247e06437c82f801ddeb3c49e34b93d"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('+omega +alpha' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 1425,
+          "sha256": "e8ee12f8f233919d702aa1d33c90c4f41aa999c729d27a5f59e5698df7c775fd"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('lexaaaaa lexbbaaa longpayload') ORDER BY id",
+          "rows": 358,
+          "sha256": "4f7a37e56b80d7d38b9670abe71e6de4b55da56c9d27fb0c07e84dbc9a45ca33"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM left_docs WHERE MATCH(content) AGAINST('alpha') ORDER BY id LIMIT 257 OFFSET 511",
+          "rows": 257,
+          "sha256": "eaef83b59f64c3e9f692386b226092dd59d3ededd1c0a955a60ce7063aa84611"
+        }
+      ]
+    },
+    {
+      "table": "right_docs",
+      "ddl": [
+        {
+          "sql": "CREATE INDEX ix_mixed ON right_docs(v,k,id)",
+          "elapsed_sec": 0.9545119809918106
+        },
+        {
+          "sql": "ALTER TABLE right_docs ADD FULLTEXT INDEX ft_all(title,content) WITH PARSER ik",
+          "elapsed_sec": 7.855820972996298
+        },
+        {
+          "sql": "ALTER TABLE right_docs ADD FULLTEXT INDEX ft_content(content) WITH PARSER beng",
+          "elapsed_sec": 5.044289350975305
+        }
+      ],
+      "results": [
+        {
+          "phase": "after_build",
+          "sql": "SELECT /*+ INDEX(t ix_mixed) */ id,HEX(v),HEX(k) FROM right_docs t ORDER BY v,k,id",
+          "rows": 16384,
+          "sha256": "c5f59af57e03be81d4cd3d99af9021d2204274b1a4fbc6ba4fe57e4c351c0fb3"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE content IS NULL ORDER BY id",
+          "rows": 529,
+          "sha256": "434fa4b16d7460fbc4b7cfecf7fe7255d0f447eab4d2d477a75882efd4120559"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(title,content) AGAINST('数据库 alpha') ORDER BY id",
+          "rows": 16327,
+          "sha256": "a162fa018e07269a2594d6219de79fb3dc4caeb64683440a93c811c91ee9883f"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(title,content) AGAINST('+数据库 -omega' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 16327,
+          "sha256": "a162fa018e07269a2594d6219de79fb3dc4caeb64683440a93c811c91ee9883f"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id",
+          "rows": 15309,
+          "sha256": "4c28b474278a87c0a142fbe6d2eb1878794d978990a22314bf0db908abaa68de"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('+omega +alpha' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('lexaaaaa lexbbaaa longpayload') ORDER BY id",
+          "rows": 414,
+          "sha256": "18277880edcb204e2487c35970769a9f63a1793ee21430ea2c7d8b2b20be2c7e"
+        },
+        {
+          "phase": "after_build",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('alpha') ORDER BY id LIMIT 257 OFFSET 511",
+          "rows": 257,
+          "sha256": "72e4d82611b4c76767858cf81a34bc246d83f8972deac005a22397888e024595"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT /*+ INDEX(t ix_mixed) */ id,HEX(v),HEX(k) FROM right_docs t ORDER BY v,k,id",
+          "rows": 15673,
+          "sha256": "ab1c8eaa6a9eefe0c2a963298823180712a20c2ad688e4d39d2690ce1d134c79"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE content IS NULL ORDER BY id",
+          "rows": 460,
+          "sha256": "7ccbe84c677b14399fcb69bdd067e5a8704a9d1bf41b9876336cf4348a7bdfd9"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(title,content) AGAINST('数据库 alpha') ORDER BY id",
+          "rows": 15623,
+          "sha256": "4c416a29f044abc59f7f236c8ba8c742932ea6ad5139dfc85b0baeb5d545d180"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(title,content) AGAINST('+数据库 -omega' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 14198,
+          "sha256": "3592cb088c5cb671f41d3851315701fc51dc9572efbd24e9a81680959d665ac9"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id",
+          "rows": 14738,
+          "sha256": "69320d2bdfec268377d191a04d934a618247e06437c82f801ddeb3c49e34b93d"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('+omega +alpha' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 1425,
+          "sha256": "e8ee12f8f233919d702aa1d33c90c4f41aa999c729d27a5f59e5698df7c775fd"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('lexaaaaa lexbbaaa longpayload') ORDER BY id",
+          "rows": 358,
+          "sha256": "4f7a37e56b80d7d38b9670abe71e6de4b55da56c9d27fb0c07e84dbc9a45ca33"
+        },
+        {
+          "phase": "after_dml",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('alpha') ORDER BY id LIMIT 257 OFFSET 511",
+          "rows": 257,
+          "sha256": "eaef83b59f64c3e9f692386b226092dd59d3ededd1c0a955a60ce7063aa84611"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT /*+ INDEX(t ix_mixed) */ id,HEX(v),HEX(k) FROM right_docs t ORDER BY v,k,id",
+          "rows": 15673,
+          "sha256": "ab1c8eaa6a9eefe0c2a963298823180712a20c2ad688e4d39d2690ce1d134c79"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE content IS NULL ORDER BY id",
+          "rows": 460,
+          "sha256": "7ccbe84c677b14399fcb69bdd067e5a8704a9d1bf41b9876336cf4348a7bdfd9"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(title,content) AGAINST('数据库 alpha') ORDER BY id",
+          "rows": 15623,
+          "sha256": "4c416a29f044abc59f7f236c8ba8c742932ea6ad5139dfc85b0baeb5d545d180"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(title,content) AGAINST('+数据库 -omega' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 14198,
+          "sha256": "3592cb088c5cb671f41d3851315701fc51dc9572efbd24e9a81680959d665ac9"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id",
+          "rows": 14738,
+          "sha256": "69320d2bdfec268377d191a04d934a618247e06437c82f801ddeb3c49e34b93d"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('+omega +alpha' IN BOOLEAN MODE) ORDER BY id",
+          "rows": 1425,
+          "sha256": "e8ee12f8f233919d702aa1d33c90c4f41aa999c729d27a5f59e5698df7c775fd"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('lexaaaaa lexbbaaa longpayload') ORDER BY id",
+          "rows": 358,
+          "sha256": "4f7a37e56b80d7d38b9670abe71e6de4b55da56c9d27fb0c07e84dbc9a45ca33"
+        },
+        {
+          "phase": "after_rebuild",
+          "sql": "SELECT id FROM right_docs WHERE MATCH(content) AGAINST('alpha') ORDER BY id LIMIT 257 OFFSET 511",
+          "rows": 257,
+          "sha256": "eaef83b59f64c3e9f692386b226092dd59d3ededd1c0a955a60ce7063aa84611"
+        }
+      ]
+    }
+  ],
+  "prescan_observed": null,
+  "note": "No prescan/PX coverage claim without separate perf or server evidence."
+}

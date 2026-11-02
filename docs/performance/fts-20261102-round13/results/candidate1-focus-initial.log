@@ -1,0 +1,36 @@
+Running as unit: seekdb-fts-round10.service; invocation ID: 978ebe065b074572afcce8619ddb4fde
+1
+1 OK 0 DROP TABLE IF EXISTS presence_fixed_transition;
+2 OK 0 CREATE TABLE presence_fixed_transition(id VARBINARY(32) PRIMARY KEY, content TEXT,
+3 OK 0 INSERT INTO presence_fixed_transition VALUES
+4 OK 11 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(c
+5 OK 10 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(c
+6 OK 11 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(con
+7 OK 11 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(con
+8 OK 1 SELECT COUNT(*) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma');
+9 OK 1 SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transit
+10 OK 1 SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transit
+11 OK 1 SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ id FROM presence_fixed_transitio
+12 OK 1 SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ id FROM presence_fixed_transitio
+13 OK 0 INSERT INTO presence_fixed_transition VALUES(X'00000000000000000000000000000000','alpha beta gamma')
+14 OK 12 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(c
+15 OK 11 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(c
+16 OK 1 SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transit
+17 OK 1 SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transit
+18 OK 1 SELECT /*+ opt_param('ROWSETS_MAX_ROWS',7) */ COUNT(*) FROM presence_fixed_transition WHERE MATCH(co
+19 OK 0 DROP TABLE presence_fixed_transition;
+PASS: all statements exactly match the baseline
+--- "/mnt/c/Users/Lenovo/Desktop/2026_OceanBase\346\225\260\346\215\256\345\272\223\345\244\247\350\265\233\350\247\243\351\242\230/12_seekdb_\345\205\250\346\226\207\347\264\242\345\274\225\350\260\203\344\274\230/seekdb-verified/tools/deploy/mysql_test/test_suite/fts_index/r/mysql/presence_fixed_head_transition.result"	2026-11-02 10:30:00.156315100 +0800
++++ "/mnt/c/Users/Lenovo/Desktop/2026_OceanBase\346\225\260\346\215\256\345\272\223\345\244\247\350\265\233\350\247\243\351\242\230/12_seekdb_\345\205\250\346\226\207\347\264\242\345\274\225\350\260\203\344\274\230/validation-round13/presence_fixed_head_transition.reject"	2026-11-02 10:34:02.167819400 +0800
+@@ -1,6 +1,6 @@
+ DROP TABLE IF EXISTS presence_fixed_transition;
+ CREATE TABLE presence_fixed_transition(id VARBINARY(32) PRIMARY KEY, content TEXT,
+-  FULLTEXT INDEX ft(content) WITH PARSER beng);
++FULLTEXT INDEX ft(content) WITH PARSER beng);
+ INSERT INTO presence_fixed_transition VALUES
+ (X'0000000000000001','alpha beta gamma'),
+ (X'0000000000000002','alpha'),
+
+[2026-11-02 10:34:01] mysqltest: Result length mismatch
+
+not ok

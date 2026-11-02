@@ -1,0 +1,93 @@
+[
+  {
+    "bytes": 1,
+    "old_ns": 1.94945,
+    "new_ns": 2.648627,
+    "speedup": 0.7360228525949483,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 3,
+    "old_ns": 3.438514,
+    "new_ns": 2.082142,
+    "speedup": 1.6514310743455536,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 5,
+    "old_ns": 4.342496,
+    "new_ns": 2.128944,
+    "speedup": 2.0397417686890775,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 8,
+    "old_ns": 5.774699,
+    "new_ns": 2.749498,
+    "speedup": 2.10027394091576,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 12,
+    "old_ns": 5.370882,
+    "new_ns": 2.4187,
+    "speedup": 2.220565593087196,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 16,
+    "old_ns": 5.512237,
+    "new_ns": 3.036829,
+    "speedup": 1.8151292022040095,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 24,
+    "old_ns": 6.036888,
+    "new_ns": 3.474659,
+    "speedup": 1.7374044474580097,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 31,
+    "old_ns": 6.621971,
+    "new_ns": 3.8884819999999998,
+    "speedup": 1.7029707222509969,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 32,
+    "old_ns": 6.703506,
+    "new_ns": 2.888255,
+    "speedup": 2.32095365540785,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 64,
+    "old_ns": 9.14934,
+    "new_ns": 5.712156,
+    "speedup": 1.6017314653171237,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 128,
+    "old_ns": 14.73893,
+    "new_ns": 10.372910000000001,
+    "speedup": 1.4209059945569757,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 4096,
+    "old_ns": 344.1496,
+    "new_ns": 337.59389999999996,
+    "speedup": 1.019418893528586,
+    "samples_per_variant": 10
+  },
+  {
+    "bytes": 65536,
+    "old_ns": 5460.403,
+    "new_ns": 5535.039,
+    "speedup": 0.986515722834112,
+    "samples_per_variant": 10
+  }
+]

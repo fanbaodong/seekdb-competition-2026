@@ -39,9 +39,10 @@ int ObFTCacheDict::init()
   return ret;
 }
 
-int ObFTCacheDict::match(const ObString &single_word, ObDATrieHit &hit) const
+int ObFTCacheDict::match(const ObString &single_word, ObDATrieHit &hit,
+                          DictionaryCharLookup *lookup) const
 {
-  return reader_.match_with_hit(single_word, hit, hit);
+  return reader_.match_with_hit(single_word, hit, hit, lookup);
 }
 
 int ObFTCacheDict::match(const ObString &words, bool &is_match) const
@@ -71,9 +72,10 @@ int ObFTCacheDict::match(const ObString &words, bool &is_match) const
 
 int ObFTCacheDict::match_with_hit(const ObString &single_word,
                                   const ObDATrieHit &last_hit,
-                                  ObDATrieHit &hit) const
+                                  ObDATrieHit &hit,
+                                  DictionaryCharLookup *lookup) const
 {
-  return reader_.match_with_hit(single_word, last_hit, hit);
+  return reader_.match_with_hit(single_word, last_hit, hit, lookup);
 }
 
 int ObFTCacheDict::make_and_fetch_cache_entry(const ObFTDictDesc &desc,

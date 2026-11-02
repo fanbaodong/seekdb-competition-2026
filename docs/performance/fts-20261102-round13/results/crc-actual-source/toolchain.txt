@@ -1,0 +1,4 @@
+clang version 17.0.6 (git@gitlab.oceanbase-dev.com:oceanbase-ce-publish/ob-deps.git e363299bcdda429f8e7c00590d1dfeac7656ad3c)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /home/fbd2451702/seekdb-fts-task/deps/3rd/usr/local/oceanbase/devtools/bin

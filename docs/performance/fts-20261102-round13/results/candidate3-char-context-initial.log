@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/Lenovo/Desktop/2026_OceanBase数据库大赛解题/12_seekdb_全文索引调优/seekdb-verified/unittest/storage/fts/test_dictionary_char_context.py", line 154, in <module>
+    main()
+  File "/mnt/c/Users/Lenovo/Desktop/2026_OceanBase数据库大赛解题/12_seekdb_全文索引调优/seekdb-verified/unittest/storage/fts/test_dictionary_char_context.py", line 149, in main
+    assert expected['corpus']==data,'Input corpus differs'
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Input corpus differs

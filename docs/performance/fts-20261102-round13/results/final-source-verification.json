@@ -1,0 +1,118 @@
+{
+  "checked_source_files": 6670,
+  "mismatches": [],
+  "final_implementation_files": [
+    "src/oblib/lib/checksum/ob_crc64.cpp",
+    "src/sql/engine/sort/ob_sort_op.cpp",
+    "src/storage/fts/dict/dictionary_char_lookup.h",
+    "src/storage/fts/dict/ob_ft_cache_dict.cpp",
+    "src/storage/fts/dict/ob_ft_cache_dict.h",
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp",
+    "src/storage/fts/dict/ob_ft_dat_dict.h",
+    "src/storage/fts/dict/ob_ft_dict.h",
+    "src/storage/fts/dict/ob_ft_range_dict.cpp",
+    "src/storage/fts/dict/ob_ft_range_dict.h",
+    "src/storage/fts/ik/ob_ik_cjk_processor.cpp",
+    "src/storage/retrieval/ob_text_daat_iter.cpp"
+  ],
+  "overlay_paths_including_explicit_reversions": {
+    "src/oblib/lib/checksum/ob_crc64.cpp": {
+      "before": "795f96dc1e531d9ed3051aaf9e87e55ddbac316ee99053b81fba6c7f4c3967ac",
+      "after": "4e1c7a146f1ed84021b45694a1ab1db035c619f76144202e5ac3950c8e5b19c8"
+    },
+    "src/sql/engine/sort/ob_sort_op.cpp": {
+      "before": "221dca95b1e48d72bd94d82885453b89780c7254b3470e9f6c1dc3cff685aed8",
+      "after": "05e4f7bb720a1d951fe2750847969dfb2311313143f8efb185ed04af43339e12"
+    },
+    "src/sql/engine/sort/ob_sort_op_impl.cpp": {
+      "before": "1192376387a6a1c8cdd59a163f7cbedec3867871aa29f9bdf210da98be6895b1",
+      "after": "1192376387a6a1c8cdd59a163f7cbedec3867871aa29f9bdf210da98be6895b1"
+    },
+    "src/sql/engine/sort/ob_sort_op_impl.h": {
+      "before": "af54921f8bab2f1a0756faf91f7f97d1ea29720552f5fd512168a6aab88c014e",
+      "after": "af54921f8bab2f1a0756faf91f7f97d1ea29720552f5fd512168a6aab88c014e"
+    },
+    "src/storage/fts/dict/dictionary_char_lookup.h": {
+      "before": null,
+      "after": "58e505108660dd916574abb5a212eac19b35e825fe51a6d7b9036d1878fbae12"
+    },
+    "src/storage/fts/dict/ob_ft_cache_dict.cpp": {
+      "before": "70774328da3a6f4ea5b16633e3fa0028be10f136513a813122e2b4b845553dad",
+      "after": "0573ede772140f2bd3bf8c5ca3be5480ba2e8b6871820ed71323b249c252a8c1"
+    },
+    "src/storage/fts/dict/ob_ft_cache_dict.h": {
+      "before": "ed07510b042371b35b9e7463c552f0f4b6f95cc2e8df7b4c1620d17c1331f0ad",
+      "after": "858b975a6c9ed65ef7e278ef434473b280e83cce24d7680069267211abe9ba7c"
+    },
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp": {
+      "before": "5d1b398d647d370a3d463a477a7c389392c26f480c2e4828c4b4516ccb1aa983",
+      "after": "7943b9dbd5b08c39a0b2781aa246bfb4170102f5b80b9f2f8b1f001a89fdfc3a"
+    },
+    "src/storage/fts/dict/ob_ft_dat_dict.h": {
+      "before": "47c80dc492bb5540ed7493a2a9962ba0c585916ef02fe7063d2da69f0d2f5412",
+      "after": "4f8036991fad5315716e7207f43573f4fcc06fdc7f32f34fb937e5e2868166fd"
+    },
+    "src/storage/fts/dict/ob_ft_dict.h": {
+      "before": "96668986f388f785209bb7bf6aa89687c438126a01a17225aaa64bc3a3d5a2e8",
+      "after": "f54f7edce7db1b8b9da55f8e850ff31a8b467eaf71034e1e32a4610512eb7a11"
+    },
+    "src/storage/fts/dict/ob_ft_range_dict.cpp": {
+      "before": "40dca230c85f4e68bc64c63b63e07b0497ba53c7b2555b790f223334d5ef9347",
+      "after": "92cccd2b259a4b5d12c36df21d003795fc91d26c4fa4a762e4dcb386df49cadd"
+    },
+    "src/storage/fts/dict/ob_ft_range_dict.h": {
+      "before": "5d7e6ece6483bc18e50c7b4b7eb8b20a0ec0cfba5cd4d1a9da0bf25630a86820",
+      "after": "ba98da85a3c994c4281cf356c43165161fbf9d3c2e516a233e1c677f02a67d85"
+    },
+    "src/storage/fts/ik/ob_ik_cjk_processor.cpp": {
+      "before": "747c7921e388517df192ba1b470b8dc654691594e8713fac0ee821d6bf722051",
+      "after": "f5c77681e65adbc9c141fbf86214899bae88ee276310c5d7a5231c9f43927789"
+    },
+    "src/storage/retrieval/ob_text_daat_iter.cpp": {
+      "before": "2cc4d719ca1d8647db7bb374ca72350ad26fc73b43afe69e3a2318b1c93bb55b",
+      "after": "c2ef957495e680033e97c269f0c1d119d44ddccf828a34a97e8fabc3f0a631ff"
+    },
+    "tools/deploy/mysql_test/test_suite/fts_index/r/mysql/presence_fixed_head_transition.result": {
+      "before": null,
+      "after": "6a9df371a89a4f59e44da596f72358c3e39619a9586c69734ffa3bd348ac1c3d"
+    },
+    "tools/deploy/mysql_test/test_suite/fts_index/t/presence_fixed_head_transition.test": {
+      "before": null,
+      "after": "34aaa2866721f1a7a2e08e028252c4989fa7f5a9300f72324ed9c76e3f474cba"
+    },
+    "unittest/storage/fts/presence_merge_kernel_fixture.cpp.in": {
+      "before": null,
+      "after": "6396fd4180cc74def13dda0272a81963cf93ab67df53beab7b23c4d07c39b726"
+    },
+    "unittest/storage/fts/test_crc_unaligned.cpp": {
+      "before": null,
+      "after": "80a402e68c71ea8bcfef4f7e554366d23de8734b704048e8b761c33736209ad5"
+    },
+    "unittest/storage/fts/test_crc_unaligned.py": {
+      "before": null,
+      "after": "c686ca6f7e48b0ceec4fe69a52c8b336cb2e17aded0f005f28cfae5d93d8205c"
+    },
+    "unittest/storage/fts/test_dictionary_char_context.py": {
+      "before": null,
+      "after": "f8239fd857274fce3838fc0501d3190d97bbf87d353e92fa781ea9a07e9d0a13"
+    },
+    "unittest/storage/fts/test_dictionary_char_lookup.cpp": {
+      "before": null,
+      "after": "e3e8849f861a512b42c952c10464b646826af3d74a114467681347f0f655751c"
+    },
+    "unittest/storage/fts/test_prescan_parallel.py": {
+      "before": null,
+      "after": "392fc2f8010c96c93f3ed37d0fa86f8d29de1ac8297b6362b4f18c1b7580f8f9"
+    },
+    "unittest/storage/fts/test_presence_merge_kernel.py": {
+      "before": null,
+      "after": "8b1a7da7d4e76e6686a6e6eea62973aaa936cfc1de1ed4988a34e1c03cbd0f7e"
+    },
+    "unittest/storage/fts/test_sort_string_prefix.py": {
+      "before": "f509a0b150cdb08b4b94f2eac465d04db32338eeaf816a3b3103123bca4c46a6",
+      "after": "f509a0b150cdb08b4b94f2eac465d04db32338eeaf816a3b3103123bca4c46a6"
+    }
+  },
+  "benchmark_ci_build_configuration_unchanged": true,
+  "candidate_binary_sha256": "de630290964e1fa6c08ffb76a6b3ebad9c6be25c1169ef7e16100c2e072c5b69"
+}

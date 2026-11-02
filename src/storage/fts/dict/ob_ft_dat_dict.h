@@ -24,6 +24,7 @@
 #include "storage/fts/dict/ob_ft_dict.h"
 
 #include <cstddef>
+#include <cstdlib>
 
 /* File Description:
  * @brief tools to build a double array trie dictionary.
@@ -182,7 +183,8 @@ public:
   // Match single word with hit.
   int match_with_hit(const ObString &single_word,
                      const ObDATrieHit &last_hit,
-                     ObDATrieHit &hit) const;
+                     ObDATrieHit &hit,
+                     DictionaryCharLookup *lookup = nullptr) const;
 
 private:
   ObFTDAT *dat_;
@@ -190,6 +192,58 @@ private:
 private:
   DISALLOW_COPY_AND_ASSIGN(ObFTDATReader);
 };
+
+// Keep the reader visible to its dictionary wrapper so aliased hit traversal
+// can be folded at the call site; dictionary lookup semantics stay unchanged.
+template <typename DATA_TYPE>
+OB_INLINE int ObFTDATReader<DATA_TYPE>::match_with_hit(const ObString &ft_char,
+                                             const ObDATrieHit &last_hit,
+                                             ObDATrieHit &hit,
+                                             DictionaryCharLookup *lookup) const
+{
+  int ret = OB_SUCCESS;
+  ObFTWordCode code;
+  hit.set_unmatch();
+  auto *map = dat_->get_map();
+  int32_t *base = reinterpret_cast<int32_t *>(dat_->buff + dat_->base_offset_);
+  int32_t *check = reinterpret_cast<int32_t *>(dat_->buff + dat_->check_offset_);
+
+  const auto find_code = [&]() { return map->find(ft_char, code); };
+  const int lookup_ret = nullptr == lookup ? find_code()
+      : lookup->find_or_lookup(dat_, ft_char.ptr(), ft_char.length(), code, find_code);
+  if (OB_FAIL(lookup_ret) && OB_ENTRY_NOT_EXIST != ret) {
+  } else if (OB_ENTRY_NOT_EXIST == ret) {
+    ret = OB_SUCCESS;
+    hit.set_unmatch();
+  } else {
+    if (&last_hit == &hit) {
+      // sameone
+    } else {
+      hit = last_hit;
+    }
+    if (0 == hit.base_idx_) {
+      hit.base_idx_ = 1; // from current to do check;
+    }
+    // from current place to do check
+    int32_t idx = abs(base[hit.base_idx_]) + code;
+
+    if (check[idx] != hit.base_idx_) {
+      hit.set_unmatch();
+    } else if (base[idx] < 0) {
+      hit.base_idx_ = idx;
+      hit.end_pos_ = hit.end_pos_ + ft_char.length();
+      hit.char_cnt_++;
+      hit.set_match();
+      hit.set_prefix(); // to be checked next time
+    } else {
+      hit.base_idx_ = idx;
+      hit.end_pos_ = hit.end_pos_ + ft_char.length();
+      hit.char_cnt_++;
+      hit.set_prefix();
+    }
+  }
+  return ret;
+}
 
 } //  namespace storage
 } //  namespace oceanbase

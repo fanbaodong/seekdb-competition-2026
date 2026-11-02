@@ -1,0 +1,496 @@
+{
+  "generated_utc": "2026-11-02 03:50:07 UTC",
+  "candidate": "candidate4",
+  "measurement_prefixes": [
+    "round13-candidate4-fresh1",
+    "round13-candidate4-fresh2"
+  ],
+  "copy_performed": false,
+  "policy": "Review text before copying. Keep raw originals unchanged; label sanitized copies and retain original hashes. Do not publish tokens, signed URLs, absolute home paths, database files, binaries, archives, or perf.data.",
+  "suggested_text_files": [
+    {
+      "name": "baseline-prescan-memory.txt",
+      "size_bytes": 91,
+      "original_sha256": "8192958af1ba5596acb156ddfeaa1d08298061289097d77ce81b9b8ed9b541a0",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate1-presence-kernel.json",
+      "size_bytes": 888,
+      "original_sha256": "a3ec6f73d79628b3f6e727159a26188373d6615b8fb2c752bcc04391e06d77d2",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate3-char-context-initial.log",
+      "size_bytes": 562,
+      "original_sha256": "00a0ab56b6861464d1cdafc33c5554f039bce61e649d0faa9f5163d858d073e6",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate3-char-context-sanitized.log",
+      "size_bytes": 107,
+      "original_sha256": "be63448ce02d5c47e970621374f3f4a40643cc3a34af2e39834061e71d6be1b6",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate3-full-pipeline-initial.log",
+      "size_bytes": 46,
+      "original_sha256": "75eda89f58ddc119279e6de7979616ac5398448ef7e9d2764cd555862e05057c",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate3-initial-json-comparison.json",
+      "size_bytes": 91,
+      "original_sha256": "0510bb03676a99bf295115dcb8050ff8e5e0ed02fd039ad6e1664424a13b6ca0",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-build.log",
+      "size_bytes": 9086,
+      "original_sha256": "48eb64d17f3c16cdb2278d81ff687d221c598bc5c83cd7bc1f753e50db07a01e",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-correctness-audit.json",
+      "size_bytes": 7806,
+      "original_sha256": "e20b453d8e02eefaf5cbf6787eb07842b67d88759b4538f245e46aade70555f3",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-full-pipeline.log",
+      "size_bytes": 51964,
+      "original_sha256": "8a24edb3185ce6113516261751fd63e574420fad9a929757994b803f77336f2d",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-prescan-cpu.txt",
+      "size_bytes": 193094,
+      "original_sha256": "5cbd26f6de6e3f3f846ec237df189b5315ae189c8bb3e62766336fab680f742f",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-prescan-memory.txt",
+      "size_bytes": 91,
+      "original_sha256": "cb0dcfccd79315378df68791550f80dc72a91f50916374a7985341e9af6afdc5",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-prescan-parallel.json",
+      "size_bytes": 14507,
+      "original_sha256": "b3887c4b129b4a7ef6b05335ffa09927202d71326d7a8290206aec4a86228ba7",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-prescan-perf.log",
+      "size_bytes": 178,
+      "original_sha256": "2be5d0c73fcf8e24f27aacaac126b78dd29a98d1da83049092ce032da0100fe6",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "candidate4-validation.log",
+      "size_bytes": 51889,
+      "original_sha256": "bf14c8b5f38463475336a4b1f991a097d405c745c4bb7170342917c83c7ea655",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "final-source-verification.json",
+      "size_bytes": 5739,
+      "original_sha256": "0b74ef3f95cfe4c3b2a78572bbbf20a7ce1dcad388a563bbc0c763da4247f888",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "platform-round12.json",
+      "size_bytes": 1410,
+      "original_sha256": "02eb7f5082b929468fd10c086253205146349f95f50df3cf3321d919ebfb0925",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate1-screen1-comparison.json",
+      "size_bytes": 4798,
+      "original_sha256": "177d996692297c2aec7c0f4cc8712ff1758bdf0f8816ca1e73526bb0ce68de9e",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-comparison.json",
+      "size_bytes": 18639,
+      "original_sha256": "6fa5d5167d985c7b804712eb71c4b13619a51692f4f6bf84d58cb4dd5c5798dd",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-new1-benchmark.raw.txt",
+      "size_bytes": 3868,
+      "original_sha256": "59c7593cfac763e18a0733c1c113b7d799a96c36dd44fad49b4796dcf1e05bcb",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-new1-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "c1b3b7d680d44299044e1ee6172304f52cddc46d9d0c26aaa9152b4b3b9df0b7",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-new1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "f4f2f0cb89278d6be7e8c0a4a2f8e5220d3eeca28346340ba97ed81f6a092eee",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate2-fresh1-new2-benchmark.raw.txt",
+      "size_bytes": 3870,
+      "original_sha256": "d13572ecedb344dffccf84d2181eb68eefc1dac9eb3717a3e1066c2a68887d07",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-new2-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "04a624b68554b4bbda5339810b0b6eec586b868bf37306e66ecc4811c71859ee",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-new2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "f4f2f0cb89278d6be7e8c0a4a2f8e5220d3eeca28346340ba97ed81f6a092eee",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate2-fresh1-old1-benchmark.raw.txt",
+      "size_bytes": 3869,
+      "original_sha256": "a63c9c98afaaeb427b3be9a46eb1fdfb03ba3611aac19ce945a6656212b7ad10",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-old1-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "6c4f26f2d58b6f503ff809ecdc9339c4e738ddb38220d6f9556f5ff03eb3936d",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-old1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate2-fresh1-old2-benchmark.raw.txt",
+      "size_bytes": 3870,
+      "original_sha256": "c8cd4ba544ff10472b5a34e8e85b956cb2338e0f53b4cd4a811af77705e08ef4",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-old2-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "92dc85f3839f791f6192c7dc53d7ee516fe778d75e5b01eb43f528ae5ac535c7",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate2-fresh1-old2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-comparison.json",
+      "size_bytes": 18734,
+      "original_sha256": "c32792c619a4ef647bc47137bc367029f28664a15bb7fdbacecac63981ca0e6e",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-new1-benchmark.raw.txt",
+      "size_bytes": 3871,
+      "original_sha256": "b0b5570019ab434144b4c7aa7ebbb4ca2a56b62ba2509ee21069d3ed17c85ad1",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-new1-benchmark.txt",
+      "size_bytes": 1421,
+      "original_sha256": "001a3a23159835be8b6a630661b90f89b58d60f2311a0efd174405d192fdc96b",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-new1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "7d40f4ae60f3a84b28f1aa9cbefef320afd8e8fdc4b79c591165ddd3ed16a45e",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-new2-benchmark.raw.txt",
+      "size_bytes": 3871,
+      "original_sha256": "204de4c9438bf4182f9855d63e4cc47d3f0ba1386918b0c8e888d7f3a33ad794",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-new2-benchmark.txt",
+      "size_bytes": 1421,
+      "original_sha256": "9d81f20a2455fb4bd52c1d5e6b2327f1af350a0215f2fec11fea3fd5df37a8e8",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-new2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "7d40f4ae60f3a84b28f1aa9cbefef320afd8e8fdc4b79c591165ddd3ed16a45e",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-old1-benchmark.raw.txt",
+      "size_bytes": 3871,
+      "original_sha256": "1d46d8a8f0064713f9219f7e79af1bc6b8f3dede3b6687772e63f5c2384cce7e",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-old1-benchmark.txt",
+      "size_bytes": 1421,
+      "original_sha256": "b3e7f015a2b0f9410ddc796435bde61791a75f297de1511a33940c0aed2a70bf",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-old1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-old2-benchmark.raw.txt",
+      "size_bytes": 3877,
+      "original_sha256": "426c9dcd359b78d62898c7e5e2e4a541e471c420a149fc8afd1c3a4ce6ce14f0",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-old2-benchmark.txt",
+      "size_bytes": 1421,
+      "original_sha256": "2dacf8c8e7d63efc0855e7046ffd651077e0085672723ff0e43acca70b3889cb",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate3-fresh1a-old2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh1-combined-comparison.json",
+      "size_bytes": 32703,
+      "original_sha256": "1770176e025834d260562ca50695b3a6737b1eb32382880df0ba179d0a5baa44",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-new1-benchmark.raw.txt",
+      "size_bytes": 3868,
+      "original_sha256": "b2bab2b7bc32bdff3e4800bed2f270ac5992e51efa22361cf55daae86aa50761",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-new1-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "12daff9888d370e1041bf0d15f4d5f5fc7e98c9427a796a4d5feb564940201f3",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-new1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "23e1d2a0bba07339ec5228af048679364c2ab73660c20e920018cf8e9fa685a3",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh1-new2-benchmark.raw.txt",
+      "size_bytes": 3868,
+      "original_sha256": "7a021a71b85090f8dd5e1533fa0f2e2a6ee57a24bd6478bbd9f9ad355100d799",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-new2-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "f3aff78523718b09db871341639c0bb38488a330cf5734ffcc91612883d60381",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-new2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "23e1d2a0bba07339ec5228af048679364c2ab73660c20e920018cf8e9fa685a3",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh1-old1-benchmark.raw.txt",
+      "size_bytes": 3870,
+      "original_sha256": "b0425cc211af134174a7c5a43dae9807379d2b3ab3041ae55c2b2409dec54005",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-old1-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "00ed253d333956b144f76d1122e3d5c85626d7a16e65eae4635ff99c940b6b42",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-old1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh1-old2-benchmark.raw.txt",
+      "size_bytes": 3868,
+      "original_sha256": "1ae5c46580514aa142fa6ba53e81a3b37a8f2d5d1a5dbacddebb3e57e4a51f7e",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-old2-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "3d996860581f982e466a2bdcd7178ca76ba5e3fc22f8c39c1bfc8c681b3b610a",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh1-old2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh2-new1-benchmark.raw.txt",
+      "size_bytes": 3868,
+      "original_sha256": "a78ef648e97ea4203d07ec39d1c0b3846173c8ddb5ad32bce5512ea3e275d9ac",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-new1-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "82896332f572e2a8b6e3853cf11bb5dd39f2492e4edbb51e8313084cf057bc7f",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-new1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "23e1d2a0bba07339ec5228af048679364c2ab73660c20e920018cf8e9fa685a3",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh2-new2-benchmark.raw.txt",
+      "size_bytes": 3868,
+      "original_sha256": "3bd37a9470de3adedeab55407b15740c30b942521a77b5b5e59a9da38d53f428",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-new2-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "9c21573ea0e1a91ff57408c5b07f0e978869a2894988db49aa83d47f9512ba75",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-new2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "23e1d2a0bba07339ec5228af048679364c2ab73660c20e920018cf8e9fa685a3",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh2-old1-benchmark.raw.txt",
+      "size_bytes": 3870,
+      "original_sha256": "f61509db3fe0361bc0770e5dd30f4ab002c8a63c8df1aafec52d2061174f1a76",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-old1-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "a6e5b2329c077fde8f60bab1bf43f5ec204c614cb7770cfb6a474c474dce82f5",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-old1-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "round13-candidate4-fresh2-old2-benchmark.raw.txt",
+      "size_bytes": 3869,
+      "original_sha256": "348337a950cf97f47545bd43d82822e603aac093198834803e874857a37221aa",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-old2-benchmark.txt",
+      "size_bytes": 1420,
+      "original_sha256": "02662d0736b26902e15bc3a2a0bb18c7bdb7670b65cfd1887992e550c3be33d9",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    },
+    {
+      "name": "round13-candidate4-fresh2-old2-binary.sha256",
+      "size_bytes": 125,
+      "original_sha256": "2f699202f9aa2398bad4c91c9b280085258422e9e0e42ac2936661382b91e352",
+      "review_before_publish": true,
+      "suggested_handling": "publish hash only; omit absolute binary path"
+    },
+    {
+      "name": "windows-source-verification.json",
+      "size_bytes": 814,
+      "original_sha256": "ca19f6aade50b5549d20588c55c04162c5540077ee811d7ad49140713bf24637",
+      "review_before_publish": true,
+      "suggested_handling": "preserve content; create explicitly labeled sanitized copy if necessary"
+    }
+  ],
+  "missing_optional_files": []
+}

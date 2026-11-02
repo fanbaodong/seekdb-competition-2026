@@ -38,11 +38,13 @@ public:
   {
   }
   int init() override;
-  int match(const ObString &single_word, ObDATrieHit &hit) const override;
+  int match(const ObString &single_word, ObDATrieHit &hit,
+            DictionaryCharLookup *lookup = nullptr) const override;
   int match(const ObString &words, bool &is_match) const override;
   int match_with_hit(const ObString &single_word,
                      const ObDATrieHit &last_hit,
-                     ObDATrieHit &hit) const override;
+                     ObDATrieHit &hit,
+                     DictionaryCharLookup *lookup = nullptr) const override;
 
 public:
   static int make_and_fetch_cache_entry(const ObFTDictDesc &desc,

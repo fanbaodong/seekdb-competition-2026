@@ -1,0 +1,39 @@
+# End-to-end binary primary-key lookup and paging regression.
+# These 8/9/16/17-byte primary keys are NOT the inverted-index document IDs:
+# TABLET_SEQUENCE uses generated fixed-width IDs, so this SQL cannot prove
+# mixed-width merge-head fallback coverage. See test_presence_merge_kernel.py
+# for direct extracted-kernel tests with mixed-width document datums.
+--disable_warnings
+DROP TABLE IF EXISTS presence_fixed_transition;
+--enable_warnings
+CREATE TABLE presence_fixed_transition(id VARBINARY(32) PRIMARY KEY, content TEXT,
+FULLTEXT INDEX ft(content) WITH PARSER beng);
+INSERT INTO presence_fixed_transition VALUES
+(X'0000000000000001','alpha beta gamma'),
+(X'0000000000000002','alpha'),
+(X'000000000000000200','beta gamma'),
+(X'00000000000000020000000000000000','alpha gamma'),
+(X'0000000000000003','beta'),
+(X'00000000000000030000000000000000','alpha beta gamma'),
+(X'7FFFFFFFFFFFFFFF','alpha'),
+(X'8000000000000000','beta gamma'),
+(X'80000000000000000000000000000000','alpha beta'),
+(X'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF','gamma'),
+(X'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00','alpha beta gamma');
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('gamma alpha beta') ORDER BY id;
+SELECT COUNT(*) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma');
+SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') LIMIT 5 OFFSET 2) s;
+SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta') LIMIT 8 OFFSET 7) s;
+SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',2) */ id FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') LIMIT 5 OFFSET 10) s;
+SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',1) */ id FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') LIMIT 5 OFFSET 11) s;
+# Add a 16-byte primary key before the existing 8-byte primary-key prefix.
+INSERT INTO presence_fixed_transition VALUES(X'00000000000000000000000000000000','alpha beta gamma');
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') ORDER BY id;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ HEX(id) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta') ORDER BY id;
+SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta gamma') LIMIT 5 OFFSET 2) s;
+SELECT COUNT(*) FROM (SELECT /*+ opt_param('ROWSETS_MAX_ROWS',128) */ id FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha beta') LIMIT 8 OFFSET 7) s;
+SELECT /*+ opt_param('ROWSETS_MAX_ROWS',7) */ COUNT(*) FROM presence_fixed_transition WHERE MATCH(content) AGAINST('alpha missingword gamma');
+DROP TABLE presence_fixed_transition;

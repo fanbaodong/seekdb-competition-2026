@@ -37,11 +37,14 @@ int ObIKCJKProcessor::do_process(TokenizeContext &ctx,
   int ret = OB_SUCCESS;
 
   if (ObFTCharUtil::CharType::USELESS != type) {
+    // This context dies before the next input character. Dictionary objects
+    // remain immutable and may safely be shared by concurrent tokenizers.
+    DictionaryCharLookup lookup(ch, char_len);
     // handle previous hits_ first and then check from this char
     int64_t kept = 0;
     for (int64_t i = 0; OB_SUCC(ret) && i < hits_.count(); ++i) {
       ObDATrieHit &hit = hits_.at(i).value_;
-      if (OB_FAIL(dict_main_.match_with_hit({char_len, ch}, hit, hit))) {
+      if (OB_FAIL(dict_main_.match_with_hit({char_len, ch}, hit, hit, &lookup))) {
       } else if (hit.is_match()) {
         if (OB_FAIL(ctx.add_token(ctx.fulltext(),
                                   hit.start_pos_,
@@ -72,7 +75,7 @@ int ObIKCJKProcessor::do_process(TokenizeContext &ctx,
       // Start from this char
       // find range of dict
       ObDATrieHit hit(&dict_main_, ctx.get_cursor());
-      if (OB_FAIL(dict_main_.match({char_len, ch}, hit))) {
+      if (OB_FAIL(dict_main_.match({char_len, ch}, hit, &lookup))) {
       } else if (hit.is_match()) {
         // output token
         if (OB_FAIL(hits_.push_back(ActiveHit(hit)))) {

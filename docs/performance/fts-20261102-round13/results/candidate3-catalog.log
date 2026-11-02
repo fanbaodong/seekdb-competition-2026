@@ -1,0 +1,20 @@
+blocks 1 / 8623
+blocks 501 / 8623
+blocks 1001 / 8623
+blocks 1501 / 8623
+blocks 2001 / 8623
+blocks 2501 / 8623
+blocks 3001 / 8623
+blocks 3501 / 8623
+blocks 4001 / 8623
+blocks 4501 / 8623
+blocks 5001 / 8623
+blocks 5501 / 8623
+blocks 6001 / 8623
+blocks 6501 / 8623
+blocks 7001 / 8623
+blocks 7501 / 8623
+blocks 8001 / 8623
+blocks 8501 / 8623
+PASS: full dictionary catalog output matches exactly
+words 275908 outcomes 17246 elapsed_sec 4.898

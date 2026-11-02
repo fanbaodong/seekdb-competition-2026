@@ -1,0 +1,6 @@
+{
+  "schema": true,
+  "corpus": true,
+  "serial": true,
+  "concurrent_queries": true
+}

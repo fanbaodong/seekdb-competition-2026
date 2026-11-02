@@ -1,0 +1,8 @@
+{
+  "git_commit": "16be02581d3976a7c4874b4244407e3eac44bea7",
+  "export_method": "git show COMMIT:path, binary stdout, no text rewriting",
+  "files": {
+    "src/storage/retrieval/ob_sparse_retrieval_util.h": "132e69169499d3b921883d33a46839bcdc9b84576136417ebcd47a8cec051092",
+    "src/storage/retrieval/ob_text_daat_iter.cpp": "2cc4d719ca1d8647db7bb374ca72350ad26fc73b43afe69e3a2318b1c93bb55b"
+  }
+}

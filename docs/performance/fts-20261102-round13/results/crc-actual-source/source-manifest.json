@@ -1,0 +1,21 @@
+{
+  "source": "src/oblib/lib/checksum/ob_crc64.cpp",
+  "reference_commit": "16be02581d3976a7c4874b4244407e3eac44bea7",
+  "reference_sha256": "795f96dc1e531d9ed3051aaf9e87e55ddbac316ee99053b81fba6c7f4c3967ac",
+  "candidate_sha256": "4e1c7a146f1ed84021b45694a1ab1db035c619f76144202e5ac3950c8e5b19c8",
+  "original_extracted_sha256": "a92b29148012d9255d5cac2dc5c98348907b25bfd807477b298c9a06307a2c02",
+  "candidate_extracted_sha256": "e102fafd6073621e8c34e3599ebf084c4c57d99fcaeb8f3745bc49915090ab1d",
+  "driver_sha256": "80a402e68c71ea8bcfef4f7e554366d23de8734b704048e8b761c33736209ad5",
+  "runs": [
+    {
+      "variant": "normal",
+      "binary_sha256": "172f7d6aefce9805f05fff2a004e52c5b5e657e6f72cd0d6c706c7afccaf5e12",
+      "result": "PASS 1632454 exact three-way checks; independent Castagnoli byte reference; guards and split invariance"
+    },
+    {
+      "variant": "sanitized",
+      "binary_sha256": "f78e97b83a2316a43ee3d1afc19449c0d329eb5c7c85d741cf6aa94cda1ad67d",
+      "result": "PASS 1632454 exact three-way checks; independent Castagnoli byte reference; guards and split invariance"
+    }
+  ]
+}

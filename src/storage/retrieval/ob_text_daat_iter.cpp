@@ -17,6 +17,7 @@
 #define USING_LOG_PREFIX STORAGE
 
 #include "ob_text_daat_iter.h"
+#include <type_traits>
 #include "query/engine/expr/ob_expr.h"
 #include "data_plane/access/ob_tablet_scan.h"
 
@@ -192,9 +193,105 @@ int ObTextDaaTIter::get_fixed_presence_union_rows(const int64_t capacity, int64_
     for (int64_t i = 0; OB_SUCC(ret) && i < DIMS; ++i) {
       load_head(i);
     }
-    // A fixed small fan-in needs only one comparison per remaining head.
-    // Do not find a second minimum, allocate a winner list, or recheck refill
-    // conditions for every emitted ID. Equal heads advance together.
+    // Homogeneous fixed-width heads can use a typed merge until a child
+    // batch ends or changes representation. Check the representation when a
+    // head advances, not again for every pairwise comparison. Nothing below
+    // refills a child after retaining an output ID.
+    const auto merge_fixed_heads = [&](auto layout_tag, auto limited_tag)
+        __attribute__((always_inline)) {
+      constexpr int layout = decltype(layout_tag)::value;
+      constexpr bool limited = decltype(limited_tag)::value;
+      bool layout_changed = false;
+      const auto compare_key = [](const HeadKey &left, const HeadKey &right)
+          __attribute__((always_inline)) {
+        int comparison = left.first_ < right.first_ ? -1
+            : (left.first_ > right.first_ ? 1 : 0);
+        if constexpr (layout == 16) {
+          if (comparison == 0) {
+            comparison = left.second_ < right.second_ ? -1
+                : (left.second_ > right.second_ ? 1 : 0);
+          }
+        }
+        return comparison;
+      };
+      while (OB_SUCC(ret) && !refill_needed && !layout_changed && count < real_capacity) {
+        const int comparison01 = compare_key(heads[0], heads[1]);
+        int64_t minimum_index = comparison01 <= 0 ? 0 : 1;
+        uint32_t equal_mask = (comparison01 <= 0 ? 1U : 0U)
+            | (comparison01 >= 0 ? 2U : 0U);
+        if constexpr (DIMS == 3) {
+          const int comparison2 = compare_key(heads[2], heads[minimum_index]);
+          if (comparison2 < 0) {
+            minimum_index = 2;
+            equal_mask = 4U;
+          } else if (comparison2 == 0) {
+            equal_mask |= 4U;
+          }
+        }
+        ++input_row_cnt_;
+        if (!limited || input_row_cnt_ > limit.offset_) {
+          output_ids[count++].set_datum(*heads[minimum_index].datum_);
+          ++output_row_cnt_;
+          if (limited && output_row_cnt_ >= limit.limit_) {
+            ret = OB_ITER_END;
+          }
+        }
+        for (int64_t i = 0; i < DIMS; ++i) {
+          if ((equal_mask & (1U << i)) != 0) {
+            PresenceIdBatch &batch = presence_batches_[i];
+            ++batch.pos_;
+            refill_needed |= batch.pos_ == batch.count_;
+            if (OB_SUCC(ret) && batch.pos_ < batch.count_) {
+              HeadKey &key = heads[i];
+              key.datum_ = &batch.ids_[batch.pos_].get_datum_fast();
+              if (OB_UNLIKELY(key.datum_->is_null())) {
+                ret = OB_ERR_UNEXPECTED;
+              } else if constexpr (layout == 0) {
+                key.first_ = key.datum_->get_uint64();
+              } else if (OB_LIKELY(!key.datum_->is_ext() && key.datum_->len_ == layout)) {
+                key.first_ = binary_word(key.datum_->ptr_);
+                if constexpr (layout == 16) {
+                  key.second_ = binary_word(key.datum_->ptr_ + 8);
+                }
+              } else {
+                // Binary IDs may legally have different lengths within the
+                // same batch. Rebuild this head and finish with the general
+                // comparator, preserving extend-datum and mixed-width order.
+                load_head(i);
+                layout_changed = true;
+              }
+            }
+          }
+        }
+      }
+    };
+    const auto dispatch_fixed_heads = [&](auto layout_tag)
+        __attribute__((always_inline)) {
+      if (limit.is_valid()) {
+        merge_fixed_heads(layout_tag, std::true_type{});
+      } else {
+        merge_fixed_heads(layout_tag, std::false_type{});
+      }
+    };
+    bool all_heads = true;
+    bool binary8 = true;
+    bool binary16 = true;
+    for (int64_t i = 0; i < DIMS; ++i) {
+      all_heads &= nullptr != heads[i].datum_;
+      binary8 &= heads[i].width_ == 8;
+      binary16 &= heads[i].width_ == 16;
+    }
+    if (OB_SUCC(ret) && all_heads) {
+      if (integer_id) {
+        dispatch_fixed_heads(std::integral_constant<int, 0>{});
+      } else if (binary8) {
+        dispatch_fixed_heads(std::integral_constant<int, 8>{});
+      } else if (binary16) {
+        dispatch_fixed_heads(std::integral_constant<int, 16>{});
+      }
+    }
+    // Mixed widths, extend datums, or exhausted dimensions retain the general
+    // head merge. A typed loop can also hand off here after a width transition.
     while (OB_SUCC(ret) && !refill_needed && count < real_capacity) {
       const HeadKey *minimum = nullptr;
       uint32_t equal_mask = 0;

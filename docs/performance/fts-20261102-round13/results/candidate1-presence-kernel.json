@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "reference": {
+      "kernel": "f5535f1847af814a501208a3932d4f150f03ac412ed6e4a77b75d5acfe4a6457",
+      "comparator": "63a9a7782062ed55709116eb9c9da3a4529ade105530b1619592256ff4c4c7bd"
+    },
+    "candidate": {
+      "kernel": "846ecd7475cca8ab1bd405810ea5b331a6360cd378adfcde5c4dfbd68c8953c9",
+      "comparator": "63a9a7782062ed55709116eb9c9da3a4529ade105530b1619592256ff4c4c7bd"
+    }
+  },
+  "reference_ref": null,
+  "reference_source": "/mnt/c/Users/Lenovo/Desktop/2026_OceanBase\u6570\u636e\u5e93\u5927\u8d5b\u89e3\u9898/12_seekdb_\u5168\u6587\u7d22\u5f15\u8c03\u4f18/validation-round13/merge-kernel-reference",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "sanitizers": true,
+  "exit_code": 0,
+  "stdout": "PASS cases=3906 extended_comparator_calls=624 exact_template_extraction=true refill_poison=true oracle=true\n",
+  "stderr": ""
+}

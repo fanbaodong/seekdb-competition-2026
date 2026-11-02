@@ -351,7 +351,8 @@ int ObFTRangeDict::build_ranges(const ObFTDictDesc &desc,
   return ret;
 }
 
-int ObFTRangeDict::match(const ObString &single_word, ObDATrieHit &hit) const
+int ObFTRangeDict::match(const ObString &single_word, ObDATrieHit &hit,
+                          DictionaryCharLookup *lookup) const
 {
   int ret = OB_SUCCESS;
   ObIFTDict *dict = nullptr;
@@ -362,7 +363,7 @@ int ObFTRangeDict::match(const ObString &single_word, ObDATrieHit &hit) const
   } else {
     // do nothing
     hit.dict_ = dict; // set dict
-    if (OB_FAIL(dict->match(single_word, hit))) {
+    if (OB_FAIL(dict->match(single_word, hit, lookup))) {
     }
   }
   return ret;
@@ -392,9 +393,10 @@ int ObFTRangeDict::match(const ObString &words, bool &is_match) const
 
 int ObFTRangeDict::match_with_hit(const ObString &single_word,
                                   const ObDATrieHit &last_hit,
-                                  ObDATrieHit &hit) const
+                                  ObDATrieHit &hit,
+                                  DictionaryCharLookup *lookup) const
 {
-  return last_hit.dict_->match_with_hit(single_word, last_hit, hit);
+  return last_hit.dict_->match_with_hit(single_word, last_hit, hit, lookup);
 }
 
 int ObFTRangeDict::find_first_char_range(const ObString &single_word, ObIFTDict *&dict) const

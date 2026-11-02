@@ -18,6 +18,7 @@
 #define _OCEANBASE_STORAGE_FTS_DICT_OB_FT_DICT_H_
 
 #include "lib/string/ob_string.h"
+#include "storage/fts/dict/dictionary_char_lookup.h"
 
 namespace oceanbase
 {
@@ -117,12 +118,14 @@ public:
   virtual int match(const ObString &words, bool &is_match) const = 0;
 
   // Match single word.
-  virtual int match(const ObString &single_word, ObDATrieHit &hit) const = 0;
+  virtual int match(const ObString &single_word, ObDATrieHit &hit,
+                    DictionaryCharLookup *lookup = nullptr) const = 0;
 
   // Match single word with hit.
   virtual int match_with_hit(const ObString &single_word,
                              const ObDATrieHit &last_hit,
-                             ObDATrieHit &hit) const = 0;
+                             ObDATrieHit &hit,
+                             DictionaryCharLookup *lookup = nullptr) const = 0;
 };
 
 } // namespace storage
