@@ -204,11 +204,9 @@ OB_INLINE int ObFTDATReader<DATA_TYPE>::match_with_hit(const ObString &ft_char,
   int ret = OB_SUCCESS;
   ObFTWordCode code;
   hit.set_unmatch();
-  auto *map = dat_->get_map();
-  int32_t *base = reinterpret_cast<int32_t *>(dat_->buff + dat_->base_offset_);
-  int32_t *check = reinterpret_cast<int32_t *>(dat_->buff + dat_->check_offset_);
-
-  const auto find_code = [&]() { return map->find(ft_char, code); };
+  // Multiple active prefixes can reuse this character's code. Resolve the
+  // map only on a cache miss, and locate transition arrays only for a hit.
+  const auto find_code = [&]() { return dat_->get_map()->find(ft_char, code); };
   const int lookup_ret = nullptr == lookup ? find_code()
       : lookup->find_or_lookup(dat_, ft_char.ptr(), ft_char.length(), code, find_code);
   if (OB_FAIL(lookup_ret) && OB_ENTRY_NOT_EXIST != ret) {
@@ -216,6 +214,8 @@ OB_INLINE int ObFTDATReader<DATA_TYPE>::match_with_hit(const ObString &ft_char,
     ret = OB_SUCCESS;
     hit.set_unmatch();
   } else {
+    int32_t *base = reinterpret_cast<int32_t *>(dat_->buff + dat_->base_offset_);
+    int32_t *check = reinterpret_cast<int32_t *>(dat_->buff + dat_->check_offset_);
     if (&last_hit == &hit) {
       // sameone
     } else {

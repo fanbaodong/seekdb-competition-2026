@@ -57,7 +57,20 @@ OB_INLINE int compare_range_character(const ObString &left, const ObString &righ
     return ObCharset::strcmp(CS_TYPE_UTF8MB4_BIN, left, right);
   }
   const int64_t length = MIN(left.length(), right.length());
-  const int comparison = length == 0 ? 0 : MEMCMP(left.ptr(), right.ptr(), length);
+  // Character boundaries are short. Constant-sized comparisons avoid the
+  // general memcmp dispatch without reading past either input view.
+  int comparison = 0;
+  switch (length) {
+  case 0: break;
+  case 1:
+    comparison = static_cast<unsigned char>(left.ptr()[0])
+        - static_cast<unsigned char>(right.ptr()[0]);
+    break;
+  case 2: comparison = MEMCMP(left.ptr(), right.ptr(), 2); break;
+  case 3: comparison = MEMCMP(left.ptr(), right.ptr(), 3); break;
+  case 4: comparison = MEMCMP(left.ptr(), right.ptr(), 4); break;
+  default: comparison = MEMCMP(left.ptr(), right.ptr(), length); break;
+  }
   return comparison != 0 ? comparison
       : (left.length() < right.length() ? -1 : left.length() > right.length() ? 1 : 0);
 }

@@ -21,6 +21,7 @@
 #include "storage/fts/ob_fts_parser_helper.h"
 
 #include "common/json_type/ob_json_tree.h"
+#include "common/json_type/ob_json_bin.h"
 #include "share/ob_force_print_log.h"
 #include "storage/fts/dict/ob_ft_dict_hub.h"
 #include "storage/fts/ob_beng_ft_parser.h"
@@ -480,6 +481,91 @@ int ObFTParseHelper::make_token_array_json(
     common::ObIJsonBase *&json_root)
 {
   int ret = OB_SUCCESS;
+  if (ObJsonBin::get_array_vertype() == ObJBVerType::J_ARRAY_V0
+      && words.size() <= INT32_MAX) {
+    // A default TOKENIZE result is a flat string array. Serialize the existing
+    // map iteration directly, avoiding one allocated tree node per token.
+    // Keep the tree serializer's size estimate and widening rules so the
+    // resulting representation (including JSON_STORAGE_SIZE) is unchanged.
+    const uint64_t count = words.size();
+    const uint8_t count_type = ObJsonVar::get_var_type(count);
+    const uint64_t count_size = ObJsonVar::get_var_size(count_type);
+    uint64_t payload_size = 0;
+    uint64_t last_size = 0;
+    for (ObFTWordMap::const_iterator it = words.begin(); it != words.end(); ++it) {
+      ObJsonString token(it->first.get_word().get_string());
+      last_size = token.get_serialize_size();
+      payload_size += last_size;
+    }
+    const uint64_t estimated_size = OB_JSON_BIN_OBJ_HEADER_LEN + count_size
+        + sizeof(uint32_t) + (sizeof(uint32_t) + sizeof(uint8_t)) * count + payload_size;
+    const uint64_t offset_size = ObJsonVar::get_var_size(ObJsonVar::get_var_type(estimated_size - last_size));
+    const uint64_t total_size = OB_JSON_BIN_OBJ_HEADER_LEN + count_size
+        + sizeof(uint32_t) + (offset_size + sizeof(uint8_t)) * count + payload_size;
+    const uint64_t tree_size = OB_JSON_BIN_OBJ_HEADER_LEN + count_size
+        + ObJsonVar::get_var_size(ObJsonVar::get_var_type(total_size))
+        + (offset_size + sizeof(uint8_t)) * count + payload_size;
+    uint8_t entry_type = ObJsonVar::get_var_type(tree_size);
+    uint64_t object_size = 0;
+    for (;;) {
+      const uint64_t width = ObJsonVar::get_var_size(entry_type);
+      object_size = OB_JSON_BIN_OBJ_HEADER_LEN + count_size + width
+          + (width + sizeof(uint8_t)) * count + payload_size;
+      const uint8_t required_type = ObJsonVar::get_var_type(object_size);
+      if (required_type <= entry_type) {
+        break;
+      }
+      entry_type = required_type;
+    }
+    ObJsonBinMeta meta;
+    meta.set_type(ObJBVerType::J_ARRAY_V0, false);
+    meta.set_element_count(count);
+    meta.set_element_count_var_type(count_type);
+    meta.set_obj_size(object_size);
+    meta.set_obj_size_var_type(entry_type);
+    meta.set_entry_var_type(entry_type);
+    meta.set_is_continuous(true);
+    ObJsonBuffer buffer(allocator_);
+    if (OB_FAIL(meta.calc_entry_array())) {
+    } else if (OB_FAIL(ObJsonBin::add_doc_header_v0(buffer))) {
+    } else if (OB_FAIL(buffer.reserve(object_size))) {
+    } else {
+      const int64_t start = buffer.length();
+      if (OB_FAIL(meta.to_header(buffer))) {
+      } else {
+        int32_t index = 0;
+        for (ObFTWordMap::const_iterator it = words.begin(); OB_SUCC(ret) && it != words.end(); ++it, ++index) {
+          const ObString value = it->first.get_word().get_string();
+          const uint64_t offset = buffer.length() - start;
+          if (OB_FAIL(ObJsonBinSerializer::set_value_entry(meta, buffer.ptr() + start,
+                      index, offset, static_cast<uint8_t>(ObJBVerType::J_STRING_V0)))) {
+          } else if (OB_FAIL(ObJsonBinSerializer::serialize_json_string(ObJBVerType::J_STRING_V0, value, buffer))) {
+          }
+        }
+      }
+      if (OB_SUCC(ret) && OB_UNLIKELY(buffer.length() - start != object_size)) {
+        ret = OB_ERR_UNEXPECTED;
+      }
+    }
+    ObJsonBin *result = nullptr;
+    ObString data;
+    if (OB_FAIL(ret)) {
+    } else if (OB_FAIL(ObJsonBin::set_doc_header_v0(buffer, buffer.length(), false))) {
+    } else if (OB_ISNULL(result = OB_NEWx(ObJsonBin, allocator_, allocator_))) {
+      ret = OB_ALLOCATE_MEMORY_FAILED;
+    } else if (OB_FAIL(buffer.get_result_string(data))) {
+    } else if (OB_FAIL(result->reset(data, 0, nullptr))) {
+    } else {
+      json_root = result;
+    }
+    if (OB_FAIL(ret)) {
+      OB_DELETEx(ObJsonBin, allocator_, result);
+      if (data.ptr() != nullptr) {
+        allocator_->free(data.ptr());
+      }
+    }
+    return ret;
+  }
   ObJsonArray *token_array = nullptr;
   if (OB_UNLIKELY(OB_ISNULL(token_array = OB_NEWx(ObJsonArray, allocator_, allocator_)))) {
     ret = OB_ALLOCATE_MEMORY_FAILED;

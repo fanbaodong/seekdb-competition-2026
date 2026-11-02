@@ -1,0 +1,23 @@
+{
+  "ik_smart": {
+    "baseline": 0.05366196710868583,
+    "candidate3": 0.05310560389221387,
+    "candidate4": 0.05206226783047896,
+    "improvement_vs_baseline": 0.029810671587324977,
+    "improvement_vs_candidate3": 0.019646440022648592
+  },
+  "ik_max_word": {
+    "baseline": 0.06302955194001293,
+    "candidate3": 0.05901378317018195,
+    "candidate4": 0.0582901268822348,
+    "improvement_vs_baseline": 0.07519369743083026,
+    "improvement_vs_candidate3": 0.012262496133493062
+  },
+  "beng": {
+    "baseline": 0.01800026288805788,
+    "candidate3": 0.018179705107791558,
+    "candidate4": 0.01710704310648402,
+    "improvement_vs_baseline": 0.04962259646588052,
+    "improvement_vs_candidate3": 0.05900326737686257
+  }
+}

@@ -1,0 +1,19 @@
+Running as unit: seekdb-fts-round10.service
+1
+round19-default-old1 {'ik_smart': 0.053323712665587664, 'ik_max_word': 0.06090957477378348, 'beng': 0.01787922522311823}
+Running as unit: seekdb-fts-round10.service
+1
+round19-default-c3-1 {'ik_smart': 0.052143189334957346, 'ik_max_word': 0.058616213445525825, 'beng': 0.018469384438099548}
+Running as unit: seekdb-fts-round10.service
+1
+round19-default-c4-1 {'ik_smart': 0.05350603210778596, 'ik_max_word': 0.05835773788082103, 'beng': 0.01715901265722803}
+Running as unit: seekdb-fts-round10.service
+1
+round19-default-c4-2 {'ik_smart': 0.050618503553171955, 'ik_max_word': 0.05822251588364856, 'beng': 0.01705507355574001}
+Running as unit: seekdb-fts-round10.service
+1
+round19-default-c3-2 {'ik_smart': 0.0540680184494704, 'ik_max_word': 0.05941135289483807, 'beng': 0.017890025777483567}
+Running as unit: seekdb-fts-round10.service
+1
+round19-default-old2 {'ik_smart': 0.054000221551784, 'ik_max_word': 0.06514952910624237, 'beng': 0.01812130055299753}
+DEFAULT_BATCH_COMPARISON_PASS

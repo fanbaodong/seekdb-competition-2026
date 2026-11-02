@@ -51,13 +51,11 @@ OB_INLINE uint64_t hash_dictionary_character(const ObString &key)
   default: return key.hash();
   }
   // Mix length along with bytes; equality still checks the complete original key.
-  uint32_t hash = packed ^ (static_cast<uint32_t>(key.length()) * 0x9e3779b9U);
-  hash ^= hash >> 16;
-  hash *= 0x85ebca6bU;
-  hash ^= hash >> 13;
-  hash *= 0xc2b2ae35U;
-  hash ^= hash >> 16;
-  return hash;
+  const uint32_t input = packed ^ (static_cast<uint32_t>(key.length()) * 0x9e3779b9U);
+  // Use the high half of a multiplicative hash: low UTF-8 continuation bits
+  // alone are not well distributed for a power-of-two table. Insertion and
+  // lookup share this function; stored character codes are independent of it.
+  return (static_cast<uint64_t>(input) * UINT64_C(0x9e3779b97f4a7c15)) >> 32;
 }
 } // namespace
 
@@ -385,6 +383,34 @@ int ObArrayHashMap::find(const ObString &word, ObFTWordCode &code) const
   }
   const bool power_of_two = (capacity & (capacity - 1)) == 0;
   uint64_t index = power_of_two ? hash & (capacity - 1) : hash % capacity;
+#if (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__) || defined(_WIN32)
+  if (power_of_two && word.length() >= 1 && word.length() <= 4) {
+    // Compact character maps use power-of-two capacities. Select this layout
+    // once, outside the probe loop, and compare the significant bytes with a
+    // single unaligned-safe word load. Every stored key owns MAX_MB_LEN bytes;
+    // input keys are copied with their exact length and never overread.
+    static_assert(ObCharset::MAX_MB_LEN >= sizeof(uint32_t));
+    uint32_t input = 0;
+    switch (word.length()) {
+      case 1: MEMCPY(&input, word.ptr(), 1); break;
+      case 2: MEMCPY(&input, word.ptr(), 2); break;
+      case 3: MEMCPY(&input, word.ptr(), 3); break;
+      case 4: MEMCPY(&input, word.ptr(), 4); break;
+    }
+    const uint32_t mask = UINT32_MAX >> ((4 - word.length()) * 8);
+    for (uint64_t probes = 0; probes < capacity && header_.data[index].used; ++probes) {
+      const Entry &entry = header_.data[index];
+      uint32_t stored = 0;
+      MEMCPY(&stored, entry.word.word, sizeof(stored));
+      if (entry.word.word_len == word.length() && (stored & mask) == input) {
+        code = entry.code;
+        return OB_SUCCESS;
+      }
+      index = (index + 3) & (capacity - 1);
+    }
+    return OB_ENTRY_NOT_EXIST;
+  }
+#endif
   for (uint64_t probes = 0; probes < capacity && header_.data[index].used; ++probes) {
     const ObFTSingleWord &stored = header_.data[index].word;
     bool equal = stored.word_len == word.length();

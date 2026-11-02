@@ -1,0 +1,10 @@
+{
+  "reference_ref": "8f79b6b4874f846b27c2cccd9e7dfb28027c6930",
+  "sanitized": true,
+  "result": "PASS checks=1347588 guarded range comparisons",
+  "harness_sha256": "994b11538436b34a50f2a34181d734f8793d21d56748bd2027ac1e1ced2f29bc",
+  "sources_sha256": {
+    "old": "92cccd2b259a4b5d12c36df21d003795fc91d26c4fa4a762e4dcb386df49cadd",
+    "new": "9febe4e76b187e1a34efe618387a51a041de22eb3426a179125d0ea8df331a4a"
+  }
+}

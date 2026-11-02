@@ -1,0 +1,10 @@
+{
+  "reference_ref": "8f79b6b4874f846b27c2cccd9e7dfb28027c6930",
+  "sanitized": true,
+  "result": "PASS checks=1077178 inserted=49883 full_or_uninitialized=2454",
+  "sources_sha256": {
+    "new": "0ff9eadd0e6cd0ffee319710e126fe89b6bd34336f9320e25bbed1789d07c690",
+    "old": "7943b9dbd5b08c39a0b2781aa246bfb4170102f5b80b9f2f8b1f001a89fdfc3a"
+  },
+  "harness_sha256": "ac7cb53b79bb0da2bf3e49951898d505c6423096487ec4ea371e3bd406f7b9ef"
+}

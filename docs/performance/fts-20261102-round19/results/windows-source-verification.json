@@ -1,0 +1,13 @@
+{
+  "manifest_sha256": "acb69844d046390452276134e62055421d112313e80cea7474d2bf7f8b66bf90",
+  "checked": 6670,
+  "changes": [
+    "src/storage/fts/dict/ob_ft_dat_dict.cpp",
+    "src/storage/fts/dict/ob_ft_dat_dict.h",
+    "src/storage/fts/dict/ob_ft_range_dict.cpp",
+    "src/storage/fts/ob_fts_parser_helper.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate4",
+  "benchmark_ci_build_configuration_unchanged": true
+}

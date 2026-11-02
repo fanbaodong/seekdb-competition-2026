@@ -1,0 +1,17 @@
+{
+  "ik_smart": {
+    "baseline_sec": 0.06359509838593011,
+    "candidate_sec": 0.06275957872357038,
+    "relative_improvement": 0.013138114156052372
+  },
+  "ik_max_word": {
+    "baseline_sec": 0.07816600524691036,
+    "candidate_sec": 0.07657285005552694,
+    "relative_improvement": 0.02038168877059754
+  },
+  "beng": {
+    "baseline_sec": 0.02676101824828139,
+    "candidate_sec": 0.02648176175070047,
+    "relative_improvement": 0.010435197008949904
+  }
+}
