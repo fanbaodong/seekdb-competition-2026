@@ -26,6 +26,13 @@ done
 
 mkdir -p "$(dirname "$OUTPUT")"
 
+# Compile startup policy as host C++, without hipcc's HIP device pass. Link the
+# same LLVM OpenMP library as the fixed hipVS build; never introduce libgomp.
+HOST_OBJECT=$(mktemp "$(dirname "$OUTPUT")/.host_cpu_runtime.XXXXXX.o")
+trap 'rm -f -- "$HOST_OBJECT"' EXIT
+"$HIPCC" -x c++ -std=c++17 -O2 -fPIC \
+  -c "$SCRIPT_DIR/host_cpu_runtime.cpp" -o "$HOST_OBJECT"
+
 "$HIPCC" \
   -shared \
   -fPIC \
@@ -34,10 +41,13 @@ mkdir -p "$(dirname "$OUTPUT")"
   -I"$HIPVS_ROOT/include" \
   -I"$ROCM_ROOT/include" \
   "$SCRIPT_DIR/seekdb_cuvs_bridge.c" \
+  -x none \
+  "$HOST_OBJECT" \
   -L"$HIPVS_ROOT/lib" \
+  -L"$ROCM_ROOT/lib/llvm/lib" \
   -Wl,-soname,libseekdb_cuvs_bridge.so \
-  -Wl,-rpath,"$HIPVS_ROOT/lib:$ROCM_ROOT/lib" \
-  -lcuvs_c \
+  -Wl,-rpath,"$HIPVS_ROOT/lib:$ROCM_ROOT/lib:$ROCM_ROOT/lib/llvm/lib" \
+  -lcuvs_c -lomp \
   -o "$OUTPUT"
 
 echo "built $OUTPUT"

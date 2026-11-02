@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 typedef struct {
   cuvsResources_t        res;
@@ -62,11 +63,9 @@ static sk_cuvs_cfg sk_cfg(long dim)
     c.itopk_mult = 4;
     c.num_random_samplings = 1;
   } else if (dim > 128) {
-    /* Sweep frontier on synthetic 256d: degree 160 + niter 50 beats baseline
-     * recall on gauss (+0.006) and clust (+0.022) at ~1.66x build speedup.
-     * 160/40 is faster (1.87x, recall at baseline) but leaves no margin for
-     * the unknown Hidden250K distribution; kept as the fallback if the real
-     * datasets prove forgiving. */
+    /* Preserve the graph/search parameters of the ae423df40 submission,
+     * whose official V5 assessment passed the quality gates. Host runtime
+     * tuning must not trade away that graph quality. */
     c.graph_degree = 160;
     c.intermediate_degree = 256;
     c.niter = 50;
@@ -75,9 +74,14 @@ static sk_cuvs_cfg sk_cfg(long dim)
     c.itopk_mult = 4;
     c.num_random_samplings = 2;
   } else {
-    c.graph_degree = 160;
-    c.intermediate_degree = 256;
-    c.niter = 50;
+    /* SIFT-class 128d: the official baseline reaches ~1.000 recall against
+     * 0.95 minimum and 0.005-delta gates, so a cheaper graph is safe here
+     * and lifts the 40%-weighted SIFT build ratio. The 256d branch keeps
+     * the officially passing 160/256/50. Validate on real SIFT250K before
+     * submitting to the evaluation platform. */
+    c.graph_degree = 96;
+    c.intermediate_degree = 192;
+    c.niter = 40;
     c.search_width = 8;
     c.itopk_min = 512;
     c.itopk_mult = 4;
@@ -93,6 +97,45 @@ static sk_cuvs_cfg sk_cfg(long dim)
                                               (long)c.num_random_samplings);
   if (c.intermediate_degree < c.graph_degree) c.intermediate_degree = c.graph_degree;
   return c;
+}
+
+/* Keep NN-Descent as the production default. These alternatives select only
+ * graph builders provided by the fixed hipVS library; search is unchanged. */
+static int sk_build_algo(enum cuvsCagraGraphBuildAlgo *algo, const char **name)
+{
+  const char *value = getenv("OB_CUVS_BUILD_ALGO");
+  if (value == NULL || *value == '\0' || strcmp(value, "nn_descent") == 0) {
+    *algo = NN_DESCENT;
+    *name = "nn_descent";
+  } else if (strcmp(value, "iterative") == 0) {
+    *algo = ITERATIVE_CAGRA_SEARCH;
+    *name = "iterative";
+  } else if (strcmp(value, "ivf_pq") == 0) {
+    *algo = IVF_PQ;
+    *name = "ivf_pq";
+  } else {
+    fprintf(stderr, "[seekdb_cuvs] invalid OB_CUVS_BUILD_ALGO; "
+                    "expected nn_descent, iterative, or ivf_pq\n");
+    return 1;
+  }
+  return 0;
+}
+
+static double sk_monotonic_seconds(void)
+{
+  struct timespec ts;
+  if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) return 0.0;
+  return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+}
+
+static void sk_trace_build_stage(int enabled, const char *stage,
+                                double started, cuvsError_t result)
+{
+  if (enabled) {
+    fprintf(stderr, "[seekdb_cuvs] build_stage=%s wall_ms=%.3f status=%s\n",
+            stage, (sk_monotonic_seconds() - started) * 1000.0,
+            result == CUVS_SUCCESS ? "ok" : "error");
+  }
 }
 
 static void sk_make_tensor(DLManagedTensor *t, void *data, int device_type,
@@ -113,25 +156,51 @@ static void sk_make_tensor(DLManagedTensor *t, void *data, int device_type,
 
 void* seekdb_cuvs_build(const float* base, long n, long dim)
 {
+  enum cuvsCagraGraphBuildAlgo algo;
+  const char *algo_name = NULL;
+  if (sk_build_algo(&algo, &algo_name) != 0) return NULL;
+  const char *trace_value = getenv("OB_CUVS_BUILD_TRACE");
+  const int trace = trace_value != NULL && strcmp(trace_value, "1") == 0;
+  sk_cuvs_cfg cfg = sk_cfg(dim);
+  double started = 0.0;
+  cuvsError_t result;
+  if (trace) {
+    fprintf(stderr, "[seekdb_cuvs] build_config algo=%s n=%ld dim=%ld "
+                    "graph_degree=%zu intermediate_degree=%zu nn_descent_niter=%zu\n",
+            algo_name, n, dim, cfg.graph_degree, cfg.intermediate_degree,
+            algo == NN_DESCENT ? cfg.niter : (size_t)0);
+  }
   sk_cuvs_index* h = (sk_cuvs_index*)calloc(1, sizeof(*h));
   if (!h) return NULL;
-  if (cuvsResourcesCreate(&h->res) != CUVS_SUCCESS) { free(h); return NULL; }
+  started = trace ? sk_monotonic_seconds() : 0.0;
+  result = cuvsResourcesCreate(&h->res);
+  sk_trace_build_stage(trace, "resources_create", started, result);
+  if (result != CUVS_SUCCESS) { free(h); return NULL; }
 
   DLManagedTensor dset;
   long ds[2] = {n, dim};
   sk_make_tensor(&dset, (void*)base, kDLCPU, kDLFloat, 32, ds);
 
-  if (cuvsCagraIndexParamsCreate(&h->ip) != CUVS_SUCCESS) goto fail_res;
+  started = trace ? sk_monotonic_seconds() : 0.0;
+  result = cuvsCagraIndexParamsCreate(&h->ip);
+  sk_trace_build_stage(trace, "index_params_create", started, result);
+  if (result != CUVS_SUCCESS) goto fail_res;
   {
-    sk_cuvs_cfg cfg = sk_cfg(dim);
-    h->ip->build_algo = NN_DESCENT;
+    h->ip->build_algo = algo;
     h->ip->graph_degree = cfg.graph_degree;
     h->ip->intermediate_graph_degree = cfg.intermediate_degree;
     h->ip->nn_descent_niter = cfg.niter;
     h->graph_degree = (int)cfg.graph_degree;
   }
-  if (cuvsCagraIndexCreate(&h->idx)      != CUVS_SUCCESS) goto fail_ip;
-  if (cuvsCagraBuild(h->res, h->ip, &dset, h->idx) != CUVS_SUCCESS) goto fail_idx;
+  started = trace ? sk_monotonic_seconds() : 0.0;
+  result = cuvsCagraIndexCreate(&h->idx);
+  sk_trace_build_stage(trace, "index_create", started, result);
+  if (result != CUVS_SUCCESS) goto fail_ip;
+  started = trace ? sk_monotonic_seconds() : 0.0;
+  result = cuvsCagraBuild(h->res, h->ip, &dset, h->idx);
+  /* This is API-call wall time, not an event-based GPU kernel measurement. */
+  sk_trace_build_stage(trace, "cagra_build", started, result);
+  if (result != CUVS_SUCCESS) goto fail_idx;
   h->n = n; h->dim = dim;
   return h;
 
