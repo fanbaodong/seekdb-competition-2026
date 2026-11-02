@@ -63,14 +63,16 @@ static sk_cuvs_cfg sk_cfg(long dim)
     c.itopk_mult = 4;
     c.num_random_samplings = 1;
   } else if (dim > 128) {
-    /* Hidden-class 256d: niter 40 saves ~8% build vs 50 (cloud gfx1100 matrix,
-     * gauss+clust proxies). On the gauss proxy (calibrated against the V5
-     * official Hidden recall) 40+sampl4 keeps recall@100 above the V5 preset
-     * level, and 4 random samplings recover most of the residual gap for a
-     * -4% query cost against a large query-QPS margin. */
+    /* Hidden-class 256d: cloud gfx1100 round-2 matrix (same-round preset
+     * reference) shows niter is the only build lever (degree 144 saves ~0%
+     * and costs recall). niter 35 keeps the gauss proxy recall@100 above the
+     * V5 preset level (0.9017 vs 0.8989) while cutting build ~12-15%; the
+     * previous niter-40 round passed the official gates, and real Hidden was
+     * ~3.4x more build-sensitive to niter than the proxy. sampl 4 recovers
+     * recall for a -4% query cost against a large query-QPS margin. */
     c.graph_degree = 160;
     c.intermediate_degree = 256;
-    c.niter = 40;
+    c.niter = 35;
     c.search_width = 8;
     c.itopk_min = 512;
     c.itopk_mult = 4;
@@ -78,12 +80,13 @@ static sk_cuvs_cfg sk_cfg(long dim)
   } else {
     /* SIFT-class 128d: the official baseline reaches ~1.000 recall against
      * 0.95 minimum and 0.005-delta gates, so a cheaper graph is safe here
-     * and lifts the 40%-weighted SIFT build ratio. The 256d branch keeps
-     * the officially passing 160/256/50. Validate on real SIFT250K before
-     * submitting to the evaluation platform. */
+     * and lifts the 40%-weighted SIFT build ratio. Round-2 cloud matrix:
+     * niter 40->30 IMPROVES clustered-proxy recall (0.9477->0.9739 r100,
+     * over-convergence loses inter-cluster edges) and real SIFT is strongly
+     * clustered, while cutting build another ~11-13%. */
     c.graph_degree = 96;
     c.intermediate_degree = 192;
-    c.niter = 40;
+    c.niter = 30;
     c.search_width = 8;
     c.itopk_min = 512;
     c.itopk_mult = 4;
