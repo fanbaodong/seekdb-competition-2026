@@ -1,0 +1,88 @@
+=== FTS Large Benchmark (label=round14-candidate1-fresh1-new2) ===
+rows=20000 batch=500 rounds=3000 query_rounds=200 samples=3
+[0/5] SQL baseline ...
+  select1: sample=1/3 rounds=3000 total_ms=293.517 avg_ms=0.0978
+  select1: sample=2/3 rounds=3000 total_ms=325.397 avg_ms=0.1085
+  select1: sample=3/3 rounds=3000 total_ms=322.834 avg_ms=0.1076
+[1/5] setup raw schema ...
+[2/5] raw bulk load 20000 docs (batch=500) ...
+  raw load done: 0.268s (74626.9 rows/s)
+  table rows: 20000
+[3/5] build fulltext indexes ...
+  build_ik_all: 6.547s
+  build_ik_content: 3.536s
+  build_beng_en: 2.132s
+[4/5] TOKENIZE hot-path ...
+  tokenize_ik: sample=1/3 rounds=3000 total_ms=427.676 avg_ms=0.1426
+  tokenize_ik: sample=2/3 rounds=3000 total_ms=432.460 avg_ms=0.1442
+  tokenize_ik: sample=3/3 rounds=3000 total_ms=427.952 avg_ms=0.1427
+  tokenize_beng: sample=1/3 rounds=3000 total_ms=350.955 avg_ms=0.1170
+  tokenize_beng: sample=2/3 rounds=3000 total_ms=346.344 avg_ms=0.1154
+  tokenize_beng: sample=3/3 rounds=3000 total_ms=346.461 avg_ms=0.1155
+[5/5] MATCH query ...
+  query_cn: warmup_hits=8001
+  query_cn: sample=1/3 rounds=200 total_ms=84.392 avg_ms=0.4220
+  query_cn: sample=2/3 rounds=200 total_ms=86.867 avg_ms=0.4343
+  query_cn: sample=3/3 rounds=200 total_ms=85.348 avg_ms=0.4267
+  query_beng: warmup_hits=11000
+  query_beng: sample=1/3 rounds=200 total_ms=103.950 avg_ms=0.5198
+  query_beng: sample=2/3 rounds=200 total_ms=109.102 avg_ms=0.5455
+  query_beng: sample=3/3 rounds=200 total_ms=106.292 avg_ms=0.5315
+  query_mixed: warmup_hits=7332
+  query_mixed: sample=1/3 rounds=200 total_ms=91.007 avg_ms=0.4550
+  query_mixed: sample=2/3 rounds=200 total_ms=88.865 avg_ms=0.4443
+  query_mixed: sample=3/3 rounds=200 total_ms=94.087 avg_ms=0.4704
+  query_limit: warmup_hits=20
+  query_limit: sample=1/3 rounds=200 total_ms=48.743 avg_ms=0.2437
+  query_limit: sample=2/3 rounds=200 total_ms=54.180 avg_ms=0.2709
+  query_limit: sample=3/3 rounds=200 total_ms=48.074 avg_ms=0.2404
+========================================
+FTS Large Benchmark Report
+========================================
+timestamp:              2026-11-02 12:56:41
+label:                  round14-candidate1-fresh1-new2
+git_head:               e6bfff547
+git_dirty:              1
+rows:                   20000
+batch:                  500
+rounds:                 3000
+query_rounds:           200
+samples:                3
+warmup:                 30
+skip_load:              0
+----------------------------------------
+select1_avg_ms:         0.1046
+select1_stdev_ms:       0.0048
+raw_load_sec:           0.268
+raw_load_rows_per_sec:  74626.9
+build_ik_all_sec:       6.547
+build_ik_content_sec:   3.536
+build_beng_en_sec:      2.132
+build_total_sec:        12.232
+----------------------------------------
+tokenize_ik_avg_ms:     0.1432
+tokenize_ik_median_ms:  0.1427
+tokenize_ik_stdev_ms:   0.0007
+tokenize_beng_avg_ms:   0.1160
+tokenize_beng_median_ms:0.1155
+tokenize_beng_stdev_ms: 0.0007
+----------------------------------------
+query_cn_hits:          8001
+query_cn_avg_ms:        0.4277
+query_cn_stdev_ms:      0.0051
+query_beng_hits:        11000
+query_beng_avg_ms:      0.5323
+query_beng_stdev_ms:    0.0105
+query_mixed_hits:       7332
+query_mixed_avg_ms:     0.4566
+query_mixed_stdev_ms:   0.0107
+query_limit_hits:       20
+query_limit_avg_ms:     0.2517
+query_limit_stdev_ms:   0.0137
+========================================
+Report appended to /mnt/c/Users/Lenovo/Desktop/2026_OceanBase数据库大赛解题/12_seekdb_全文索引调优/validation-round14/round14-candidate1-fresh1-new2-benchmark.txt
+
+Compare before/after on these fields:
+  build_ik_all_sec, build_ik_content_sec, build_beng_en_sec, build_total_sec
+  tokenize_ik_avg_ms/stdev, tokenize_beng_avg_ms/stdev, select1_avg_ms as SQL-loop baseline
+  query_cn_avg_ms, query_beng_avg_ms, query_mixed_avg_ms, query_limit_avg_ms with *_hits

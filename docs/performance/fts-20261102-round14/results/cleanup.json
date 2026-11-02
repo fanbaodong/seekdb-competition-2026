@@ -1,0 +1,18 @@
+{
+  "removed_benchmark_groups": [
+    "/home/fbd2451702/round14-candidate1-fresh1",
+    "/home/fbd2451702/round14-candidate2-fresh1",
+    "/home/fbd2451702/round14-candidate3-fresh1",
+    "/home/fbd2451702/round14-candidate3-fresh2",
+    "/home/fbd2451702/round14-candidate4-fresh1",
+    "/home/fbd2451702/round14-candidate4-fresh2",
+    "/home/fbd2451702/round14-candidate5-fresh1",
+    "/home/fbd2451702/round14-candidate5-fresh2"
+  ],
+  "instance_count": 32,
+  "kept": [
+    "all reports, samples and source manifests",
+    "all candidate binaries",
+    "/home/fbd2451702/fts-round10-baseline correctness fixture"
+  ]
+}

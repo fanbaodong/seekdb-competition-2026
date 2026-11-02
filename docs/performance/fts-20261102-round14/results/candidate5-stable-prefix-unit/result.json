@@ -1,0 +1,9 @@
+{
+  "source_sha256": "0b8a9dca2e506b761af6f3cf4112486bb7419cf5c566cb0f740ad3d757f1e61e",
+  "extracted_block_sha256": "669519ac195ece208666e368ecefea375487eace38bd8f8fe104a4314b6b52ff",
+  "generated_fixture_sha256": "c7ae3274cb109df2c21ca0aea21371976b16f889b7e92c2adb38ee80774b8420",
+  "results": {
+    "normal": "PASS cases=7395 sorted_rows=1119221",
+    "sanitized": "PASS cases=7395 sorted_rows=1119221"
+  }
+}

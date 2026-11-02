@@ -128,8 +128,9 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
     uint32_t length;
     bool complete;
   };
-  // Bound additional work-area memory to 8 MiB; tiny/large runs and other key
-  // types use the existing sort. Allocation failure is an optional-path miss.
+  // Bound prefix records to 8 MiB (10 MiB including indices on 64-bit hosts).
+  // Tiny/large runs and other key types use the existing sort. Allocation
+  // failure is an optional-path miss.
   if (count < 256 || comp.cmp_start_ >= comp.cmp_end_ || OB_SUCCESS != comp.ret_) {
     return false;
   }
@@ -222,10 +223,16 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
   if (kind == KeyCompareKind::ORIGINAL) {
     return sort_remaining();
   }
-  PrefixRow *keys = static_cast<PrefixRow *>(allocator.alloc(count * sizeof(PrefixRow)));
-  if (OB_ISNULL(keys)) {
+  // Keep the original prefix capacity. Two uint32 index arrays cost at most
+  // another 2 MiB and avoid copying 32-byte decorated rows on every radix pass.
+  PrefixRow *storage = static_cast<PrefixRow *>(allocator.alloc(
+      count * (sizeof(PrefixRow) + 2 * sizeof(uint32_t))));
+  if (OB_ISNULL(storage)) {
     return sort_remaining();
   }
+  PrefixRow *keys = storage;
+  uint32_t *order = reinterpret_cast<uint32_t *>(storage + count);
+  uint32_t *scratch = order + count;
   bool eligible = true;
   for (int64_t i = 0; eligible && i < count; ++i) {
     if (OB_UNLIKELY((i & 8191) == 0 && OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status()))) {
@@ -235,6 +242,7 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
     } else {
       const ObDatum &datum = rows[i]->cells()[collation.field_idx_];
       PrefixRow &key = keys[i];
+      order[i] = static_cast<uint32_t>(i);
       key.row = rows[i];
       key.length = datum.len_;
       if (datum.is_null() || datum.is_ext()) {
@@ -263,28 +271,77 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
     }
   }
   if (eligible) {
-    lib::ob_sort(keys, keys + count, [&](const PrefixRow &l, const PrefixRow &r) {
-      if (OB_UNLIKELY(OB_SUCCESS != comp.ret_)) {
-        return l.row < r.row;
+    // Stable byte distribution preserves the input order within equal prefix
+    // groups. Index expansion often already orders their remaining document
+    // keys, which can then be proved in linear time instead of sorted again.
+    // Prefix records remain stationary; only 32-bit indices move between
+    // passes. Decorated records plus indices are bounded to 10 MiB in total.
+    // Inspect the contiguous records once to identify constant bytes. Short
+    // words have many padded bytes; do not gather every index just to prove
+    // those buckets are uniform again on each radix pass.
+    unsigned char differing_bytes[sizeof(keys[0].key)] = {};
+    for (int64_t i = 1; OB_SUCCESS == comp.ret_ && i < count; ++i) {
+      if (OB_UNLIKELY((i & 8191) == 0
+          && OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status()))) {
+        break;
       }
-      const int cmp = MEMCMP(l.key, r.key, sizeof(l.key));
-      if (cmp != 0) {
-        if (OB_UNLIKELY(OB_SUCCESS != (comp.ret_ = comp.fast_check_status()))) {
-          return l.row < r.row;
-        }
-        return collation.is_ascending_ ? cmp < 0 : cmp > 0;
+      for (int byte = 0; byte < sizeof(keys[0].key); ++byte) {
+        differing_bytes[byte] |= keys[i].key[byte] ^ keys[0].key[byte];
       }
+    }
+    for (int byte = sizeof(keys[0].key) - 1; OB_SUCCESS == comp.ret_ && byte >= 0; --byte) {
+      if (OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status())) {
+        break;
+      } else if (differing_bytes[byte] == 0) {
+        continue;
+      }
+      int64_t offsets[256] = {};
+      for (int64_t i = 0; i < count; ++i) {
+        ++offsets[keys[order[i]].key[byte]];
+      }
+      int64_t total = 0;
+      for (int bucket = 0; bucket < 256; ++bucket) {
+        const int value = collation.is_ascending_ ? bucket : 255 - bucket;
+        const int64_t size = offsets[value];
+        offsets[value] = total;
+        total += size;
+      }
+      for (int64_t i = 0; i < count; ++i) {
+        scratch[offsets[keys[order[i]].key[byte]]++] = order[i];
+      }
+      std::swap(order, scratch);
+    }
+    const auto compare_ties = [&](const uint32_t left, const uint32_t right) {
+      const PrefixRow &l = keys[left];
+      const PrefixRow &r = keys[right];
       const bool equal = l.complete && r.complete
           && (kind != KeyCompareKind::BINARY_STRING || l.length == r.length);
       return comp.compare_rows(l.row, r.row, equal ? first + 1 : first);
-    });
+    };
+    for (int64_t begin = 0; OB_SUCCESS == comp.ret_ && begin < count;) {
+      int64_t end = begin + 1;
+      while (end < count && MEMCMP(keys[order[begin]].key, keys[order[end]].key, sizeof(keys[0].key)) == 0) {
+        ++end;
+      }
+      bool ordered_ties = true;
+      for (int64_t i = begin + 1; ordered_ties && OB_SUCCESS == comp.ret_ && i < end; ++i) {
+        ordered_ties = !compare_ties(order[i], order[i - 1]);
+      }
+      if (OB_SUCCESS == comp.ret_ && !ordered_ties) {
+        lib::ob_sort(order + begin, order + end, compare_ties);
+      }
+      if (OB_SUCCESS == comp.ret_) {
+        comp.ret_ = comp.exec_ctx_->check_status();
+      }
+      begin = end;
+    }
     if (OB_SUCCESS == comp.ret_) {
       for (int64_t i = 0; i < count; ++i) {
-        rows[i] = keys[i].row;
+        rows[i] = keys[order[i]].row;
       }
     }
   }
-  allocator.free(keys);
+  allocator.free(storage);
   return eligible || OB_SUCCESS != comp.ret_ || sort_remaining();
 }
 } // namespace

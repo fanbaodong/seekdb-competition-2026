@@ -1,0 +1,39 @@
+{
+  "checked_source_files": 6670,
+  "mismatches": [],
+  "final_implementation_files": [
+    "src/sql/engine/sort/ob_sort_op_impl.cpp"
+  ],
+  "overlay_paths_including_explicit_reversions": {
+    "src/sql/engine/sort/ob_sort_op.cpp": {
+      "before": "05e4f7bb720a1d951fe2750847969dfb2311313143f8efb185ed04af43339e12",
+      "after": "05e4f7bb720a1d951fe2750847969dfb2311313143f8efb185ed04af43339e12"
+    },
+    "src/sql/engine/sort/ob_sort_op_impl.cpp": {
+      "before": "1192376387a6a1c8cdd59a163f7cbedec3867871aa29f9bdf210da98be6895b1",
+      "after": "0b8a9dca2e506b761af6f3cf4112486bb7419cf5c566cb0f740ad3d757f1e61e"
+    },
+    "src/storage/fts/ob_beng_ft_parser.cpp": {
+      "before": "570b38253680a8c58d4df09e2f9e0252d9efd358acec10ee7b523f91305e63ac",
+      "after": "570b38253680a8c58d4df09e2f9e0252d9efd358acec10ee7b523f91305e63ac"
+    },
+    "src/storage/fts/ob_beng_ft_parser.h": {
+      "before": "632c87c6eb7336ceada2300bdedee3cc325f9ac9d8c8d1efedf98bde96ffacfb",
+      "after": "632c87c6eb7336ceada2300bdedee3cc325f9ac9d8c8d1efedf98bde96ffacfb"
+    },
+    "unittest/storage/fts/stable_sort_prefix_fixture.cpp.in": {
+      "before": null,
+      "after": "dc33469801a970d26b88477164ab457307a11af0555c00775521e5d3ddeb4267"
+    },
+    "unittest/storage/fts/test_prescan_parallel.py": {
+      "before": "392fc2f8010c96c93f3ed37d0fa86f8d29de1ac8297b6362b4f18c1b7580f8f9",
+      "after": "c55451c1120161809a85e08dfa5675aa278dd651fb174f4aa10363aa9232fcc4"
+    },
+    "unittest/storage/fts/test_stable_sort_prefix.py": {
+      "before": null,
+      "after": "4048d7e35393132c825858dbb9453afcae6e163d49a9c1d7c24b996374343fb9"
+    }
+  },
+  "benchmark_ci_build_configuration_unchanged": true,
+  "candidate_binary_sha256": "bb42c7dd8e257c4e090ccce35505b3319b1800d44b0c309925bf48adf165512a"
+}

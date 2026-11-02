@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
+import re
 import time
 
 import pymysql
@@ -23,7 +24,11 @@ def main():
     ap.add_argument('--rows', type=int, default=16384)
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--reference', type=Path)
+    ap.add_argument('--database', default='fts_prescan_regression',
+                    help='Dedicated test database; must start with fts_prescan_')
     args = ap.parse_args()
+    if not re.fullmatch(r'fts_prescan_[A-Za-z0-9_]+', args.database):
+        ap.error('--database must be a dedicated fts_prescan_ identifier')
     if not 1024 <= args.rows <= 65536:
         ap.error('--rows must be between 1024 and 65536')
     options = dict(host='127.0.0.1', port=args.port, user='root', charset='utf8mb4',
@@ -33,13 +38,13 @@ def main():
         conn = pymysql.connect(**options)
         with conn.cursor() as cur:
             cur.execute('SET ob_query_timeout=300000000')
-            cur.execute('USE fts_prescan_regression')
+            cur.execute(f'USE `{args.database}`')
         return conn
 
     conn = pymysql.connect(**options)
     with conn.cursor() as cur:
-        cur.execute('CREATE DATABASE IF NOT EXISTS fts_prescan_regression')
-        cur.execute('USE fts_prescan_regression')
+        cur.execute(f'CREATE DATABASE IF NOT EXISTS `{args.database}`')
+        cur.execute(f'USE `{args.database}`')
         for table in ('left_docs', 'right_docs'):
             cur.execute(f'DROP TABLE IF EXISTS {table}')
             cur.execute(f'CREATE TABLE {table}(id BIGINT PRIMARY KEY, k VARBINARY(48), '
