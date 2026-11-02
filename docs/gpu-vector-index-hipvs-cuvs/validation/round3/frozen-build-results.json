@@ -1,0 +1,60 @@
+[
+  {
+    "label": "frozen-bridge-build",
+    "command": [
+      "bash",
+      "/workspace/amd-round3-4e1i7aec/frozen-source/tools/hipvs_bridge/build.sh",
+      "/workspace/amd-round3-4e1i7aec/frozen-bridge/libseekdb_cuvs_bridge.so"
+    ],
+    "overrides": {},
+    "exit_code": 0,
+    "elapsed_seconds": 0.16438928700517863
+  },
+  {
+    "label": "frozen-copy-deps",
+    "command": [
+      "cp",
+      "-a",
+      "--reflink=auto",
+      "/opt/seekdb-deps-cache/ac032efc6b707fc0273e6b553db53011/3rd",
+      "/workspace/amd-round3-4e1i7aec/frozen-source/deps/3rd"
+    ],
+    "overrides": {},
+    "exit_code": 0,
+    "elapsed_seconds": 4.921195109956898
+  },
+  {
+    "label": "frozen-configure",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "-S",
+      "/workspace/amd-round3-4e1i7aec/frozen-source",
+      "-B",
+      "/workspace/amd-round3-4e1i7aec/frozen-source/build_release",
+      "-G",
+      "Unix Makefiles",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DOB_ENABLE_UNITY=ON",
+      "-DOB_USE_LLD=ON",
+      "-DOB_BUILD_CUVS=ON",
+      "-DOB_BUILD_CUVS_TRACE=OFF",
+      "-DCUVS_BRIDGE_LIB=/workspace/amd-round3-4e1i7aec/frozen-bridge/libseekdb_cuvs_bridge.so"
+    ],
+    "overrides": {},
+    "exit_code": 0,
+    "elapsed_seconds": 2.9684668260160834
+  },
+  {
+    "label": "frozen-database-build",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "--build",
+      "/workspace/amd-round3-4e1i7aec/frozen-source/build_release",
+      "--target",
+      "seekdb"
+    ],
+    "overrides": {},
+    "exit_code": 0,
+    "elapsed_seconds": 501.7018233760027
+  }
+]

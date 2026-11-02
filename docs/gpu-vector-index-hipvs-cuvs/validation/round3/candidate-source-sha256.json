@@ -1,0 +1,8 @@
+{
+  "build.sh": "a5c1e55ab51f16975f36314f199f9d2caad36fa226127da3124d49a3199f3418",
+  "seekdb_cuvs_bridge.c": "a22f955d30f18c037399e800790b6081c4dcc66e21bb2975add9eddd5981c658",
+  "seekdb_cuvs_bridge.h": "787ad364968ee552c3fbb4553941c51436fff7fda82b4a2a32d1f5a37f1f6d0d",
+  "test_search_workspace.cpp": "7cfea91f29e36e8739be5bf35f3a72c81810fb339b716558b276a44125ea3b50",
+  "host_cpu_runtime.cpp": "6b282e3dd4bbb6942e0ad4203a0f6002c46f404063b2c48f86a488d5e0a32ed6",
+  "host_cpu_budget.h": "724e3d85a29449f922b2b48ff4a440828e42ed1d8eaeb74bf2de9fe9214f273d"
+}

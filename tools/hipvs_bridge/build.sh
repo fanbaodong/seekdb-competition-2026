@@ -36,6 +36,7 @@ trap 'rm -f -- "$HOST_OBJECT"' EXIT
 "$HIPCC" \
   -shared \
   -fPIC \
+  -pthread \
   -O2 \
   -D__HIP_PLATFORM_AMD__ \
   -I"$HIPVS_ROOT/include" \
@@ -74,5 +75,14 @@ if [[ "$BUILD_BENCH" == "1" ]]; then
     -Wl,-rpath,"$HIPVS_ROOT/lib:$ROCM_ROOT/lib:$OUT_DIR" \
     -lcuvs_c -lseekdb_cuvs_bridge \
     -o "$OUT_DIR/test_persistence"
-  echo "built $OUT_DIR/bench_cagra $OUT_DIR/test_persistence"
+  "$HIPCC" \
+    -O2 -pthread \
+    -D__HIP_PLATFORM_AMD__ \
+    -I"$HIPVS_ROOT/include" -I"$ROCM_ROOT/include" \
+    "$SCRIPT_DIR/test_search_workspace.cpp" \
+    -L"$OUT_DIR" \
+    -Wl,-rpath,"$HIPVS_ROOT/lib:$ROCM_ROOT/lib:$OUT_DIR" \
+    -lseekdb_cuvs_bridge \
+    -o "$OUT_DIR/test_search_workspace"
+  echo "built $OUT_DIR/bench_cagra $OUT_DIR/test_persistence $OUT_DIR/test_search_workspace"
 fi

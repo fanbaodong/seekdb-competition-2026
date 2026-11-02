@@ -1,0 +1,48 @@
+{
+  "scope": "same-machine full offline SQL; synthetic Gaussian is not official Hidden250K",
+  "frozen_commit": "634888d9b037153fa143d2c913ba4b25503e1d62",
+  "datasets": {
+    "sift": {
+      "frozen": {
+        "ddl_and_first_query_seconds": 21.232660989975557,
+        "recall_at_10": 0.999951171875,
+        "qps_top10": 136.72972493285192,
+        "recall_at_100": 0.9999658203125,
+        "qps_top100": 128.41418915224014
+      },
+      "candidate": {
+        "ddl_and_first_query_seconds": 9.296585228992626,
+        "recall_at_10": 0.999951171875,
+        "qps_top10": 923.6934096003633,
+        "recall_at_100": 0.9999658203125,
+        "qps_top100": 581.5624939870359
+      },
+      "build_speedup": 2.2839204360498635,
+      "qps_speedup_top10": 6.755615211352103,
+      "qps_speedup_top100": 4.528802446414783,
+      "recall_delta_top10": 0.0,
+      "recall_delta_top100": 0.0
+    },
+    "gaussian": {
+      "frozen": {
+        "ddl_and_first_query_seconds": 23.674970851046965,
+        "recall_at_10": 0.952978515625,
+        "qps_top10": 121.82793334468762,
+        "recall_at_100": 0.898876953125,
+        "qps_top100": 116.36873249430566
+      },
+      "candidate": {
+        "ddl_and_first_query_seconds": 11.104710674029775,
+        "recall_at_10": 0.9588134765625,
+        "qps_top10": 935.4937986788392,
+        "recall_at_100": 0.9178857421875,
+        "qps_top100": 619.7764407266309
+      },
+      "build_speedup": 2.1319754783359506,
+      "qps_speedup_top10": 7.678812017864965,
+      "qps_speedup_top100": 5.325970537291525,
+      "recall_delta_top10": 0.005834960937500022,
+      "recall_delta_top100": 0.01900878906249992
+    }
+  }
+}

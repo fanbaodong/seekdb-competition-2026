@@ -1,0 +1,2 @@
+[2026-11-02 15:47:44.671815] INFO  [LIB] ob_cuvs_serialize (ob_vsag_adaptor.cpp:443) [20968][T1_PX_G0][Y100B427F000001-00065F4D0FDBE751-0-0] [lt=22] [OBVSAG][cuVS] serialized GPU CAGRA snapshot(key=0x7b2c752d3000, n=250000, dim32=128, built=true, build_us=17118912, graph_bytes=256001713)
+[2026-11-02 15:50:27.879241] INFO  [LIB] ob_cuvs_deserialize (ob_vsag_adaptor.cpp:509) [30068][T1_ReqWorker][YB427F000001-00065F4D1AE31CB6-0-0] [lt=6] [OBVSAG][cuVS] deserialized GPU CAGRA snapshot(key=0x772896cd9000, n64=250000, dim32=128, graph_bytes=256001713)

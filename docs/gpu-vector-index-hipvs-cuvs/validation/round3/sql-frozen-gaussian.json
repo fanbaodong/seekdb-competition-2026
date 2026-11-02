@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scope": "local offline SQL regression, not official scoring",
+  "rows": 250000,
+  "dim": 256,
+  "queries": 4096,
+  "observer_sha256": "ee44717e2264c44006a68b8c5e4dcbb1b1c695997b74ca9a518d19870b47d276",
+  "bridge_sha256": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6",
+  "reference_manifest": {
+    "input": {
+      "rows": 250000,
+      "dim": 256,
+      "queries": 4096,
+      "topk": 100,
+      "reference_version": 2,
+      "ordering": "distance_then_id",
+      "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+      "base.f32": {
+        "sha256": "6e4e8090d7c8ccd6c18a6e1430561a08eac0c4cf61f445eca37d5597c6a3dbb9",
+        "bytes": 256000000
+      },
+      "queries.f32": {
+        "sha256": "f1d3cbc4551458c90dea3ba7beb54020170641ca2cf14d59a91f210a04751cdd",
+        "bytes": 4194304
+      }
+    },
+    "reference_sha256": "a834cd41d8e83611eed2d6e8010d6b92ba4ee38594c1783adaa2a8f0c0bd4af6",
+    "reference_bytes": 1654784,
+    "blas_threads": {
+      "OPENBLAS_NUM_THREADS": "16",
+      "MKL_NUM_THREADS": "16",
+      "BLIS_NUM_THREADS": "16",
+      "OMP_NUM_THREADS": "16",
+      "VECLIB_MAXIMUM_THREADS": "16",
+      "NUMEXPR_NUM_THREADS": "16"
+    }
+  },
+  "cpu": {
+    "ddl_and_first_query_seconds": 176.0759924899321,
+    "recall_at_10": 0.3112548828125,
+    "qps_top10": 1917.3983273821461,
+    "recall_at_100": 0.28745849609375,
+    "qps_top100": 927.3216512050815
+  },
+  "gpu": {
+    "ddl_and_first_query_seconds": 23.674970851046965,
+    "recall_at_10": 0.952978515625,
+    "qps_top10": 121.82793334468762,
+    "recall_at_100": 0.898876953125,
+    "qps_top100": 116.36873249430566
+  },
+  "restart": {
+    "gpu_ids_equal": true,
+    "cpu_query_ok": true
+  },
+  "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+}

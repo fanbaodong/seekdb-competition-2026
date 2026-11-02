@@ -1,0 +1,18 @@
+{
+  "/workspace/amd-round3-4e1i7aec/final-source/build_release/src/observer/seekdb": {
+    "sha256": "ca3b1ff61d570e047d3b87d4249ba52e2e91f7cdcb6db213027895787e6704a5",
+    "bytes": 1378609744
+  },
+  "/workspace/amd-round3-4e1i7aec/bridge-final/libseekdb_cuvs_bridge.so": {
+    "sha256": "15f42c07969309a444b6b96e8e0e4bd6ea337f73a594a06876b469f324119aa2",
+    "bytes": 50728
+  },
+  "/opt/hipvs/lib/libcuvs_c.so": {
+    "sha256": "b63211897276e0a6911bb534fe77c8b0b59f31c50af1df2f108845f06ad46ebf",
+    "bytes": 1143408
+  },
+  "/opt/hipvs/lib/libcuvs.so": {
+    "sha256": "5ccf012af5923c687cd2d22149740a410ca69e0aa51223a6386ba6fc129c967a",
+    "bytes": 456132800
+  }
+}
