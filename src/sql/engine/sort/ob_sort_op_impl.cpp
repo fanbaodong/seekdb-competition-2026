@@ -127,8 +127,11 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
     unsigned char key[16];
     uint32_t length;
     bool complete;
+    unsigned char next_key[16];
+    uint32_t next_length;
+    bool next_complete;
   };
-  // Bound additional work-area memory to 8 MiB; tiny/large runs and other key
+  // Bound additional work-area memory to 16 MiB; tiny/large runs and other key
   // types use the existing sort. Allocation failure is an optional-path miss.
   if (count < 256 || comp.cmp_start_ >= comp.cmp_end_ || OB_SUCCESS != comp.ret_) {
     return false;
@@ -214,7 +217,7 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
     });
     return true;
   };
-  if (count > (8L * 1024 * 1024) / sizeof(PrefixRow)) {
+  if (count > (16L * 1024 * 1024) / sizeof(PrefixRow)) {
     return sort_remaining();
   }
   const ObSortFieldCollation &collation = comp.sort_collations_->at(first);
@@ -226,6 +229,17 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
   if (OB_ISNULL(keys)) {
     return sort_remaining();
   }
+  // Word prefixes often tie while the next document key differs. Decorate
+  // that key as well so these comparisons do not revisit scattered row cells.
+  // If any row is unsuitable, the entire run keeps the original second-key
+  // comparison. Prefix equality is never treated as full-key equality unless
+  // both encodings are complete (and binary lengths match).
+  const int64_t next = first + 1;
+  const ObSortFieldCollation *next_collation = next < comp.cmp_end_
+      ? &comp.sort_collations_->at(next) : nullptr;
+  const KeyCompareKind next_kind = nullptr == next_collation
+      ? KeyCompareKind::ORIGINAL : classify_sort_key(comp.sort_cmp_funs_->at(next).cmp_func_);
+  bool next_eligible = next_kind != KeyCompareKind::ORIGINAL;
   bool eligible = true;
   for (int64_t i = 0; eligible && i < count; ++i) {
     if (OB_UNLIKELY((i & 8191) == 0 && OB_SUCCESS != (comp.ret_ = comp.exec_ctx_->check_status()))) {
@@ -237,6 +251,30 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
       PrefixRow &key = keys[i];
       key.row = rows[i];
       key.length = datum.len_;
+      if (next_eligible) {
+        const ObDatum &next_datum = rows[i]->cells()[next_collation->field_idx_];
+        key.next_length = next_datum.len_;
+        if (next_datum.is_null() || next_datum.is_ext()) {
+          next_eligible = false;
+        } else if (next_kind == KeyCompareKind::BINARY_STRING) {
+          MEMSET(key.next_key, 0, sizeof(key.next_key));
+          if (next_datum.len_ > 0) {
+            MEMCPY(key.next_key, next_datum.ptr_, MIN(next_datum.len_, sizeof(key.next_key)));
+          }
+          key.next_complete = next_datum.len_ <= sizeof(key.next_key);
+        } else {
+          bool valid = false;
+          const size_t length = ObCharset::sortkey(CS_TYPE_UTF8MB4_GENERAL_CI,
+              next_datum.len_ == 0 ? "" : next_datum.ptr_, next_datum.len_,
+              reinterpret_cast<char *>(key.next_key), sizeof(key.next_key), valid);
+          next_eligible = valid && length <= sizeof(key.next_key) && (length & 1) == 0;
+          key.next_complete = length < sizeof(key.next_key);
+          for (size_t j = length; next_eligible && j < sizeof(key.next_key); j += 2) {
+            key.next_key[j] = 0;
+            key.next_key[j + 1] = ' ';
+          }
+        }
+      }
       if (datum.is_null() || datum.is_ext()) {
         eligible = false;
       } else if (kind == KeyCompareKind::BINARY_STRING) {
@@ -276,6 +314,18 @@ bool try_sort_index_run(ObChunkDatumStore::StoredRow **rows, int64_t count,
       }
       const bool equal = l.complete && r.complete
           && (kind != KeyCompareKind::BINARY_STRING || l.length == r.length);
+      if (equal && next_eligible) {
+        const int next_cmp = MEMCMP(l.next_key, r.next_key, sizeof(l.next_key));
+        if (next_cmp != 0) {
+          if (OB_UNLIKELY(OB_SUCCESS != (comp.ret_ = comp.fast_check_status()))) {
+            return l.row < r.row;
+          }
+          return next_collation->is_ascending_ ? next_cmp < 0 : next_cmp > 0;
+        }
+        const bool next_equal = l.next_complete && r.next_complete
+            && (next_kind != KeyCompareKind::BINARY_STRING || l.next_length == r.next_length);
+        return comp.compare_rows(l.row, r.row, next_equal ? next + 1 : next);
+      }
       return comp.compare_rows(l.row, r.row, equal ? first + 1 : first);
     });
     if (OB_SUCCESS == comp.ret_) {

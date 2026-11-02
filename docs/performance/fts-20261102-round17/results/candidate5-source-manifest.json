@@ -1,0 +1,78 @@
+{
+  "src/sql/engine/sort/ob_sort_op.cpp": {
+    "before": "05e4f7bb720a1d951fe2750847969dfb2311313143f8efb185ed04af43339e12",
+    "after": "05e4f7bb720a1d951fe2750847969dfb2311313143f8efb185ed04af43339e12"
+  },
+  "src/sql/engine/sort/ob_sort_op_impl.cpp": {
+    "before": "1192376387a6a1c8cdd59a163f7cbedec3867871aa29f9bdf210da98be6895b1",
+    "after": "b7c0d51010567a416149d39c840a15cf75996a11eb3e2c65f89b4445f4d861e7"
+  },
+  "src/storage/blocksstable/encoding/ob_string_diff_decoder.cpp": {
+    "before": "36418082ae26cb4badbba0b2dd4bd3afcecc908143bf258b1f47e3ce75e4a18b",
+    "after": "36418082ae26cb4badbba0b2dd4bd3afcecc908143bf258b1f47e3ce75e4a18b"
+  },
+  "src/storage/ddl/ob_ddl_common_storage_impl.cpp": {
+    "before": "8fcda34aab572665a49370f99415e5b767b6fb5b26a2c0d9d2d15239d8172c9b",
+    "after": "fa5fb630e0f929970b4dbf945db20f152ebac31cbdbef2092f5a2443b421e3d6"
+  },
+  "src/storage/fts/dict/dictionary_char_lookup.h": {
+    "before": "58e505108660dd916574abb5a212eac19b35e825fe51a6d7b9036d1878fbae12",
+    "after": "58e505108660dd916574abb5a212eac19b35e825fe51a6d7b9036d1878fbae12"
+  },
+  "src/storage/fts/dict/ob_ft_cache_dict.h": {
+    "before": "858b975a6c9ed65ef7e278ef434473b280e83cce24d7680069267211abe9ba7c",
+    "after": "858b975a6c9ed65ef7e278ef434473b280e83cce24d7680069267211abe9ba7c"
+  },
+  "src/storage/fts/dict/ob_ft_dat_dict.cpp": {
+    "before": "7943b9dbd5b08c39a0b2781aa246bfb4170102f5b80b9f2f8b1f001a89fdfc3a",
+    "after": "7943b9dbd5b08c39a0b2781aa246bfb4170102f5b80b9f2f8b1f001a89fdfc3a"
+  },
+  "src/storage/fts/dict/ob_ft_dat_dict.h": {
+    "before": "4f8036991fad5315716e7207f43573f4fcc06fdc7f32f34fb937e5e2868166fd",
+    "after": "4f8036991fad5315716e7207f43573f4fcc06fdc7f32f34fb937e5e2868166fd"
+  },
+  "src/storage/fts/dict/ob_ft_range_dict.cpp": {
+    "before": "92cccd2b259a4b5d12c36df21d003795fc91d26c4fa4a762e4dcb386df49cadd",
+    "after": "92cccd2b259a4b5d12c36df21d003795fc91d26c4fa4a762e4dcb386df49cadd"
+  },
+  "src/storage/fts/ik/ob_ik_processor.cpp": {
+    "before": "6780ea33a1404657532fa31b673e56dbbb3bc0018f5e6d083724f0b7ac49a68a",
+    "after": "6780ea33a1404657532fa31b673e56dbbb3bc0018f5e6d083724f0b7ac49a68a"
+  },
+  "src/storage/fts/ik/ob_ik_processor.h": {
+    "before": "a77fe7b5dbc5e72e9409fa65db76871a80ae177e62a96a2779991f61201ac759",
+    "after": "a77fe7b5dbc5e72e9409fa65db76871a80ae177e62a96a2779991f61201ac759"
+  },
+  "src/storage/fts/ob_beng_ft_parser.cpp": {
+    "before": "570b38253680a8c58d4df09e2f9e0252d9efd358acec10ee7b523f91305e63ac",
+    "after": "570b38253680a8c58d4df09e2f9e0252d9efd358acec10ee7b523f91305e63ac"
+  },
+  "src/storage/fts/ob_beng_ft_parser.h": {
+    "before": "632c87c6eb7336ceada2300bdedee3cc325f9ac9d8c8d1efedf98bde96ffacfb",
+    "after": "632c87c6eb7336ceada2300bdedee3cc325f9ac9d8c8d1efedf98bde96ffacfb"
+  },
+  "src/storage/retrieval/ob_text_daat_iter.cpp": {
+    "before": "c2ef957495e680033e97c269f0c1d119d44ddccf828a34a97e8fabc3f0a631ff",
+    "after": "c2ef957495e680033e97c269f0c1d119d44ddccf828a34a97e8fabc3f0a631ff"
+  },
+  "unittest/storage/fts/compact_diff_decode_fixture.cpp.in": {
+    "before": "6da5b1c281af8ccb7040b2c8c630aa953c64f98f715892de56d4c7198329c2a3",
+    "after": "6da5b1c281af8ccb7040b2c8c630aa953c64f98f715892de56d4c7198329c2a3"
+  },
+  "unittest/storage/fts/presence_merge_kernel_fixture.cpp.in": {
+    "before": "6396fd4180cc74def13dda0272a81963cf93ab67df53beab7b23c4d07c39b726",
+    "after": "6396fd4180cc74def13dda0272a81963cf93ab67df53beab7b23c4d07c39b726"
+  },
+  "unittest/storage/fts/test_compact_diff_decode.py": {
+    "before": "4af0cac342938638fb953b6a9a75bd5c31445808d4f39d5708043451e8411c8f",
+    "after": "4af0cac342938638fb953b6a9a75bd5c31445808d4f39d5708043451e8411c8f"
+  },
+  "unittest/storage/fts/test_prescan_parallel.py": {
+    "before": "392fc2f8010c96c93f3ed37d0fa86f8d29de1ac8297b6362b4f18c1b7580f8f9",
+    "after": "392fc2f8010c96c93f3ed37d0fa86f8d29de1ac8297b6362b4f18c1b7580f8f9"
+  },
+  "unittest/storage/fts/test_sort_secondary_prefix.py": {
+    "before": null,
+    "after": "679b051f0a220cb3dd6d7cf1e45cc25cb3b58ba2d73cef7775c8ee2bbc07c934"
+  }
+}

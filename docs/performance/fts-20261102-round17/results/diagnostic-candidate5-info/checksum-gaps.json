@@ -1,0 +1,42 @@
+[
+  {
+    "tablet_id": "249159",
+    "thread": "3446120",
+    "report_to_release_ms": 0.199
+  },
+  {
+    "tablet_id": "249160",
+    "thread": "3446148",
+    "report_to_release_ms": 0.16899999999999998
+  },
+  {
+    "tablet_id": "249161",
+    "thread": "3446149",
+    "report_to_release_ms": 0.16699999999999998
+  },
+  {
+    "tablet_id": "249162",
+    "thread": "3446120",
+    "report_to_release_ms": 0.14400000000000002
+  },
+  {
+    "tablet_id": "249163",
+    "thread": "3446269",
+    "report_to_release_ms": 0.178
+  },
+  {
+    "tablet_id": "249164",
+    "thread": "3446120",
+    "report_to_release_ms": 0.191
+  },
+  {
+    "tablet_id": "249165",
+    "thread": "3446120",
+    "report_to_release_ms": 0.17
+  },
+  {
+    "tablet_id": "249166",
+    "thread": "3446398",
+    "report_to_release_ms": 0.161
+  }
+]

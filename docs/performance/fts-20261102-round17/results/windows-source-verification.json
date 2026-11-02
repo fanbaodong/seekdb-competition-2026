@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "f98005bc80d56aa6b70197aa2ec9eb0174f98eb154c6a1a740895cea18a9ed5c",
+  "checked": 6670,
+  "changes": [
+    "src/sql/engine/sort/ob_sort_op_impl.cpp",
+    "src/storage/ddl/ob_ddl_common_storage_impl.cpp"
+  ],
+  "mismatches": [],
+  "label": "candidate5",
+  "benchmark_ci_build_configuration_unchanged": true
+}

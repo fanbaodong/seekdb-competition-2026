@@ -1,0 +1,7 @@
+{
+  "reference": "8a78f67e41893f349a8bd32e76b4e635f061baea",
+  "source": "src/storage/ddl/ob_ddl_common_storage_impl.cpp",
+  "candidate_function_sha256": "074080ec511e0ec0250cc9bcf666e1fe6f77fd48366943209b821ebf16d28316",
+  "normal": "PASS 52 retry and metadata cases",
+  "sanitized": "PASS 52 retry and metadata cases"
+}

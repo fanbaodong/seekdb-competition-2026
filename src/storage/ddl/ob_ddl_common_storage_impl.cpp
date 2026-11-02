@@ -227,7 +227,12 @@ int oceanbase::storage::ObDDLStorageUtil::report_ddl_sstable_checksum(
         break;
       }
     }
-    ob_usleep(100L * 1000L);
+    // A successful report has already completed its synchronous SQL write.
+    // Do not stall the merge DAG after publishing the checksum. Preserve the
+    // existing backoff when all report attempts failed.
+    if (OB_SUCCESS != ret) {
+      ob_usleep(100L * 1000L);
+    }
   }
   return ret;
 }

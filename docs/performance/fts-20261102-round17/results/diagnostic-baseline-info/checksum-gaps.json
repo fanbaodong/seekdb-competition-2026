@@ -1,0 +1,32 @@
+[
+  {
+    "tablet_id": "247111",
+    "thread": "3410480",
+    "report_to_release_ms": 100.236
+  },
+  {
+    "tablet_id": "247112",
+    "thread": "3410449",
+    "report_to_release_ms": 100.32900000000001
+  },
+  {
+    "tablet_id": "247113",
+    "thread": "3410488",
+    "report_to_release_ms": 100.283
+  },
+  {
+    "tablet_id": "247115",
+    "thread": "3410449",
+    "report_to_release_ms": 100.25399999999999
+  },
+  {
+    "tablet_id": "247116",
+    "thread": "3410699",
+    "report_to_release_ms": 100.29599999999999
+  },
+  {
+    "tablet_id": "247118",
+    "thread": "3410449",
+    "report_to_release_ms": 100.242
+  }
+]

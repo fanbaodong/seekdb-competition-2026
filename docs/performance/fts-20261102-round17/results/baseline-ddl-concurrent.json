@@ -1,0 +1,134 @@
+[
+  {
+    "table": 0,
+    "term": "alphaengine",
+    "rows": 2037,
+    "sha256": "dbe99662fe39a194a3cfdbde87d9bd9acf92e30a3cd4a34db44a33d58f53c5ab"
+  },
+  {
+    "table": 0,
+    "term": "betatoken",
+    "rows": 1836,
+    "sha256": "7349488340bcf128760eaea41af3755e4740ef6a0deb1e64a8f082e33d59d319"
+  },
+  {
+    "table": 0,
+    "term": "gammasearch",
+    "rows": 1165,
+    "sha256": "98c18d82f3d8c823d73a4c0d0212166bb2da13e77cfb70a9794761ac29238e95"
+  },
+  {
+    "table": 0,
+    "term": "deltaengine",
+    "rows": 230,
+    "sha256": "d46387804d1c5c53a4d16ebfcae1cb5c58d0c6bf33788ccafb29b5b37b286573"
+  },
+  {
+    "table": 0,
+    "unique_index_error": 1062
+  },
+  {
+    "table": 0,
+    "composite_rows": 4103,
+    "sha256": "5d6c3f64301e7afd62a24c74d587468f5e3f300e7f04fc12b68e090c87fb479d"
+  },
+  {
+    "table": 1,
+    "term": "alphaengine",
+    "rows": 2037,
+    "sha256": "dbe99662fe39a194a3cfdbde87d9bd9acf92e30a3cd4a34db44a33d58f53c5ab"
+  },
+  {
+    "table": 1,
+    "term": "betatoken",
+    "rows": 1836,
+    "sha256": "7349488340bcf128760eaea41af3755e4740ef6a0deb1e64a8f082e33d59d319"
+  },
+  {
+    "table": 1,
+    "term": "gammasearch",
+    "rows": 1165,
+    "sha256": "98c18d82f3d8c823d73a4c0d0212166bb2da13e77cfb70a9794761ac29238e95"
+  },
+  {
+    "table": 1,
+    "term": "deltaengine",
+    "rows": 230,
+    "sha256": "d46387804d1c5c53a4d16ebfcae1cb5c58d0c6bf33788ccafb29b5b37b286573"
+  },
+  {
+    "table": 1,
+    "unique_index_error": 1062
+  },
+  {
+    "table": 1,
+    "composite_rows": 4103,
+    "sha256": "5d6c3f64301e7afd62a24c74d587468f5e3f300e7f04fc12b68e090c87fb479d"
+  },
+  {
+    "table": 2,
+    "term": "alphaengine",
+    "rows": 2037,
+    "sha256": "dbe99662fe39a194a3cfdbde87d9bd9acf92e30a3cd4a34db44a33d58f53c5ab"
+  },
+  {
+    "table": 2,
+    "term": "betatoken",
+    "rows": 1836,
+    "sha256": "7349488340bcf128760eaea41af3755e4740ef6a0deb1e64a8f082e33d59d319"
+  },
+  {
+    "table": 2,
+    "term": "gammasearch",
+    "rows": 1165,
+    "sha256": "98c18d82f3d8c823d73a4c0d0212166bb2da13e77cfb70a9794761ac29238e95"
+  },
+  {
+    "table": 2,
+    "term": "deltaengine",
+    "rows": 230,
+    "sha256": "d46387804d1c5c53a4d16ebfcae1cb5c58d0c6bf33788ccafb29b5b37b286573"
+  },
+  {
+    "table": 2,
+    "unique_index_error": 1062
+  },
+  {
+    "table": 2,
+    "composite_rows": 4103,
+    "sha256": "5d6c3f64301e7afd62a24c74d587468f5e3f300e7f04fc12b68e090c87fb479d"
+  },
+  {
+    "table": 3,
+    "term": "alphaengine",
+    "rows": 2037,
+    "sha256": "dbe99662fe39a194a3cfdbde87d9bd9acf92e30a3cd4a34db44a33d58f53c5ab"
+  },
+  {
+    "table": 3,
+    "term": "betatoken",
+    "rows": 1836,
+    "sha256": "7349488340bcf128760eaea41af3755e4740ef6a0deb1e64a8f082e33d59d319"
+  },
+  {
+    "table": 3,
+    "term": "gammasearch",
+    "rows": 1165,
+    "sha256": "98c18d82f3d8c823d73a4c0d0212166bb2da13e77cfb70a9794761ac29238e95"
+  },
+  {
+    "table": 3,
+    "term": "deltaengine",
+    "rows": 230,
+    "sha256": "d46387804d1c5c53a4d16ebfcae1cb5c58d0c6bf33788ccafb29b5b37b286573"
+  },
+  {
+    "table": 3,
+    "unique_index_error": 1062
+  },
+  {
+    "table": 3,
+    "composite_rows": 4103,
+    "sha256": "5d6c3f64301e7afd62a24c74d587468f5e3f300e7f04fc12b68e090c87fb479d"
+  }
+]
