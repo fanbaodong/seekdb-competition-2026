@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "local offline SQL regression, not official scoring",
+  "rows": 250000,
+  "dim": 256,
+  "queries": 4096,
+  "observer_sha256": "ff69e34b57d009e58f8179614fc99e23e0d349aacf9ce8f49f07fe3cd3e19c1e",
+  "bridge_sha256": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6",
+  "reference_manifest": {
+    "input": {
+      "rows": 250000,
+      "dim": 256,
+      "queries": 4096,
+      "topk": 100,
+      "reference_version": 2,
+      "ordering": "distance_then_id",
+      "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+      "base.f32": {
+        "sha256": "6e4e8090d7c8ccd6c18a6e1430561a08eac0c4cf61f445eca37d5597c6a3dbb9",
+        "bytes": 256000000
+      },
+      "queries.f32": {
+        "sha256": "f1d3cbc4551458c90dea3ba7beb54020170641ca2cf14d59a91f210a04751cdd",
+        "bytes": 4194304
+      }
+    },
+    "reference_sha256": "a834cd41d8e83611eed2d6e8010d6b92ba4ee38594c1783adaa2a8f0c0bd4af6",
+    "reference_bytes": 1654784,
+    "blas_threads": {
+      "OPENBLAS_NUM_THREADS": "16",
+      "MKL_NUM_THREADS": "16",
+      "BLIS_NUM_THREADS": "16",
+      "OMP_NUM_THREADS": "16",
+      "VECLIB_MAXIMUM_THREADS": "16",
+      "NUMEXPR_NUM_THREADS": "16"
+    }
+  },
+  "cpu": {},
+  "gpu": {
+    "ddl_and_first_query_seconds": 22.143126787617803,
+    "recall_at_10": 0.9533447265625,
+    "qps_top10": 129.33705077164157,
+    "recall_at_100": 0.8991162109375,
+    "qps_top100": 120.59414824088873,
+    "stage_peak_vram_bytes": 1058598912
+  },
+  "restart": {},
+  "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+}

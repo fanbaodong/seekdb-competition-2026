@@ -1,0 +1,74 @@
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: -x c++ -std=c++17 -O2 -fPIC -c /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/host_cpu_runtime.cpp -o /workspace/amd-round5-7_f38oa_/bridge-candidate/.host_cpu_runtime.jTHyMO.o 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++   -x c++ -std=c++17 -O2 -fPIC -c /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/host_cpu_runtime.cpp -o "/workspace/amd-round5-7_f38oa_/bridge-candidate/.host_cpu_runtime.jTHyMO.o"
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: --offload-arch=gfx1100 -shared -fPIC -pthread -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/seekdb_cuvs_bridge.c /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/device_graph.cpp -x none /workspace/amd-round5-7_f38oa_/bridge-candidate/.host_cpu_runtime.jTHyMO.o -L/opt/hipvs/lib -L/opt/rocm/lib/llvm/lib -Wl,-soname,libseekdb_cuvs_bridge.so -Wl,-rpath,/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib -lcuvs_c -lomp -o /workspace/amd-round5-7_f38oa_/bridge-candidate/libseekdb_cuvs_bridge.so 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++   --offload-arch=gfx1100 --driver-mode=g++ --hip-link  -shared -fPIC -pthread -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include -x c /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/seekdb_cuvs_bridge.c -x hip /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/device_graph.cpp -x none /workspace/amd-round5-7_f38oa_/bridge-candidate/.host_cpu_runtime.jTHyMO.o -L/opt/hipvs/lib -L/opt/rocm/lib/llvm/lib -Wl,-soname,libseekdb_cuvs_bridge.so -Wl,-rpath,/opt/hipvs/lib\:/opt/rocm/lib\:/opt/rocm/lib/llvm/lib -lcuvs_c -lomp -o "/workspace/amd-round5-7_f38oa_/bridge-candidate/libseekdb_cuvs_bridge.so"
+built /workspace/amd-round5-7_f38oa_/bridge-candidate/libseekdb_cuvs_bridge.so
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: --offload-arch=gfx1100 -std=c++17 -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/test_device_graph.cpp -L/opt/hipvs/lib -Wl,-rpath,/opt/hipvs/lib:/opt/rocm/lib -lcuvs_c -o /workspace/amd-round5-7_f38oa_/bridge-candidate/test_device_graph 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++  --offload-arch=gfx1100 --driver-mode=g++ --hip-link  -std=c++17 -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -x hip /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/test_device_graph.cpp -L/opt/hipvs/lib -Wl,-rpath,/opt/hipvs/lib\:/opt/rocm/lib -lcuvs_c -o "/workspace/amd-round5-7_f38oa_/bridge-candidate/test_device_graph"
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: --offload-arch=gfx1100 -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/bench_cagra.cpp -L/opt/hipvs/lib -L/workspace/amd-round5-7_f38oa_/bridge-candidate -Wl,-rpath,/opt/hipvs/lib:/opt/rocm/lib:/workspace/amd-round5-7_f38oa_/bridge-candidate -lcuvs_c -lseekdb_cuvs_bridge -o /workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++  --offload-arch=gfx1100 --driver-mode=g++ --hip-link  -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include -x hip /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/bench_cagra.cpp -L/opt/hipvs/lib -L/workspace/amd-round5-7_f38oa_/bridge-candidate -Wl,-rpath,/opt/hipvs/lib\:/opt/rocm/lib\:/workspace/amd-round5-7_f38oa_/bridge-candidate -lcuvs_c -lseekdb_cuvs_bridge -o "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra"
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: --offload-arch=gfx1100 -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/test_persistence.cpp -L/opt/hipvs/lib -L/workspace/amd-round5-7_f38oa_/bridge-candidate -Wl,-rpath,/opt/hipvs/lib:/opt/rocm/lib:/workspace/amd-round5-7_f38oa_/bridge-candidate -lcuvs_c -lseekdb_cuvs_bridge -o /workspace/amd-round5-7_f38oa_/bridge-candidate/test_persistence 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++  --offload-arch=gfx1100 --driver-mode=g++ --hip-link  -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include -x hip /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/test_persistence.cpp -L/opt/hipvs/lib -L/workspace/amd-round5-7_f38oa_/bridge-candidate -Wl,-rpath,/opt/hipvs/lib\:/opt/rocm/lib\:/workspace/amd-round5-7_f38oa_/bridge-candidate -lcuvs_c -lseekdb_cuvs_bridge -o "/workspace/amd-round5-7_f38oa_/bridge-candidate/test_persistence"
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: --offload-arch=gfx1100 -O2 -pthread -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/test_search_workspace.cpp -L/workspace/amd-round5-7_f38oa_/bridge-candidate -Wl,-rpath,/opt/hipvs/lib:/opt/rocm/lib:/workspace/amd-round5-7_f38oa_/bridge-candidate -lseekdb_cuvs_bridge -o /workspace/amd-round5-7_f38oa_/bridge-candidate/test_search_workspace 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++  --offload-arch=gfx1100 --driver-mode=g++ --hip-link  -O2 -pthread -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include -x hip /workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/test_search_workspace.cpp -L/workspace/amd-round5-7_f38oa_/bridge-candidate -Wl,-rpath,/opt/hipvs/lib\:/opt/rocm/lib\:/workspace/amd-round5-7_f38oa_/bridge-candidate -lseekdb_cuvs_bridge -o "/workspace/amd-round5-7_f38oa_/bridge-candidate/test_search_workspace"
+built /workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra /workspace/amd-round5-7_f38oa_/bridge-candidate/test_persistence /workspace/amd-round5-7_f38oa_/bridge-candidate/test_search_workspace

@@ -1,0 +1,74 @@
+{
+  "scope": "local sift: local 250000 x 128 bridge ABBA comparison; not SQL or official scoring",
+  "dataset_label": "local sift",
+  "baseline_kind": "previously passed candidate without new runtime policy, not frozen V5",
+  "started_utc": "2026-11-03T04:32:12.724543+00:00",
+  "cases": [],
+  "graph_reuse": false,
+  "order": [
+    "baseline-1",
+    "candidate-1",
+    "candidate-2",
+    "baseline-2"
+  ],
+  "limitations": [
+    "No Hidden250K",
+    "No SQL DDL lifecycle timing",
+    "No official frozen-baseline score",
+    "No GPU profiler or resource gate verdict"
+  ],
+  "input": {
+    "rows": 250000,
+    "dim": 128,
+    "queries": 4096,
+    "topk": 100,
+    "reference_version": 2,
+    "ordering": "distance_then_id",
+    "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+    "base.f32": {
+      "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c",
+      "bytes": 128000000
+    },
+    "queries.f32": {
+      "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04",
+      "bytes": 2097152
+    }
+  },
+  "preparation": {
+    "command": [
+      "/opt/venv/bin/python3",
+      "/workspace/seekdb_hipvs_notebook/amd-round5-bundle/source/tools/hipvs_bridge/fullscale_compare.py",
+      "--prepare-only",
+      "--prepare-worker",
+      "--data-dir",
+      "/workspace/amd-round5-7_f38oa_/public-sift250k-4096",
+      "--output",
+      "/workspace/amd-round5-7_f38oa_/sift-reference/reference",
+      "--dim",
+      "128",
+      "--dataset-label",
+      "local sift"
+    ],
+    "timeout_seconds": 900.0,
+    "exit_code": 0,
+    "stdout_file": "/workspace/amd-round5-7_f38oa_/sift-reference/prepare.stdout.log",
+    "stderr_file": "/workspace/amd-round5-7_f38oa_/sift-reference/prepare.stderr.log",
+    "status": "COMPLETED",
+    "wall_seconds": 12.934803511947393,
+    "blas_threads": {
+      "OPENBLAS_NUM_THREADS": "16",
+      "MKL_NUM_THREADS": "16",
+      "BLIS_NUM_THREADS": "16",
+      "OMP_NUM_THREADS": "16",
+      "VECLIB_MAXIMUM_THREADS": "16",
+      "NUMEXPR_NUM_THREADS": "16"
+    },
+    "cleared_environment_names": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ]
+  },
+  "reference": "/workspace/amd-round5-7_f38oa_/sift-reference/reference/exact-top100.ivecs",
+  "status": "REFERENCE_READY_NO_GPU_RUN",
+  "elapsed_seconds": 13.024769948795438
+}

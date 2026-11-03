@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-11-03T04:31:43Z",
+  "estimated_start_utc": "2026-11-03T04:17:00Z",
+  "deadline_utc": "2026-11-03T08:17:00Z",
+  "stop_long_jobs_utc": "2026-11-03T07:47:00Z",
+  "cpu_max": "1600000 100000\n",
+  "database_source_commit": "2236e12a1df752ea4838c36579a7d5d0adc8f31c",
+  "frozen_source_commit": "634888d9b037153fa143d2c913ba4b25503e1d62",
+  "sql_test_datafile_size": "12G",
+  "note": "Reuse exact previously built database executables; only bridge sources change."
+}

@@ -1,0 +1,22 @@
+W20261103 05:06:27.107271 131269640502080 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000820 sec
+W20261103 05:06:27.107339 131269640502080 tool.cpp:2422] HIP (compiler) version 7.2.0 initialized (instance=0)
+W20261103 05:06:27.227966 131269640502080 simple_timer.cpp:55] [rocprofv3] '/workspace/amd-round5-7_f38oa_/bridge-candidate/test_search_workspace' ::     0.000000 sec
+[seekdb_cuvs] build_config algo=nn_descent n=2048 dim=32 graph_degree=192 intermediate_degree=192 nn_descent_niter=8
+[seekdb_cuvs] build_stage=resources_create wall_ms=0.007 status=ok
+[seekdb_cuvs] build_stage=index_params_create wall_ms=0.008 status=ok
+[seekdb_cuvs] build_stage=index_create wall_ms=0.001 status=ok
+W20261103 05:06:27.230366 131269640502080 tool.cpp:2422] HIP (runtime) version 7.2.0 initialized (instance=0)
+W20261103 05:06:27.303129 131269640502080 tool.cpp:2422] HSA version 8.20.4 initialized (instance=0)
+[device_graph] nn_descent 856.300 ms
+[device_graph] fp32_sort 8.474 ms
+[device_graph] detour 0.596 ms
+[device_graph] reverse_merge 2.349 ms
+[device_graph] index_attach 0.406 ms
+[seekdb_cuvs] build_stage=cagra_build wall_ms=868.854 status=ok
+W20261103 05:06:28.202734 131269640502080 simple_timer.cpp:55] [rocprofv3] '/workspace/amd-round5-7_f38oa_/bridge-candidate/test_search_workspace' ::     0.974769 sec
+E20261103 05:06:28.239125 131269640502080 output_stream.cpp:111] Opened result file: /workspace/amd-round5-7_f38oa_/profiler/j-xxm3cuigddw5bs5jis3qkfwmpi/25303_kernel_trace.csv
+E20261103 05:06:28.264868 131269640502080 output_stream.cpp:111] Opened result file: /workspace/amd-round5-7_f38oa_/profiler/j-xxm3cuigddw5bs5jis3qkfwmpi/25303_hip_api_trace.csv
+E20261103 05:06:28.439386 131269640502080 output_stream.cpp:111] Opened result file: /workspace/amd-round5-7_f38oa_/profiler/j-xxm3cuigddw5bs5jis3qkfwmpi/25303_agent_info.csv
+W20261103 05:06:28.448173 131269640502080 simple_timer.cpp:55] [rocprofv3] output generation ::     0.219776 sec
+W20261103 05:06:28.450945 131269640502080 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.222654 sec
+search workspace PASS

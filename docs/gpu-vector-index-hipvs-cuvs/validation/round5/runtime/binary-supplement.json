@@ -1,0 +1,35 @@
+{
+  "archive": "amd-round5-validated-bridge.tar.gz",
+  "bytes": 93155,
+  "sha256": "9457e629bfbc7f4676303d370769b09f0c552240308bfd8530fab5b604d8a3b9",
+  "files": {
+    "bridge-candidate/test_device_graph": {
+      "bytes": 89904,
+      "sha256": "4b4d1f6a1f571ebed117244aeda60ec24aa5f87f6a61584f5b5945433b73afba"
+    },
+    "bridge-candidate/libseekdb_cuvs_bridge.so": {
+      "bytes": 89104,
+      "sha256": "5e8cb0675ed01775ccf5143457bda291b6af01c283e299e33f65052212dea29a"
+    },
+    "bridge-candidate/test_search_workspace": {
+      "bytes": 19376,
+      "sha256": "8989c3536b45e9b05363fd27037f1f5e65031d2eaccfde346a49b69e647f088c"
+    },
+    "bridge-candidate/test_persistence": {
+      "bytes": 11488,
+      "sha256": "42cd4b0926906c1d55b0f52f853de2463c12130abda8f12adf4ecb990b0e8723"
+    },
+    "bridge-candidate/bench_cagra": {
+      "bytes": 31688,
+      "sha256": "5e509737e4148675d3a61ddbb41e5226682330b8cae06b76addf443a0ec32ecb"
+    },
+    "bridge-candidate/libseekdb_cuvs_bridge.so.0.hipv4-amdgcn-amd-amdhsa--gfx1100": {
+      "bytes": 22824,
+      "sha256": "1bbb095a9df69b73d750daac6a7ca28c727d382fa83270b148cda8f34381b887"
+    },
+    "bridge-candidate/libseekdb_cuvs_bridge.so.0.host-x86_64-unknown-linux-gnu-": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

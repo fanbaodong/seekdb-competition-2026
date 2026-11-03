@@ -1,0 +1,9 @@
+PASS stages n=1031 dim=37 intermediate=32 degree=32
+PASS stages n=1031 dim=37 intermediate=63 degree=32
+PASS stages n=1031 dim=37 intermediate=128 degree=64
+PASS stages n=1031 dim=37 intermediate=192 degree=192
+PASS stages n=1031 dim=37 intermediate=256 degree=192
+PASS stages n=1031 dim=37 intermediate=256 degree=256
+PASS stages n=521 dim=128 intermediate=192 degree=192
+PASS stages n=521 dim=256 intermediate=192 degree=192
+PASS device graph stage references

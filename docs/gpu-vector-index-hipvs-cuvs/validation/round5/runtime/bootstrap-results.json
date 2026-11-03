@@ -1,0 +1,77 @@
+[
+  {
+    "label": "ldd-candidate",
+    "exit_code": 0,
+    "seconds": 0.01617915742099285
+  },
+  {
+    "label": "ldd-frozen",
+    "exit_code": 0,
+    "seconds": 0.015801332890987396
+  },
+  {
+    "label": "gpu-identity",
+    "exit_code": 0,
+    "seconds": 0.11402547918260098
+  },
+  {
+    "label": "hipcc-version",
+    "exit_code": 0,
+    "seconds": 0.06407362408936024
+  },
+  {
+    "label": "install-local-pymysql",
+    "exit_code": 0,
+    "seconds": 0.31469377130270004
+  },
+  {
+    "label": "candidate-build",
+    "exit_code": 0,
+    "seconds": 7.576119244098663
+  },
+  {
+    "label": "candidate-stages",
+    "exit_code": 0,
+    "seconds": 3.519843939691782
+  },
+  {
+    "label": "candidate-workspace",
+    "exit_code": 0,
+    "seconds": 0.6160943266004324
+  },
+  {
+    "label": "candidate-persistence",
+    "exit_code": 0,
+    "seconds": 0.7151891775429249
+  },
+  {
+    "label": "candidate-fixed-fallback",
+    "exit_code": 0,
+    "seconds": 0.715242825448513
+  },
+  {
+    "label": "prepare-gaussian",
+    "exit_code": 0,
+    "seconds": 1.1251821927726269
+  },
+  {
+    "label": "prepare-clustered",
+    "exit_code": 0,
+    "seconds": 1.1159382835030556
+  },
+  {
+    "label": "reference-sift",
+    "exit_code": 0,
+    "seconds": 13.084282314404845
+  },
+  {
+    "label": "reference-gaussian",
+    "exit_code": 0,
+    "seconds": 14.437012191861868
+  },
+  {
+    "label": "reference-clustered",
+    "exit_code": 0,
+    "seconds": 14.185700334608555
+  }
+]

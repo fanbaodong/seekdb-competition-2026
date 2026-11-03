@@ -1,0 +1,553 @@
+{
+  "scope": "local sift: local 250000 x 128 bridge ABBA comparison; not SQL or official scoring",
+  "dataset_label": "local sift",
+  "baseline_kind": "explicitly selected comparison library; see binary hashes, not an official frozen-baseline score",
+  "runtime_config": "default",
+  "started_utc": "2026-11-03T05:02:41.443011+00:00",
+  "cases": [
+    {
+      "name": "baseline-1",
+      "status": "COMPLETED",
+      "parameters": {},
+      "runtime_config": "default",
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round5-7_f38oa_/binaries/candidate",
+      "command": [
+        "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra",
+        "--base",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round5-7_f38oa_/sift-reference/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/baseline-1.stdout.log",
+      "stderr_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/baseline-1.stderr.log",
+      "wall_seconds": 14.386881664395332,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 2124225196,
+        "user_usec": 1870516812,
+        "system_usec": 253708384,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13407,
+        "nr_throttled": 275,
+        "throttled_usec": 98708839,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 2147664520,
+        "user_usec": 1890857189,
+        "system_usec": 256807331,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13551,
+        "nr_throttled": 277,
+        "throttled_usec": 102798782,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 23439324,
+        "user_usec": 20340377,
+        "system_usec": 3098947,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 144,
+        "nr_throttled": 2,
+        "throttled_usec": 4089943,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.738324508,
+          "build_first_query_s": 1.7535193,
+          "batch_seconds": 0.789965983,
+          "batch_qps": 5185.033388343,
+          "batch_recall": 0.999951172,
+          "single_seconds": 5.295863558,
+          "single_qps": 773.433823482,
+          "single_recall": 0.999951172,
+          "batch_loop_differing_rows": 12,
+          "batch_loop_differing_ids": 22
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.738324508,
+          "build_first_query_s": 1.7535193,
+          "batch_seconds": 0.740574447,
+          "batch_qps": 5530.841651598,
+          "batch_recall": 0.999963379,
+          "single_seconds": 5.098181913,
+          "single_qps": 803.423665565,
+          "single_recall": 0.999968262,
+          "batch_loop_differing_rows": 705,
+          "batch_loop_differing_ids": 1549
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 192000000,
+          "copy_seconds": 0.011668731,
+          "load_seconds": 0.012684729,
+          "first_query_ids_equal": true
+        }
+      ]
+    },
+    {
+      "name": "candidate-1",
+      "status": "COMPLETED",
+      "parameters": {},
+      "runtime_config": "default",
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round5-7_f38oa_/bridge-candidate",
+      "command": [
+        "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra",
+        "--base",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round5-7_f38oa_/sift-reference/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/candidate-1.stdout.log",
+      "stderr_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/candidate-1.stderr.log",
+      "wall_seconds": 14.437012061476707,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 2147665441,
+        "user_usec": 1890857189,
+        "system_usec": 256808252,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13551,
+        "nr_throttled": 277,
+        "throttled_usec": 102798782,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 2171605403,
+        "user_usec": 1911857523,
+        "system_usec": 259747880,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13696,
+        "nr_throttled": 277,
+        "throttled_usec": 102798782,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 23939962,
+        "user_usec": 21000334,
+        "system_usec": 2939628,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 145,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.730368763,
+          "build_first_query_s": 1.742442729,
+          "batch_seconds": 0.774848562,
+          "batch_qps": 5286.194234953,
+          "batch_recall": 0.999926758,
+          "single_seconds": 5.302683195,
+          "single_qps": 772.439131153,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 11,
+          "batch_loop_differing_ids": 19
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.730368763,
+          "build_first_query_s": 1.742442729,
+          "batch_seconds": 0.757853931,
+          "batch_qps": 5404.735442342,
+          "batch_recall": 0.999958496,
+          "single_seconds": 5.192176601,
+          "single_qps": 788.879176274,
+          "single_recall": 0.999956055,
+          "batch_loop_differing_rows": 735,
+          "batch_loop_differing_ids": 1587
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 192000000,
+          "copy_seconds": 0.014782559,
+          "load_seconds": 0.012673449,
+          "first_query_ids_equal": true
+        }
+      ]
+    },
+    {
+      "name": "candidate-2",
+      "status": "COMPLETED",
+      "parameters": {},
+      "runtime_config": "default",
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round5-7_f38oa_/bridge-candidate",
+      "command": [
+        "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra",
+        "--base",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round5-7_f38oa_/sift-reference/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/candidate-2.stdout.log",
+      "stderr_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/candidate-2.stderr.log",
+      "wall_seconds": 14.135356100276113,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 2171606324,
+        "user_usec": 1911857523,
+        "system_usec": 259748801,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13696,
+        "nr_throttled": 277,
+        "throttled_usec": 102798782,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 2195741378,
+        "user_usec": 1931863263,
+        "system_usec": 263878115,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13837,
+        "nr_throttled": 279,
+        "throttled_usec": 109880164,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 24135054,
+        "user_usec": 20005740,
+        "system_usec": 4129314,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 141,
+        "nr_throttled": 2,
+        "throttled_usec": 7081382,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.71374578,
+          "build_first_query_s": 1.723069882,
+          "batch_seconds": 0.757582223,
+          "batch_qps": 5406.673857193,
+          "batch_recall": 0.999951172,
+          "single_seconds": 5.036577672,
+          "single_qps": 813.250637027,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 7,
+          "batch_loop_differing_ids": 12
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.71374578,
+          "build_first_query_s": 1.723069882,
+          "batch_seconds": 0.763332868,
+          "batch_qps": 5365.94213578,
+          "batch_recall": 0.999960938,
+          "single_seconds": 5.130961342,
+          "single_qps": 798.290949231,
+          "single_recall": 0.999973145,
+          "batch_loop_differing_rows": 710,
+          "batch_loop_differing_ids": 1540
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 192000000,
+          "copy_seconds": 0.018238721,
+          "load_seconds": 0.012667628,
+          "first_query_ids_equal": true
+        }
+      ]
+    },
+    {
+      "name": "baseline-2",
+      "status": "COMPLETED",
+      "parameters": {},
+      "runtime_config": "default",
+      "cleared_environment_names": [],
+      "thread_environment": {},
+      "thread_policy": "library default (no external OMP/KMP overrides)",
+      "bridge_directory": "/workspace/amd-round5-7_f38oa_/binaries/candidate",
+      "command": [
+        "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra",
+        "--base",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/base.f32",
+        "--n",
+        "250000",
+        "--dim",
+        "128",
+        "--query",
+        "/workspace/amd-round5-7_f38oa_/public-sift250k-4096/queries.f32",
+        "--nq",
+        "4096",
+        "--gt",
+        "/workspace/amd-round5-7_f38oa_/sift-reference/reference/exact-top100.ivecs",
+        "--bench-nq",
+        "4096"
+      ],
+      "timeout_seconds": 900.0,
+      "exit_code": 0,
+      "stdout_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/baseline-2.stdout.log",
+      "stderr_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/baseline-2.stderr.log",
+      "wall_seconds": 14.085407299920917,
+      "cpu_stat_source": "/sys/fs/cgroup/cpu.stat",
+      "cpu_stat_before": {
+        "usage_usec": 2195741895,
+        "user_usec": 1931863780,
+        "system_usec": 263878115,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13837,
+        "nr_throttled": 279,
+        "throttled_usec": 109880164,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_after": {
+        "usage_usec": 2220088262,
+        "user_usec": 1952486983,
+        "system_usec": 267601279,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 13978,
+        "nr_throttled": 280,
+        "throttled_usec": 110185611,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cpu_stat_delta": {
+        "usage_usec": 24346367,
+        "user_usec": 20623203,
+        "system_usec": 3723164,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 141,
+        "nr_throttled": 1,
+        "throttled_usec": 305447,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "metrics": [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.715167485,
+          "build_first_query_s": 1.723933555,
+          "batch_seconds": 0.7563852,
+          "batch_qps": 5415.230231218,
+          "batch_recall": 0.999951172,
+          "single_seconds": 5.106643412,
+          "single_qps": 802.092425362,
+          "single_recall": 0.999951172,
+          "batch_loop_differing_rows": 10,
+          "batch_loop_differing_ids": 18
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.715167485,
+          "build_first_query_s": 1.723933555,
+          "batch_seconds": 0.733387657,
+          "batch_qps": 5585.040822056,
+          "batch_recall": 0.999973145,
+          "single_seconds": 5.102775171,
+          "single_qps": 802.700464437,
+          "single_recall": 0.999963379,
+          "batch_loop_differing_rows": 667,
+          "batch_loop_differing_ids": 1462
+        }
+      ],
+      "snapshots": [
+        {
+          "graph_bytes": 192000000,
+          "copy_seconds": 0.019522363,
+          "load_seconds": 0.012661478,
+          "first_query_ids_equal": true
+        }
+      ]
+    }
+  ],
+  "graph_reuse": false,
+  "order": [
+    "baseline-1",
+    "candidate-1",
+    "candidate-2",
+    "baseline-2"
+  ],
+  "limitations": [
+    "No Hidden250K",
+    "No SQL DDL lifecycle timing",
+    "No official frozen-baseline score",
+    "No GPU profiler or resource gate verdict"
+  ],
+  "input": {
+    "rows": 250000,
+    "dim": 128,
+    "queries": 4096,
+    "topk": 100,
+    "reference_version": 2,
+    "ordering": "distance_then_id",
+    "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+    "base.f32": {
+      "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c",
+      "bytes": 128000000
+    },
+    "queries.f32": {
+      "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04",
+      "bytes": 2097152
+    }
+  },
+  "reference": "/workspace/amd-round5-7_f38oa_/sift-reference/reference/exact-top100.ivecs",
+  "binaries": {
+    "baseline": {
+      "bench": "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra",
+      "bench_sha256": "5e509737e4148675d3a61ddbb41e5226682330b8cae06b76addf443a0ec32ecb",
+      "bridge": "/workspace/amd-round5-7_f38oa_/binaries/candidate/libseekdb_cuvs_bridge.so",
+      "bridge_sha256": "856b6a9f4243bc88617241ad0eb94f56d566f2edc70ef1c396fe6917d3d61870",
+      "loader_check": {
+        "command": [
+          "ldd",
+          "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra"
+        ],
+        "timeout_seconds": 30.0,
+        "exit_code": 0,
+        "stdout_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/baseline-ldd.stdout.log",
+        "stderr_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/baseline-ldd.stderr.log",
+        "status": "COMPLETED",
+        "wall_seconds": 0.016035499051213264
+      }
+    },
+    "candidate": {
+      "bench": "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra",
+      "bench_sha256": "5e509737e4148675d3a61ddbb41e5226682330b8cae06b76addf443a0ec32ecb",
+      "bridge": "/workspace/amd-round5-7_f38oa_/bridge-candidate/libseekdb_cuvs_bridge.so",
+      "bridge_sha256": "5e8cb0675ed01775ccf5143457bda291b6af01c283e299e33f65052212dea29a",
+      "loader_check": {
+        "command": [
+          "ldd",
+          "/workspace/amd-round5-7_f38oa_/bridge-candidate/bench_cagra"
+        ],
+        "timeout_seconds": 30.0,
+        "exit_code": 0,
+        "stdout_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/candidate-ldd.stdout.log",
+        "stderr_file": "/workspace/amd-round5-7_f38oa_/paired-default-sift/candidate-ldd.stderr.log",
+        "status": "COMPLETED",
+        "wall_seconds": 0.015771375969052315
+      }
+    }
+  },
+  "elapsed_seconds": 57.17081162519753,
+  "comparison": {
+    "status": "COMPLETE",
+    "gates": "local recall and harness ID/snapshot checks only",
+    "recall_pass": true,
+    "pairs": [
+      {
+        "baseline": "baseline-1",
+        "candidate": "candidate-1",
+        "build_call_ratio": 1.0045977164926434,
+        "build_first_query_ratio": 1.0063569211289698,
+        "single_query_ratio_geomean": 0.9902696962146206,
+        "recall_deltas": {
+          "single_top10": 4.882799999994525e-05,
+          "batch_top10": -2.4414000000083647e-05,
+          "single_top100": -1.2207000000041823e-05,
+          "batch_top100": -4.883000000011073e-06
+        },
+        "recall_checks": {
+          "single_top10_minimum": true,
+          "single_top10_baseline_delta": true,
+          "batch_top10_minimum": true,
+          "batch_top10_baseline_delta": true,
+          "single_top100_minimum": true,
+          "single_top100_baseline_delta": true,
+          "batch_top100_minimum": true,
+          "batch_top100_baseline_delta": true
+        },
+        "recall_pass": true
+      },
+      {
+        "baseline": "baseline-2",
+        "candidate": "candidate-2",
+        "build_call_ratio": 1.0008295892054655,
+        "build_first_query_ratio": 1.0005012408428828,
+        "single_query_ratio_geomean": 1.0041621423281653,
+        "recall_deltas": {
+          "single_top10": 4.882799999994525e-05,
+          "batch_top10": 0.0,
+          "single_top100": 9.766000000022146e-06,
+          "batch_top100": -1.2207000000041823e-05
+        },
+        "recall_checks": {
+          "single_top10_minimum": true,
+          "single_top10_baseline_delta": true,
+          "batch_top10_minimum": true,
+          "batch_top10_baseline_delta": true,
+          "single_top100_minimum": true,
+          "single_top100_baseline_delta": true,
+          "batch_top100_minimum": true,
+          "batch_top100_baseline_delta": true
+        },
+        "recall_pass": true
+      }
+    ],
+    "build_first_query_ratio_geomean": 1.0034248095001226,
+    "single_query_ratio_geomean": 0.9971917266170708
+  },
+  "status": "COMPLETE"
+}

@@ -125,6 +125,8 @@ __global__ void reverse_column(const unsigned *graph,unsigned *reverse,
 // Stable unique of [protected original half, reverse neighbors, original tail].
 // It is equivalent to inserting reverse neighbors, in reverse order, immediately
 // after the protected half while removing their previous tail occurrence.
+// output may alias graph: a block reads only its own graph row, and every
+// thread loads its input before the first barrier and before any output write.
 __global__ void merge_reverse(const unsigned *graph,const unsigned *reverse,
                               const unsigned *counts,unsigned *output,
                               unsigned n,int degree,unsigned *error) {
@@ -203,9 +205,9 @@ extern "C" cuvsError_t sk_build_device_graph(cuvsResources_t res,DLManagedTensor
     nn.params->max_iterations=iterations;nn.params->return_distances=false;
     if(cuvsNNDescentBuild(res,nn.params,dataset,&graph,nn.index)!=CUVS_SUCCESS || cuvsStreamSync(res)!=CUVS_SUCCESS)return CUVS_ERROR;
     trace("nn_descent",start);start=now();
-    DeviceMemory vectors,raw,ranked,reverse,counts,merged,error;
+    DeviceMemory vectors,raw,ranked,reverse,counts,error;
     if(!vectors.allocate((size_t)n*dim*sizeof(float)) || !raw.allocate(graph_bytes) ||
-       !ranked.allocate(output_bytes) || !error.allocate(sizeof(unsigned)))return CUVS_ERROR;
+       !error.allocate(sizeof(unsigned)))return CUVS_ERROR;
     if(hipMemcpy(vectors.p,ds.data,(size_t)n*dim*sizeof(float),hipMemcpyHostToDevice)!=hipSuccess ||
        hipMemcpy(raw.p,host.data(),graph_bytes,hipMemcpyHostToDevice)!=hipSuccess ||
        hipMemset(error.p,0,sizeof(unsigned))!=hipSuccess)return CUVS_ERROR;
@@ -215,15 +217,17 @@ extern "C" cuvsError_t sk_build_device_graph(cuvsResources_t res,DLManagedTensor
     // Keep only live stage buffers, rather than all graph intermediates at once.
     if(!vectors.release())return CUVS_ERROR;
     trace("fp32_sort",start);start=now();
+    // Ranked output is first needed after the full FP32 copy has been freed.
+    if(!ranked.allocate(output_bytes))return CUVS_ERROR;
     detour_rank<<<n,WIDTH>>>(raw.as<unsigned>(),ranked.as<unsigned>(),n,(int)intermediate,(int)degree,error.as<unsigned>());
     if(hipDeviceSynchronize()!=hipSuccess)return CUVS_ERROR;
     if(!raw.release())return CUVS_ERROR;
     trace("detour",start);start=now();
-    if(!reverse.allocate(output_bytes) || !merged.allocate(output_bytes) ||
+    if(!reverse.allocate(output_bytes) ||
        !counts.allocate((size_t)n*sizeof(unsigned)) ||
        hipMemset(counts.p,0,(size_t)n*sizeof(unsigned))!=hipSuccess)return CUVS_ERROR;
     for(unsigned k=0;k<degree;++k)reverse_column<<<(n+255)/256,256>>>(ranked.as<unsigned>(),reverse.as<unsigned>(),counts.as<unsigned>(),n,(int)degree,(int)k);
-    merge_reverse<<<n,512>>>(ranked.as<unsigned>(),reverse.as<unsigned>(),counts.as<unsigned>(),merged.as<unsigned>(),n,(int)degree,error.as<unsigned>());
+    merge_reverse<<<n,512>>>(ranked.as<unsigned>(),reverse.as<unsigned>(),counts.as<unsigned>(),ranked.as<unsigned>(),n,(int)degree,error.as<unsigned>());
     unsigned err=0;
     if(hipDeviceSynchronize()!=hipSuccess || hipMemcpy(&err,error.p,sizeof(err),hipMemcpyDeviceToHost)!=hipSuccess || err){
       fprintf(stderr,"[device_graph] invalid graph/error code %u\n",err);return CUVS_ERROR;
@@ -231,11 +235,11 @@ extern "C" cuvsError_t sk_build_device_graph(cuvsResources_t res,DLManagedTensor
     trace("reverse_merge",start);start=now();
     // Pass a host graph to make ownership unambiguous across the C API boundary.
     host.resize((size_t)n*degree);
-    if(hipMemcpy(host.data(),merged.p,output_bytes,hipMemcpyDeviceToHost)!=hipSuccess)return CUVS_ERROR;
+    if(hipMemcpy(host.data(),ranked.p,output_bytes,hipMemcpyDeviceToHost)!=hipSuccess)return CUVS_ERROR;
     // The host graph owns the completed result after the synchronous copy.
     // Release refinement scratch before CAGRA allocates its persistent index.
     if(!ranked.release() || !reverse.release() || !counts.release() ||
-       !merged.release() || !error.release())return CUVS_ERROR;
+       !error.release())return CUVS_ERROR;
     graph.dl_tensor.data=host.data();shape[1]=(int64_t)degree;
     cuvsError_t rc=cuvsCagraIndexFromArgs(res,L2Expanded,&graph,dataset,index);
     if(rc==CUVS_SUCCESS)rc=cuvsStreamSync(res);

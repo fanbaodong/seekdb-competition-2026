@@ -1,0 +1,612 @@
+{
+  "paired-default-clustered": {
+    "mode": "default",
+    "comparison": {
+      "status": "COMPLETE",
+      "gates": "local recall and harness ID/snapshot checks only",
+      "recall_pass": true,
+      "pairs": [
+        {
+          "baseline": "baseline-1",
+          "candidate": "candidate-1",
+          "build_call_ratio": 1.0036524211958455,
+          "build_first_query_ratio": 1.0042099151020114,
+          "single_query_ratio_geomean": 1.0218047819756901,
+          "recall_deltas": {
+            "single_top10": 0.0,
+            "batch_top10": 0.0,
+            "single_top100": 0.0,
+            "batch_top100": -2.4410000000196774e-06
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        },
+        {
+          "baseline": "baseline-2",
+          "candidate": "candidate-2",
+          "build_call_ratio": 1.0089564900466703,
+          "build_first_query_ratio": 1.0101341248362081,
+          "single_query_ratio_geomean": 1.0036466125201404,
+          "recall_deltas": {
+            "single_top10": 0.0,
+            "batch_top10": 0.0,
+            "single_top100": 0.0,
+            "batch_top100": 0.0
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        }
+      ],
+      "build_first_query_ratio_geomean": 1.0071676641669018,
+      "single_query_ratio_geomean": 1.0126849994380198
+    },
+    "candidate_metrics": [
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 2.161537122,
+          "build_first_query_s": 2.172515782,
+          "batch_seconds": 1.939745331,
+          "batch_qps": 2111.617403663,
+          "batch_recall": 1.0,
+          "single_seconds": 7.541741205,
+          "single_qps": 543.110654218,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 0,
+          "batch_loop_differing_ids": 0
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 2.161537122,
+          "build_first_query_s": 2.172515782,
+          "batch_seconds": 1.523943154,
+          "batch_qps": 2687.764296765,
+          "batch_recall": 0.999997559,
+          "single_seconds": 7.345585451,
+          "single_qps": 557.613825009,
+          "single_recall": 0.999997559,
+          "batch_loop_differing_rows": 6,
+          "batch_loop_differing_ids": 12
+        }
+      ],
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 2.154505046,
+          "build_first_query_s": 2.163224487,
+          "batch_seconds": 1.578567427,
+          "batch_qps": 2594.757709329,
+          "batch_recall": 1.0,
+          "single_seconds": 7.477166548,
+          "single_qps": 547.801091965,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 0,
+          "batch_loop_differing_ids": 0
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 2.154505046,
+          "build_first_query_s": 2.163224487,
+          "batch_seconds": 1.526388114,
+          "batch_qps": 2683.459050537,
+          "batch_recall": 0.999997559,
+          "single_seconds": 7.36097406,
+          "single_qps": 556.448095919,
+          "single_recall": 0.999997559,
+          "batch_loop_differing_rows": 7,
+          "batch_loop_differing_ids": 14
+        }
+      ]
+    ]
+  },
+  "paired-default-gaussian": {
+    "mode": "default",
+    "comparison": {
+      "status": "COMPLETE",
+      "gates": "local recall and harness ID/snapshot checks only",
+      "recall_pass": true,
+      "pairs": [
+        {
+          "baseline": "baseline-1",
+          "candidate": "candidate-1",
+          "build_call_ratio": 0.9831200236457686,
+          "build_first_query_ratio": 0.9830042486223997,
+          "single_query_ratio_geomean": 0.9919538404625057,
+          "recall_deltas": {
+            "single_top10": -0.0001708979999999194,
+            "batch_top10": -0.00024414099999992,
+            "single_top100": -6.591799999999814e-05,
+            "batch_top100": -5.1270000000047666e-05
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        },
+        {
+          "baseline": "baseline-2",
+          "candidate": "candidate-2",
+          "build_call_ratio": 0.9951561731101307,
+          "build_first_query_ratio": 0.9934532081737741,
+          "single_query_ratio_geomean": 0.9880801037722494,
+          "recall_deltas": {
+            "single_top10": -0.00019531300000008578,
+            "batch_top10": 0.00012206999999997414,
+            "single_top100": -0.00010498000000003227,
+            "batch_top100": -5.1268999999964926e-05
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        }
+      ],
+      "build_first_query_ratio_geomean": 0.9882149181440104,
+      "single_query_ratio_geomean": 0.9900150774717899
+    },
+    "candidate_metrics": [
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.924934687,
+          "build_first_query_s": 1.933777876,
+          "batch_seconds": 1.587565703,
+          "batch_qps": 2580.050697392,
+          "batch_recall": 0.977099609,
+          "single_seconds": 7.324806076,
+          "single_qps": 559.195691702,
+          "single_recall": 0.986303711,
+          "batch_loop_differing_rows": 428,
+          "batch_loop_differing_ids": 2185
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.924934687,
+          "build_first_query_s": 1.933777876,
+          "batch_seconds": 1.539216984,
+          "batch_qps": 2661.093297702,
+          "batch_recall": 0.958552246,
+          "single_seconds": 7.265464513,
+          "single_qps": 563.762990361,
+          "single_recall": 0.974916992,
+          "batch_loop_differing_rows": 3535,
+          "batch_loop_differing_ids": 199863
+        }
+      ],
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.899325721,
+          "build_first_query_s": 1.91114554,
+          "batch_seconds": 1.768482119,
+          "batch_qps": 2316.110497445,
+          "batch_recall": 0.977294922,
+          "single_seconds": 7.585228046,
+          "single_qps": 539.996948667,
+          "single_recall": 0.986083984,
+          "batch_loop_differing_rows": 419,
+          "batch_loop_differing_ids": 2090
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.899325721,
+          "build_first_query_s": 1.91114554,
+          "batch_seconds": 1.535041967,
+          "batch_qps": 2668.330955745,
+          "batch_recall": 0.958569336,
+          "single_seconds": 7.252693322,
+          "single_qps": 564.755714657,
+          "single_recall": 0.974746094,
+          "batch_loop_differing_rows": 3524,
+          "batch_loop_differing_ids": 198828
+        }
+      ]
+    ]
+  },
+  "paired-default-sift": {
+    "mode": "default",
+    "comparison": {
+      "status": "COMPLETE",
+      "gates": "local recall and harness ID/snapshot checks only",
+      "recall_pass": true,
+      "pairs": [
+        {
+          "baseline": "baseline-1",
+          "candidate": "candidate-1",
+          "build_call_ratio": 1.0045977164926434,
+          "build_first_query_ratio": 1.0063569211289698,
+          "single_query_ratio_geomean": 0.9902696962146206,
+          "recall_deltas": {
+            "single_top10": 4.882799999994525e-05,
+            "batch_top10": -2.4414000000083647e-05,
+            "single_top100": -1.2207000000041823e-05,
+            "batch_top100": -4.883000000011073e-06
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        },
+        {
+          "baseline": "baseline-2",
+          "candidate": "candidate-2",
+          "build_call_ratio": 1.0008295892054655,
+          "build_first_query_ratio": 1.0005012408428828,
+          "single_query_ratio_geomean": 1.0041621423281653,
+          "recall_deltas": {
+            "single_top10": 4.882799999994525e-05,
+            "batch_top10": 0.0,
+            "single_top100": 9.766000000022146e-06,
+            "batch_top100": -1.2207000000041823e-05
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        }
+      ],
+      "build_first_query_ratio_geomean": 1.0034248095001226,
+      "single_query_ratio_geomean": 0.9971917266170708
+    },
+    "candidate_metrics": [
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.730368763,
+          "build_first_query_s": 1.742442729,
+          "batch_seconds": 0.774848562,
+          "batch_qps": 5286.194234953,
+          "batch_recall": 0.999926758,
+          "single_seconds": 5.302683195,
+          "single_qps": 772.439131153,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 11,
+          "batch_loop_differing_ids": 19
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.730368763,
+          "build_first_query_s": 1.742442729,
+          "batch_seconds": 0.757853931,
+          "batch_qps": 5404.735442342,
+          "batch_recall": 0.999958496,
+          "single_seconds": 5.192176601,
+          "single_qps": 788.879176274,
+          "single_recall": 0.999956055,
+          "batch_loop_differing_rows": 735,
+          "batch_loop_differing_ids": 1587
+        }
+      ],
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 1.71374578,
+          "build_first_query_s": 1.723069882,
+          "batch_seconds": 0.757582223,
+          "batch_qps": 5406.673857193,
+          "batch_recall": 0.999951172,
+          "single_seconds": 5.036577672,
+          "single_qps": 813.250637027,
+          "single_recall": 1.0,
+          "batch_loop_differing_rows": 7,
+          "batch_loop_differing_ids": 12
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 1.71374578,
+          "build_first_query_s": 1.723069882,
+          "batch_seconds": 0.763332868,
+          "batch_qps": 5365.94213578,
+          "batch_recall": 0.999960938,
+          "single_seconds": 5.130961342,
+          "single_qps": 798.290949231,
+          "single_recall": 0.999973145,
+          "batch_loop_differing_rows": 710,
+          "batch_loop_differing_ids": 1540
+        }
+      ]
+    ]
+  },
+  "paired-gaussian": {
+    "mode": "legacy",
+    "comparison": {
+      "status": "COMPLETE",
+      "gates": "local recall and harness ID/snapshot checks only",
+      "recall_pass": false,
+      "pairs": [
+        {
+          "baseline": "baseline-1",
+          "candidate": "candidate-1",
+          "build_call_ratio": 1.0327502199205736,
+          "build_first_query_ratio": 1.0328958115339435,
+          "single_query_ratio_geomean": 1.0422370095601816,
+          "recall_deltas": {
+            "single_top10": 9.765600000000152e-05,
+            "batch_top10": 0.0002929689999999763,
+            "single_top100": 0.0003491209999999523,
+            "batch_top100": -0.00015624999999996891
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": false,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": false,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": false
+        },
+        {
+          "baseline": "baseline-2",
+          "candidate": "candidate-2",
+          "build_call_ratio": 1.01662243745618,
+          "build_first_query_ratio": 1.0165806100805141,
+          "single_query_ratio_geomean": 0.9841742501584323,
+          "recall_deltas": {
+            "single_top10": 0.0004882809999999793,
+            "batch_top10": -0.0007080080000000377,
+            "single_top100": -0.00031494200000004025,
+            "batch_top100": -0.000266113999999984
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": false,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": false,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": false
+        }
+      ],
+      "build_first_query_ratio_geomean": 1.0247057403170845,
+      "single_query_ratio_geomean": 1.012789626413728
+    },
+    "candidate_metrics": [
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 6.115528338,
+          "build_first_query_s": 6.123248572,
+          "batch_seconds": 0.425192874,
+          "batch_qps": 9633.275276205,
+          "batch_recall": 0.956469727,
+          "single_seconds": 2.757120151,
+          "single_qps": 1485.608089443,
+          "single_recall": 0.958007812,
+          "batch_loop_differing_rows": 399,
+          "batch_loop_differing_ids": 2007
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 6.115528338,
+          "build_first_query_s": 6.123248572,
+          "batch_seconds": 0.350331869,
+          "batch_qps": 11691.771039752,
+          "batch_recall": 0.914667969,
+          "single_seconds": 2.897626683,
+          "single_qps": 1413.570638297,
+          "single_recall": 0.917861328,
+          "batch_loop_differing_rows": 3424,
+          "batch_loop_differing_ids": 173535
+        }
+      ],
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 6.234807577,
+          "build_first_query_s": 6.243086563,
+          "batch_seconds": 0.425240243,
+          "batch_qps": 9632.202193546,
+          "batch_recall": 0.956420898,
+          "single_seconds": 3.172320496,
+          "single_qps": 1291.168406467,
+          "single_recall": 0.958227539,
+          "batch_loop_differing_rows": 417,
+          "batch_loop_differing_ids": 2044
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 6.234807577,
+          "build_first_query_s": 6.243086563,
+          "batch_seconds": 0.361214789,
+          "batch_qps": 11339.513577305,
+          "batch_recall": 0.914912109,
+          "single_seconds": 2.903255435,
+          "single_qps": 1410.830046518,
+          "single_recall": 0.917861328,
+          "batch_loop_differing_rows": 3438,
+          "batch_loop_differing_ids": 174591
+        }
+      ]
+    ]
+  },
+  "paired-sift": {
+    "mode": "legacy",
+    "comparison": {
+      "status": "COMPLETE",
+      "gates": "local recall and harness ID/snapshot checks only",
+      "recall_pass": true,
+      "pairs": [
+        {
+          "baseline": "baseline-1",
+          "candidate": "candidate-1",
+          "build_call_ratio": 1.014193080332496,
+          "build_first_query_ratio": 1.0138277421849555,
+          "single_query_ratio_geomean": 1.017906661475404,
+          "recall_deltas": {
+            "single_top10": 0.0,
+            "batch_top10": -4.882800000005627e-05,
+            "single_top100": -2.4410000000196774e-06,
+            "batch_top100": 1.46480000000615e-05
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        },
+        {
+          "baseline": "baseline-2",
+          "candidate": "candidate-2",
+          "build_call_ratio": 1.01798790364899,
+          "build_first_query_ratio": 1.0176260165684612,
+          "single_query_ratio_geomean": 0.9739821529307908,
+          "recall_deltas": {
+            "single_top10": 0.0,
+            "batch_top10": -4.882800000005627e-05,
+            "single_top100": -1.2207000000041823e-05,
+            "batch_top100": 9.765000000050428e-06
+          },
+          "recall_checks": {
+            "single_top10_minimum": true,
+            "single_top10_baseline_delta": true,
+            "batch_top10_minimum": true,
+            "batch_top10_baseline_delta": true,
+            "single_top100_minimum": true,
+            "single_top100_baseline_delta": true,
+            "batch_top100_minimum": true,
+            "batch_top100_baseline_delta": true
+          },
+          "recall_pass": true
+        }
+      ],
+      "build_first_query_ratio_geomean": 1.0157251039362338,
+      "single_query_ratio_geomean": 0.9957022253798611
+    },
+    "candidate_metrics": [
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 5.306196487,
+          "build_first_query_s": 5.31846465,
+          "batch_seconds": 0.219746763,
+          "batch_qps": 18639.637490874,
+          "batch_recall": 0.999902344,
+          "single_seconds": 2.846643699,
+          "single_qps": 1438.88748738,
+          "single_recall": 0.999926758,
+          "batch_loop_differing_rows": 7,
+          "batch_loop_differing_ids": 13
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 5.306196487,
+          "build_first_query_s": 5.31846465,
+          "batch_seconds": 0.257427124,
+          "batch_qps": 15911.299211509,
+          "batch_recall": 0.999975586,
+          "single_seconds": 2.845602391,
+          "single_qps": 1439.414027954,
+          "single_recall": 0.999975586,
+          "batch_loop_differing_rows": 745,
+          "batch_loop_differing_ids": 1621
+        }
+      ],
+      [
+        {
+          "topk": 10,
+          "nq": 4096,
+          "build_s": 5.302175999,
+          "build_first_query_s": 5.313400259,
+          "batch_seconds": 0.170283733,
+          "batch_qps": 24053.971153807,
+          "batch_recall": 0.999926758,
+          "single_seconds": 2.991737064,
+          "single_qps": 1369.104273675,
+          "single_recall": 0.999926758,
+          "batch_loop_differing_rows": 12,
+          "batch_loop_differing_ids": 22
+        },
+        {
+          "topk": 100,
+          "nq": 4096,
+          "build_s": 5.302175999,
+          "build_first_query_s": 5.313400259,
+          "batch_seconds": 0.14398166,
+          "batch_qps": 28448.067664443,
+          "batch_recall": 0.999970703,
+          "single_seconds": 2.918888435,
+          "single_qps": 1403.273914553,
+          "single_recall": 0.99996582,
+          "batch_loop_differing_rows": 707,
+          "batch_loop_differing_ids": 1528
+        }
+      ]
+    ]
+  }
+}

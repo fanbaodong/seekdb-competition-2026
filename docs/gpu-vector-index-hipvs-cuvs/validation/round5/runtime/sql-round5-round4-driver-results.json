@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "round4",
+    "label": "sift",
+    "exit_code": 0,
+    "elapsed_seconds": 32.25023029372096,
+    "peak_vram_bytes": 1100324864,
+    "sample_period_seconds": 0.02,
+    "loaded_libraries": {
+      "/opt/hipvs/lib/libcuvs_c.so": "b63211897276e0a6911bb534fe77c8b0b59f31c50af1df2f108845f06ad46ebf",
+      "/workspace/amd-round5-7_f38oa_/binaries/candidate/libseekdb_cuvs_bridge.so": "856b6a9f4243bc88617241ad0eb94f56d566f2edc70ef1c396fe6917d3d61870",
+      "/opt/rocm-7.2.4/lib/llvm/lib/libomp.so": "874e24cdfe2c07b8d9bde7f2723983b7d0123917f10697204d6f77d4ba9e1055",
+      "/opt/hipvs/lib/libcuvs.so": "5ccf012af5923c687cd2d22149740a410ca69e0aa51223a6386ba6fc129c967a"
+    }
+  }
+]

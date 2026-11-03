@@ -1,0 +1,9 @@
+{
+  "library": "/workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so",
+  "sha256": "47525c8bce8b0a6ceda3d670106ba0366b82c1dc4960185b10f58e66557e1e6b",
+  "resolved": [
+    "/workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so"
+  ],
+  "exit_code": -11,
+  "seconds": 0.5648199487477541
+}

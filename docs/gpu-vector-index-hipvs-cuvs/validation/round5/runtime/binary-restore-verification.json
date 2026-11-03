@@ -1,0 +1,34 @@
+{
+  "candidate/seekdb": {
+    "bytes": 1378899216,
+    "sha256": "587998013ed13131a8900ab7e4c716051a656750c344d6537aefeb8feaafcf69"
+  },
+  "candidate/libseekdb_cuvs_bridge.so": {
+    "bytes": 89184,
+    "sha256": "856b6a9f4243bc88617241ad0eb94f56d566f2edc70ef1c396fe6917d3d61870"
+  },
+  "frozen/seekdb": {
+    "bytes": 1378863808,
+    "sha256": "ff69e34b57d009e58f8179614fc99e23e0d349aacf9ce8f49f07fe3cd3e19c1e"
+  },
+  "frozen/libseekdb_cuvs_bridge.so": {
+    "bytes": 11560,
+    "sha256": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6"
+  },
+  "identity/candidate-binary-ldd.txt": {
+    "bytes": 2935,
+    "sha256": "ea324a666d1060878193bcb534fa60084603a83fe1b5be90b8edd82904b35d68"
+  },
+  "identity/frozen-binary-ldd.txt": {
+    "bytes": 2934,
+    "sha256": "561d090488322ae6a3a2dfecf6ec66fb75e1f10adf825e0737100ed9f066da0f"
+  },
+  "identity/fixed-hipvs-sha256.txt": {
+    "bytes": 186,
+    "sha256": "1975aa45ba35de9d38aa82f346adfcdc5a1b9c02ce0f85dfcc2fd6f073182e6c"
+  },
+  "identity/source-sha256.json": {
+    "bytes": 550,
+    "sha256": "d2b1066c094921e1fb2cbfc15c23a91d9b4f5e1ae56e80e5a60629586826dbf7"
+  }
+}

@@ -7,8 +7,8 @@ propagated to reference preparation. The default label is `public SIFT` for
 128d. A 256d invocation requires an explicit label to avoid misidentification.
 It is not the official SQL
 assessment, does not access hidden data, and cannot establish GPU profiler or
-resource gates. Its baseline is the previously passed candidate bridge without
-the new host runtime policy, **not** the frozen V5 scoring baseline.
+resource gates. Its comparison library is explicitly supplied by the operator
+and identified by its SHA256; this is **not** an official frozen V5 score.
 
 Build the corrected `bench_cagra.cpp` against each bridge separately. Pass both
 executables and their library directories explicitly. The script records hashes
@@ -62,8 +62,12 @@ both compiled benchmark executables, the two bridge libraries and fixed hipVS.
 The order is A1/B1/B2/A2: two paired repetitions with reversed order. Each run is
 a fresh process, builds a new graph, performs independent Top-10 and Top-100
 single-query and batch searches, then reports snapshot reload identity checks.
-NN-Descent graph parameters are identical at 160/256/50; search parameters are
-itopk 512, multiplier 4, width 8, sampling 2. Inherited `OB_CUVS_*`, `OMP_*`,
+With `--runtime-config legacy` (the historical default), NN-Descent graph
+parameters are identical at 160/256/50; search parameters are itopk 512,
+multiplier 4, width 8, sampling 2. Use `--runtime-config default` to exercise
+each selected library's production defaults with no graph/search overrides;
+the summary records this mode and the empty override map. This mode changes
+neither input data nor the recall/ID checks. Inherited `OB_CUVS_*`, `OMP_*`,
 `KMP_*`, `GOMP_*`, BLAS thread controls and `LD_PRELOAD` are cleared; only removed
 variable names and selected test parameters are recorded, never all environment
 values. The bridge uses the fixed ROCm/hipVS libraries.

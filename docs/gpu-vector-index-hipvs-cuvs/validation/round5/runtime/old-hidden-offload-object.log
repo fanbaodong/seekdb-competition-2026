@@ -1,0 +1,4 @@
+
+/workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so:	file format elf64-x86-64
+Extracting offload bundle: /workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so.0.host-x86_64-unknown-linux-gnu-
+Extracting offload bundle: /workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so.0.hipv4-amdgcn-amd-amdhsa--gfx906

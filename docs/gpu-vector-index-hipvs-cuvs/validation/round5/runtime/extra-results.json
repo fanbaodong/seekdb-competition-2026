@@ -1,0 +1,74 @@
+[
+  {
+    "label": "old-auto-target-gfx000",
+    "exit_code": 0,
+    "seconds": 2.0173412170261145,
+    "expected": "nonzero"
+  },
+  {
+    "label": "old-hidden-offload-object",
+    "exit_code": 0,
+    "seconds": 0.0036288294941186905,
+    "expected": 0
+  },
+  {
+    "label": "new-explicit-target-hidden-gpu",
+    "exit_code": 0,
+    "seconds": 2.016886468976736,
+    "expected": 0
+  },
+  {
+    "label": "new-offload-object",
+    "exit_code": 0,
+    "seconds": 0.00355503149330616,
+    "expected": 0
+  },
+  {
+    "label": "bridge-old-auto-visible-gpu-runtime",
+    "exit_code": -11,
+    "seconds": 0.514530373737216,
+    "note": "Both successful and failed old-runtime outcomes are diagnostic, not an assumed platform cause."
+  },
+  {
+    "label": "bridge-explicit-hidden-visible-gpu-runtime",
+    "exit_code": 0,
+    "seconds": 0.6148089561611414,
+    "note": "Both successful and failed old-runtime outcomes are diagnostic, not an assumed platform cause."
+  },
+  {
+    "label": "paired-bridge-sift",
+    "exit_code": 0,
+    "seconds": 48.9502904266119,
+    "expected": 0
+  },
+  {
+    "label": "paired-bridge-gaussian",
+    "exit_code": 1,
+    "seconds": 55.201602356508374,
+    "expected": 0
+  },
+  {
+    "label": "paired-default-sift",
+    "exit_code": 0,
+    "seconds": 57.251633459702134,
+    "expected": 0
+  },
+  {
+    "label": "paired-default-gaussian",
+    "exit_code": 0,
+    "seconds": 82.48741524294019,
+    "expected": 0
+  },
+  {
+    "label": "paired-default-clustered",
+    "exit_code": 0,
+    "seconds": 85.54723020456731,
+    "expected": 0
+  },
+  {
+    "label": "gpu-profiler",
+    "exit_code": 0,
+    "seconds": 1.665831558406353,
+    "expected": 0
+  }
+]

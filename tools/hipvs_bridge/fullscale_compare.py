@@ -44,6 +44,8 @@ def arguments():
     p.add_argument('--data-dir', type=Path, required=True, help='base.f32 and queries.f32 directory')
     p.add_argument('--dim', type=int, choices=(128, 256), default=128)
     p.add_argument('--dataset-label', default='public SIFT', help='descriptive provenance label; use a synthetic label for generated data')
+    p.add_argument('--runtime-config', choices=('legacy', 'default'), default='legacy',
+                   help='legacy uses the original explicit experiment settings; default tests the selected libraries without parameter overrides')
     p.add_argument('--output', type=Path, required=True, help='new output directory; existing directories are never overwritten')
     p.add_argument('--prepare-only', action='store_true', help='compute exact sorted references without running any GPU process')
     p.add_argument('--prepared-dir', type=Path, help='reuse only verified reference artifacts, never graphs, from a prior reference directory')
@@ -224,9 +226,10 @@ def run_case(label, bench, bridge_dir, args, reference, deadline, stat_path):
     if remaining <= 0:
         return item
     env, removed = clean_environment()
-    env.update(PARAMS)
+    parameters = PARAMS if args.runtime_config == 'legacy' else {}
+    env.update(parameters)
     env['LD_LIBRARY_PATH'] = f'{bridge_dir}:/opt/hipvs/lib:/opt/rocm/lib'
-    item.update(parameters=PARAMS, cleared_environment_names=removed,
+    item.update(parameters=parameters, runtime_config=args.runtime_config, cleared_environment_names=removed,
                 thread_environment={}, thread_policy='library default (no external OMP/KMP overrides)',
                 bridge_directory=str(bridge_dir))
     command = [str(bench), '--base', str(args.data_dir / 'base.f32'), '--n', str(N),
@@ -286,7 +289,8 @@ def main():
     deadline = started + args.budget
     summary = {'scope': f'{args.dataset_label}: local {N} x {args.dim} bridge ABBA comparison; not SQL or official scoring',
                'dataset_label': args.dataset_label,
-               'baseline_kind': 'previously passed candidate without new runtime policy, not frozen V5',
+               'baseline_kind': 'explicitly selected comparison library; see binary hashes, not an official frozen-baseline score',
+               'runtime_config': args.runtime_config,
                'started_utc': datetime.now(timezone.utc).isoformat(), 'cases': [],
                'graph_reuse': False, 'order': ['baseline-1', 'candidate-1', 'candidate-2', 'baseline-2'],
                'limitations': ['No Hidden250K', 'No SQL DDL lifecycle timing',

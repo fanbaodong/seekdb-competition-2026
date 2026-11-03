@@ -74,6 +74,13 @@ static void check(unsigned n,int dim,int degree,int out) {
     assert(unique.size()==(size_t)out);
   }
   assert(expected==merged);
+  // Production reuses the ranked graph buffer. Compare every edge with both
+  // the out-of-place kernel and the independent CPU insertion reference.
+  merge_reverse<<<n,512>>>(dr.as<unsigned>(),drev.as<unsigned>(),dc.as<unsigned>(),dr.as<unsigned>(),n,out,de.as<unsigned>());
+  assert(hipDeviceSynchronize()==hipSuccess);
+  std::vector<unsigned> in_place(expected.size());
+  assert(hipMemcpy(in_place.data(),dr.p,in_place.size()*sizeof(unsigned),hipMemcpyDeviceToHost)==hipSuccess);
+  assert(in_place==merged && in_place==expected);
   unsigned err=0;assert(hipMemcpy(&err,de.p,sizeof(err),hipMemcpyDeviceToHost)==hipSuccess);assert(!err);
   printf("PASS stages n=%u dim=%d intermediate=%d degree=%d\n",n,dim,degree,out);
 }

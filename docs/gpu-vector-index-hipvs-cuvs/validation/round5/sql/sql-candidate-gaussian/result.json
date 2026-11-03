@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "local offline SQL regression, not official scoring",
+  "rows": 250000,
+  "dim": 256,
+  "queries": 4096,
+  "observer_sha256": "587998013ed13131a8900ab7e4c716051a656750c344d6537aefeb8feaafcf69",
+  "bridge_sha256": "5e8cb0675ed01775ccf5143457bda291b6af01c283e299e33f65052212dea29a",
+  "reference_manifest": {
+    "input": {
+      "rows": 250000,
+      "dim": 256,
+      "queries": 4096,
+      "topk": 100,
+      "reference_version": 2,
+      "ordering": "distance_then_id",
+      "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+      "base.f32": {
+        "sha256": "6e4e8090d7c8ccd6c18a6e1430561a08eac0c4cf61f445eca37d5597c6a3dbb9",
+        "bytes": 256000000
+      },
+      "queries.f32": {
+        "sha256": "f1d3cbc4551458c90dea3ba7beb54020170641ca2cf14d59a91f210a04751cdd",
+        "bytes": 4194304
+      }
+    },
+    "reference_sha256": "a834cd41d8e83611eed2d6e8010d6b92ba4ee38594c1783adaa2a8f0c0bd4af6",
+    "reference_bytes": 1654784,
+    "blas_threads": {
+      "OPENBLAS_NUM_THREADS": "16",
+      "MKL_NUM_THREADS": "16",
+      "BLIS_NUM_THREADS": "16",
+      "OMP_NUM_THREADS": "16",
+      "VECLIB_MAXIMUM_THREADS": "16",
+      "NUMEXPR_NUM_THREADS": "16"
+    }
+  },
+  "cpu": {
+    "ddl_and_first_query_seconds": 176.69897731393576,
+    "recall_at_10": 0.3112548828125,
+    "qps_top10": 1877.4076232902105,
+    "recall_at_100": 0.28745849609375,
+    "qps_top100": 923.2291226098292,
+    "stage_peak_vram_bytes": 1116332032
+  },
+  "gpu": {
+    "ddl_and_first_query_seconds": 7.27313144505024,
+    "recall_at_10": 0.9858642578125,
+    "qps_top10": 444.22455186758214,
+    "recall_at_100": 0.97484619140625,
+    "qps_top100": 361.77160433638244,
+    "stage_peak_vram_bytes": 1116332032
+  },
+  "restart": {
+    "first_query_ids_equal": true,
+    "cpu_query_ok": true,
+    "recall_at_10": 0.98564453125,
+    "recall_at_100": 0.9748486328125
+  },
+  "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+}

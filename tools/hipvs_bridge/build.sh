@@ -6,6 +6,9 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 HIPVS_ROOT=${HIPVS_ROOT:-/opt/hipvs}
 ROCM_ROOT=${ROCM_ROOT:-/opt/rocm}
 HIPCC=${HIPCC:-$ROCM_ROOT/bin/hipcc}
+# Compilation workers need not expose the evaluation GPU. Always generate the
+# Radeon PRO W7900/W7900D code object instead of relying on device discovery.
+HIP_ARCH=${HIP_ARCH:-gfx1100}
 OUTPUT=${1:-$SCRIPT_DIR/libseekdb_cuvs_bridge.so}
 BUILD_BENCH=0
 for arg in "$@"; do
@@ -34,6 +37,7 @@ trap 'rm -f -- "$HOST_OBJECT"' EXIT
   -c "$SCRIPT_DIR/host_cpu_runtime.cpp" -o "$HOST_OBJECT"
 
 "$HIPCC" \
+  --offload-arch="$HIP_ARCH" \
   -shared \
   -fPIC \
   -pthread \
@@ -56,10 +60,11 @@ echo "built $OUTPUT"
 
 if [[ "$BUILD_BENCH" == "1" ]]; then
   OUT_DIR=$(dirname "$OUTPUT")
-  "$HIPCC" -std=c++17 -O2 -D__HIP_PLATFORM_AMD__ -I"$HIPVS_ROOT/include" \
+  "$HIPCC" --offload-arch="$HIP_ARCH" -std=c++17 -O2 -D__HIP_PLATFORM_AMD__ -I"$HIPVS_ROOT/include" \
     "$SCRIPT_DIR/test_device_graph.cpp" -L"$HIPVS_ROOT/lib" \
     -Wl,-rpath,"$HIPVS_ROOT/lib:$ROCM_ROOT/lib" -lcuvs_c -o "$OUT_DIR/test_device_graph"
   "$HIPCC" \
+    --offload-arch="$HIP_ARCH" \
     -O2 \
     -D__HIP_PLATFORM_AMD__ \
     -I"$HIPVS_ROOT/include" \
@@ -70,6 +75,7 @@ if [[ "$BUILD_BENCH" == "1" ]]; then
     -lcuvs_c -lseekdb_cuvs_bridge \
     -o "$OUT_DIR/bench_cagra"
   "$HIPCC" \
+    --offload-arch="$HIP_ARCH" \
     -O2 \
     -D__HIP_PLATFORM_AMD__ \
     -I"$HIPVS_ROOT/include" \
@@ -80,6 +86,7 @@ if [[ "$BUILD_BENCH" == "1" ]]; then
     -lcuvs_c -lseekdb_cuvs_bridge \
     -o "$OUT_DIR/test_persistence"
   "$HIPCC" \
+    --offload-arch="$HIP_ARCH" \
     -O2 -pthread \
     -D__HIP_PLATFORM_AMD__ \
     -I"$HIPVS_ROOT/include" -I"$ROCM_ROOT/include" \

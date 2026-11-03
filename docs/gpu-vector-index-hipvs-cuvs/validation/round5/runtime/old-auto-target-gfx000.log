@@ -1,0 +1,25 @@
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: -x c++ -std=c++17 -O2 -fPIC -c /workspace/amd-round5-7_f38oa_/old-architecture-source/host_cpu_runtime.cpp -o /workspace/amd-round5-7_f38oa_/bridge-old-auto/.host_cpu_runtime.f5hxW6.o 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++   -x c++ -std=c++17 -O2 -fPIC -c /workspace/amd-round5-7_f38oa_/old-architecture-source/host_cpu_runtime.cpp -o "/workspace/amd-round5-7_f38oa_/bridge-old-auto/.host_cpu_runtime.f5hxW6.o"
+HIP_PATH=/opt/rocm-7.2.4
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/opt/rocm-7.2.4
+HIP_ROCCLR_HOME=/opt/rocm-7.2.4
+HIP_CLANG_PATH=/opt/rocm-7.2.4/lib/llvm/bin
+HIP_INCLUDE_PATH=/opt/rocm-7.2.4/include
+HIP_LIB_PATH=
+DEVICE_LIB_PATH=/opt/rocm-7.2.4/amdgcn/bitcode
+hipcc-args: -shared -fPIC -pthread -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include /workspace/amd-round5-7_f38oa_/old-architecture-source/seekdb_cuvs_bridge.c /workspace/amd-round5-7_f38oa_/old-architecture-source/device_graph.cpp -x none /workspace/amd-round5-7_f38oa_/bridge-old-auto/.host_cpu_runtime.f5hxW6.o -L/opt/hipvs/lib -L/opt/rocm/lib/llvm/lib -Wl,-soname,libseekdb_cuvs_bridge.so -Wl,-rpath,/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib -lcuvs_c -lomp -o /workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so 
+hipcc-cmd: /opt/rocm-7.2.4/lib/llvm/bin/clang++   --driver-mode=g++ --hip-link  -shared -fPIC -pthread -O2 -D__HIP_PLATFORM_AMD__ -I/opt/hipvs/include -I/opt/rocm/include -x c /workspace/amd-round5-7_f38oa_/old-architecture-source/seekdb_cuvs_bridge.c -x hip /workspace/amd-round5-7_f38oa_/old-architecture-source/device_graph.cpp -x none /workspace/amd-round5-7_f38oa_/bridge-old-auto/.host_cpu_runtime.f5hxW6.o -L/opt/hipvs/lib -L/opt/rocm/lib/llvm/lib -Wl,-soname,libseekdb_cuvs_bridge.so -Wl,-rpath,/opt/hipvs/lib\:/opt/rocm/lib\:/opt/rocm/lib/llvm/lib -lcuvs_c -lomp -o "/workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so"
+built /workspace/amd-round5-7_f38oa_/bridge-old-auto/libseekdb_cuvs_bridge.so

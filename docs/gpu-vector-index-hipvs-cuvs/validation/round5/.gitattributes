@@ -1,0 +1,4 @@
+# Raw evidence must survive Windows checkout without changing its hashes.
+* -text whitespace=cr-at-eol
+# Do not rewrite whitespace in captured runtime logs.
+*.log -whitespace

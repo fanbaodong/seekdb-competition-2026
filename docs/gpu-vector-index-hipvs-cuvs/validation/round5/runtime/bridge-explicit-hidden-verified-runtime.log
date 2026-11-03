@@ -1,0 +1,11 @@
+[seekdb_cuvs] build_config algo=nn_descent n=2048 dim=32 graph_degree=192 intermediate_degree=192 nn_descent_niter=8
+[seekdb_cuvs] build_stage=resources_create wall_ms=0.009 status=ok
+[seekdb_cuvs] build_stage=index_params_create wall_ms=0.009 status=ok
+[seekdb_cuvs] build_stage=index_create wall_ms=0.001 status=ok
+[device_graph] nn_descent 230.378 ms
+[device_graph] fp32_sort 7.615 ms
+[device_graph] detour 0.569 ms
+[device_graph] reverse_merge 0.949 ms
+[device_graph] index_attach 0.401 ms
+[seekdb_cuvs] build_stage=cagra_build wall_ms=240.809 status=ok
+search workspace PASS
