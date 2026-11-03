@@ -1,0 +1,46 @@
+[
+  {
+    "label": "frozen-copy-deps",
+    "command": [
+      "cp",
+      "-a",
+      "--reflink=auto",
+      "/opt/seekdb-deps-cache/ac032efc6b707fc0273e6b553db53011/3rd",
+      "/workspace/amd-round4-hw_0kd4c/frozen-source/deps/3rd"
+    ],
+    "exit_code": 0,
+    "seconds": 5.020996728911996
+  },
+  {
+    "label": "frozen-configure",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "-S",
+      "/workspace/amd-round4-hw_0kd4c/frozen-source",
+      "-B",
+      "/workspace/amd-round4-hw_0kd4c/frozen-source/build_release",
+      "-G",
+      "Unix Makefiles",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DOB_ENABLE_UNITY=ON",
+      "-DOB_USE_LLD=ON",
+      "-DOB_BUILD_CUVS=ON",
+      "-DOB_BUILD_CUVS_TRACE=OFF",
+      "-DCUVS_BRIDGE_LIB=/workspace/amd-round4-hw_0kd4c/frozen-bridge/libseekdb_cuvs_bridge.so"
+    ],
+    "exit_code": 0,
+    "seconds": 3.2185015017166734
+  },
+  {
+    "label": "frozen-database-build",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "--build",
+      "/workspace/amd-round4-hw_0kd4c/frozen-source/build_release",
+      "--target",
+      "seekdb"
+    ],
+    "exit_code": 0,
+    "seconds": 508.97257704660296
+  }
+]

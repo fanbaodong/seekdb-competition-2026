@@ -1,0 +1,42 @@
+[  0%] Built target sql_nio_build
+[  7%] Built target zstd_1_3_8_objs
+[  8%] Built target restore
+[  8%] Built target oblib_lib_simd
+[  8%] Built target oblib_lib_bitmap
+[  8%] Built target ob_malloc_object
+[ 10%] Built target oblib_grpc
+[ 11%] Built target malloc_hook
+[ 13%] Built target oblib_rpc
+[ 13%] Built target ob_main
+[ 13%] Built target ob_data_plane
+[ 13%] Built target ob_query
+[ 13%] Built target ob_sql_simd
+[ 16%] Built target oblib_common
+[ 19%] Built target ob_share_extra
+[ 19%] Built target generate_syspack_source
+[ 23%] Built target ob_sql_server_parser_objects
+[ 23%] Built target ob_standby
+[ 23%] Built target ob_standby_runtime
+[ 23%] Built target ob_storage_tablet_autoincrement_state
+[ 26%] Built target ob_pl
+[ 27%] Built target ob_logservice
+[ 33%] Built target ob_sql_extra
+[ 33%] Built target ob_malloc
+[ 33%] Built target ob_storage_simd
+[ 33%] Built target zstd_1_3_8
+[ 35%] Built target ob_sql_server_parser_static
+[ 35%] Built target syspack_source
+[ 35%] Built target compress
+[ 39%] Built target oblib_lib
+[ 41%] Built target oblib
+[ 45%] Built target ob_rootserver
+[ 51%] Built target ob_server
+[ 63%] Built target ob_storage
+[ 64%] Built target ob_storage_static
+[ 80%] Built target ob_share
+[ 80%] Built target ob_share_static
+[100%] Built target ob_sql
+[100%] Built target ob_sql_static
+[100%] Built target oceanbase_static
+[100%] Linking CXX executable seekdb
+[100%] Built target seekdb

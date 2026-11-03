@@ -84,6 +84,9 @@ int main()
   std::vector<float> base(N * D), queries(Q * D);
   for (auto &x : base) x = draw(rng);
   for (auto &x : queries) x = draw(rng);
+  if (seekdb_cuvs_build(nullptr, N, D) || seekdb_cuvs_build(base.data(), 0, D) ||
+      seekdb_cuvs_build(base.data(), N, 0) ||
+      seekdb_cuvs_build(base.data(), std::numeric_limits<long>::max(), D)) return 1;
   void *built = seekdb_cuvs_build(base.data(), N, D);
   if (!built) return 1;
   bool ok = exercise(built, base, queries);

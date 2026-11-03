@@ -1,5 +1,6 @@
 /* seekdb <-> hipVS bridge: plain-C CAGRA kNN; all cuVS/ROCm deps live here. */
 #include "seekdb_cuvs_bridge.h"
+#include "device_graph.h"
 #include <cuvs/core/c_api.h>
 #include <cuvs/neighbors/cagra.h>
 #include <dlpack/dlpack.h>
@@ -13,6 +14,7 @@
 #include <string.h>
 #include <time.h>
 #include <pthread.h>
+#include <limits.h>
 
 typedef struct {
   cuvsResources_t        res;
@@ -105,11 +107,11 @@ static sk_cuvs_cfg sk_cfg(void)
   } else {
     c.graph_degree = 192;
     c.intermediate_degree = 192;
-    c.niter = 30;
+    c.niter = 8;
     c.search_width = 8;
     c.itopk_min = 512;
     c.itopk_mult = 4;
-    c.num_random_samplings = 2;
+    c.num_random_samplings = 128;
     c.search_algo = AUTO;
   }
   c.graph_degree         = (size_t)sk_env_l("OB_CUVS_GRAPH_DEGREE", (long)c.graph_degree);
@@ -181,12 +183,19 @@ static void sk_make_tensor(DLManagedTensor *t, void *data, int device_type,
 
 void* seekdb_cuvs_build(const float* base, long n, long dim)
 {
+  if (!base || n <= 0 || (unsigned long)n >= UINT_MAX || dim <= 0 || dim > INT_MAX ||
+      (size_t)n > SIZE_MAX / sizeof(float) / (size_t)dim) return NULL;
   enum cuvsCagraGraphBuildAlgo algo;
   const char *algo_name = NULL;
   if (sk_build_algo(&algo, &algo_name) != 0) return NULL;
   const char *trace_value = getenv("OB_CUVS_BUILD_TRACE");
   const int trace = trace_value != NULL && strcmp(trace_value, "1") == 0;
   sk_cuvs_cfg cfg = sk_cfg();
+  const char *device_graph = getenv("OB_CUVS_DEVICE_GRAPH");
+  const char *preset = getenv("OB_CUVS_CFG_PRESET");
+  const int use_device_graph = device_graph != NULL
+      ? strcmp(device_graph, "1") == 0
+      : !(preset != NULL && strcmp(preset, "baseline") == 0);
   double started = 0.0;
   cuvsError_t result;
   if (trace) {
@@ -222,7 +231,14 @@ void* seekdb_cuvs_build(const float* base, long n, long dim)
   sk_trace_build_stage(trace, "index_create", started, result);
   if (result != CUVS_SUCCESS) goto fail_ip;
   started = trace ? sk_monotonic_seconds() : 0.0;
-  result = cuvsCagraBuild(h->res, h->ip, &dset, h->idx);
+  if (use_device_graph && algo == NN_DESCENT &&
+      cfg.graph_degree >= 32 && cfg.graph_degree <= 256 &&
+      cfg.intermediate_degree <= 256 && n > (long)cfg.intermediate_degree) {
+    result = sk_build_device_graph(h->res, &dset, h->idx, cfg.graph_degree,
+                                   cfg.intermediate_degree, cfg.niter);
+  } else {
+    result = cuvsCagraBuild(h->res, h->ip, &dset, h->idx);
+  }
   /* This is API-call wall time, not an event-based GPU kernel measurement. */
   sk_trace_build_stage(trace, "cagra_build", started, result);
   if (result != CUVS_SUCCESS) goto fail_idx;
@@ -274,6 +290,8 @@ int seekdb_cuvs_search(void* handle, const float* query, long nq, long topk,
       sp->search_width = cfg.search_width;
       sp->num_random_samplings = cfg.num_random_samplings;
       sp->algo = cfg.search_algo;
+      sp->min_iterations = 0;
+      sp->max_iterations = 0;
     }
     cuvsFilter f; f.type=NO_FILTER; f.addr=(uintptr_t)0;
     if (cuvsCagraSearch(h->res, sp, h->idx, &qt, &nt, &dt, f) != CUVS_SUCCESS) { rc=15; goto done; }

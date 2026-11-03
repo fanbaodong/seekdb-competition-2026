@@ -1,0 +1,46 @@
+[
+  {
+    "label": "final-copy-deps",
+    "command": [
+      "cp",
+      "-a",
+      "--reflink=auto",
+      "/opt/seekdb-deps-cache/ac032efc6b707fc0273e6b553db53011/3rd",
+      "/workspace/amd-round4-hw_0kd4c/final-source/deps/3rd"
+    ],
+    "exit_code": 0,
+    "seconds": 5.2212094478309155
+  },
+  {
+    "label": "final-configure",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "-S",
+      "/workspace/amd-round4-hw_0kd4c/final-source",
+      "-B",
+      "/workspace/amd-round4-hw_0kd4c/final-source/build_release",
+      "-G",
+      "Unix Makefiles",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DOB_ENABLE_UNITY=ON",
+      "-DOB_USE_LLD=ON",
+      "-DOB_BUILD_CUVS=ON",
+      "-DOB_BUILD_CUVS_TRACE=OFF",
+      "-DCUVS_BRIDGE_LIB=/workspace/amd-round4-hw_0kd4c/device-v3-bridge/libseekdb_cuvs_bridge.so"
+    ],
+    "exit_code": 0,
+    "seconds": 3.4185974840074778
+  },
+  {
+    "label": "final-database-build",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "--build",
+      "/workspace/amd-round4-hw_0kd4c/final-source/build_release",
+      "--target",
+      "seekdb"
+    ],
+    "exit_code": 2,
+    "seconds": 10.928684528917074
+  }
+]

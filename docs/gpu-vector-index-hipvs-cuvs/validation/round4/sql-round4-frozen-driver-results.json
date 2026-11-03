@@ -1,0 +1,26 @@
+[
+  {
+    "label": "sift",
+    "exit_code": 0,
+    "elapsed_seconds": 94.61300797201693,
+    "peak_vram_bytes": 930410496,
+    "loaded_libraries": {
+      "/opt/hipvs/lib/libcuvs.so": "5ccf012af5923c687cd2d22149740a410ca69e0aa51223a6386ba6fc129c967a",
+      "/opt/rocm-7.2.4/lib/llvm/lib/libomp.so": "874e24cdfe2c07b8d9bde7f2723983b7d0123917f10697204d6f77d4ba9e1055",
+      "/opt/hipvs/lib/libcuvs_c.so": "b63211897276e0a6911bb534fe77c8b0b59f31c50af1df2f108845f06ad46ebf",
+      "/workspace/amd-round4-hw_0kd4c/frozen-bridge/libseekdb_cuvs_bridge.so": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6"
+    }
+  },
+  {
+    "label": "gaussian",
+    "exit_code": 0,
+    "elapsed_seconds": 134.7069812398404,
+    "peak_vram_bytes": 1058582528,
+    "loaded_libraries": {
+      "/opt/hipvs/lib/libcuvs.so": "5ccf012af5923c687cd2d22149740a410ca69e0aa51223a6386ba6fc129c967a",
+      "/opt/rocm-7.2.4/lib/llvm/lib/libomp.so": "874e24cdfe2c07b8d9bde7f2723983b7d0123917f10697204d6f77d4ba9e1055",
+      "/opt/hipvs/lib/libcuvs_c.so": "b63211897276e0a6911bb534fe77c8b0b59f31c50af1df2f108845f06ad46ebf",
+      "/workspace/amd-round4-hw_0kd4c/frozen-bridge/libseekdb_cuvs_bridge.so": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6"
+    }
+  }
+]

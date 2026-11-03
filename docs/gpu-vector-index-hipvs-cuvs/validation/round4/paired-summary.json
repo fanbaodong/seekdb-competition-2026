@@ -1,0 +1,232 @@
+{
+  "sift": {
+    "build_speedup": 3.9099162896850914,
+    "query_speedup": 4.237839222625097,
+    "stage_to_control_peak_ratio": 1.3223714621551304,
+    "resource_status": "not yet verified with identical sampling",
+    "candidate": {
+      "status": "PASS",
+      "scope": "local offline SQL regression, not official scoring",
+      "rows": 250000,
+      "dim": 128,
+      "queries": 4096,
+      "observer_sha256": "587998013ed13131a8900ab7e4c716051a656750c344d6537aefeb8feaafcf69",
+      "bridge_sha256": "856b6a9f4243bc88617241ad0eb94f56d566f2edc70ef1c396fe6917d3d61870",
+      "reference_manifest": {
+        "input": {
+          "rows": 250000,
+          "dim": 128,
+          "queries": 4096,
+          "topk": 100,
+          "reference_version": 2,
+          "ordering": "distance_then_id",
+          "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+          "base.f32": {
+            "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c",
+            "bytes": 128000000
+          },
+          "queries.f32": {
+            "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04",
+            "bytes": 2097152
+          }
+        },
+        "reference_sha256": "d1f3e23a4d5e8775c46d691244b1f439851911377546b4725b57a3b8025ccef3",
+        "reference_bytes": 1654784,
+        "blas_threads": {
+          "OPENBLAS_NUM_THREADS": "16",
+          "MKL_NUM_THREADS": "16",
+          "BLIS_NUM_THREADS": "16",
+          "OMP_NUM_THREADS": "16",
+          "VECLIB_MAXIMUM_THREADS": "16",
+          "NUMEXPR_NUM_THREADS": "16"
+        }
+      },
+      "cpu": {
+        "ddl_and_first_query_seconds": 87.49112986866385,
+        "recall_at_10": 0.9783935546875,
+        "qps_top10": 3136.811307320308,
+        "recall_at_100": 0.9491259765625,
+        "qps_top100": 1144.8867276784495,
+        "stage_peak_vram_bytes": 988143616
+      },
+      "gpu": {
+        "ddl_and_first_query_seconds": 5.576764297671616,
+        "recall_at_10": 0.999951171875,
+        "qps_top10": 683.8451883792698,
+        "recall_at_100": 0.9999755859375,
+        "qps_top100": 482.8065541496252,
+        "stage_peak_vram_bytes": 1230348288
+      },
+      "restart": {
+        "first_query_ids_equal": true,
+        "cpu_query_ok": true,
+        "recall_at_10": 0.9999267578125,
+        "recall_at_100": 0.99997314453125
+      },
+      "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+    },
+    "frozen": {
+      "status": "PASS",
+      "scope": "local offline SQL regression, not official scoring",
+      "rows": 250000,
+      "dim": 128,
+      "queries": 4096,
+      "observer_sha256": "ff69e34b57d009e58f8179614fc99e23e0d349aacf9ce8f49f07fe3cd3e19c1e",
+      "bridge_sha256": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6",
+      "reference_manifest": {
+        "input": {
+          "rows": 250000,
+          "dim": 128,
+          "queries": 4096,
+          "topk": 100,
+          "reference_version": 2,
+          "ordering": "distance_then_id",
+          "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+          "base.f32": {
+            "sha256": "fc9bf0ddbd9e5e810dd35cf1edeec6edbad10c50206321a04d7f77fb9219c28c",
+            "bytes": 128000000
+          },
+          "queries.f32": {
+            "sha256": "fb5b67515be0378ca691e11ab68c18100e19b9902e6f78b1f6b6e543d074ae04",
+            "bytes": 2097152
+          }
+        },
+        "reference_sha256": "d1f3e23a4d5e8775c46d691244b1f439851911377546b4725b57a3b8025ccef3",
+        "reference_bytes": 1654784,
+        "blas_threads": {
+          "OPENBLAS_NUM_THREADS": "16",
+          "MKL_NUM_THREADS": "16",
+          "BLIS_NUM_THREADS": "16",
+          "OMP_NUM_THREADS": "16",
+          "VECLIB_MAXIMUM_THREADS": "16",
+          "NUMEXPR_NUM_THREADS": "16"
+        }
+      },
+      "cpu": {},
+      "gpu": {
+        "ddl_and_first_query_seconds": 21.80468157120049,
+        "recall_at_10": 0.9999755859375,
+        "qps_top10": 138.8219307374626,
+        "recall_at_100": 0.99996826171875,
+        "qps_top100": 132.42925013133205
+      },
+      "restart": {},
+      "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+    }
+  },
+  "gaussian": {
+    "build_speedup": 3.0069992270840706,
+    "query_speedup": 3.3513579622645775,
+    "stage_to_control_peak_ratio": 1.2219251440356287,
+    "resource_status": "not yet verified with identical sampling",
+    "candidate": {
+      "status": "PASS",
+      "scope": "local offline SQL regression, not official scoring",
+      "rows": 250000,
+      "dim": 256,
+      "queries": 4096,
+      "observer_sha256": "587998013ed13131a8900ab7e4c716051a656750c344d6537aefeb8feaafcf69",
+      "bridge_sha256": "856b6a9f4243bc88617241ad0eb94f56d566f2edc70ef1c396fe6917d3d61870",
+      "reference_manifest": {
+        "input": {
+          "rows": 250000,
+          "dim": 256,
+          "queries": 4096,
+          "topk": 100,
+          "reference_version": 2,
+          "ordering": "distance_then_id",
+          "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+          "base.f32": {
+            "sha256": "6e4e8090d7c8ccd6c18a6e1430561a08eac0c4cf61f445eca37d5597c6a3dbb9",
+            "bytes": 256000000
+          },
+          "queries.f32": {
+            "sha256": "f1d3cbc4551458c90dea3ba7beb54020170641ca2cf14d59a91f210a04751cdd",
+            "bytes": 4194304
+          }
+        },
+        "reference_sha256": "a834cd41d8e83611eed2d6e8010d6b92ba4ee38594c1783adaa2a8f0c0bd4af6",
+        "reference_bytes": 1654784,
+        "blas_threads": {
+          "OPENBLAS_NUM_THREADS": "16",
+          "MKL_NUM_THREADS": "16",
+          "BLIS_NUM_THREADS": "16",
+          "OMP_NUM_THREADS": "16",
+          "VECLIB_MAXIMUM_THREADS": "16",
+          "NUMEXPR_NUM_THREADS": "16"
+        }
+      },
+      "cpu": {
+        "ddl_and_first_query_seconds": 179.15159684512764,
+        "recall_at_10": 0.3112548828125,
+        "qps_top10": 1874.6615733949009,
+        "recall_at_100": 0.28745849609375,
+        "qps_top100": 861.6483404474249,
+        "stage_peak_vram_bytes": 1116332032
+      },
+      "gpu": {
+        "ddl_and_first_query_seconds": 7.478340843692422,
+        "recall_at_10": 0.9859375,
+        "qps_top10": 454.937305165352,
+        "recall_at_100": 0.97474365234375,
+        "qps_top100": 371.83044304719635,
+        "stage_peak_vram_bytes": 1293508608
+      },
+      "restart": {
+        "first_query_ids_equal": true,
+        "cpu_query_ok": true,
+        "recall_at_10": 0.9859130859375,
+        "recall_at_100": 0.97478759765625
+      },
+      "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+    },
+    "frozen": {
+      "status": "PASS",
+      "scope": "local offline SQL regression, not official scoring",
+      "rows": 250000,
+      "dim": 256,
+      "queries": 4096,
+      "observer_sha256": "ff69e34b57d009e58f8179614fc99e23e0d349aacf9ce8f49f07fe3cd3e19c1e",
+      "bridge_sha256": "030b36246e3fc4e92743e432d00979f7a729fdf36fb8b6ff482b75fb008e9da6",
+      "reference_manifest": {
+        "input": {
+          "rows": 250000,
+          "dim": 256,
+          "queries": 4096,
+          "topk": 100,
+          "reference_version": 2,
+          "ordering": "distance_then_id",
+          "reference_tool_sha256": "66415a0022caf40235ae113bce8c1bf7c1d3074545317f34114b512364469e6f",
+          "base.f32": {
+            "sha256": "6e4e8090d7c8ccd6c18a6e1430561a08eac0c4cf61f445eca37d5597c6a3dbb9",
+            "bytes": 256000000
+          },
+          "queries.f32": {
+            "sha256": "f1d3cbc4551458c90dea3ba7beb54020170641ca2cf14d59a91f210a04751cdd",
+            "bytes": 4194304
+          }
+        },
+        "reference_sha256": "a834cd41d8e83611eed2d6e8010d6b92ba4ee38594c1783adaa2a8f0c0bd4af6",
+        "reference_bytes": 1654784,
+        "blas_threads": {
+          "OPENBLAS_NUM_THREADS": "16",
+          "MKL_NUM_THREADS": "16",
+          "BLIS_NUM_THREADS": "16",
+          "OMP_NUM_THREADS": "16",
+          "VECLIB_MAXIMUM_THREADS": "16",
+          "NUMEXPR_NUM_THREADS": "16"
+        }
+      },
+      "cpu": {},
+      "gpu": {
+        "ddl_and_first_query_seconds": 22.48736513685435,
+        "recall_at_10": 0.953369140625,
+        "qps_top10": 125.9263112856829,
+        "recall_at_100": 0.89921142578125,
+        "qps_top100": 119.60198217773653
+      },
+      "restart": {},
+      "version": "5.7.25-OceanBase seekdb-v1.4.0.0"
+    }
+  }
+}

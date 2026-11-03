@@ -6,9 +6,10 @@ validation assets. Historical feasibility experiments remain available in Git
 history rather than in the product-facing tree.
 
 For the latest V5 build/search optimization and real AMD full-size validation,
-see [round 3 results and reproduction](ROUND3_VALIDATION.md). The bridge now
-uses supported AUTO search selection, a 192/192 NN-Descent graph configuration
-with 30 iterations, and per-index reusable search workspace.
+see [round 4 results, limitations and reproduction](ROUND4_VALIDATION.md).
+The bridge now refines graphs on the GPU and releases temporary buffers at
+their last use. Local SQL and restart checks pass; the memory gate still
+requires the matched control described in that report.
 
 Before using a temporary Radeon instance, follow the [four-hour lifetime and local checkpoint procedure](INSTANCE_BACKUP.md). Instance files must never be the only copy.
 

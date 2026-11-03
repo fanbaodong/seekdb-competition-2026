@@ -42,6 +42,7 @@ trap 'rm -f -- "$HOST_OBJECT"' EXIT
   -I"$HIPVS_ROOT/include" \
   -I"$ROCM_ROOT/include" \
   "$SCRIPT_DIR/seekdb_cuvs_bridge.c" \
+  "$SCRIPT_DIR/device_graph.cpp" \
   -x none \
   "$HOST_OBJECT" \
   -L"$HIPVS_ROOT/lib" \
@@ -55,6 +56,9 @@ echo "built $OUTPUT"
 
 if [[ "$BUILD_BENCH" == "1" ]]; then
   OUT_DIR=$(dirname "$OUTPUT")
+  "$HIPCC" -std=c++17 -O2 -D__HIP_PLATFORM_AMD__ -I"$HIPVS_ROOT/include" \
+    "$SCRIPT_DIR/test_device_graph.cpp" -L"$HIPVS_ROOT/lib" \
+    -Wl,-rpath,"$HIPVS_ROOT/lib:$ROCM_ROOT/lib" -lcuvs_c -o "$OUT_DIR/test_device_graph"
   "$HIPCC" \
     -O2 \
     -D__HIP_PLATFORM_AMD__ \

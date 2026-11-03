@@ -1,0 +1,336 @@
+[
+  {
+    "label": "finalmemory-bridge-compile",
+    "command": [
+      "bash",
+      "/workspace/amd-round4-hw_0kd4c/final-source/tools/hipvs_bridge/build.sh",
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/libseekdb_cuvs_bridge.so",
+      "--bench"
+    ],
+    "overrides": null,
+    "exit_code": 0,
+    "seconds": 7.679581556469202,
+    "peak_vram": 224231424,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-stages",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/test_device_graph"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 3.523119891062379,
+    "peak_vram": 471900160,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-workspace",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/test_search_workspace"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 0.6688365545123816,
+    "peak_vram": 962334720,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-persistence",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/test_persistence"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 0.6689217342063785,
+    "peak_vram": 689688576,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-fixed-fallback",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/test_search_workspace"
+    ],
+    "overrides": {
+      "OB_CUVS_DEVICE_GRAPH": "0",
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 0.6689485237002373,
+    "peak_vram": 963788800,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-reconfigure",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "-S",
+      "/workspace/amd-round4-hw_0kd4c/final-source",
+      "-B",
+      "/workspace/amd-round4-hw_0kd4c/final-source/build_release",
+      "-DCUVS_BRIDGE_LIB=/workspace/amd-round4-hw_0kd4c/bridge-final8n/libseekdb_cuvs_bridge.so"
+    ],
+    "overrides": {
+      "PATH": "/workspace/amd-round4-hw_0kd4c/toolchain/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin:/opt/hipvs/bin:/opt/amd-oneclick-runtime/bin:/opt/hipvs/bin:/usr/local/bin:/opt/venv/bin:/opt/rocm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "CARGO_HOME": "/workspace/amd-round4-hw_0kd4c/toolchain/.cargo",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_BUILD_JOBS": "8",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "8"
+    },
+    "exit_code": 0,
+    "seconds": 0.9693371476605535,
+    "peak_vram": 224231424,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-relink",
+    "command": [
+      "/opt/venv/bin/cmake",
+      "--build",
+      "/workspace/amd-round4-hw_0kd4c/final-source/build_release",
+      "--target",
+      "seekdb"
+    ],
+    "overrides": {
+      "PATH": "/workspace/amd-round4-hw_0kd4c/toolchain/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin:/opt/hipvs/bin:/opt/amd-oneclick-runtime/bin:/opt/hipvs/bin:/usr/local/bin:/opt/venv/bin:/opt/rocm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "CARGO_HOME": "/workspace/amd-round4-hw_0kd4c/toolchain/.cargo",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_BUILD_JOBS": "8",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "8"
+    },
+    "exit_code": 0,
+    "seconds": 3.272531089372933,
+    "peak_vram": 224231424,
+    "metrics": []
+  },
+  {
+    "label": "finalmemory-sift",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/bench_cagra",
+      "--base",
+      "/workspace/amd-round4-hw_0kd4c/public-sift250k-4096/base.f32",
+      "--query",
+      "/workspace/amd-round4-hw_0kd4c/public-sift250k-4096/queries.f32",
+      "--n",
+      "250000",
+      "--nq",
+      "4096",
+      "--dim",
+      "128",
+      "--gt",
+      "/workspace/amd-round4-hw_0kd4c/sift-reference/reference/exact-top100.ivecs",
+      "--bench-nq",
+      "4096"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 14.639924390241504,
+    "peak_vram": 5293293568,
+    "metrics": [
+      {
+        "topk": 10,
+        "nq": 4096,
+        "build_s": 2.161081102,
+        "build_first_query_s": 2.170588781,
+        "batch_seconds": 0.780470791,
+        "batch_qps": 5248.114401975,
+        "batch_recall": 0.999926758,
+        "single_seconds": 5.210891875,
+        "single_qps": 786.045862764,
+        "single_recall": 0.999975586,
+        "batch_loop_differing_rows": 8,
+        "batch_loop_differing_ids": 14
+      },
+      {
+        "topk": 100,
+        "nq": 4096,
+        "build_s": 2.161081102,
+        "build_first_query_s": 2.170588781,
+        "batch_seconds": 0.733458827,
+        "batch_qps": 5584.498880952,
+        "batch_recall": 0.999970703,
+        "single_seconds": 5.024135692,
+        "single_qps": 815.264604912,
+        "single_recall": 0.999963379,
+        "batch_loop_differing_rows": 729,
+        "batch_loop_differing_ids": 1558
+      }
+    ]
+  },
+  {
+    "label": "finalmemory-gaussian",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/bench_cagra",
+      "--base",
+      "/workspace/amd-round4-hw_0kd4c/gaussian256/base.f32",
+      "--query",
+      "/workspace/amd-round4-hw_0kd4c/gaussian256/queries.f32",
+      "--n",
+      "250000",
+      "--nq",
+      "4096",
+      "--dim",
+      "256",
+      "--gt",
+      "/workspace/amd-round4-hw_0kd4c/gaussian-reference/reference/exact-top100.ivecs",
+      "--bench-nq",
+      "4096"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 21.046605244278908,
+    "peak_vram": 5423566848,
+    "metrics": [
+      {
+        "topk": 10,
+        "nq": 4096,
+        "build_s": 2.109936039,
+        "build_first_query_s": 2.121371395,
+        "batch_seconds": 1.54473341,
+        "batch_qps": 2651.5902188,
+        "batch_recall": 0.976879883,
+        "single_seconds": 7.567882698,
+        "single_qps": 541.234604636,
+        "single_recall": 0.986035156,
+        "batch_loop_differing_rows": 423,
+        "batch_loop_differing_ids": 2132
+      },
+      {
+        "topk": 100,
+        "nq": 4096,
+        "build_s": 2.109936039,
+        "build_first_query_s": 2.121371395,
+        "batch_seconds": 1.500326668,
+        "batch_qps": 2730.072115361,
+        "batch_recall": 0.958549805,
+        "single_seconds": 7.214237448,
+        "single_qps": 567.76617482,
+        "single_recall": 0.974929199,
+        "batch_loop_differing_rows": 3532,
+        "batch_loop_differing_ids": 200224
+      }
+    ]
+  },
+  {
+    "label": "finalmemory-clustered",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/bench_cagra",
+      "--base",
+      "/workspace/amd-round4-hw_0kd4c/clustered256/base.f32",
+      "--query",
+      "/workspace/amd-round4-hw_0kd4c/clustered256/queries.f32",
+      "--n",
+      "250000",
+      "--nq",
+      "4096",
+      "--dim",
+      "256",
+      "--gt",
+      "/workspace/amd-round4-hw_0kd4c/clustered-reference/reference/exact-top100.ivecs",
+      "--bench-nq",
+      "4096"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 21.2305046338588,
+    "peak_vram": 5423575040,
+    "metrics": [
+      {
+        "topk": 10,
+        "nq": 4096,
+        "build_s": 2.219070802,
+        "build_first_query_s": 2.226937335,
+        "batch_seconds": 1.525625251,
+        "batch_qps": 2684.800868816,
+        "batch_recall": 1.0,
+        "single_seconds": 7.597969026,
+        "single_qps": 539.091431647,
+        "single_recall": 1.0,
+        "batch_loop_differing_rows": 0,
+        "batch_loop_differing_ids": 0
+      },
+      {
+        "topk": 100,
+        "nq": 4096,
+        "build_s": 2.219070802,
+        "build_first_query_s": 2.226937335,
+        "batch_seconds": 1.517234772,
+        "batch_qps": 2699.648119323,
+        "batch_recall": 0.999997559,
+        "single_seconds": 7.360584958,
+        "single_qps": 556.477511453,
+        "single_recall": 1.0,
+        "batch_loop_differing_rows": 10,
+        "batch_loop_differing_ids": 19
+      }
+    ]
+  },
+  {
+    "label": "finalmemory-gaussian-repeat",
+    "command": [
+      "/workspace/amd-round4-hw_0kd4c/bridge-final8n/bench_cagra",
+      "--base",
+      "/workspace/amd-round4-hw_0kd4c/gaussian256/base.f32",
+      "--query",
+      "/workspace/amd-round4-hw_0kd4c/gaussian256/queries.f32",
+      "--n",
+      "250000",
+      "--nq",
+      "4096",
+      "--dim",
+      "256",
+      "--gt",
+      "/workspace/amd-round4-hw_0kd4c/gaussian-reference/reference/exact-top100.ivecs",
+      "--bench-nq",
+      "4096"
+    ],
+    "overrides": {
+      "LD_LIBRARY_PATH": "/workspace/amd-round4-hw_0kd4c/bridge-final8n:/opt/hipvs/lib:/opt/rocm/lib:/opt/rocm/lib/llvm/lib"
+    },
+    "exit_code": 0,
+    "seconds": 20.79847525898367,
+    "peak_vram": 5423566848,
+    "metrics": [
+      {
+        "topk": 10,
+        "nq": 4096,
+        "build_s": 2.13134404,
+        "build_first_query_s": 2.140252294,
+        "batch_seconds": 1.533588381,
+        "batch_qps": 2670.860089931,
+        "batch_recall": 0.976928711,
+        "single_seconds": 7.541261512,
+        "single_qps": 543.145201046,
+        "single_recall": 0.986010742,
+        "batch_loop_differing_rows": 423,
+        "batch_loop_differing_ids": 2175
+      },
+      {
+        "topk": 100,
+        "nq": 4096,
+        "build_s": 2.13134404,
+        "build_first_query_s": 2.140252294,
+        "batch_seconds": 1.505965096,
+        "batch_qps": 2719.850553661,
+        "batch_recall": 0.958549805,
+        "single_seconds": 7.231541738,
+        "single_qps": 566.407572333,
+        "single_recall": 0.974902344,
+        "batch_loop_differing_rows": 3542,
+        "batch_loop_differing_ids": 201431
+      }
+    ]
+  }
+]
