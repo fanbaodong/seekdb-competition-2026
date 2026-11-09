@@ -1,0 +1,95 @@
+{
+  "schema": "development-evidence-excerpts-v1",
+  "synthetic": false,
+  "date": "2026-11-09",
+  "scope": "真实用户提示词、Agent发言摘录与实际本地验证输出。不是完整逐条对话导出；没有提交隐藏思维链。",
+  "provenance": "实现、测试设计、性能实验与结果解释由Agent及其子Agent完成。不得将这些内容归因于学生自主理解，也不编造学生反馈或学习结论。",
+  "redaction": "未包含凭据、令牌、Cookie或API Key。",
+  "conversations": [
+    {
+      "content": "现在新赛题已经发布，具体要求我复制在新赛题.md文档中，我们现在先完成性能测评，在本地尽量先将性能优化到较高水准，之后进行Push，期间你可使用computer use来操控电脑，如果本地没有需要的依赖就去下载，docker引擎似乎是开着的。优化性能之后并push之后，给出commit id和branch",
+      "role": "user"
+    },
+    {
+      "content": "目前主办方还没有提供相关的协议与题包，你先完成其他不需要协议的内容，后续有题包与协议我会通知你",
+      "role": "user"
+    },
+    {
+      "content": "官方协议接入和正式提测验证留到题包发布后；本轮成果会明确标注这一限制。",
+      "role": "assistant"
+    }
+  ],
+  "experiments": [
+    {
+      "record_id": "adapter-test.txt",
+      "output": "LOCAL_ADAPTER_PASS JSON framing, streaming, Unicode, errors, rollback, EOF recovery\r\nretained volume=mvdb-local-adapter-1794208380750048300\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "core-tests.txt",
+      "output": "PASS basic_sql\r\nPASS unicode_and_numbers\r\nPASS vectors\r\nPASS transactions\r\nPASS schema_and_parser\r\nPASS randomized_exact\r\nPASS randomized_mutations\r\nPASS crash_recovery\r\nPASS crash_unconfirmed_request\r\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\r\nTest data retained at /data/tests/core-tests-7-1048268082520\r\nparser smoke: 18 valid + 36 invalid + boundary assertions + 10000 fuzz inputs passed\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "final-6109.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.591216617,\"query_seconds\":0.227785857,\"restart_seconds\":0.00521266,\"oracle_seconds\":0.611531721,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118176,\"output_bytes\":237786}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "final-6110.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.540552381,\"query_seconds\":0.205267913,\"restart_seconds\":0.005158977,\"oracle_seconds\":0.631774984,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":117956,\"output_bytes\":237757}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "final-6111.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.567290327,\"query_seconds\":0.217975982,\"restart_seconds\":0.005333854,\"oracle_seconds\":0.604038611,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118388,\"output_bytes\":237820}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "initial-6109.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.583919237,\"query_seconds\":0.376276866,\"restart_seconds\":0.005210482,\"oracle_seconds\":0.623402965,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118124,\"output_bytes\":237786}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "initial-6110.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.58565849,\"query_seconds\":0.390136504,\"restart_seconds\":0.00559008,\"oracle_seconds\":0.624372993,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118236,\"output_bytes\":237757}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "initial-6111.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.51906797,\"query_seconds\":0.380700716,\"restart_seconds\":0.005170077,\"oracle_seconds\":0.584908411,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118096,\"output_bytes\":237820}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "optimized-6109.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.644406094,\"query_seconds\":0.217587671,\"restart_seconds\":0.005208009,\"oracle_seconds\":0.634915412,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118240,\"output_bytes\":237786}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "optimized-6110.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.683299159,\"query_seconds\":0.219361861,\"restart_seconds\":0.005255196,\"oracle_seconds\":0.63050197,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118472,\"output_bytes\":237757}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "optimized-6111.json",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.700169568,\"query_seconds\":0.217784824,\"restart_seconds\":0.005286439,\"oracle_seconds\":0.631635439,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118092,\"output_bytes\":237820}\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "resource-test.txt",
+      "output": "resource PASS rows=15000 dimension=4096 data_file_bytes=246272640\r\n134217728\r\nlow 0\r\nhigh 0\r\nmax 5204\r\noom 0\r\noom_kill 0\r\noom_group_kill 0\r\n",
+      "source": "tool"
+    },
+    {
+      "record_id": "vector-parse-benchmark.txt",
+      "output": "Local parser microbenchmark, executed 2026-11-09 (Asia/Shanghai).\nEnvironment: WSL Ubuntu, g++ 13.3.0, C++17 -O3 -Wall -Wextra -Wpedantic.\nOriginal executed source: /tmp/mvdb_parse_bench.cpp; repository copy: tests/vector_parse_benchmark.cpp.\nThe copy only changes the include to a repository-relative path and adds explanatory comments.\nFive alternating trials of each implementation within one process. The generated float32 vectors were compared bitwise before timing, including extreme numeric inputs; malformed and overflowing inputs were checked for matching rejection.\nCaptured stdout from the completed run (not rerun):\n{\"vectors\":10001,\"main_dimensions\":128,\"trials_each\":5,\"bitwise_equal\":true,\"reference_median_seconds\":0.0898617,\"from_chars_median_seconds\":0.0298838,\"speedup\":3.00703}\n",
+      "source": "tool"
+    }
+  ],
+  "limitations": [
+    "主办方尚未提供正式协议与题包，未通过正式MySQL功能准入或性能评测。",
+    "本地协议和benchmark为自主开发工具，不能替代官方协议与成绩。",
+    "用户尚未就上述机制或实验给出技术解释，不把Agent结果算作学生学习证据。",
+    "开发过程为摘录；实验结果原文保留，材料不宣称完整对话。"
+  ]
+}

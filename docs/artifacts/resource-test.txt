@@ -1,0 +1,8 @@
+resource PASS rows=15000 dimension=4096 data_file_bytes=246272640
+134217728
+low 0
+high 0
+max 5204
+oom 0
+oom_kill 0
+oom_group_kill 0

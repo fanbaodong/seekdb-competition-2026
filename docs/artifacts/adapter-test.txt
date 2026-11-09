@@ -1,0 +1,2 @@
+LOCAL_ADAPTER_PASS JSON framing, streaming, Unicode, errors, rollback, EOF recovery
+retained volume=mvdb-local-adapter-1794208380750048300

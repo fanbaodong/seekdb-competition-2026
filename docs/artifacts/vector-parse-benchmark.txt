@@ -1,0 +1,7 @@
+Local parser microbenchmark, executed 2026-11-09 (Asia/Shanghai).
+Environment: WSL Ubuntu, g++ 13.3.0, C++17 -O3 -Wall -Wextra -Wpedantic.
+Original executed source: /tmp/mvdb_parse_bench.cpp; repository copy: tests/vector_parse_benchmark.cpp.
+The copy only changes the include to a repository-relative path and adds explanatory comments.
+Five alternating trials of each implementation within one process. The generated float32 vectors were compared bitwise before timing, including extreme numeric inputs; malformed and overflowing inputs were checked for matching rejection.
+Captured stdout from the completed run (not rerun):
+{"vectors":10001,"main_dimensions":128,"trials_each":5,"bitwise_equal":true,"reference_median_seconds":0.0898617,"from_chars_median_seconds":0.0298838,"speedup":3.00703}

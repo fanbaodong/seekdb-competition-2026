@@ -1,0 +1,12 @@
+PASS basic_sql
+PASS unicode_and_numbers
+PASS vectors
+PASS transactions
+PASS schema_and_parser
+PASS randomized_exact
+PASS randomized_mutations
+PASS crash_recovery
+PASS crash_unconfirmed_request
+LOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480
+Test data retained at /data/tests/core-tests-7-1048268082520
+parser smoke: 18 valid + 36 invalid + boundary assertions + 10000 fuzz inputs passed
