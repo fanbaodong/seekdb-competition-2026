@@ -1,0 +1,1 @@
+{"kind":"local_core_not_official","seed":6111,"rows":10000,"dimensions":128,"queries":1000,"write_seconds":0.606263213,"query_seconds":0.214625977,"restart_seconds":0.00515236,"oracle_seconds":0.622635751,"recall_unfiltered":1,"recall_filtered":1,"data_file_bytes":5650782,"harness_peak_rss_kib":118236,"output_bytes":237820}

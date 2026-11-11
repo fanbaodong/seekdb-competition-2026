@@ -1,7 +1,8 @@
 # Core design and current limits
 
-This describes the development implementation, not an interpretation of the
-unpublished official protocol.
+The core is independent of transport. `tools/stdio_runner.cpp` implements the
+official JSONL protocol from upstream commit
+`f4d4e26653af823a7601668802f80e374ad6643c` (2026-11-10).
 
 - `parser.cpp` parses a complete statement into typed commands. Trailing SQL,
   unsupported expressions and malformed literals fail before execution.
@@ -40,7 +41,9 @@ and recovery replays historical records. The resource test demonstrates a large
 vector payload under a small memory cap, not every possible oversized workload.
 
 BIGINT uses integer literals without implicit decimal/string conversion. The
-prose does not freeze those coercion rules. No official ann switch, approximate
-recall requirement, wire output, error mapping or shutdown signal is implemented.
-These must be integrated from the actual public package. No formal platform
-correctness or performance result is claimed.
+prose does not freeze every coercion rule. The JSONL adapter accepts exact/ann,
+uses exact search for both, preserves request ids, and implements shutdown/EOF
+rollback before exit. Official public `error_codes` is currently empty; failures
+return stable nonempty internal error names as accepted by the public driver.
+The actual 20 public cases pass; no hidden-case or formal performance result is
+claimed. Full platform results must still be verified against the submitted SHA.

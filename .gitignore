@@ -404,6 +404,7 @@ test/var
 .claude/
 CLAUDE.md
 .omo/
+protocol-results/
 seekdb_data/
 
 # Local Python bytecode for the iOS build helpers.

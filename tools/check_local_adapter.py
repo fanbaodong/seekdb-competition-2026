@@ -10,7 +10,8 @@ a = p.parse_args()
 volume = 'mvdb-local-adapter-' + str(time.time_ns())
 command = ['docker', 'run', '--rm', '--network', 'none', '-i', '--cpus', '2',
            '--memory', '128m', '--memory-swap', '128m', '--mount',
-           f'type=volume,source={volume},target=/data', a.image, '--local-protocol']
+           f'type=volume,source={volume},target=/data', '--entrypoint',
+           'minivectordb-local', a.image, '--local-protocol']
 
 def run(sql):
     process = subprocess.run(command, input=sql, text=True, encoding='utf-8',

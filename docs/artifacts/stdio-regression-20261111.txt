@@ -1,0 +1,5 @@
+PASS transport_and_types
+PASS failures_and_continuation
+PASS shutdown_and_eof
+PASS crash_and_repeated_recovery
+{"kind": "supplemental_stdio_regression", "passed": true, "assertions": 623, "sessions": 9, "seconds": 0.10290213100000756, "suites": [{"suite": "transport_and_types", "passed": true}, {"suite": "failures_and_continuation", "passed": true}, {"suite": "shutdown_and_eof", "passed": true}, {"suite": "crash_and_repeated_recovery", "passed": true}], "retained_data": "/tmp/mvdb-stdio-tests/mvdb-stdio-o3phs397"}

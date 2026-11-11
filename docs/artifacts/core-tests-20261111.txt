@@ -1,0 +1,11 @@
+PASS basic_sql
+PASS unicode_and_numbers
+PASS vectors
+PASS transactions
+PASS schema_and_parser
+PASS randomized_exact
+PASS randomized_mutations
+PASS crash_recovery
+PASS crash_unconfirmed_request
+LOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480
+Test data retained at /data/tests/core-tests-1-246635769526

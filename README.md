@@ -1,95 +1,90 @@
-# MiniVectorDB — protocol-independent development snapshot
+# MiniVectorDB
 
-This C++17 implementation starts from official `2026-competition-round2` commit
-`c842a368c3394748d0499386c18f6b465242e141`.
+C++17 database with self-implemented SQL execution, exact vector search,
+append-log persistence, transactions and process-crash recovery.
+The default executable implements the official JSONL protocol published in
+`oceanbase/seekdb`, branch `2026-competition-round2`, commit
+`f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**The organizer has not yet supplied the round-2 protocol or public test package.**
-This snapshot provides a database core, supplemental tests, local performance
-experiments, and a development-only adapter. It is not a validated formal submission.
-Official wire framing, error codes, ready/exit behavior, exact/ann switches, resource
-configuration, and test integration remain pending.
+**2026-11-11 validation:** official Docker handshake and all **20 public cases /
+95 SQL statements pass**. Supplemental JSONL tests pass 623 assertions; core tests
+pass 19,480 assertions. This does not claim all 29 formal platform cases pass.
+See [validation record](docs/validation-20261111.md).
 
-## Build and local use
+## Build and run
 
-Linux x86_64, C++17, POSIX file operations; no external database or vector library.
+The Dockerfile pins both image digests and builds from source. The JSON parser is
+vendored nlohmann/json v3.11.3 (MIT); the engine has no database/index dependencies.
+No runtime network, server port, package installation or download is required.
+
+```sh
+docker build -t minivectordb:protocol-20261111 .
+docker run --rm -i --network none --cpus 2 --memory 2g --memory-swap 2g \
+  --read-only --cap-drop ALL --security-opt no-new-privileges \
+  -v minivectordb-data:/data minivectordb:protocol-20261111
+```
+
+The default entry point restores `/data`, proactively emits exactly
+`{"type":"ready"}`, and reads one JSON object per physical stdin line. Each response
+echoes the original request id and flushes immediately. Logs go to stderr.
+No private command-line argument is needed by the judge.
+
+Example requests (each is a separate line):
+
+```json
+{"id":1,"op":"execute","sql":"CREATE TABLE docs (id BIGINT PRIMARY KEY, label VARCHAR(30), v VECTOR(2));","search_mode":"exact"}
+{"id":2,"op":"execute","sql":"INSERT INTO docs VALUES (1,'one','[1,0]'),(2,'two','[0,2]');","search_mode":"exact"}
+{"id":3,"op":"execute","sql":"SELECT id,L2_DISTANCE(v,'[0,0]') AS distance FROM docs ORDER BY distance LIMIT 2;","search_mode":"exact"}
+{"id":4,"op":"execute","sql":"BEGIN;"}
+{"id":5,"op":"execute","sql":"UPDATE docs SET label='changed' WHERE id=1;"}
+{"id":6,"op":"execute","sql":"ROLLBACK;"}
+{"id":7,"op":"shutdown"}
+```
+
+`shutdown` rolls back any outstanding transaction, closes storage, responds with
+the same id and `ok:true`, then exits 0 without further output. EOF also rolls
+back. Reuse the named volume to verify committed data survives restart.
+SQL errors return `ok:false` and nonempty `error.code`; the process continues.
+Malformed JSON, duplicate keys and invalid modes are rejected. BIGINT remains an
+integer throughout parsing/storage/JSON output. `ann` requests use exact search,
+with exact results and shared transaction/index visibility.
+
+## Official local checks
+
+Use Linux/WSL Python 3.9+ and Docker. The upstream transport uses POSIX pipes and
+selectors; do not run it directly in native Windows Python. The protocol, config,
+cases and driver are included unchanged from the official commit above.
+Each output path must be new.
+
+```sh
+python3 protocol_check/run.py --image minivectordb:protocol-20261111 \
+  --handshake-only --output protocol-results/handshake
+python3 protocol_check/run.py --image minivectordb:protocol-20261111 \
+  --output protocol-results/public
+```
+
+## Core and supplemental tests
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j2
-./build/core_tests --data-root /data/local-tests
-./build/minivectordb --local-protocol --data /data/example
-```
-
-The Dockerfile pins builder and runtime images by digest and compiles from source:
-
-```sh
-docker build -t minivectordb:round2-local .
-docker run --rm -i --network none --cpus 2 --memory 128m --memory-swap 128m \
-  -v minivectordb-local-data:/data minivectordb:round2-local --local-protocol
+ctest --test-dir build --output-on-failure
+python3 tests/stdio_regression.py \
+  --command '["./build/minivectordb","--data","{data_dir}"]'
 docker run --rm --network none --cpus 2 --memory 128m --memory-swap 128m \
-  --entrypoint resource_test minivectordb:round2-local /data/large
+  --entrypoint resource_test minivectordb:protocol-20261111 /data/large
 ```
 
-The default container command displays help. A formal evaluation entry point is
-intentionally pending the official wire protocol. Container tests need no network.
+`minivectordb-local --local-protocol` remains a separate developer tool accepting
+SQL lines. It is not the container's default entry point.
 
-The opt-in local adapter accepts **one SQL statement per line**, returning one JSON
-result per line. It flushes stdout after every result, sends diagnostics to stderr,
-and exits on EOF. This is an internal test interface, **not the official protocol**.
-Its local error names are not official error codes. The core API in `src/db.hpp`
-does not depend on this adapter.
+The local core benchmark uses 10,000 rows, 128 dimensions, 100-row committed
+batches and 1,000 exact TopK queries (K=10, half filtered). Independent truth and
+persistence checks run outside the timing window. It excludes transport cost;
+harness RSS/file size are not official cgroup M or physical I/O B. No official
+E/rank/score is claimed; this public package contains no performance baseline.
 
-Example input (execute twice to check committed data survives reopening; use a
-fresh directory for the initial CREATE):
-
-```sql
-CREATE TABLE docs (id BIGINT PRIMARY KEY, label VARCHAR(30), v VECTOR(2));
-INSERT INTO docs VALUES (1,'one','[1,0]'),(2,'two','[0,2]');
-SELECT id,label FROM docs WHERE id >= 1 ORDER BY id LIMIT 10;
-SELECT id,L2_DISTANCE(v,'[0,0]') AS distance FROM docs ORDER BY distance LIMIT 2;
-BEGIN;
-UPDATE docs SET label='changed',v='[3,0]' WHERE id=1;
-SELECT id FROM docs ORDER BY L2_DISTANCE(v,'[0,0]') LIMIT 1;
-ROLLBACK;
-BEGIN;
-INSERT INTO docs VALUES (3,'committed','[0,0]');
-COMMIT;
-```
-
-## Local verification and limitations
-
-`tests/core_tests.cpp` is an independent supplemental suite, covering SQL,
-transaction statement atomicity, read-your-writes, rollback, Unicode, finite
-float32 vectors, exact filtered top-K, and process-kill recovery.
-
-`tests/benchmark.cpp` uses reproducible local uniform random data: 10,000 rows,
-128 dimensions, 100-row committed batches, 1,000 queries, K=10, half with an
-equality filter. It validates exact results with an independent full-sort oracle
-and verifies every persisted row after reopening. The generated input and
-validation are outside measured core execution time. Query timing includes
-parsing, execution, and local text formatting, but not pipe transport. The
-benchmark runs in-process with its data generator, so its RSS includes the harness.
-File sizes are not physical I/O. These measurements cannot be substituted for
-the official end-to-end T, cgroup B/M, baseline, or score E.
-
-```sh
-./build/core_benchmark --data-root /data/bench --seed 6109
-./build/core_benchmark --data-root /data/bench --seed 6110
-./build/core_benchmark --data-root /data/bench --seed 6111
-```
-
-`tests/resource_test.cpp` creates ~246 MB of vector data in bounded batches and
-then reopens and queries it. Run it in a container limited to 128 MiB, with swap
-disabled, to check data larger than the memory budget. Tests create fresh
-subdirectories and retain their files for inspection.
-
-SQL coverage and error behavior follow the supplied prose and the documented
-local grammar; compatibility with the unpublished complete official grammar is
-unverified. There is no network listener. All database persistence is written to
-the configured data directory (use `/data` in containers). `CREATE VECTOR INDEX`
-does not select an approximate algorithm; exact search remains the correctness
-baseline. Official ann requirements must be checked after the package arrives.
-
-See `docs/validation.md` for actual run results, and `agent/conversation.json` for
-the provenance of this development snapshot. Agent-generated implementation and
-test evidence must not be attributed to student understanding.
+See [design and limits](docs/design.md) for record layout, durability and remaining
+index/sort/log-size limits. `agent/conversation.json` contains real development
+excerpts and actual local evidence; root `conversation.json` is an identical
+compatibility copy. Agent work is not attributed to student learning.
