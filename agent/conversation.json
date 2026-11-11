@@ -1,160 +1,396 @@
 {
-  "schema": "development-evidence-excerpts-v1",
-  "synthetic": false,
+  "schema": "minivectordb-independent-technical-retrospective-v1",
+  "title": "MiniVectorDB：协议、持久化、精确向量检索与性能验证独立技术复盘",
   "date": "2026-11-11",
-  "scope": "真实用户提示词与实际开发验证结果的摘录；包括11月9日协议发布前开发和11月11日按官方协议接入。不是完整逐条对话导出，没有隐藏思维链。",
-  "provenance": "实现、测试设计、性能实验与结果解释由Agent及其子Agent完成。不得将这些内容归因于学生自主理解，也不编造学生反馈或学习结论。",
-  "redaction": "未包含凭据、令牌、Cookie或API Key。",
-  "conversations": [
+  "language": "zh-CN",
+  "material_type": "agent_authored_technical_retrospective",
+  "synthetic": false,
+  "authorship": {
+    "author": "AI coding Agent",
+    "method": "根据当前源码、已归档的实际测试输出与正式题包重新撰写。本文不是聊天导出，也不是学生本人撰写或确认过的学习反思。",
+    "attribution": "程序实现、测试设计、实验操作、结果分析及本次复盘均由 Agent 完成。本文不将这些工作归因于学生，不含模拟学生发言或虚构交互。",
+    "synthetic_definition": "synthetic=false 表示本文未构造虚假的互动或实验结果，并不表示作者为人类。叙述为本次新写的 Agent 技术分析；原始输出有独立来源标识。",
+    "historical_inference": "本文中的问题拆解、机制解释和改进依据是事后技术复盘，不声称是实验前已记录的学生预测。"
+  },
+  "scope": {
+    "covered": "完整呈现本报告选定的工程复盘和验证依据：2026-11-09 的独立核心开发/优化，以及 2026-11-11 的官方协议接入与回归。所引用的 18 份结果文件均完整嵌入，未截断结果文本。",
+    "excluded": "按本次材料范围，不收录用户与 Agent 的历史对话、用户原始提示词或学生学习自述。因此本文不是完整交互记录，也不提供学生贡献原文。",
+    "learning_evidence_limit": "公开规则第 3.4 节评价学生自身有证据支持的贡献。本文的 Agent 解释和工具结果可说明工程事实，但不能单独证明学生理解；本文不自评分、不宣称满足满分条件。",
+    "redaction": "未包含令牌、密钥、Cookie、私密环境变量或隐藏思维链。原始日志只含测试路径和公开技术数据。",
+    "readability": "关键说明、结论、限制和原始结果均位于本 JSON 的字符串字段。evidence_pointers 仅指向本文件内部；外部文件地址只用于溯源，不代替正文证据。"
+  },
+  "version_context": {
+    "implementation_commit": "0f596689460b9b0b9d8a303c4e8e98f03ebde8e0",
+    "implementation_relation": "本次提交只改材料与材料校验记录；运行时源码、Dockerfile、依赖、测试和官方题包与 implementation_commit 相同。最终提交 SHA 由 Git 记录，不在此文件内自我引用。",
+    "official_repository": "https://github.com/oceanbase/seekdb",
+    "official_branch": "2026-competition-round2",
+    "official_package_commit": "f4d4e26653af823a7601668802f80e374ad6643c",
+    "package_files": "STDIO_PROTOCOL.md、protocol_check/、mysqltest/；本地集成时保持官方测试驱动和预期结果不变。",
+    "local_image": "minivectordb:protocol-20261111",
+    "local_image_id": "sha256:6b4ed4ee3473d5e869b4ea8d6e2844fc704679967da97a9ae00f1032844d5948",
+    "image_limit": "这是本地镜像标识，不是平台锁定镜像的证明。"
+  },
+  "executive_summary": "实现采用 C++17 独立 SQL 内核、追加式持久化日志、文件映射行载荷与内存主键元数据。向量查询对可见行执行精确扫描，先过滤后 TopK，使用双精度距离累加和主键确定性打破平局。官方 JSONL 适配层负责 ready、请求/响应及关闭语义。已归档的本地验证包括官方 20 个公开用例、95 条 SQL，9 个核心测试套件/19480 个断言，以及 4 个协议回归套件/623 个断言。三种子本地核心基准的查询中位耗时由 0.380700716 s 降到 0.217975982 s；协议接入后为 0.214625977 s。上述耗时均不是平台的性能原始分。",
+  "architecture": {
+    "parser": "SQL 文本被完整解析为带类型的命令。非法尾随内容、越界 BIGINT、非法向量与不支持语法在执行前报错；解析正确不能代替传输协议正确。",
+    "storage": "records.mvdb 以文件版本头开始，随后是包含长度及校验信息的追加帧。帧承载模式、行替换、删除、索引元数据和提交标记。内存主键映射保存文件偏移；向量载荷留在映射文件中。",
+    "transaction": "事务保存 undo 轨迹。失败语句撤销本语句的改动；ROLLBACK 撤销整个事务。COMMIT 写入提交标记并完成 fdatasync 后才返回成功。",
+    "recovery": "启动核验帧边界与校验值，只重放有完整提交标记的分组，将不完整或未提交后缀截断。恢复先于 ready。",
+    "query": "过滤先于候选选择；有 LIMIT 的排序用有界堆。无排序扫描及主键顺序输出通过回调流式传输。非主键无 LIMIT 排序仍可能保留所有候选键。",
+    "vector": "向量按 float32 保存，距离以 double 累加；排序比较平方距离，输出欧氏距离。运行时 AVX2 分派并保留 SSE2 回退。exact/ann 两种协议模式目前均执行精确检索；索引声明保存为元数据。",
+    "transport": "官方 JSONL 适配器保持请求 id 类型、输出规定响应字段并逐响应刷新。shutdown 或 EOF 回滚未提交事务。诊断不写入正常协议 stdout。"
+  },
+  "technical_review": [
     {
-      "content": "现在新赛题已经发布，具体要求我复制在新赛题.md文档中，我们现在先完成性能测评，在本地尽量先将性能优化到较高水准，之后进行Push，期间你可使用computer use来操控电脑，如果本地没有需要的依赖就去下载，docker引擎似乎是开着的。优化性能之后并push之后，给出commit id和branch",
-      "role": "user"
+      "record_id": "protocol-contract",
+      "dimension_topic": "问题理解与拆解",
+      "author": "Agent",
+      "problem": "数据库结果正确、传输格式正确和默认容器启动正确是三个独立条件。SQL 内核通过自测，不能推出平台能连接并执行它。",
+      "analysis": "旧版本默认显示 help，开发适配器接受 SQL 行。正式题包规定逐行 JSON 请求及 ready/shutdown。仅替换序列化函数不足以完成接入，还必须调整默认入口、启动恢复时机、id 类型、退出回滚和逐条刷新。旧版不满足该合同；缺少旧次平台详细日志，不能断言这就是旧次所有失败的唯一原因。",
+      "implemented_change": "保留已验证的内核，增加正式 JSONL 适配器；Docker 默认直接运行该适配器，不再要求额外参数。引入固定版本的 nlohmann/json，仅用于协议编解码。",
+      "verification": "使用未改动的官方 Python 驱动连接真实 Docker 默认入口。官方握手 PASS；20 个公开用例全部 PASS，共 95 条 SQL。驱动采用无网络、只读根文件系统、2 CPU、2 GiB、无 swap、128 PID 限额，并保留原始超时和浮点容差。每个用例使用独立数据卷，重启用例复用本用例卷。",
+      "interpretation": "这验证了默认入口和已公开合同的端到端兼容性，比仅在进程内调用引擎 API 更接近提测。公开用例通过仍不能独立证明所有隐藏用例通过。",
+      "evidence_pointers": [
+        "/execution_receipts/0/output",
+        "/execution_receipts/1/output"
+      ]
     },
     {
-      "content": "目前主办方还没有提供相关的协议与题包，你先完成其他不需要协议的内容，后续有题包与协议我会通知你",
-      "role": "user"
+      "record_id": "statement-and-transaction-atomicity",
+      "dimension_topic": "技术机制与验证",
+      "author": "Agent",
+      "problem": "事务中的一条多行 INSERT 后半部分报错时，既不能留下前半部分插入，也不能丢掉同一事务此前成功语句的改动。自动提交场景也需要语句原子性。",
+      "analysis": "undo 长度和日志偏移构成语句保存点。失败时只撤销保存点之后的更改并截断该后缀；显式 ROLLBACK 才回到整个事务起点。提交后的状态还必须在重启后保持。",
+      "verification": "官方 transaction_failed_insert、transaction_autocommit_atomic、transaction_commit、transaction_rollback 和 transaction_shutdown_rollback 均 PASS。核心 transactions、randomized_mutations 套件包含在 19480 个断言的完整通过记录中。",
+      "interpretation": "检查不仅关注报错字段，还关注失败后的可见数据及重启状态。它区分了语句失败与事务失败，避免用单次成功 INSERT 代替原子性验证。",
+      "limit": "总断言数是所有核心套件合计，不是该单项独占的断言数。当前是单进程独占文件的会话模型，不宣称实现多会话 MVCC 或并发事务隔离。",
+      "evidence_pointers": [
+        "/execution_receipts/1/output",
+        "/execution_receipts/3/output"
+      ]
     },
     {
-      "content": "官方协议接入和正式提测验证留到题包发布后；本轮成果会明确标注这一限制。",
-      "role": "assistant"
+      "record_id": "durability-and-acknowledgement",
+      "dimension_topic": "独立验证与边界识别",
+      "author": "Agent",
+      "problem": "正常关闭后数据存在，只证明正常路径。进程在提交边界被杀死时，还要区分已确认提交、未提交事务和未收到确认的提交请求。",
+      "analysis": "COMMIT 的成功响应位于日志标记与 fdatasync 之后。恢复只接受完整已提交分组。对未收到成功响应的一批写入，恢复结果可以全有或全无，但不能接受部分写入；不能把客户端未收到响应直接解释为数据库一定未提交。",
+      "verification": "核心 crash_recovery 和 crash_unconfirmed_request 均 PASS。实际 stdin/stdout 管道回归中，crash_and_repeated_recovery、shutdown_and_eof 均 PASS；该回归共 9 个会话，覆盖 SIGKILL 后重开和再次重开。",
+      "interpretation": "重复重开验证了恢复后的文件仍能再次恢复；EOF/shutdown 验证了主动退出与断管情况下未提交事务的处理。",
+      "limit": "这些测试没有在每条恢复指令上做确定性故障注入，也不覆盖任意介质损坏、磁盘固件违约或真实断电。这里不声称提供此类证明。",
+      "evidence_pointers": [
+        "/execution_receipts/3/output",
+        "/execution_receipts/2/output"
+      ]
     },
     {
-      "role": "user",
-      "excerpt": true,
-      "content": "结果如下，是不是必须提供基线以及测试协议，才可以通过正式用例，先不修改代码"
+      "record_id": "exact-ranking-oracle",
+      "dimension_topic": "独立验证与质疑",
+      "author": "Agent",
+      "problem": "返回 K 行并不等于 TopK 正确。先取全局 K 个再过滤会漏掉本应入选的行；浮点存储转换、重复距离、相同主键顺序也会改变答案。",
+      "analysis": "实现先过滤，再比较距离和主键。有界堆减少候选保存与排序成本，但不减少被扫描的向量数。按存储后的 float32 数值计算距离、用 double 累加，明确了检索精度的比较基准。",
+      "verification": "本地 benchmark 用独立的全量距离计算和完整排序 oracle，检查行数、ID 唯一性、过滤归属、距离容差、精确 ID 顺序及重启后的所有行。三种子各 1000 个查询，过滤/不带过滤各半，所有已归档轮次两组 recall 均为 1。官方 vector_ties_and_filter、vector_float32、vector_index_maintenance 也均 PASS。",
+      "interpretation": "oracle 没有调用生产 TopK 选择逻辑，能发现堆选择或过滤时机错误。1.0 是这些已执行数据集的结果，不代表任何未知向量分布下的实现都被穷尽验证。",
+      "tradeoff": "exact 和 ann 都执行精确扫描，避免近似索引的维护和召回误差；代价是查询时间随候选数与维度增长，不宣称已经实现 HNSW 或 IVF。",
+      "evidence_pointers": [
+        "/execution_receipts/1/output",
+        "/execution_receipts/15/output",
+        "/execution_receipts/16/output",
+        "/execution_receipts/17/output"
+      ]
     },
     {
-      "role": "user",
-      "content": "检查官方的仓库地址中是否有分支含有该题目的赛题包与协议等内容"
+      "record_id": "vector-query-optimization",
+      "dimension_topic": "实验与反馈迭代",
+      "author": "Agent",
+      "problem": "向量距离计算是查询的密集计算部分。优化必须同时保留距离语义、过滤结果和确定性排序，不能只比较返回速度。",
+      "implemented_change": "从初始 SSE2 开发构建发展到 AVX2 运行时分派与流式查询接口组合版本，并保留 SSE2 回退；不采用 fast-math、近似答案或预计算查询结果。之后又加入直接数字解析优化。",
+      "experiment": "10000 行、128 维 float32、每批 100 行提交、1000 个查询、K=10、半数有过滤；种子 6109/6110/6111。每轮新数据卷，容器 2 CPU、512 MiB、无 swap、无网络。按三次中位数比较，并检查所有输出与 oracle。",
+      "result": "初始查询中位数 0.380700716 s；AVX2+流式组合版本 0.217784824 s；进一步优化解析后的版本 0.217975982 s。初始到后一版本查询耗时降低约 42.7435%，约为原来的 57.2565%。所有轮次两组 recall 均为 1。",
+      "interpretation": "查询性能改善明显且未观察到答案变化。但 AVX2 与流式改动一起进入该版本，没有独立消融，不能把全部收益精确归因于 AVX2，也不能声称这是完整平台端到端提速。此基准使用 execute(Select) 物化接口，不是流式输出性能基准。",
+      "counterevidence": "写入中位数从初始 0.583919237 s 到组合版本 0.683299159 s，再到解析优化后的 0.567290327 s，磁盘时延存在波动。不能只展示更快的一轮，也不能据此推导稳定的大幅写入加速。",
+      "evidence_pointers": [
+        "/execution_receipts/6/output",
+        "/execution_receipts/7/output",
+        "/execution_receipts/8/output",
+        "/execution_receipts/9/output",
+        "/execution_receipts/10/output",
+        "/execution_receipts/11/output",
+        "/execution_receipts/12/output",
+        "/execution_receipts/13/output",
+        "/execution_receipts/14/output"
+      ]
     },
     {
-      "role": "user",
-      "content": "确定这是官方仓库吗，而非我们的提交仓库"
+      "record_id": "numeric-parsing-optimization",
+      "dimension_topic": "实验与反馈迭代",
+      "author": "Agent",
+      "problem": "每个向量包含很多数字。逐项分配字符串并调用通用转换有开销；更快的解析若改变极小数、溢出或 float32 舍入行为，会破坏结果。",
+      "implemented_change": "常规路径使用 from_chars；极端数值保留 strtod 回退，以保留既有下溢/次正规数处理。不能把更换解析函数当作允许改变输入语义。",
+      "experiment": "独立解析微基准对 10001 个向量交替执行两种解析实现，各 5 轮。计时前比较 float32 位模式，并验证极端数字及非法/溢出输入的处理。环境为 WSL Ubuntu、g++ 13.3.0、C++17 -O3。",
+      "result": "原始记录 bitwise_equal=true；reference_median_seconds=0.0898617，from_chars_median_seconds=0.0298838，speedup=3.00703。最终核心完整测试与三种子基准继续通过。",
+      "interpretation": "这为数字解析局部优化提供了测量和语义回归依据。3.00703 倍只适用于该微基准，不能扩展为完整数据库写入、恢复或平台性能提高 3 倍。",
+      "limit": "这里嵌入的是 11 月 9 日已完成实验的原始输出，不是本次重新运行的结果。早期 ASan/UBSan 验证发生在最终性能改动前，不能描述为最终版本完整 sanitizer 覆盖。",
+      "evidence_pointers": [
+        "/execution_receipts/5/output",
+        "/execution_receipts/12/output",
+        "/execution_receipts/13/output",
+        "/execution_receipts/14/output",
+        "/execution_receipts/3/output"
+      ]
     },
     {
-      "role": "user",
-      "content": "现在按照官方给出的协议完成赛题"
+      "record_id": "memory-pressure-and-streaming",
+      "dimension_topic": "取舍与适用边界",
+      "author": "Agent",
+      "problem": "文件容量大于内存限额时，复制所有向量或物化全部结果可能超限。仅看数据结构声明或进程 RSS 无法证明实际容器中可运行。",
+      "analysis": "行载荷保持在文件映射中，页可在 cgroup 压力下回收；主键索引存偏移。流式输出避免把扫描结果积存在返回数组中。这减少大向量载荷与输出结果的常驻复制，并不消除索引和 undo 的内存增长。",
+      "experiment": "AVX2+流式版本在真实 128 MiB 容器中运行，2 CPU、无 swap、无网络；15000 个 4096 维向量，完成写入、重启、精确 TopK 和主键顺序全量流式输出。",
+      "result": "data_file_bytes=246272640，约 234.864 MiB；memory.peak=134217728 bytes；memory.events 中 max=5204、oom=0、oom_kill=0。",
+      "interpretation": "该样本的文件大于内存上限且成功完成，但峰值达到上限，max 事件表明发生回收压力，不能解释为仍有很多可用内存。文件缓存计入 cgroup 峰值；文件大小也不是实际 I/O 读取/写入量。",
+      "limit": "此资源实验早于最后的数字解析改动，正式协议版本没有重新执行该资源样本。主键 std::map、事务 undo、非主键无 LIMIT 排序仍可能随规模增长；没有磁盘 B-tree 或外排序，因此不能概括为任意超内存数据集都受固定内存约束。",
+      "evidence_pointers": [
+        "/execution_receipts/4/output"
+      ]
     },
     {
-      "role": "assistant",
-      "content": "官方握手检查和20个公开用例、95条SQL已全部通过，使用的是容器默认入口和官方原始驱动。公开用例通过不能保证全部29个正式用例通过。",
-      "record_type": "agent_summary",
-      "note": "Agent对验证结果的汇总，非逐字对话引用。"
+      "record_id": "transport-adversarial-boundaries",
+      "dimension_topic": "验证迁移与边界测试",
+      "author": "Agent",
+      "problem": "协议错误常出现在正常 SQL 以外：大整数 id 被转成浮点数、重复 JSON 键被默默覆盖、UTF-8/非有限数值被接受，或者错误后下一条请求无法继续。",
+      "analysis": "适配层与 SQL 层分开检查。字符串和整数 id 原样保留；BIGINT 不能经过浮点中转。解析失败应产生协议允许的错误并使可继续的会话恢复到下一行；stdout 不能混入日志。",
+      "verification": "真实 Linux stdin/stdout 管道回归覆盖 string/integer id、BIGINT min/max、Unicode、字符串中的分号/换行、重复键、非法 UTF-8、非有限输入、非法 op/mode、失败后的有效请求，以及 shutdown/EOF/SIGKILL。4 套件、623 断言、9 会话全部通过。",
+      "interpretation": "这把进程内数据类型检查迁移到序列化/管道层，减少纯内核测试遗漏的接口问题。官方 Docker 用例和补充原生进程回归是不同执行层级，不合并声称 623 断言都在受限 Docker 中执行。",
+      "limit": "官方公开 error_codes 当前没有枚举全部错误名称。实现使用稳定、非空内部错误名，公开驱动接受；未知隐藏协议约束仍需平台结果确认。",
+      "evidence_pointers": [
+        "/execution_receipts/2/output"
+      ]
+    },
+    {
+      "record_id": "post-integration-regression-and-metrics",
+      "dimension_topic": "取舍与结果解释",
+      "author": "Agent",
+      "problem": "接入协议后，需要区分内核性能回归与完整端到端开销；也不能把本地采集的相似名称指标代入官方评分公式。",
+      "verification": "正式协议镜像重新运行核心测试：9 套件、19480 断言、0 失败。使用与此前相同工作量和种子的三轮核心基准，写入中位数 0.613625643 s、查询中位数 0.214625977 s、重启中位数 0.005403889 s；全部持久行复核通过，两类 recall 每轮均为 1。",
+      "interpretation": "查询中位数与此前 0.217975982 s 接近，未观察到明显核心查询回退；写入中位数有所上升，三轮样本和磁盘波动不足以把差异归因于某个改动。这个基准没有测量 JSONL 编解码或进程启动成本，因此不能用它证明正式协议端到端没有开销。",
+      "measurement_boundary": "query_seconds 包含 SQL 解析、引擎查询、进程内制表符文本格式化及结果保存，不含正式 JSONL 管道传输或进程启动；oracle 计算在计时外。harness_peak_rss_kib 包含生成器、查询和 oracle，不是数据库单独内存或官方 cgroup M。data_file_bytes 是文件长度，不是物理 I/O B。output_bytes 累加内部格式化文本的字节数，用于避免结果未被消费，不是实际 JSONL 响应长度或网络吞吐量。",
+      "limit": "本次不计算官方 E、名次或 Agent 分数。没有官方三轮 Agent 评审报告，不能确认平台无效状态的具体原因。",
+      "evidence_pointers": [
+        "/execution_receipts/3/output",
+        "/execution_receipts/15/output",
+        "/execution_receipts/16/output",
+        "/execution_receipts/17/output"
+      ]
     }
   ],
-  "experiments": [
+  "performance_summary": {
+    "method": "下列中位数直接由本文件 execution_receipts 中对应的三份 JSON 输出计算；不删除较慢样本，不取最优值。",
+    "samples": [
+      {
+        "build": "initial",
+        "seed_order": "6109, 6110, 6111; three separate executions, not three repetitions of one output",
+        "write_median_seconds": 0.583919237,
+        "query_median_seconds": 0.380700716,
+        "restart_median_seconds": 0.005210482,
+        "recall_check": "Both groups have recall 1.0 in every captured sample.",
+        "evidence_pointers": [
+          "/execution_receipts/6/output",
+          "/execution_receipts/7/output",
+          "/execution_receipts/8/output"
+        ]
+      },
+      {
+        "build": "optimized",
+        "seed_order": "6109, 6110, 6111; three separate executions, not three repetitions of one output",
+        "write_median_seconds": 0.683299159,
+        "query_median_seconds": 0.217784824,
+        "restart_median_seconds": 0.005255196,
+        "recall_check": "Both groups have recall 1.0 in every captured sample.",
+        "evidence_pointers": [
+          "/execution_receipts/9/output",
+          "/execution_receipts/10/output",
+          "/execution_receipts/11/output"
+        ]
+      },
+      {
+        "build": "final",
+        "seed_order": "6109, 6110, 6111; three separate executions, not three repetitions of one output",
+        "write_median_seconds": 0.567290327,
+        "query_median_seconds": 0.217975982,
+        "restart_median_seconds": 0.00521266,
+        "recall_check": "Both groups have recall 1.0 in every captured sample.",
+        "evidence_pointers": [
+          "/execution_receipts/12/output",
+          "/execution_receipts/13/output",
+          "/execution_receipts/14/output"
+        ]
+      },
+      {
+        "build": "protocol-core",
+        "seed_order": "6109, 6110, 6111; three separate executions, not three repetitions of one output",
+        "write_median_seconds": 0.613625643,
+        "query_median_seconds": 0.214625977,
+        "restart_median_seconds": 0.005403889,
+        "recall_check": "Both groups have recall 1.0 in every captured sample.",
+        "evidence_pointers": [
+          "/execution_receipts/15/output",
+          "/execution_receipts/16/output",
+          "/execution_receipts/17/output"
+        ]
+      }
+    ],
+    "prohibited_inference": "局部微基准倍数不能当作总性能倍数；本地核心耗时不等于正式端到端耗时；单个文件大小不等于 I/O 指标；本材料不据此换算比赛得分。"
+  },
+  "platform_feedback_context": {
+    "source": "参赛者提供的平台结果；未获取平台报告编号、锁定镜像 digest 或锁定 commit 的独立回执。此项仅记录状态，不作为学生学习证据。",
+    "mysql_formal_cases": "通过",
+    "performance_raw_E": "2970.010372",
+    "agent_prompt_status": "结果无效、待复核、超出平台 0–100 范围或缺少材料摘要；该合并提示未给出唯一失败原因。",
+    "interpretation": "MySQL 准入和性能评测均已返回成功结果，Agent 项未参与排名。公开题目文本写明 agent-learning-evidence-v3-unbounded，但该提示含 0–100；缺少评审详情时不能确认实际规则版本或把问题归因于某个 JSON 字段。",
+    "digest_boundary": "本次另外提供文件 SHA-256 方便核对，不能代替平台锁定并回传的材料摘要，也不表示增加摘要文件即可修复评审状态。"
+  },
+  "reproduction": {
+    "scope": "以下是对应源码树的复现命令和执行前提，不表示在本次重写材料期间重新跑过这些测试。",
+    "environment": "Linux x86_64；本地使用 WSL Ubuntu 和 Docker。镜像从源代码构建，编译器/运行时基础镜像以 digest 固定。运行官方驱动需要 Python 3 和 Docker，驱动的管道实现应在 Linux/WSL 执行。",
+    "build": "docker build -t minivectordb:protocol-20261111 .",
+    "handshake": "python3 protocol_check/run.py --image minivectordb:protocol-20261111 --handshake-only --output /tmp/mvdb-handshake-recheck",
+    "public_cases": "python3 protocol_check/run.py --image minivectordb:protocol-20261111 --output /tmp/mvdb-public-recheck",
+    "core": "docker run --rm --network none --cpus 2 --memory 256m --memory-swap 256m --entrypoint core_tests minivectordb:protocol-20261111 --data-root /data/tests",
+    "benchmark": "docker run --rm --network none --cpus 2 --memory 512m --memory-swap 512m --entrypoint core_benchmark minivectordb:protocol-20261111 --data-root /data/bench --seed 6109",
+    "benchmark_note": "三轮分别使用 6109、6110、6111；每轮必须从新的数据目录开始。复现时另存结果，避免覆盖已有历史回执。"
+  },
+  "next_experiments_not_executed": [
+    "单独关闭 AVX2 或单独改变流式输出做消融，区分组合优化的收益来源；目前未执行，不能给出归因比例。",
+    "提高行数而保持每行向量很小，测量主键元数据主导时的内存曲线；目前没有对应实验结果。",
+    "对大事务、无 LIMIT 非主键排序、长更新历史分别测量内存、恢复时延和文件增长，再评估外排序、磁盘索引与检查点/压缩；这些机制当前尚未实现。",
+    "获得官方 Agent 评审规则版本、材料读取路径与 digest、三轮报告后，区分材料不足、引用校验失败、分数范围校验或服务异常；目前没有这些回执。"
+  ],
+  "execution_receipts": [
     {
-      "record_id": "adapter-test.txt",
-      "output": "LOCAL_ADAPTER_PASS JSON framing, streaming, Unicode, errors, rollback, EOF recovery\r\nretained volume=mvdb-local-adapter-1794208380750048300\r\n",
-      "source": "tool"
+      "record_id": "official-handshake-20261111/result.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/official-handshake-20261111/result.json",
+      "artifact_sha256": "f250593f97a67f23b447cb2a8bd7dbbd342a53e7874bec3d7eea4c94eda87f3b",
+      "output": "{\n  \"scope\": \"public-protocol-check\",\n  \"passed\": true,\n  \"cases\": [\n    {\n      \"id\": \"handshake\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 562\n    }\n  ],\n  \"note\": \"Local diagnostic only; no performance/Agent scores or platform callbacks.\"\n}\n"
     },
     {
-      "record_id": "core-tests.txt",
-      "output": "PASS basic_sql\r\nPASS unicode_and_numbers\r\nPASS vectors\r\nPASS transactions\r\nPASS schema_and_parser\r\nPASS randomized_exact\r\nPASS randomized_mutations\r\nPASS crash_recovery\r\nPASS crash_unconfirmed_request\r\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\r\nTest data retained at /data/tests/core-tests-7-1048268082520\r\nparser smoke: 18 valid + 36 invalid + boundary assertions + 10000 fuzz inputs passed\r\n",
-      "source": "tool"
+      "record_id": "official-public-20261111/result.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/official-public-20261111/result.json",
+      "artifact_sha256": "5bc07eea284a5798792bce26956a744a1d89eb8c346f2ac6c4d40d288b88eee6",
+      "output": "{\n  \"scope\": \"public-protocol-check\",\n  \"passed\": true,\n  \"cases\": [\n    {\n      \"id\": \"sql_crud\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 631\n    },\n    {\n      \"id\": \"sql_comparisons\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 639\n    },\n    {\n      \"id\": \"sql_ordering\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 619\n    },\n    {\n      \"id\": \"sql_empty\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 647\n    },\n    {\n      \"id\": \"sql_primary_key\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 626\n    },\n    {\n      \"id\": \"sql_unicode\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 661\n    },\n    {\n      \"id\": \"sql_bigint\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 592\n    },\n    {\n      \"id\": \"sql_unsupported\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 610\n    },\n    {\n      \"id\": \"storage_restart\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1137\n    },\n    {\n      \"id\": \"vector_euclidean\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 598\n    },\n    {\n      \"id\": \"transaction_commit\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 597\n    },\n    {\n      \"id\": \"transaction_rollback\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 649\n    },\n    {\n      \"id\": \"storage_mutations\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1104\n    },\n    {\n      \"id\": \"storage_multiple_tables\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1018\n    },\n    {\n      \"id\": \"vector_ties_and_filter\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 600\n    },\n    {\n      \"id\": \"vector_float32\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 588\n    },\n    {\n      \"id\": \"vector_index_maintenance\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1145\n    },\n    {\n      \"id\": \"transaction_failed_insert\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1124\n    },\n    {\n      \"id\": \"transaction_autocommit_atomic\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1188\n    },\n    {\n      \"id\": \"transaction_shutdown_rollback\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1140\n    }\n  ],\n  \"note\": \"Local diagnostic only; no performance/Agent scores or platform callbacks.\"\n}\n"
     },
     {
-      "record_id": "final-6109.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.591216617,\"query_seconds\":0.227785857,\"restart_seconds\":0.00521266,\"oracle_seconds\":0.611531721,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118176,\"output_bytes\":237786}\r\n",
-      "source": "tool"
+      "record_id": "stdio-regression-20261111.txt",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/stdio-regression-20261111.txt",
+      "artifact_sha256": "4da3c47a123659fa5923cf471aafc65f596a3216fd284621259a5f38592a16a2",
+      "output": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.10290213100000756, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-stdio-tests/mvdb-stdio-o3phs397\"}\n"
     },
     {
-      "record_id": "final-6110.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.540552381,\"query_seconds\":0.205267913,\"restart_seconds\":0.005158977,\"oracle_seconds\":0.631774984,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":117956,\"output_bytes\":237757}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "final-6111.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.567290327,\"query_seconds\":0.217975982,\"restart_seconds\":0.005333854,\"oracle_seconds\":0.604038611,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118388,\"output_bytes\":237820}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "initial-6109.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.583919237,\"query_seconds\":0.376276866,\"restart_seconds\":0.005210482,\"oracle_seconds\":0.623402965,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118124,\"output_bytes\":237786}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "initial-6110.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.58565849,\"query_seconds\":0.390136504,\"restart_seconds\":0.00559008,\"oracle_seconds\":0.624372993,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118236,\"output_bytes\":237757}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "initial-6111.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.51906797,\"query_seconds\":0.380700716,\"restart_seconds\":0.005170077,\"oracle_seconds\":0.584908411,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118096,\"output_bytes\":237820}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "optimized-6109.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.644406094,\"query_seconds\":0.217587671,\"restart_seconds\":0.005208009,\"oracle_seconds\":0.634915412,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118240,\"output_bytes\":237786}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "optimized-6110.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.683299159,\"query_seconds\":0.219361861,\"restart_seconds\":0.005255196,\"oracle_seconds\":0.63050197,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118472,\"output_bytes\":237757}\r\n",
-      "source": "tool"
-    },
-    {
-      "record_id": "optimized-6111.json",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.700169568,\"query_seconds\":0.217784824,\"restart_seconds\":0.005286439,\"oracle_seconds\":0.631635439,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118092,\"output_bytes\":237820}\r\n",
-      "source": "tool"
+      "record_id": "core-tests-20261111.txt",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/core-tests-20261111.txt",
+      "artifact_sha256": "6a550f56c3e174b4f4ed88e6ee41e4fc414de2a77578611f224f7c351f6d9b0b",
+      "output": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /data/tests/core-tests-1-246635769526\n"
     },
     {
       "record_id": "resource-test.txt",
-      "output": "resource PASS rows=15000 dimension=4096 data_file_bytes=246272640\r\n134217728\r\nlow 0\r\nhigh 0\r\nmax 5204\r\noom 0\r\noom_kill 0\r\noom_group_kill 0\r\n",
-      "source": "tool"
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/resource-test.txt",
+      "artifact_sha256": "e31b9ef418826f3b310f375b3ef18b1bceaa35e30312c1d976c27f28ab1d7a20",
+      "output": "resource PASS rows=15000 dimension=4096 data_file_bytes=246272640\n134217728\nlow 0\nhigh 0\nmax 5204\noom 0\noom_kill 0\noom_group_kill 0\n"
     },
     {
       "record_id": "vector-parse-benchmark.txt",
-      "output": "Local parser microbenchmark, executed 2026-11-09 (Asia/Shanghai).\nEnvironment: WSL Ubuntu, g++ 13.3.0, C++17 -O3 -Wall -Wextra -Wpedantic.\nOriginal executed source: /tmp/mvdb_parse_bench.cpp; repository copy: tests/vector_parse_benchmark.cpp.\nThe copy only changes the include to a repository-relative path and adds explanatory comments.\nFive alternating trials of each implementation within one process. The generated float32 vectors were compared bitwise before timing, including extreme numeric inputs; malformed and overflowing inputs were checked for matching rejection.\nCaptured stdout from the completed run (not rerun):\n{\"vectors\":10001,\"main_dimensions\":128,\"trials_each\":5,\"bitwise_equal\":true,\"reference_median_seconds\":0.0898617,\"from_chars_median_seconds\":0.0298838,\"speedup\":3.00703}\n",
-      "source": "tool"
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/vector-parse-benchmark.txt",
+      "artifact_sha256": "5298fd21bad9db201ca3cb9729093a12a08021365b16788525143e71c974c422",
+      "output": "Local parser microbenchmark, executed 2026-11-09 (Asia/Shanghai).\nEnvironment: WSL Ubuntu, g++ 13.3.0, C++17 -O3 -Wall -Wextra -Wpedantic.\nOriginal executed source: /tmp/mvdb_parse_bench.cpp; repository copy: tests/vector_parse_benchmark.cpp.\nThe copy only changes the include to a repository-relative path and adds explanatory comments.\nFive alternating trials of each implementation within one process. The generated float32 vectors were compared bitwise before timing, including extreme numeric inputs; malformed and overflowing inputs were checked for matching rejection.\nCaptured stdout from the completed run (not rerun):\n{\"vectors\":10001,\"main_dimensions\":128,\"trials_each\":5,\"bitwise_equal\":true,\"reference_median_seconds\":0.0898617,\"from_chars_median_seconds\":0.0298838,\"speedup\":3.00703}\n"
     },
     {
-      "record_id": "docs/artifacts/official-handshake-20261111/result.json",
-      "source": "tool",
-      "output": "{\n  \"scope\": \"public-protocol-check\",\n  \"passed\": true,\n  \"cases\": [\n    {\n      \"id\": \"handshake\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 562\n    }\n  ],\n  \"note\": \"Local diagnostic only; no performance/Agent scores or platform callbacks.\"\n}\n",
-      "date": "2026-11-11"
+      "record_id": "initial-6109.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/initial-6109.json",
+      "artifact_sha256": "ac4f554dd40a0cceba70447713d4c4bfb8ca3114ee9065b3b9e4a91d9c3ddee6",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.583919237,\"query_seconds\":0.376276866,\"restart_seconds\":0.005210482,\"oracle_seconds\":0.623402965,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118124,\"output_bytes\":237786}\n"
     },
     {
-      "record_id": "docs/artifacts/official-public-20261111/result.json",
-      "source": "tool",
-      "output": "{\n  \"scope\": \"public-protocol-check\",\n  \"passed\": true,\n  \"cases\": [\n    {\n      \"id\": \"sql_crud\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 631\n    },\n    {\n      \"id\": \"sql_comparisons\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 639\n    },\n    {\n      \"id\": \"sql_ordering\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 619\n    },\n    {\n      \"id\": \"sql_empty\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 647\n    },\n    {\n      \"id\": \"sql_primary_key\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 626\n    },\n    {\n      \"id\": \"sql_unicode\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 661\n    },\n    {\n      \"id\": \"sql_bigint\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 592\n    },\n    {\n      \"id\": \"sql_unsupported\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 610\n    },\n    {\n      \"id\": \"storage_restart\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1137\n    },\n    {\n      \"id\": \"vector_euclidean\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 598\n    },\n    {\n      \"id\": \"transaction_commit\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 597\n    },\n    {\n      \"id\": \"transaction_rollback\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 649\n    },\n    {\n      \"id\": \"storage_mutations\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1104\n    },\n    {\n      \"id\": \"storage_multiple_tables\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1018\n    },\n    {\n      \"id\": \"vector_ties_and_filter\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 600\n    },\n    {\n      \"id\": \"vector_float32\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 588\n    },\n    {\n      \"id\": \"vector_index_maintenance\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1145\n    },\n    {\n      \"id\": \"transaction_failed_insert\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1124\n    },\n    {\n      \"id\": \"transaction_autocommit_atomic\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1188\n    },\n    {\n      \"id\": \"transaction_shutdown_rollback\",\n      \"status\": \"PASS\",\n      \"message\": \"\",\n      \"duration_ms\": 1140\n    }\n  ],\n  \"note\": \"Local diagnostic only; no performance/Agent scores or platform callbacks.\"\n}\n",
-      "date": "2026-11-11"
+      "record_id": "initial-6110.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/initial-6110.json",
+      "artifact_sha256": "485fadb08e2c0834dfb6d387c4af44dc9cf3065d5973e075ea6a2d1c6f944ddb",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.58565849,\"query_seconds\":0.390136504,\"restart_seconds\":0.00559008,\"oracle_seconds\":0.624372993,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118236,\"output_bytes\":237757}\n"
     },
     {
-      "record_id": "docs/artifacts/stdio-regression-20261111.txt",
-      "source": "tool",
-      "output": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.10290213100000756, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-stdio-tests/mvdb-stdio-o3phs397\"}\n",
-      "date": "2026-11-11"
+      "record_id": "initial-6111.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/initial-6111.json",
+      "artifact_sha256": "f1de5fb855338779e612c385d225a58d429721ff8622ee925ca7fe6634904fb4",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.51906797,\"query_seconds\":0.380700716,\"restart_seconds\":0.005170077,\"oracle_seconds\":0.584908411,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118096,\"output_bytes\":237820}\n"
     },
     {
-      "record_id": "docs/artifacts/core-tests-20261111.txt",
-      "source": "tool",
-      "output": "PASS basic_sql\r\nPASS unicode_and_numbers\r\nPASS vectors\r\nPASS transactions\r\nPASS schema_and_parser\r\nPASS randomized_exact\r\nPASS randomized_mutations\r\nPASS crash_recovery\r\nPASS crash_unconfirmed_request\r\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\r\nTest data retained at /data/tests/core-tests-1-246635769526\r\n",
-      "date": "2026-11-11"
+      "record_id": "optimized-6109.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/optimized-6109.json",
+      "artifact_sha256": "2ee7d8fc9ff033493cd2b9ea7d97ccae32a957eb07d6fdc1d0adb3d7dd363193",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.644406094,\"query_seconds\":0.217587671,\"restart_seconds\":0.005208009,\"oracle_seconds\":0.634915412,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118240,\"output_bytes\":237786}\n"
     },
     {
-      "record_id": "docs/artifacts/protocol-core-6109.json",
-      "source": "tool",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.640448058,\"query_seconds\":0.215820419,\"restart_seconds\":0.005412902,\"oracle_seconds\":0.628629268,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118332,\"output_bytes\":237786}\r\n",
-      "date": "2026-11-11"
+      "record_id": "optimized-6110.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/optimized-6110.json",
+      "artifact_sha256": "8d4a473ed3287dd08b9edd08df392ffc730cf94d3e26b01237a1198aa06dcc2c",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.683299159,\"query_seconds\":0.219361861,\"restart_seconds\":0.005255196,\"oracle_seconds\":0.63050197,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118472,\"output_bytes\":237757}\n"
     },
     {
-      "record_id": "docs/artifacts/protocol-core-6110.json",
-      "source": "tool",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.613625643,\"query_seconds\":0.211974772,\"restart_seconds\":0.005403889,\"oracle_seconds\":0.636947723,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118372,\"output_bytes\":237757}\r\n",
-      "date": "2026-11-11"
+      "record_id": "optimized-6111.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/optimized-6111.json",
+      "artifact_sha256": "087709156802e32721d59752ad967593e2bda7fbcf52b4f8f94d0d147b44b75a",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.700169568,\"query_seconds\":0.217784824,\"restart_seconds\":0.005286439,\"oracle_seconds\":0.631635439,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118092,\"output_bytes\":237820}\n"
     },
     {
-      "record_id": "docs/artifacts/protocol-core-6111.json",
-      "source": "tool",
-      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.606263213,\"query_seconds\":0.214625977,\"restart_seconds\":0.00515236,\"oracle_seconds\":0.622635751,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118236,\"output_bytes\":237820}\r\n",
-      "date": "2026-11-11"
+      "record_id": "final-6109.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/final-6109.json",
+      "artifact_sha256": "2e6f8a3ea6b9a5c85437b9ec6ca442495c3c8e91d68f5cdfc71ee7e5e0d1e0dc",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.591216617,\"query_seconds\":0.227785857,\"restart_seconds\":0.00521266,\"oracle_seconds\":0.611531721,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118176,\"output_bytes\":237786}\n"
+    },
+    {
+      "record_id": "final-6110.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/final-6110.json",
+      "artifact_sha256": "292a09a2e2d4aff668f37c01c2c5e92914b81c1866d780aaeec543723684e0db",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.540552381,\"query_seconds\":0.205267913,\"restart_seconds\":0.005158977,\"oracle_seconds\":0.631774984,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":117956,\"output_bytes\":237757}\n"
+    },
+    {
+      "record_id": "final-6111.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/final-6111.json",
+      "artifact_sha256": "c1d70bfe823132b4ab4721cb1d6deba2b84ab82efdba3d3f1d60699aee1528ef",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.567290327,\"query_seconds\":0.217975982,\"restart_seconds\":0.005333854,\"oracle_seconds\":0.604038611,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118388,\"output_bytes\":237820}\n"
+    },
+    {
+      "record_id": "protocol-core-6109.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/protocol-core-6109.json",
+      "artifact_sha256": "cd398b7a93d38e376f2ed98e4a838cced926507a59b1bf31c5b4f675b68cb7f8",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6109,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.640448058,\"query_seconds\":0.215820419,\"restart_seconds\":0.005412902,\"oracle_seconds\":0.628629268,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118332,\"output_bytes\":237786}\n"
+    },
+    {
+      "record_id": "protocol-core-6110.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/protocol-core-6110.json",
+      "artifact_sha256": "a9de50eadac126019b0906152ccfb3ce3601277aa239be049622cc02acd412c6",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6110,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.613625643,\"query_seconds\":0.211974772,\"restart_seconds\":0.005403889,\"oracle_seconds\":0.636947723,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118372,\"output_bytes\":237757}\n"
+    },
+    {
+      "record_id": "protocol-core-6111.json",
+      "source": "previously executed tool output; copied from the versioned artifact without editing its text",
+      "repository_path": "docs/artifacts/protocol-core-6111.json",
+      "artifact_sha256": "5e6cacba65944185de57f46f328d2baa625bcbfaac3a7856ddf2747e5f8fc142",
+      "output": "{\"kind\":\"local_core_not_official\",\"seed\":6111,\"rows\":10000,\"dimensions\":128,\"queries\":1000,\"write_seconds\":0.606263213,\"query_seconds\":0.214625977,\"restart_seconds\":0.00515236,\"oracle_seconds\":0.622635751,\"recall_unfiltered\":1,\"recall_filtered\":1,\"data_file_bytes\":5650782,\"harness_peak_rss_kib\":118236,\"output_bytes\":237820}\n"
     }
-  ],
-  "limitations": [
-    "已接入官方f4d4e26653af823a7601668802f80e374ad6643c发布的JSONL协议，实际Docker握手和20个公开用例通过；正式29个用例的平台准入仍待验证。",
-    "本地性能是核心计时，未测官方性能基线、cgroup评分或排名。",
-    "实现、测试设计和实验解释由Agent完成，不归因于学生自主理解；未编造学生学习反馈。",
-    "材料为真实摘录，不是完整对话记录；11月9日尚无协议的描述只适用于当时。"
   ]
 }

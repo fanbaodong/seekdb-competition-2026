@@ -1,0 +1,22 @@
+{
+  "kind": "material_format_and_provenance_validation",
+  "checked_at_utc": "2026-11-11T10:43:43.023169+00:00",
+  "passed": true,
+  "material_path": "agent/conversation.json",
+  "material_bytes": 41065,
+  "material_sha256": "16a3580bbd6a7d9ffd97d9bd5a63138831595b4c82dbf538af072c56e80ca7ef",
+  "implementation_commit": "0f596689460b9b0b9d8a303c4e8e98f03ebde8e0",
+  "checks": {
+    "utf8_without_bom": true,
+    "strict_json_top_level_object": true,
+    "no_duplicate_keys_or_nonfinite_constants": true,
+    "within_128_KiB": true,
+    "root_copy_byte_identical": true,
+    "digest_manifest_matches_actual_bytes": true,
+    "embedded_receipts_equal_original_git_blobs": 18,
+    "internal_pointers_resolve_to_nonempty_strings": 42,
+    "median_groups_recomputed": 4,
+    "runtime_source_build_dependencies_and_tests_unchanged": true
+  },
+  "scope_note": "This validates material format, numerical consistency and provenance only. It does not run the database tests again, certify student learning evidence, reproduce the platform Agent evaluator or promise a valid/full score."
+}
