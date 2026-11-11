@@ -1,0 +1,308 @@
+{
+  "kind": "candidate_selection_model_check_not_database_benchmark",
+  "started_at_utc": "2026-11-11T11:31:49.328451+00:00",
+  "ended_at_utc": "2026-11-11T11:31:49.484958+00:00",
+  "passed": true,
+  "participant_answer_sha256": "26af6e3e61043449df4ff38d2a4fcbede062f9613888133a7766a4dafa1dc641",
+  "script_sha256": "117c71b2a9a98c45cdb11c82882cdeeffd18bf3be3ab84c1bd8a786aa98f395d",
+  "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "author_of_script_and_test_inputs": "Agent",
+  "origin_of_algorithm_idea": "participant first answer in fresh session",
+  "agent_implementation_choice": "Use a max heap holding at most K candidates, implemented with negated numeric distances. The participant described slots and a threshold; this specific data structure choice is Agent-authored.",
+  "input_definition": "The same 100000 (distance,id) pairs: distance=float(i), id=i for i=1..100000. Only input order differs. No equal distances in this experiment.",
+  "counter_definition": "replacements excludes the first 10 fills. threshold_comparisons counts only comparisons with the current worst distance, not internal heap comparisons or distance computation.",
+  "limits": "A selection-layer experiment with precomputed distances, not a run of the database engine. All distances are examined. It does not measure or reduce vector-distance work, official time, I/O or database memory. The test harness retains input and reference arrays; max_candidate_count describes only the selection heap.",
+  "cases": [
+    {
+      "input_order": "nearest_first",
+      "rows": 100000,
+      "k": 10,
+      "records_examined": 100000,
+      "initial_fills": 10,
+      "threshold_comparisons": 99990,
+      "replacements": 0,
+      "rejections": 99990,
+      "max_candidate_count": 10,
+      "candidate_admissions_including_initial_fill": 10,
+      "selected": [
+        [
+          1.0,
+          1
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          6.0,
+          6
+        ],
+        [
+          7.0,
+          7
+        ],
+        [
+          8.0,
+          8
+        ],
+        [
+          9.0,
+          9
+        ],
+        [
+          10.0,
+          10
+        ]
+      ],
+      "full_sort_reference": [
+        [
+          1.0,
+          1
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          6.0,
+          6
+        ],
+        [
+          7.0,
+          7
+        ],
+        [
+          8.0,
+          8
+        ],
+        [
+          9.0,
+          9
+        ],
+        [
+          10.0,
+          10
+        ]
+      ],
+      "exact_order_and_distances_match": true
+    },
+    {
+      "input_order": "farthest_first",
+      "rows": 100000,
+      "k": 10,
+      "records_examined": 100000,
+      "initial_fills": 10,
+      "threshold_comparisons": 99990,
+      "replacements": 99990,
+      "rejections": 0,
+      "max_candidate_count": 10,
+      "candidate_admissions_including_initial_fill": 100000,
+      "selected": [
+        [
+          1.0,
+          1
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          6.0,
+          6
+        ],
+        [
+          7.0,
+          7
+        ],
+        [
+          8.0,
+          8
+        ],
+        [
+          9.0,
+          9
+        ],
+        [
+          10.0,
+          10
+        ]
+      ],
+      "full_sort_reference": [
+        [
+          1.0,
+          1
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          6.0,
+          6
+        ],
+        [
+          7.0,
+          7
+        ],
+        [
+          8.0,
+          8
+        ],
+        [
+          9.0,
+          9
+        ],
+        [
+          10.0,
+          10
+        ]
+      ],
+      "exact_order_and_distances_match": true
+    },
+    {
+      "input_order": "shuffled_seed_20261111",
+      "rows": 100000,
+      "k": 10,
+      "records_examined": 100000,
+      "initial_fills": 10,
+      "threshold_comparisons": 99990,
+      "replacements": 83,
+      "rejections": 99907,
+      "max_candidate_count": 10,
+      "candidate_admissions_including_initial_fill": 93,
+      "selected": [
+        [
+          1.0,
+          1
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          6.0,
+          6
+        ],
+        [
+          7.0,
+          7
+        ],
+        [
+          8.0,
+          8
+        ],
+        [
+          9.0,
+          9
+        ],
+        [
+          10.0,
+          10
+        ]
+      ],
+      "full_sort_reference": [
+        [
+          1.0,
+          1
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          6.0,
+          6
+        ],
+        [
+          7.0,
+          7
+        ],
+        [
+          8.0,
+          8
+        ],
+        [
+          9.0,
+          9
+        ],
+        [
+          10.0,
+          10
+        ]
+      ],
+      "exact_order_and_distances_match": true
+    }
+  ]
+}

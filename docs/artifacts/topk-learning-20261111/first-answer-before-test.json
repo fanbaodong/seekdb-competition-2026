@@ -1,0 +1,30 @@
+{
+  "record_type": "new_participant_learning_session",
+  "date_local": "2026-11-11",
+  "timezone": "Asia/Shanghai",
+  "status": "first_answer_captured_before_selection_experiment",
+  "synthetic": false,
+  "scope": "用户要求从头开始，由 Agent 提问、本人回答。本轮不自动复用旧问答；之前真实测试日志仅保留为历史工程记录。",
+  "authorship": "问题由 Agent 给出；participant_answer 只记录实际收到的用户答复。测试将在收到预测或方案后另行记录，不预填答案。",
+  "cleanup": {
+    "removed_files": [
+      "learning-evidence/agent-practice-plan.json",
+      "learning-evidence/run_agent_checks.py"
+    ],
+    "submission_state": "代答问答未进入 Git 提交；当前仓库仍为 3b090c3bfda60f22d9e58b86e6e7d255d32814e6。",
+    "history_note": "清理的是本地代答材料，聊天历史未被删除。既有实际测试日志和用户真实答复作为历史记录保留，不改写其归属。"
+  },
+  "items": [
+    {
+      "id": "fresh-001-topk-plan",
+      "question_source": "Agent",
+      "scenario_type": "hypothetical_reference_algorithm_for_discussion_not_a_claim_about_current_implementation",
+      "question": "假设一个参考实现需要从 10 万条候选记录中找出距离最近的 10 条，它先计算所有距离，再把 10 万条全部排序，最后取前 10 条。你认为哪里可以减少工作量？请提出一个改进思路，并说明你打算怎样检查它没有漏掉更近的记录。可以用普通语言，不必使用算法术语。",
+      "participant_answer": "开 10 个坑位，一直装着“目前最好的 10 条”，并记住第 10 名的距离，把这个数当**门槛**。\n新来一条，先跟门槛比：比门槛差就当场扔掉，连坑位都不碰；比门槛好才挤进去，把最差那条踢出来，门槛跟着变小。\n结果就是 10 万条里绝大多数只做一次比较就被丢掉，真正插进坑位的也就十几次。",
+      "experiments": [],
+      "participant_reflection": null,
+      "participant_answer_source": "本次会话用户实际消息，原文保存，包括格式标记；未扩写或修正。",
+      "answer_captured_at_utc": "2026-11-11T11:31:49.184589+00:00"
+    }
+  ]
+}
