@@ -43,6 +43,17 @@ assert(std::get<int64_t>(ins.rows[0][0])==INT64_MIN);
 assert(std::get<int64_t>(ins.rows[1][0])==INT64_MAX);
 assert(std::get<std::string>(ins.rows[1][1])=="O'Brien");
 auto sel=std::get<Select>(parse_sql(good[6])); assert(sel.order.distance&&sel.descending&&sel.limit==10&&sel.where.size()==3);
+std::string escaped="INSERT INTO t VALUES ('";
+for(int i=0;i<20000;++i)escaped+="\\n";
+escaped+="');";
+auto long_string=std::get<Insert>(parse_sql(escaped));
+assert(std::get<std::string>(long_string.rows[0][0])==std::string(20000,'\n'));
+auto doubled=std::get<Insert>(parse_sql("INSERT INTO t VALUES ('a''b\\\\c','');"));
+assert(std::get<std::string>(doubled.rows[0][0])=="a'b\\c");
+assert(std::get<std::string>(doubled.rows[0][1]).empty());
+auto tiny=std::get<Select>(parse_sql("SELECT L2_DISTANCE(v,'[1e-1000,-1e-1000,1e-45,+1.]') FROM t;"));
+assert(tiny.projection[0].query[0]==0 && tiny.projection[0].query[1]==0);
+assert(tiny.projection[0].query[2]>0 && tiny.projection[0].query[3]==1);
 std::string deep="SELECT * FROM t WHERE "+std::string(1000,'(')+"id=1"+std::string(1000,')');
 try { parse_sql(deep); assert(false); } catch(const Error&) {}
 std::mt19937 rng(71); const char alphabet[]="SELECT insert0.1()[];'`\"-+/*abc=,\n";

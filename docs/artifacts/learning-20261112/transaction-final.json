@@ -1,0 +1,1758 @@
+{
+  "kind": "participant_plan_crash_verification",
+  "started_at_utc": "2026-11-12T05:53:29.665411+00:00",
+  "binary_context": {
+    "docker_image_inspect_id": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+    "binary_sha256": "1635332204beef5f54dc3da93b9bdff846efc6e4e607eac4970572c23e9415a0",
+    "participant_plan_sha256": "3c91d5e9c683c87df0dfae12f223c3d8a0a76142d89c87c3c72c0fc91d3aa90b",
+    "source_context": "../release-context.json"
+  },
+  "script_sha256": "118e90d1e56a900795334f1302f4d56ea9eb7c04bdcb6f9f8b3b4c11ef54a75f",
+  "retained_artifact_directory": "/tmp/mvdb-commit-lab-40u87mhg",
+  "cases": [
+    {
+      "id": "unread-00",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-01",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 1e-06,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-02",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 1e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-03",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.00015846682234488716,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-04",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.004122388774217219,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-05",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 8.562376115641073e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-06",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.00017271895663683963,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-07",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0014561653401711416,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-08",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0023968346810655885,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-09",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 1.9881544744845757e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-10",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0010812447020865422,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-11",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 1.3053285002821507e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-12",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.00019482563384411565,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-13",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 2.410147991363028e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-14",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 5.97556477510167e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-15",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 2.0698229710913486e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-16",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0004507197041340911,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-17",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.00031574562027078117,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-18",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 1.6000964420549642e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-19",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 3.449811037403515e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-20",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 1.6538187550356854e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-21",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.00018659486946384377,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-22",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0005201169522229625,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-23",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 7.109708393957564e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-24",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0018059338709226162,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-25",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.004359399889103315,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 19,
+        "unread_stdout_sha256": "02f4043ed68ddde5f788f658b2e3eba67155c45b7b35a80627d6cb158a96e2d5",
+        "unread_stdout_excerpt": "{\"id\":6,\"ok\":true}\n"
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-26",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0001404478116606489,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-27",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.0004926317830818086,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-28",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 4.751836759065075e-05,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "unread-29",
+      "mode": "unread",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0.002136751833852588,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "acknowledged",
+      "mode": "acknowledged",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0,
+      "ack_read_before_kill": {
+        "id": 6,
+        "ok": true
+      },
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 64,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 4420,
+        "file_sha256": "28b05b5b6f5f40eebe8e959fa2cf98cadbaba489b56d297c753451b7054cb859",
+        "valid_frames": 69,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 4420,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 65,
+      "canonical_content_sha256": "ca8635de47af3a8fc264b9b864e4a685814707dd9fad2f74196fb7aa0c63b710",
+      "retry_response": {
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "message": "duplicate primary key"
+        },
+        "id": 2,
+        "ok": false
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "no_request",
+      "mode": "no_request",
+      "n": 64,
+      "dimensions": 4,
+      "explicit_transaction_successful_insert_statements": 2,
+      "requested_sleep_before_kill_seconds": 0,
+      "ack_read_before_kill": null,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "batch_rows_after_recovery": 0,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 4403,
+        "file_sha256": "04e800341c3355cba8c0fb7b901c1e9b357eeeb59d15a291dbc9fb4b9e856f22",
+        "valid_frames": 68,
+        "commit_markers": 2,
+        "committed_prefix_bytes": 188,
+        "uncommitted_complete_row_frames": 64,
+        "bytes_after_last_commit": 4215,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 188,
+        "file_sha256": "fc834163e5e43e921a14c0176856bcc3c66fd61e0d720b1ee704fa36153610cb",
+        "valid_frames": 4,
+        "commit_markers": 2,
+        "committed_prefix_bytes": 188,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 1,
+      "canonical_content_sha256": "481293961a38a7ce1f0bf44615d6b103cd5d2b6489690770feda87e4e39a1b42",
+      "retry_response": {
+        "affected_rows": 64,
+        "id": 2,
+        "ok": true
+      },
+      "retry_final_rows_and_content_correct": true
+    },
+    {
+      "id": "large-explicit",
+      "n": 5000,
+      "dimensions": 128,
+      "explicit_transaction_no_commit_request": true,
+      "log_growth_observed_before_kill": true,
+      "post_growth_sleep_seconds": 0,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "timing_limit": "Log growth is observed externally; no claim that the exact middle SQL instruction was targeted. File frame counts show how much had reached the log.",
+      "batch_rows_after_recovery": 0,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 122880,
+        "file_sha256": "f58bee31496c2215ed0846f8904b5221f91ec264f23309f2645c0a266e444935",
+        "valid_frames": 221,
+        "commit_markers": 2,
+        "committed_prefix_bytes": 684,
+        "uncommitted_complete_row_frames": 217,
+        "bytes_after_last_commit": 122196,
+        "stop_reason": "invalid_or_partial_frame_length"
+      },
+      "after_recovery": {
+        "file_bytes": 684,
+        "file_sha256": "0c4641ed8ccc7ad36c6c2e10d3a69db159b987bc7ab215a5d14a885a497d0069",
+        "valid_frames": 4,
+        "commit_markers": 2,
+        "committed_prefix_bytes": 684,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 1,
+      "canonical_content_sha256": "fa37524877457805db7086286fcd2840e97bf9a84d357af0ccc240c0406ba052"
+    },
+    {
+      "id": "large-autocommit-early",
+      "n": 5000,
+      "dimensions": 128,
+      "explicit_transaction_no_commit_request": false,
+      "log_growth_observed_before_kill": true,
+      "post_growth_sleep_seconds": 0,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 0,
+        "unread_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unread_stdout_excerpt": ""
+      },
+      "timing_limit": "Log growth is observed externally; no claim that the exact middle SQL instruction was targeted. File frame counts show how much had reached the log.",
+      "batch_rows_after_recovery": 0,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 241664,
+        "file_sha256": "a75c4ae65d0ad2b4ea824518b31b8b65a8abbf098a06f2ae6e93db342d62cfcc",
+        "valid_frames": 432,
+        "commit_markers": 2,
+        "committed_prefix_bytes": 684,
+        "uncommitted_complete_row_frames": 428,
+        "bytes_after_last_commit": 240980,
+        "stop_reason": "invalid_or_partial_frame_length"
+      },
+      "after_recovery": {
+        "file_bytes": 684,
+        "file_sha256": "0c4641ed8ccc7ad36c6c2e10d3a69db159b987bc7ab215a5d14a885a497d0069",
+        "valid_frames": 4,
+        "commit_markers": 2,
+        "committed_prefix_bytes": 684,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 1,
+      "canonical_content_sha256": "fa37524877457805db7086286fcd2840e97bf9a84d357af0ccc240c0406ba052"
+    },
+    {
+      "id": "large-autocommit-later",
+      "n": 5000,
+      "dimensions": 128,
+      "explicit_transaction_no_commit_request": false,
+      "log_growth_observed_before_kill": true,
+      "post_growth_sleep_seconds": 0.05,
+      "kill": {
+        "exit_status": -9,
+        "unread_stdout_bytes_after_kill": 40,
+        "unread_stdout_sha256": "68ea8f65d9e01c0e91ebef44646382092df4f2ba622a9e8c925188d5ba822ae8",
+        "unread_stdout_excerpt": "{\"affected_rows\":5000,\"id\":3,\"ok\":true}\n"
+      },
+      "timing_limit": "Log growth is observed externally; no claim that the exact middle SQL instruction was targeted. File frame counts show how much had reached the log.",
+      "batch_rows_after_recovery": 5000,
+      "all_fields_and_float32_bits_match_input": true,
+      "independent_frame_view_equals_sql": true,
+      "before_recovery": {
+        "file_bytes": 2819594,
+        "file_sha256": "e550d44e4385eff4ad801a22889038d54e04e6ef106889f00d86783292921cbb",
+        "valid_frames": 5005,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 2819594,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "after_recovery": {
+        "file_bytes": 2819594,
+        "file_sha256": "e550d44e4385eff4ad801a22889038d54e04e6ef106889f00d86783292921cbb",
+        "valid_frames": 5005,
+        "commit_markers": 3,
+        "committed_prefix_bytes": 2819594,
+        "uncommitted_complete_row_frames": 0,
+        "bytes_after_last_commit": 0,
+        "stop_reason": null
+      },
+      "reopen_after_completed_recovery_stable": true,
+      "count_including_confirmed_sentinel": 5001,
+      "canonical_content_sha256": "b2c07f147243063459c013b7600126ba3642b6c89883e61abdb73fac900d3d7d"
+    }
+  ],
+  "passed": true,
+  "authorship": "Participant proposed acknowledgement split, random kills, field checks, retries and file cross-checks. Agent chose N=64/dim4 for commit windows, two INSERTs per transaction, 30 seeded delays, and separate 5000-row/dim128 INSERT cases; Agent implemented and ran the harness/decoder.",
+  "limits": [
+    "No blocked-COMMIT-response claim: one response may fit in the pipe; unread bytes are collected only after killing.",
+    "No guarantee that a sampled kill occurs during fdatasync or SQL parsing/application; observed file frames and results are recorded.",
+    "Repeated reopening is tested after completed recovery, not an authenticated interruption during recovery.",
+    "Independent decoder is a separate Python implementation of this source-defined file format, not an official baseline; expected row values come from generated inputs, not database success responses.",
+    "Native WSL execution of the exported production binary; not Docker/cgroup performance measurements, disk-power-loss tests, or official scoring."
+  ],
+  "summary": {
+    "unread_commit_trials": 30,
+    "unread_commit_row_count_set": [
+      64
+    ],
+    "cases": 35,
+    "all_confirmed_sentinel_rows_retained": true,
+    "all_observed_content_and_float32_bits_correct": true,
+    "all_independent_committed_frame_views_match_sql": true,
+    "interrupted_recovery_claimed": false
+  },
+  "ended_at_utc": "2026-11-12T05:53:32.113868+00:00"
+}

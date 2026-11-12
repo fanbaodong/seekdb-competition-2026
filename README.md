@@ -6,10 +6,14 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-11 validation:** official Docker handshake and all **20 public cases /
+**2026-11-12 validation:** official Docker handshake and all **20 public cases /
 95 SQL statements pass**. Supplemental JSONL tests pass 623 assertions; core tests
-pass 19,480 assertions. This does not claim all 29 formal platform cases pass.
-See [validation record](docs/validation-20261111.md).
+pass 19,480 assertions, and query regression passes 1,526,773 assertions. All 35
+crash scenarios and a 246 MB database under a 128 MiB memory cap pass. Five local
+Docker rounds reduce median JSONL query time by 18.6%; core queries are 2.53x
+faster. These measurements do not predict the official E or hidden-case result.
+See [validation record](docs/validation-20261112.md), including the memory outlier
+and its external-observer recheck.
 
 ## Build and run
 
@@ -18,10 +22,10 @@ vendored nlohmann/json v3.11.3 (MIT); the engine has no database/index dependenc
 No runtime network, server port, package installation or download is required.
 
 ```sh
-docker build -t minivectordb:protocol-20261111 .
+docker build -t minivectordb:release-20261112 .
 docker run --rm -i --network none --cpus 2 --memory 2g --memory-swap 2g \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  -v minivectordb-data:/data minivectordb:protocol-20261111
+  -v minivectordb-data:/data minivectordb:release-20261112
 ```
 
 The default entry point restores `/data`, proactively emits exactly
@@ -57,9 +61,9 @@ cases and driver are included unchanged from the official commit above.
 Each output path must be new.
 
 ```sh
-python3 protocol_check/run.py --image minivectordb:protocol-20261111 \
+python3 protocol_check/run.py --image minivectordb:release-20261112 \
   --handshake-only --output protocol-results/handshake
-python3 protocol_check/run.py --image minivectordb:protocol-20261111 \
+python3 protocol_check/run.py --image minivectordb:release-20261112 \
   --output protocol-results/public
 ```
 
@@ -72,7 +76,7 @@ ctest --test-dir build --output-on-failure
 python3 tests/stdio_regression.py \
   --command '["./build/minivectordb","--data","{data_dir}"]'
 docker run --rm --network none --cpus 2 --memory 128m --memory-swap 128m \
-  --entrypoint resource_test minivectordb:protocol-20261111 /data/large
+  --entrypoint resource_test minivectordb:release-20261112 /data/large
 ```
 
 `minivectordb-local --local-protocol` remains a separate developer tool accepting
@@ -84,7 +88,16 @@ persistence checks run outside the timing window. It excludes transport cost;
 harness RSS/file size are not official cgroup M or physical I/O B. No official
 E/rank/score is claimed; this public package contains no performance baseline.
 
+`tests/benchmark_protocol.py` repeats the workload through the real JSONL
+transport with an independent NumPy oracle and bitwise restart verification.
+NumPy is a test-driver dependency only. Its original cgroup sampler includes a
+short-lived `docker exec` helper; the validation record separately reports an
+external-observer recheck instead of silently comparing different measurements.
+
 See [design and limits](docs/design.md) for record layout, durability and remaining
 index/sort/log-size limits. `agent/conversation.json` contains real development
 excerpts and actual local evidence; root `conversation.json` is an identical
-compatibility copy. Agent work is not attributed to student learning.
+compatibility copy. The five topic groups retain 15 actual participant messages,
+technical corrections and 21 experiment records within the 128 KiB limit.
+Agent work is not attributed to student learning, and groups are not asserted to
+be separately scoreable instances.

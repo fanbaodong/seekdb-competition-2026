@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "Independent local pre-commit audit; no platform attempt",
+  "base_commit": "053891820923d4b7f015fadbab747625599b09eb",
+  "image_id": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+  "source_files_hashed": 19,
+  "official_files_byte_identical": 49,
+  "material_sha256": "971dad743a9dbaa9dc7ed5e05f5384a8e120da49e84d80b1efa89e22b8a1b35e",
+  "material_bytes": 129911,
+  "actual_participant_messages": 15,
+  "experiments_with_checked_artifact_hashes": 21,
+  "exact_excerpt_pointers": 10,
+  "pending": "Bind committed Git objects and verify remote branch SHA after commit/push."
+}

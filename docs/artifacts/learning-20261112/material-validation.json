@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "material_sha256": "971dad743a9dbaa9dc7ed5e05f5384a8e120da49e84d80b1efa89e22b8a1b35e",
+  "bytes": 129911,
+  "limit_bytes": 131072,
+  "identical_copies": true,
+  "participant_messages": 15,
+  "experiments": 21,
+  "exact_evidence_pointers_checked": 10,
+  "actual_user_sources_preserved": {
+    "tx-plan": "original next-transaction-question.json participant_answer",
+    "tx-reflection": "transaction-reflection.txt",
+    "cache-plan": "cache-prediction.txt",
+    "cache-revision": "cache-reflection.txt",
+    "precision-overflow-plan": "precision-prediction.txt",
+    "precision-finite-plan": "precision-finite-answer.txt",
+    "precision-bound-revision": "precision-bound-answer.txt",
+    "precision-counterexample-reflection": "precision-final-reflection.txt",
+    "precision-lower-bound": "precision-lower-bound-answer.txt",
+    "release-plan": "release-prediction.txt",
+    "release-reflection": "release-reflection.txt"
+  },
+  "source_manifest_matches_tested_files": true,
+  "official_score_claimed": false
+}

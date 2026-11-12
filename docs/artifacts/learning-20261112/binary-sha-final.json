@@ -1,0 +1,17 @@
+{
+  "name": "binary-sha",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--entrypoint",
+    "sha256sum",
+    "sha256:e1f3d6e12d5ff224fbcc007c6530a97ebe8a3f20eac75caecad603e5fb6deb65",
+    "/usr/local/bin/minivectordb"
+  ],
+  "exit_code": 0,
+  "stdout": "7f7afdd601a8f75e9f4fae9509699d145fd892360341358c05c072bdafa8ef4e  /usr/local/bin/minivectordb\n",
+  "stderr": ""
+}

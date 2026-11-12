@@ -41,6 +41,17 @@ class Lexer {
     if (pos == input.size()) return {Kind::End, {}, pos};
     char c = input[pos++];
     if (c == '\'' || c == '`' || c == '"') {
+      // Fast path for an ordinary quoted span (notably a long vector literal).
+      // Escaped/doubled delimiters retain the original linear scanner below;
+      // repeatedly searching the remaining suffix at every escape is quadratic.
+      const size_t closing = input.find(c, pos);
+      const size_t escape = c == '\'' ? input.substr(pos, closing == std::string_view::npos ? closing : closing-pos).find('\\') : std::string_view::npos;
+      if (closing != std::string_view::npos && escape == std::string_view::npos &&
+          (closing+1 == input.size() || input[closing+1] != c)) {
+        std::string value(input.substr(pos, closing-pos));
+        pos = closing+1;
+        return {c == '\'' ? Kind::String : Kind::Identifier, std::move(value), start};
+      }
       std::string value;
       while (pos < input.size()) {
         const char ch = input[pos++];
@@ -185,12 +196,17 @@ class Parser {
     auto result=sign+token.text; advance(); return result;
   }
   static double real(const std::string& text,size_t position) {
-    // strtod supports finite subnormals and conversion underflow to zero. The
-    // executable starts in the C locale; no locale-changing API is used.
-    char* end=nullptr;
-    errno=0;
-    double result=std::strtod(text.c_str(),&end);
-    if (end != text.data()+text.size() || !std::isfinite(result))
+    double result=0;
+    const char* begin=text.data();if(!text.empty()&&*begin=='+')++begin;
+    auto parsed=std::from_chars(begin,text.data()+text.size(),result,std::chars_format::general);
+    if(parsed.ec==std::errc::result_out_of_range){
+      // Keep the previous finite subnormal/underflow behavior at the extremes.
+      char* end=nullptr;result=std::strtod(text.c_str(),&end);
+      if(end!=text.data()+text.size()||!std::isfinite(result))
+        throw Error("INVALID_VALUE", "nonfinite or overflowing number at byte "+std::to_string(position));
+      return result;
+    }
+    if (parsed.ec!=std::errc{} || parsed.ptr!=text.data()+text.size() || !std::isfinite(result))
       throw Error("INVALID_VALUE", "nonfinite or overflowing number at byte "+std::to_string(position));
     return result;
   }
