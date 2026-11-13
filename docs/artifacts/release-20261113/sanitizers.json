@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "compiler": "WSL Ubuntu g++ 13.3",
+  "flags": [
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer"
+  ],
+  "command": "g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/query_regression.cpp -o /tmp/mvdb-asan-20261113/query && /tmp/mvdb-asan-20261113/query /tmp/mvdb-asan-20261113/data",
+  "source_sha256": {
+    "src/db.hpp": "9dc8e61a569e444ae4fb35b31260e5fd29350f1e0d755fcb15ddd5ccff402d44",
+    "src/engine.cpp": "6de341f52e3a46418221d7c0e78231ac9285935e157a57e7946a5995b80eda99",
+    "tests/query_regression.cpp": "37a580a9fe5e4696ea4eb6636b2bd8af8710c6d7e5aa6ed17efea17f964be802"
+  },
+  "observed_tool_session": 24918,
+  "observed_completion_chunk": "c790cb",
+  "stdout": "PASS screening_bound discarded=14400\nPASS quantized_bound discarded=3922\nPASS quantized_visibility tables update delete rollback failed_insert restart constant out_of_range\nPASS cached_visibility\nPASS numeric_rank overflow finite_tie accumulated_error\nPASS exact_oracle rows=1100 dimensions=128\nPASS exact_oracle rows=140 dimensions=33\nPASS exact_oracle rows=70000 dimensions=2\nQUERY_REGRESSION passed=true assertions=4776619\n",
+  "scope": "Native sanitizer build of the same source; not the production Docker executable or a timing sample."
+}

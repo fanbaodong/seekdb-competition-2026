@@ -1,0 +1,10 @@
+{
+  "label": "release-material",
+  "command": [
+    "python3",
+    "tests/check_material.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"passed\": true, \"bytes\": 78283, \"sha256\": \"b27aa8b0cc5281e9e7a41ec8284883321ecc5e4ce3e299f1d96be5c59d406ad1\", \"serialization_sizes\": {\"ascii=False,indent=None\": 75797, \"ascii=False,indent=2\": 78283, \"ascii=False,indent=4\": 80581, \"ascii=True,indent=None\": 114787, \"ascii=True,indent=2\": 117273, \"ascii=True,indent=4\": 119571}, \"conversation_contents_unchanged\": 45, \"user_records\": 15, \"experiments\": 21, \"locally_supplied_pointers_checked\": 10, \"does_not_validate_unknown_grader_report_or_platform_lock\": true}\n",
+  "stderr": ""
+}

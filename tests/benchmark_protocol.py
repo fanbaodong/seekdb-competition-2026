@@ -1,7 +1,7 @@
 """Local alternating JSONL benchmark with an independent float64 full-sort oracle.
 
 Requires NumPy in the external test driver only; no runtime database dependency.
-The cgroup snapshots include file cache and measurement helper processes. Device
+The cgroup snapshots include file cache. The reader is in a separate cgroup. Device
 io.stat is local diagnostic I/O, not the competition's dedicated-device B value.
 This script never computes or predicts an official E or ranking score.
 """
@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import select
+import re
 import statistics
 import subprocess
 import tempfile
@@ -27,6 +28,7 @@ def encode(value):
 class Database:
     def __init__(self, executable, docker):
         self.docker = docker
+        self.image = executable
         self.name = "mvdb-perf-" + uuid.uuid4().hex
         self.directory = tempfile.mkdtemp(prefix="mvdb-protocol-perf-")
         if docker:
@@ -65,10 +67,17 @@ class Database:
     def metrics(self):
         if not self.docker:
             return {"scope": "native run; no cgroup M/B measurement"}
-        def cat(name):
-            return subprocess.check_output(["docker", "exec", self.name, "cat", "/sys/fs/cgroup/"+name], text=True).strip()
-        return {"memory_peak_bytes": int(cat("memory.peak")), "memory_current_bytes": int(cat("memory.current")),
-                "memory_events": cat("memory.events"), "io_stat": cat("io.stat")}
+        identity = subprocess.check_output(["docker", "inspect", "--format", "{{.Id}}", self.name], text=True).strip()
+        assert re.fullmatch("[0-9a-f]{64}", identity)
+        directory = "/sys/fs/cgroup/docker/" + identity + "/"
+        command = ["docker", "run", "--rm", "--network", "none", "--read-only", "--cap-drop=ALL",
+                   "--security-opt=no-new-privileges", "--cgroupns", "host", "--entrypoint", "cat", self.image]
+        command += [directory + name for name in ("memory.peak", "memory.current", "memory.events", "io.stat")]
+        lines = subprocess.check_output(command, text=True).splitlines()
+        start = next((i for i, line in enumerate(lines[2:], 2) if re.match(r"\d+:\d+ ", line)), len(lines))
+        return {"memory_peak_bytes": int(lines[0]), "memory_current_bytes": int(lines[1]),
+                "memory_events": "\n".join(lines[2:start]), "io_stat": "\n".join(lines[start:]),
+                "observer_scope": "Separate helper cgroup; no observer process inside measured database"}
 
     def close_process(self):
         self.request(encode({"id": "shutdown", "op": "shutdown"}))
@@ -199,7 +208,7 @@ def main():
     output = Path(args.output)
     assert not output.exists()
     report = {"kind": "local_JSONL_not_official", "docker": args.docker,
-              "limits": "Local independent workloads, not frozen official benchmark or scores. Physical device/cache conditions and driver overhead differ. Metrics include measurement helpers. Correctness oracle and generator run outside database cgroup.",
+              "limits": "Local independent workloads, not frozen official benchmark or scores. Physical device/cache conditions and driver overhead differ. Counter observer, correctness oracle and generator run outside database cgroup.",
               "numpy_version": np.__version__, "trials": [], "passed": False}
     try:
         for round_number, seed in enumerate(map(int, args.seeds.split(","))):

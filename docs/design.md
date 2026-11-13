@@ -17,7 +17,7 @@ official JSONL protocol from upstream commit
   groups, and truncates an incomplete/uncommitted suffix. It does not modify the
   committed prefix. File creation also synchronizes the parent directory.
 - Row payloads remain in the mapped file; a `std::map` primary-key index stores
-  offsets. There is no full vector copy resident in the engine. File pages can be
+  offsets. There is no full-precision vector copy resident in the engine. File pages can be
   reclaimed under cgroup memory pressure. One process holds an exclusive file lock.
 - Admitted L2 candidates and final ordering use the original double kernel over
   stored float32 values. For ascending queries with 32–4096 dimensions, an AVX2
@@ -26,21 +26,28 @@ official JSONL protocol from upstream commit
   double. Runtime AVX2 dispatch retains the SSE2 fallback. No `-ffast-math`,
   approximate search, FMA contraction or external vector library is used. See
   [the rejection bound](numeric-screen.md).
+- Repeated queries can also use a lossy 8-bit coordinate index, capped at 2 MiB
+  for one table. Its triangle-inequality bound rejects only impossible winners;
+  admitted candidates and returned distances use original float32 data and the
+  unchanged double kernel. Constant/out-of-range, small/large-table and CPU
+  fallback paths remain exact. All mutations invalidate it. See the
+  [byte-index bound and lifecycle](quantized-screen.md).
 - WHERE is evaluated before candidate selection. A bounded heap retains K
   candidates, ordered by distance (or ordinary key) and primary key. The result
   reports Euclidean distance. Index declarations are persisted metadata; queries
   still use exact scanning and therefore always reflect current visible records.
 - Scalar filters compare mapped integer/string bytes without allocating a Value
   per predicate. Distance selection uses a numeric candidate heap. A bounded LRU
-  stores visible row offsets for repeated table/predicate combinations: first
+  stores stable row-node pointers and ordinals for repeated table/predicate combinations: first
   occurrence registers a probation entry, second occurrence builds the list.
   There are at most 16 entries and 1 MiB of retained candidate capacity, with
   bounded predicate metadata. Every non-SELECT execution invalidates all entries
   before changes, including transaction boundaries and failed writes. The cache
   contains no vectors or query answers and does not alter persistent storage.
-  Tables over 43,690 rows use the streaming scan. Construction can additionally
-  hold a table-sized temporary list and shrink-to-fit allocation, each at most
-  1 MiB; the retained-cache bound is not a total engine/cgroup memory bound.
+  Tables over 65,536 rows use the streaming scan on x86_64. Filtered construction
+  counts matches before allocating exactly the needed list, avoiding a full-table
+  temporary and shrink-to-fit copy. A new list can occupy at most 1 MiB before
+  old entries are evicted; these index limits are not a total cgroup memory bound.
 - The lexer copies an unescaped quoted span in one operation and retains the
   existing scanner for doubled quotes/escapes. Escape searches are bounded to the
   current span. Floating literals use `from_chars`, with the previous `strtod`

@@ -1,0 +1,58 @@
+{
+  "kind": "local_release_comparison_not_official_score",
+  "passed": true,
+  "base_commit": "c4936141c7c308bfd8f82f4bcee22e3762e6dc5d",
+  "seeds": [
+    7141,
+    7142,
+    7143,
+    7144,
+    7145
+  ],
+  "protocol_medians": {
+    "baseline": {
+      "write_seconds": 0.7447605849999945,
+      "query_seconds": 0.6011831759999495
+    },
+    "candidate": {
+      "write_seconds": 0.7558341039998595,
+      "query_seconds": 0.545876528000008
+    }
+  },
+  "core_medians": {
+    "baseline": {
+      "write_seconds": 0.58250406,
+      "query_seconds": 0.089112894
+    },
+    "candidate": {
+      "write_seconds": 0.595870996,
+      "query_seconds": 0.065037806
+    }
+  },
+  "resource_medians": {
+    "baseline": {
+      "write_metrics": 8249344,
+      "query_metrics": 8249344,
+      "device_written_bytes_write": 6025216,
+      "device_written_bytes_query": 6029312
+    },
+    "candidate": {
+      "write_metrics": 8130560,
+      "query_metrics": 9170944,
+      "device_written_bytes_write": 6025216,
+      "device_written_bytes_query": 6029312
+    }
+  },
+  "paired_query_speedups": [
+    1.1120619662990143,
+    1.079764615662354,
+    1.152112744807311,
+    1.0859716577739909,
+    1.076025607461132
+  ],
+  "query_time_reduction_percent": 9.19963335766173,
+  "core_query_time_reduction_percent": 27.01639114088248,
+  "write_time_increase_percent": 1.4868562089473514,
+  "query_memory_increase_percent": 11.171797418073481,
+  "limits": "A measured latency/memory tradeoff. No official E prediction or assurance of a platform score increase. External cgroup observer is the same for both variants. Local cache/device behavior differs from official dedicated-device B."
+}

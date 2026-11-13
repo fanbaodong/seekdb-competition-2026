@@ -44,6 +44,80 @@ void screening_bound(){
 #endif
 }
 
+void quantized_bound(){
+#if defined(__GNUC__) && defined(__x86_64__)
+ if(!__builtin_cpu_supports("avx2"))return;
+ std::mt19937 gen(713978);size_t discarded=0;
+ for(size_t n:{32u,33u,63u,128u,129u,511u,4096u}){
+  std::vector<float> a(n),b(n);std::vector<uint8_t> ac(n),bc(n);
+  for(size_t trial=0;trial<240;++trial){
+   double lo=INFINITY,hi=-INFINITY;
+   for(size_t i=0;i<n;++i){
+    if(trial%6==0){a[i]=float(gen()%100000)/100000;b[i]=float(gen()%100000)/100000;}
+    else if(trial%6==1){a[i]=1;b[i]=std::nextafter(1.0f,i%2?INFINITY:0);}
+    else if(trial%6==2){a[i]=float(int(gen()%201)-100)*std::numeric_limits<float>::denorm_min();b[i]=-a[i];}
+    else if(trial%6==3){a[i]=std::numeric_limits<float>::max();b[i]=std::nextafter(a[i],0.0f);}
+    else if(trial%6==4){a[i]=i%2?std::numeric_limits<float>::max():-std::numeric_limits<float>::max();b[i]=-a[i];}
+    else{uint32_t x=gen(),y=gen();if((x&0x7f800000)==0x7f800000)x^=0x00800000;if((y&0x7f800000)==0x7f800000)y^=0x00800000;std::memcpy(&a[i],&x,4);std::memcpy(&b[i],&y,4);}
+    lo=std::min({lo,double(a[i]),double(b[i])});hi=std::max({hi,double(a[i]),double(b[i])});
+   }
+   check(hi>lo,"quantized test needs a nonzero range");const double step=(hi-lo)/255;
+   uint32_t scalar=0;
+   for(size_t i=0;i<n;++i){ac[i]=quantize(a[i],lo,step);bc[i]=quantize(b[i],lo,step);int d=int(ac[i])-int(bc[i]);scalar+=d*d;
+    for(auto pair:{std::pair<float,uint8_t>{a[i],ac[i]},{b[i],bc[i]}}){
+     const long double error=std::abs(static_cast<long double>(pair.first)-lo-static_cast<long double>(step)*pair.second);
+     check(error<=0.501L*step,"quantization reconstruction exceeds bound");
+    }
+   }
+   const auto integer=quantized_distance(ac.data(),bc.data(),n);check(integer==scalar,"integer SIMD differs from scalar sum");
+   const double exact=squared_distance(reinterpret_cast<const char*>(a.data()),b);
+   for(double threshold:{exact,std::nextafter(exact,INFINITY),exact*1.01,exact*0.99,exact*0.5,0.0}){
+    const bool discard=double(integer)>quantized_threshold(threshold,step,n);
+    check(!discard||exact>threshold,"byte index rejected admissible candidate");discarded+=discard;
+   }
+  }
+ }
+ check(discarded>1000,"byte rejection path not exercised");
+ std::cout<<"PASS quantized_bound discarded="<<discarded<<"\n";
+#endif
+}
+
+void quantized_visibility(const std::string& path){
+ using Item=std::pair<int64_t,std::vector<float>>;
+ std::map<int64_t,Item> model;
+ auto q=query(33,10);q.where={{"bucket","=",int64_t(1)}};
+ auto verify=[&](Engine& db){
+  std::vector<std::pair<long double,int64_t>> truth;
+  for(const auto& row:model){if(!q.where.empty()&&row.second.first!=std::get<int64_t>(q.where[0].value))continue;
+   long double d=0;for(size_t i=0;i<33;++i){long double delta=static_cast<long double>(row.second.second[i])-q.order.query[i];d+=delta*delta;}truth.emplace_back(d,row.first);}
+  std::sort(truth.begin(),truth.end(),[&](auto a,auto b){if(a.first==b.first)return a.second<b.second;return q.descending?a.first>b.first:a.first<b.first;});truth.resize(std::min(q.limit,truth.size()));
+  for(int repeat=0;repeat<4;++repeat){auto rows=db.execute(q).rows;check(rows.size()==truth.size(),"byte index visibility row count");for(size_t i=0;i<rows.size();++i){check(std::get<int64_t>(rows[i][0])==truth[i].second,"byte index stale ID/order");check(std::abs(std::get<double>(rows[i][1])-std::sqrt(truth[i].first))<1e-10L*std::max(1.0L,std::sqrt(truth[i].first)),"byte index stale distance");}}
+ };
+ {
+  Engine db(path);db.execute(Create{"t",{{"id",Type::Integer,0,true},{"bucket",Type::Integer,0,false},{"v",Type::Vector,33,false}}});
+  db.execute(Create{"other",{{"id",Type::Integer,0,true},{"bucket",Type::Integer,0,false},{"v",Type::Vector,33,false}}});
+  Insert in;in.table="t";std::mt19937 gen(83471);
+  for(int64_t i=299;i>=0;--i){std::vector<float> v(33);for(auto& x:v)x=float(int(gen()%4001)-2000)/1000;model[i]={i%3,v};in.rows.push_back({i,i%3,v});}
+  db.execute(in);in.table="other";std::reverse(in.rows.begin(),in.rows.end());db.execute(in);
+  verify(db);q.table="other";verify(db);q.table="t";verify(db);
+  const auto saved=model;
+  db.execute(Begin{});db.execute(Update{"t",{{"v",std::vector<float>(33,0)}},{{"id","=",int64_t(100)}}});model[100].second.assign(33,0);verify(db);
+  db.execute(Update{"t",{{"bucket",int64_t(2)}},{{"id","=",int64_t(100)}}});model[100].first=2;verify(db);
+  db.execute(Delete{"t",{{"id","=",int64_t(1)}}});model.erase(1);verify(db);
+  db.execute(Rollback{});model=saved;verify(db);
+  db.execute(Begin{});try{db.execute(Insert{"t",{},{{int64_t(999),int64_t(1),std::vector<float>(33,0)},{int64_t(1),int64_t(1),std::vector<float>(33,0)}}});check(false,"duplicate accepted");}catch(const Error& e){check(e.code=="DUPLICATE_KEY","unexpected insert failure");}
+  verify(db);db.execute(Commit{});verify(db);
+  db.execute(Insert{"t",{},{{int64_t(999),int64_t(1),std::vector<float>(33,0)}}});model[999]={1,std::vector<float>(33,0)};verify(db);
+  // Out-of-range queries must use the original float/double path; DESC also bypasses the index.
+  q.order.query.assign(33,100);q.projection[1].query=q.order.query;verify(db);q.descending=true;verify(db);q.descending=false;
+  q.order.query.assign(33,0);q.projection[1].query=q.order.query;q.where.clear();q.limit=500;verify(db);
+ }
+ Engine reopened(path);verify(reopened);
+ // Constant data has no usable quantization scale and must retain exact ties.
+ reopened.execute(Update{"t",{{"v",std::vector<float>(33,1)}},{}});for(auto& row:model)row.second.second.assign(33,1);verify(reopened);
+ std::cout<<"PASS quantized_visibility tables update delete rollback failed_insert restart constant out_of_range\n";
+}
+
 void visibility(const std::string& path){
  Engine db(path);db.execute(Create{"t",{{"id",Type::Integer,0,true},{"cat",Type::Text,1,false},{"v",Type::Vector,2,false}}});
  db.execute(Insert{"t",{},{{int64_t(1),std::string("a"),std::vector<float>{0,0}},{int64_t(2),std::string("a"),std::vector<float>{3,0}},{int64_t(3),std::string("b"),std::vector<float>{1,0}},{int64_t(4),std::string("a"),std::vector<float>{4,0}}}});
@@ -108,6 +182,6 @@ void exact_oracle(const std::string& path,size_t n,size_t dim){
 int main(int argc,char** argv){try{
  std::string root=argc>1?argv[1]:"/data/query-regression";root+="-"+std::to_string(getpid());
  check(!std::filesystem::exists(root),"test path exists");
- screening_bound();visibility(root+"/visibility");numeric_rank(root+"/numeric");exact_oracle(root+"/screen",1100,128);exact_oracle(root+"/tail",140,33);exact_oracle(root+"/large",44000,2);
+ screening_bound();quantized_bound();quantized_visibility(root+"/quantized");visibility(root+"/visibility");numeric_rank(root+"/numeric");exact_oracle(root+"/screen",1100,128);exact_oracle(root+"/tail",140,33);exact_oracle(root+"/large",70000,2);
  std::cout<<"QUERY_REGRESSION passed=true assertions="<<checks<<"\n";return 0;
  }catch(const std::exception& e){std::cerr<<"QUERY_REGRESSION failed: "<<e.what()<<"\n";return 1;}}
