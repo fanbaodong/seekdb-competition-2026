@@ -1,0 +1,482 @@
+{
+  "schema": "byte-preserved-experiment-archive-v1",
+  "files": [
+    {
+      "path": "query/baseline.cpp",
+      "original": "query-trials/baseline.cpp",
+      "bytes": 32192,
+      "sha256": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+      "renamed_only": false
+    },
+    {
+      "path": "query/build.json",
+      "original": "query-trials/build.json",
+      "bytes": 5154,
+      "sha256": "fb998946e3d8bb856aa7ec15939c6850547905f323f5fce8a81dbd1afd4c2885",
+      "renamed_only": false
+    },
+    {
+      "path": "query/combined-results.json",
+      "original": "query-trials/combined-results.json",
+      "bytes": 12856,
+      "sha256": "e8216dd012194d51fef64cd3c4a5367462cfdc6d7ca798c4604cf1d4783e6ccb",
+      "renamed_only": false
+    },
+    {
+      "path": "query/combined.py",
+      "original": "query-trials/combined.py",
+      "bytes": 4306,
+      "sha256": "26ce55f726619af18b48a988bcfded9e03812a7389e2e543ef8945a0749e2e8d",
+      "renamed_only": false
+    },
+    {
+      "path": "query/engine-candidate.cpp",
+      "original": "query-trials/engine-candidate.cpp",
+      "bytes": 33051,
+      "sha256": "1ac7d597fa33363d5c8628d0e0c8b688ae43305e64b50748df2a9dcc2638f576",
+      "renamed_only": false
+    },
+    {
+      "path": "query/engine.diff",
+      "original": "query-trials/engine.patch",
+      "bytes": 3980,
+      "sha256": "4b2282b74457422a4128f781af21e5f1955f10e3475a6e044b559dd71982ddda",
+      "renamed_only": true
+    },
+    {
+      "path": "query/physical-build.json",
+      "original": "query-trials/physical-build.json",
+      "bytes": 2178,
+      "sha256": "87faa0c441fdefb61cc787d49e8c188be70cd2683c5698ca84a1c7002c4b116b",
+      "renamed_only": false
+    },
+    {
+      "path": "query/physical-results.json",
+      "original": "query-trials/physical-results.json",
+      "bytes": 8573,
+      "sha256": "117d19518b6be9e4a677cfe56f402835c89d0d59294454d0bbb02d931c2f45d9",
+      "renamed_only": false
+    },
+    {
+      "path": "query/physical_baseline.cpp",
+      "original": "query-trials/physical_baseline.cpp",
+      "bytes": 32192,
+      "sha256": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+      "renamed_only": false
+    },
+    {
+      "path": "query/prepare.py",
+      "original": "query-trials/prepare.py",
+      "bytes": 4070,
+      "sha256": "72d1084fa5263c12c33aeac268788a948a6a25b2b9a8e8b525599d404f219de6",
+      "renamed_only": false
+    },
+    {
+      "path": "query/prepare_physical.py",
+      "original": "query-trials/prepare_physical.py",
+      "bytes": 2055,
+      "sha256": "d2946e37718cc68068090e21a0f162d5c52bd553e7f419b1591f961fa2fc9560",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q1_reuse_projection.cpp",
+      "original": "query-trials/q1_reuse_projection.cpp",
+      "bytes": 32497,
+      "sha256": "cda20fb21d0e9efde411133ac99a9bcfa8710d38b8a3b099c13586ed1deffb81",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q2_partial_screen.cpp",
+      "original": "query-trials/q2_partial_screen.cpp",
+      "bytes": 32543,
+      "sha256": "5e534367f31ad997a3526643c5abde6898164f5b51ae8b6eb1dca55af8f8ae00",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q3_fixed_128.cpp",
+      "original": "query-trials/q3_fixed_128.cpp",
+      "bytes": 32823,
+      "sha256": "82360f34c694562fbfca063500f72299ffe88066602e714b3dcd522b8fe6fb49",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q4_compact_offsets.cpp",
+      "original": "query-trials/q4_compact_offsets.cpp",
+      "bytes": 32305,
+      "sha256": "e96ed55aff4e11dc7676a133a60966cbc7e8652a64e1a25dce7fbbe36f6be7f3",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q5_physical_order.cpp",
+      "original": "query-trials/q5_physical_order.cpp",
+      "bytes": 32315,
+      "sha256": "7f17862ee8758d2722dbdf5ef24e9dfe8f49ec275f1176c0937e560e5835d478",
+      "renamed_only": false
+    },
+    {
+      "path": "query/README.md",
+      "original": "query-trials/README.md",
+      "bytes": 4788,
+      "sha256": "d456cf6b3dc08bba49c6c39727ba9b9621ef5c716f7308d77ac160201b08a614",
+      "renamed_only": false
+    },
+    {
+      "path": "query/results.json",
+      "original": "query-trials/results.json",
+      "bytes": 20394,
+      "sha256": "9e83104c21797837c2138e5352c2607fd59f08aa0fd22315e0c079194b959fd3",
+      "renamed_only": false
+    },
+    {
+      "path": "query/run.py",
+      "original": "query-trials/run.py",
+      "bytes": 1860,
+      "sha256": "02dea4b6764ff9269b935f211028651d2d1844d905f368f6665ce68da7fc91dd",
+      "renamed_only": false
+    },
+    {
+      "path": "query/run_physical.py",
+      "original": "query-trials/run_physical.py",
+      "bytes": 1817,
+      "sha256": "725ea8bc6bb0aafe24f6cc0f0fe74f945b1c7de23d5931fd64ca0bc0ef1ac736",
+      "renamed_only": false
+    },
+    {
+      "path": "write/baseline.cpp",
+      "original": "write-trials/baseline.cpp",
+      "bytes": 32192,
+      "sha256": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+      "renamed_only": false
+    },
+    {
+      "path": "write/combined-initial.cpp",
+      "original": "write-trials/combined-initial.cpp",
+      "bytes": 33993,
+      "sha256": "d9a93a56baf335791df7e6e5f0306c30594f8b40ca2bcf08c35c7b6b453aae0e",
+      "renamed_only": false
+    },
+    {
+      "path": "write/combined-results-initial.json",
+      "original": "write-trials/combined-results-initial.json",
+      "bytes": 5313,
+      "sha256": "d7b2176aca6983c882dd470a35caca0c7c5a858a344013b37f39d7f4ebb58286",
+      "renamed_only": false
+    },
+    {
+      "path": "write/combined-results.json",
+      "original": "write-trials/combined-results.json",
+      "bytes": 5314,
+      "sha256": "bdbe94380e35a0bbf2dc9813f9e8e82c4150e6f1fbd64edfa388223985a6f375",
+      "renamed_only": false
+    },
+    {
+      "path": "write/combined.cpp",
+      "original": "write-trials/combined.cpp",
+      "bytes": 34044,
+      "sha256": "2154fabce1367158a3bbf69afc913659dc5f0fa057abf148b6203756f10b5a0f",
+      "renamed_only": false
+    },
+    {
+      "path": "write/combined.diff",
+      "original": "write-trials/combined.patch",
+      "bytes": 5931,
+      "sha256": "db75a7594b9ff4cabf0c1a7cb28718a3a172654bdc4185036a09f0682abcff6a",
+      "renamed_only": true
+    },
+    {
+      "path": "write/context.json",
+      "original": "write-trials/context.json",
+      "bytes": 698,
+      "sha256": "3c88f0c99bc016834d688381dbac68b2cf1b57ee4e2afa020dc8e96864c64f01",
+      "renamed_only": false
+    },
+    {
+      "path": "write/core-checks.json",
+      "original": "write-trials/core-checks.json",
+      "bytes": 2256,
+      "sha256": "4514a8b59b81101e0bddddee03abbbca302c427902233b70a22f3b869198739d",
+      "renamed_only": false
+    },
+    {
+      "path": "write/large_insert_atomic.cpp",
+      "original": "write-trials/large_insert_atomic.cpp",
+      "bytes": 2466,
+      "sha256": "1b622386fce8155c5dae0eef9fba68a21063b79addbfc56a4923833da4ecd53c",
+      "renamed_only": false
+    },
+    {
+      "path": "write/prepare.py",
+      "original": "write-trials/prepare.py",
+      "bytes": 5770,
+      "sha256": "51304e96f00115265c8aacc6c7cfe58ee67191326a7ff27dc3d1b1218561333e",
+      "renamed_only": false
+    },
+    {
+      "path": "write/README.md",
+      "original": "write-trials/README.md",
+      "bytes": 6785,
+      "sha256": "0d49bbb68b6a50599320e1cca374d45efa55fb472ade5b15f7e5cb84610bc4c2",
+      "renamed_only": false
+    },
+    {
+      "path": "write/refined-context.json",
+      "original": "write-trials/refined-context.json",
+      "bytes": 596,
+      "sha256": "87c16a9bc04cc5f17a1577846782b47d41cf6a392baa2cbc8ba922d4022dab37",
+      "renamed_only": false
+    },
+    {
+      "path": "write/results.json",
+      "original": "write-trials/results.json",
+      "bytes": 13057,
+      "sha256": "154dd930fabc5144bb99b81083d4e41d8ebd626c43d2078ba4c5ee68e691989b",
+      "renamed_only": false
+    },
+    {
+      "path": "write/run.py",
+      "original": "write-trials/run.py",
+      "bytes": 1500,
+      "sha256": "0f7b5917745339b145c9a040986978099fa84c88e0a5374a4f71cb2b94a61eac",
+      "renamed_only": false
+    },
+    {
+      "path": "write/run_combo.py",
+      "original": "write-trials/run_combo.py",
+      "bytes": 2714,
+      "sha256": "60df5699cd2fdd4b42fcb0a3944b80416c260cee3fd5b8db4f6f9fdd5846db6a",
+      "renamed_only": false
+    },
+    {
+      "path": "write/vector-text-differential.json",
+      "original": "write-trials/vector-text-differential.json",
+      "bytes": 237,
+      "sha256": "43fc08b8984d6eb2e84958a713121760b84125dd1c635821d33335badaea0c76",
+      "renamed_only": false
+    },
+    {
+      "path": "write/vector_text_diff.cpp",
+      "original": "write-trials/vector_text_diff.cpp",
+      "bytes": 1925,
+      "sha256": "b27a3023c1fd9d7a4fd11d09c7eec4b475444c22be96daedafe2f040527da4a7",
+      "renamed_only": false
+    },
+    {
+      "path": "write/w1_reuse_payload.cpp",
+      "original": "write-trials/w1_reuse_payload.cpp",
+      "bytes": 32206,
+      "sha256": "385a88f096f1906083cadff38550a3fbdd82dcbb6d8b97e638c727087f25677d",
+      "renamed_only": false
+    },
+    {
+      "path": "write/w2_direct_frame.cpp",
+      "original": "write-trials/w2_direct_frame.cpp",
+      "bytes": 32918,
+      "sha256": "a3ae57f05cf285b6383b6158621009cde651aa8dc87ccbd1e196ebcbd1f1622f",
+      "renamed_only": false
+    },
+    {
+      "path": "write/w2_direct_frame.diff",
+      "original": "write-trials/w2_direct_frame.patch",
+      "bytes": 3902,
+      "sha256": "1d59255f237e546495975433487b9248328d3ec096e7cabdffa4b4396bd7b999",
+      "renamed_only": true
+    },
+    {
+      "path": "write/w3_map_insert.cpp",
+      "original": "write-trials/w3_map_insert.cpp",
+      "bytes": 32321,
+      "sha256": "e8259fa419cd1d21ab2717528be1bb732135c8fc462e97a76b5b3da7af7984e9",
+      "renamed_only": false
+    },
+    {
+      "path": "write/w4_single_parse-initial.cpp",
+      "original": "write-trials/w4_single_parse-initial.cpp",
+      "bytes": 33268,
+      "sha256": "d43880ea9b2b6b2fa094a16b623457775849ccb6a4ddce4ac906bac230193be5",
+      "renamed_only": false
+    },
+    {
+      "path": "write/w4_single_parse.cpp",
+      "original": "write-trials/w4_single_parse.cpp",
+      "bytes": 33319,
+      "sha256": "d9a564b093e11d7d800569da4f9c7d110c5630e5ad12a3af124ab721398d08ec",
+      "renamed_only": false
+    },
+    {
+      "path": "write/w4_single_parse.diff",
+      "original": "write-trials/w4_single_parse.patch",
+      "bytes": 2073,
+      "sha256": "699ebe4238c9226bfe9b2bd2db24d92fcda8aa5019934a511c9c42a69072def1",
+      "renamed_only": true
+    },
+    {
+      "path": "transport/baseline.cpp",
+      "original": "transport-trials/baseline.cpp",
+      "bytes": 7110,
+      "sha256": "7cc8f6f37550ec2f260e23a5be0e7f5d6a1c011bfc0e69fec150c38d7a2b86a1",
+      "renamed_only": false
+    },
+    {
+      "path": "transport/build.json",
+      "original": "transport-trials/build.json",
+      "bytes": 709,
+      "sha256": "7d2a4b0da43fa442985b8d03b21773d452518b809666340b5e6268b1594eff97",
+      "renamed_only": false
+    },
+    {
+      "path": "transport/prepare.py",
+      "original": "transport-trials/prepare.py",
+      "bytes": 3280,
+      "sha256": "f5cfd209f21c66e8f6e6d61314226e124c08300e0ecb9041dc08a951ff605c9b",
+      "renamed_only": false
+    },
+    {
+      "path": "transport/results.json",
+      "original": "transport-trials/results.json",
+      "bytes": 316326,
+      "sha256": "e3e536eed5319ee287717c5d2e40628b319b4ddaad2e9824d019a5935600e52c",
+      "renamed_only": false
+    },
+    {
+      "path": "transport/round09_direct_numbers.cpp",
+      "original": "transport-trials/round09_direct_numbers.cpp",
+      "bytes": 7583,
+      "sha256": "5e92211d0f1f758234f96c6315595a3531d3effe3ad52829757eaabc702444b5",
+      "renamed_only": false
+    },
+    {
+      "path": "transport/round10_small_keys.cpp",
+      "original": "transport-trials/round10_small_keys.cpp",
+      "bytes": 7515,
+      "sha256": "197ce37a5c05e5e2bb9c4b5b9b8df350ecd9b905e11db32387abad6ccba99a06",
+      "renamed_only": false
+    },
+    {
+      "path": "transport/run.py",
+      "original": "transport-trials/run.py",
+      "bytes": 1471,
+      "sha256": "cec853c8c9c8418cb5869adefa1a943fed2bfe2d813eff1262f88adc57f3cd87",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/build.json",
+      "original": "query-trials/q6-batch64/build.json",
+      "bytes": 2781,
+      "sha256": "4691a12e4843db90f439f3a9fae651fb36f51c418b46e00ff22650ed93f8c1bb",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/engine.diff",
+      "original": "query-trials/q6-batch64/engine.patch",
+      "bytes": 3645,
+      "sha256": "e02058a231e4449b91b8675d09091f086bcd8095f93864f2c6920fd65ccb02a6",
+      "renamed_only": true
+    },
+    {
+      "path": "query/q6/README.md",
+      "original": "query-trials/q6-batch64/README.md",
+      "bytes": 2180,
+      "sha256": "ff0c19782d16a9ddf99d2ee252b44062dda5648114be545e652310eba8eec07b",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/results.json",
+      "original": "query-trials/q6-batch64/results.json",
+      "bytes": 9224,
+      "sha256": "d791f5d4df3e8f7b45c3e11165fff922334360b94bba232ffb4a885affb73113",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/source-context.json",
+      "original": "query-trials/q6-batch64/source-context.json",
+      "bytes": 776,
+      "sha256": "14e8400b389ddd2ba852ae96be30d7d10777caf043e5d858a3dc01e8a3267d67",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/baseline/benchmark.cpp",
+      "original": "query-trials/q6-batch64/baseline/benchmark.cpp",
+      "bytes": 5809,
+      "sha256": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/baseline/db.hpp",
+      "original": "query-trials/q6-batch64/baseline/db.hpp",
+      "bytes": 2264,
+      "sha256": "9dc8e61a569e444ae4fb35b31260e5fd29350f1e0d755fcb15ddd5ccff402d44",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/baseline/engine.cpp",
+      "original": "query-trials/q6-batch64/baseline/engine.cpp",
+      "bytes": 35230,
+      "sha256": "15e057a00f6c1d4503661466bed5404845e778b61187589832f87245d9447aa0",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/baseline/parser.cpp",
+      "original": "query-trials/q6-batch64/baseline/parser.cpp",
+      "bytes": 16685,
+      "sha256": "add05d6ecbca7412864bd0cf3d705218e7153c2ed46290901f0591c06cdbbfa6",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/baseline/query_regression.cpp",
+      "original": "query-trials/q6-batch64/baseline/query_regression.cpp",
+      "bytes": 11608,
+      "sha256": "05dea8dbd2e7e9eb66b7c1c22159bd1e98dff8316ae17b3f6d95127f549b7369",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/candidate/benchmark.cpp",
+      "original": "query-trials/q6-batch64/candidate/benchmark.cpp",
+      "bytes": 5809,
+      "sha256": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/candidate/db.hpp",
+      "original": "query-trials/q6-batch64/candidate/db.hpp",
+      "bytes": 2264,
+      "sha256": "9dc8e61a569e444ae4fb35b31260e5fd29350f1e0d755fcb15ddd5ccff402d44",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/candidate/engine.cpp",
+      "original": "query-trials/q6-batch64/candidate/engine.cpp",
+      "bytes": 36804,
+      "sha256": "8410391c7e488f17e60a5bc1bb74382d4a6dba36beaf04faea4993be7575fb5c",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/candidate/parser.cpp",
+      "original": "query-trials/q6-batch64/candidate/parser.cpp",
+      "bytes": 16685,
+      "sha256": "add05d6ecbca7412864bd0cf3d705218e7153c2ed46290901f0591c06cdbbfa6",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/candidate/query_regression.cpp",
+      "original": "query-trials/q6-batch64/candidate/query_regression.cpp",
+      "bytes": 11608,
+      "sha256": "05dea8dbd2e7e9eb66b7c1c22159bd1e98dff8316ae17b3f6d95127f549b7369",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/prepare_batch.py",
+      "original": "query-trials/prepare_batch.py",
+      "bytes": 3620,
+      "sha256": "298b838f19f867881de697b4200ce37dea8a848da1413ab641cd68f2b8eb1248",
+      "renamed_only": false
+    },
+    {
+      "path": "query/q6/run_batch.py",
+      "original": "query-trials/run_batch.py",
+      "bytes": 3052,
+      "sha256": "d1691a6b4a8faf7b372b87f6a46134f8b20043ec9a17bed1d36155a5a68fdbe7",
+      "renamed_only": false
+    }
+  ],
+  "note": "Only text source/scripts/results copied. .patch renamed .diff with identical bytes because repository ignores *.patch. Original /tmp build paths identify historical runs; binaries and data directories excluded."
+}

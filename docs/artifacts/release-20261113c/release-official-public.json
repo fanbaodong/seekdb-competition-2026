@@ -1,0 +1,14 @@
+{
+  "label": "release-official-public",
+  "command": [
+    "python3",
+    "protocol_check/run.py",
+    "--image",
+    "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+    "--output",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261113c/official-public-release"
+  ],
+  "exit_code": 0,
+  "stdout": "sql_crud: PASS \nsql_comparisons: PASS \nsql_ordering: PASS \nsql_empty: PASS \nsql_primary_key: PASS \nsql_unicode: PASS \nsql_bigint: PASS \nsql_unsupported: PASS \nstorage_restart: PASS \nvector_euclidean: PASS \ntransaction_commit: PASS \ntransaction_rollback: PASS \nstorage_mutations: PASS \nstorage_multiple_tables: PASS \nvector_ties_and_filter: PASS \nvector_float32: PASS \nvector_index_maintenance: PASS \ntransaction_failed_insert: PASS \ntransaction_autocommit_atomic: PASS \ntransaction_shutdown_rollback: PASS \nReport: /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261113c/official-public-release/result.json\n",
+  "stderr": ""
+}

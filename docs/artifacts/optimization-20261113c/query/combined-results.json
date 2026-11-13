@@ -1,0 +1,445 @@
+{
+  "base": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "engine_sha256": "1ac7d597fa33363d5c8628d0e0c8b688ae43305e64b50748df2a9dcc2638f576",
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-qrounds-gll0krry/combined",
+      "-c",
+      "/tmp/mvdb-qrounds-gll0krry/combined/engine.cpp",
+      "-o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/engine.o"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-qrounds-gll0krry/combined",
+      "-c",
+      "/tmp/mvdb-qrounds-gll0krry/combined/parser.cpp",
+      "-o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/parser.o"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-qrounds-gll0krry/combined",
+      "/tmp/mvdb-qrounds-gll0krry/combined/benchmark.cpp",
+      "/tmp/mvdb-qrounds-gll0krry/combined/engine.o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/parser.o",
+      "-o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/benchmark"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-qrounds-gll0krry/combined",
+      "/tmp/mvdb-qrounds-gll0krry/combined/physical-benchmark.cpp",
+      "/tmp/mvdb-qrounds-gll0krry/combined/engine.o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/parser.o",
+      "-o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/physical-benchmark"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-qrounds-gll0krry/combined",
+      "/tmp/mvdb-qrounds-gll0krry/combined/query_regression.cpp",
+      "-o",
+      "/tmp/mvdb-qrounds-gll0krry/combined/query_regression"
+    ]
+  ],
+  "trials": [
+    {
+      "workload": "sequential",
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/sequential/baseline",
+        "--seed",
+        "8371",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8371,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.692035885,
+        "query_seconds": 0.274674651,
+        "restart_seconds": 0.005572616,
+        "oracle_seconds": 1.93235681,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308604,
+        "output_bytes": 713314
+      }
+    },
+    {
+      "workload": "sequential",
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/combined/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/sequential/candidate",
+        "--seed",
+        "8371",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8371,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.624950936,
+        "query_seconds": 0.246431725,
+        "restart_seconds": 0.005688399,
+        "oracle_seconds": 1.94046736,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308448,
+        "output_bytes": 713314
+      }
+    },
+    {
+      "workload": "sequential",
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/combined/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/sequential/candidate",
+        "--seed",
+        "8372",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8372,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.608422403,
+        "query_seconds": 0.264866907,
+        "restart_seconds": 0.005557807,
+        "oracle_seconds": 1.91575974,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308852,
+        "output_bytes": 713200
+      }
+    },
+    {
+      "workload": "sequential",
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/sequential/baseline",
+        "--seed",
+        "8372",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8372,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.623748888,
+        "query_seconds": 0.272945482,
+        "restart_seconds": 0.00557486,
+        "oracle_seconds": 1.90016707,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308716,
+        "output_bytes": 713200
+      }
+    },
+    {
+      "workload": "sequential",
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/sequential/baseline",
+        "--seed",
+        "8373",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8373,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.598962133,
+        "query_seconds": 0.263177899,
+        "restart_seconds": 0.005861113,
+        "oracle_seconds": 1.92309048,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308936,
+        "output_bytes": 713427
+      }
+    },
+    {
+      "workload": "sequential",
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/combined/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/sequential/candidate",
+        "--seed",
+        "8373",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8373,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.665894075,
+        "query_seconds": 0.237467897,
+        "restart_seconds": 0.005456725,
+        "oracle_seconds": 1.96131244,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308424,
+        "output_bytes": 713427
+      }
+    },
+    {
+      "workload": "shuffled",
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/physical_baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/shuffled/baseline",
+        "--seed",
+        "8371",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8371,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.646549608,
+        "query_seconds": 0.3500456,
+        "restart_seconds": 0.006501525,
+        "oracle_seconds": 1.92053919,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308828,
+        "output_bytes": 713344
+      }
+    },
+    {
+      "workload": "shuffled",
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/combined/physical-benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/shuffled/candidate",
+        "--seed",
+        "8371",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8371,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.691301962,
+        "query_seconds": 0.242915008,
+        "restart_seconds": 0.006428659,
+        "oracle_seconds": 1.96234756,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308868,
+        "output_bytes": 713344
+      }
+    },
+    {
+      "workload": "shuffled",
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/combined/physical-benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/shuffled/candidate",
+        "--seed",
+        "8372",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8372,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.613428257,
+        "query_seconds": 0.253701309,
+        "restart_seconds": 0.006662502,
+        "oracle_seconds": 1.93398429,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308920,
+        "output_bytes": 713264
+      }
+    },
+    {
+      "workload": "shuffled",
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/physical_baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/shuffled/baseline",
+        "--seed",
+        "8372",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8372,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.657812827,
+        "query_seconds": 0.346574681,
+        "restart_seconds": 0.00677463,
+        "oracle_seconds": 1.91993808,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308616,
+        "output_bytes": 713264
+      }
+    },
+    {
+      "workload": "shuffled",
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/physical_baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/shuffled/baseline",
+        "--seed",
+        "8373",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8373,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.680164504,
+        "query_seconds": 0.348889804,
+        "restart_seconds": 0.007026294,
+        "oracle_seconds": 1.9376735,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308856,
+        "output_bytes": 713416
+      }
+    },
+    {
+      "workload": "shuffled",
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-qrounds-gll0krry/combined/physical-benchmark",
+        "--data-root",
+        "/tmp/mvdb-qrounds-gll0krry/combined-data/shuffled/candidate",
+        "--seed",
+        "8373",
+        "--queries",
+        "3000"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 8373,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 3000,
+        "write_seconds": 0.634799802,
+        "query_seconds": 0.269152297,
+        "restart_seconds": 0.006568518,
+        "oracle_seconds": 1.94748067,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 308676,
+        "output_bytes": 713416
+      }
+    }
+  ],
+  "scope": "Combination Q3/Q4/Q5, fresh seeds and 3000 queries per trial, separate sequential/shuffled primary-key arrival order; independent exact full-sort and persistence checks. Native core timing, not official E or cgroup M/B.",
+  "regression": {
+    "returncode": 0,
+    "stdout": "PASS screening_bound discarded=28800\nPASS extended_visibility tables update delete rollback failed_insert restart constant out_of_range\nPASS cached_visibility\nPASS numeric_rank overflow finite_tie accumulated_error\nPASS exact_oracle rows=1100 dimensions=128\nPASS exact_oracle rows=140 dimensions=33\nPASS exact_oracle rows=70000 dimensions=2\nQUERY_REGRESSION passed=true assertions=2439018\n",
+    "stderr": ""
+  },
+  "median": {
+    "sequential": {
+      "baseline": {
+        "write_seconds": 0.623748888,
+        "query_seconds": 0.272945482,
+        "restart_seconds": 0.00557486
+      },
+      "candidate": {
+        "write_seconds": 0.624950936,
+        "query_seconds": 0.246431725,
+        "restart_seconds": 0.005557807
+      }
+    },
+    "shuffled": {
+      "baseline": {
+        "write_seconds": 0.657812827,
+        "query_seconds": 0.348889804,
+        "restart_seconds": 0.00677463
+      },
+      "candidate": {
+        "write_seconds": 0.634799802,
+        "query_seconds": 0.253701309,
+        "restart_seconds": 0.006568518
+      }
+    }
+  },
+  "passed": true
+}

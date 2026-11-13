@@ -1,0 +1,80 @@
+{
+  "scope": "Local reconstruction only, no official E conversion or formal evaluation",
+  "formal_platform_attempts": 0,
+  "comparisons": {
+    "best": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.8219731859990134,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8396800
+          },
+          "query": {
+            "T_seconds": 0.6060217630001716,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8175616
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.7692211040011898,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8163328
+          },
+          "query": {
+            "T_seconds": 0.5879170900007011,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8126464
+          }
+        }
+      },
+      "E_local_proxy": 0.505505,
+      "all_correct": true
+    },
+    "current": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.7723726559997885,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8278016
+          },
+          "query": {
+            "T_seconds": 0.5905119010003546,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8077312
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.7696107280007709,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8036352
+          },
+          "query": {
+            "T_seconds": 0.558245745000022,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8122368
+          }
+        }
+      },
+      "E_local_proxy": 0.504059,
+      "all_correct": true
+    }
+  },
+  "core": {
+    "best_baseline": {
+      "write_seconds": 0.637077882,
+      "query_seconds": 0.092109639
+    },
+    "current": {
+      "write_seconds": 0.66111016,
+      "query_seconds": 0.08946838
+    },
+    "candidate": {
+      "write_seconds": 0.654823125,
+      "query_seconds": 0.080652838
+    }
+  }
+}

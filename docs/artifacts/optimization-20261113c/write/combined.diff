@@ -1,0 +1,58 @@
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -41,7 +41,7 @@
+  }
+  return n;
+ }
+-std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0) {
++std::vector<float> parse_vector_text_legacy(const std::string& text,size_t dimension=0) {
+  const char* p=text.c_str(); const char* end=p+text.size();
+  auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
+  ws();if(p==end||*p++!='[')fail("INVALID_VALUE","vector literal must be [numbers]");
+@@ -69,6 +69,22 @@
+  }
+  ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;
+ }
++
++std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0){
++ const char* p=text.data();const char* end=p+text.size();
++ auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
++ std::vector<float> out;auto fallback=[&]{std::vector<float>().swap(out);return parse_vector_text_legacy(text,dimension);};
++ ws();if(p==end||*p++!='[')return fallback();ws();if(dimension)out.reserve(std::min({dimension,text.size()/2,size_t(4096)}));
++ if(p<end&&*p==']'){++p;ws();if(p==end)return out;return fallback();}
++ for(;;){
++  ws();if(p==end)return fallback();const char* first=p;
++  if(*first=='+'){++first;if(first==end||*first=='-'||*first=='+')return fallback();}
++  double number=0;auto parsed=std::from_chars(first,end,number,std::chars_format::general);
++  if(parsed.ec!=std::errc{}||parsed.ptr==first||!std::isfinite(number))return fallback();
++  float value=static_cast<float>(number);if(!std::isfinite(value))return fallback();p=parsed.ptr;out.push_back(value);ws();
++  if(p==end)return fallback();if(*p==']'){++p;ws();if(p==end)return out;return fallback();}if(*p++!=',')return fallback();
++ }
++}
+ Value normalize(const Value& v,const Column& c) {
+  if(c.type==Type::Integer){if(!std::holds_alternative<int64_t>(v))fail("TYPE","BIGINT requires integer literal");}
+  else if(c.type==Type::Text){auto s=std::get_if<std::string>(&v);if(!s)fail("TYPE","VARCHAR requires string");if(utf8_count(*s)>c.width)fail("INVALID_VALUE","VARCHAR exceeds character limit");}
+@@ -211,6 +227,14 @@
+  }
+  Row read_row(const Table& t,const Ref& r)const{Row out;out.reserve(t.columns.size());for(size_t i=0;i<t.columns.size();++i)out.push_back(value(t,r,i));return out;}
+  void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}
++ uint64_t append_row(const std::string& name,const Table& t,const Row& row){
++  const size_t frame=buffered.size();u32(buffered,magic);u32(buffered,0);u64(buffered,0);
++  const size_t payload=buffered.size();buffered.push_back(2);str(buffered,name);const size_t row_start=buffered.size();encode_row(buffered,t,row);
++  const size_t size=buffered.size()-payload;if(size>UINT32_MAX)fail("LIMIT","record too large");
++  const auto hash=hash_bytes(buffered.data()+payload,size);for(int i=0;i<4;++i)buffered[frame+4+i]=static_cast<char>(size>>(8*i));for(int i=0;i<8;++i)buffered[frame+8+i]=static_cast<char>(hash>>(8*i));
++  const uint64_t result=end+row_start-frame;end+=header+size;
++  if(buffered.size()>1024*1024){write_all(buffered.data(),buffered.size(),end-buffered.size());buffered.clear();}return result;
++ }
+  void apply_frame(uint64_t at){const char* payload=mapped+at+header;Reader r{payload,payload+get32(mapped+at+4)};r.need(1);unsigned kind=static_cast<unsigned char>(*r.p++);if(kind==4)return;
+   std::string name=r.text();
+   if(kind==1){Table t;uint32_t n=r.n32();for(uint32_t i=0;i<n;++i){Column c;c.name=r.text();auto type=r.n32();if(type>2)fail("CORRUPT","invalid schema type");c.type=static_cast<Type>(type);c.width=r.n32();c.primary=r.n32()!=0;if(c.primary)t.primary=i;if(c.type==Type::Vector)t.vector=static_cast<int>(i);t.columns.push_back(std::move(c));}tables.emplace(name,std::move(t));}
+@@ -350,7 +374,7 @@
+   if(columns.size()!=t.columns.size())fail("SCHEMA","INSERT must provide all columns");
+   if(q.rows.empty())fail("SYNTAX","INSERT requires rows");
+   std::set<int64_t> seen;std::vector<std::pair<int64_t,uint64_t>> added;added.reserve(q.rows.size());
+-  for(auto& input:q.rows){if(input.size()!=columns.size())fail("SCHEMA","INSERT column count mismatch");Row row(t.columns.size());for(size_t i=0;i<input.size();++i)row[columns[i]]=normalize(input[i],t.columns[columns[i]]);int64_t id=std::get<int64_t>(row[t.primary]);if(t.rows.count(id)||!seen.insert(id).second)fail("DUPLICATE_KEY","duplicate primary key");std::vector<char> b{2};str(b,q.table);size_t off=b.size();encode_row(b,t,row);uint64_t at=append(b);added.emplace_back(id,at+off);}
++  for(auto& input:q.rows){if(input.size()!=columns.size())fail("SCHEMA","INSERT column count mismatch");Row row(t.columns.size());for(size_t i=0;i<input.size();++i)row[columns[i]]=normalize(input[i],t.columns[columns[i]]);int64_t id=std::get<int64_t>(row[t.primary]);if(t.rows.count(id)||!seen.insert(id).second)fail("DUPLICATE_KEY","duplicate primary key");added.emplace_back(id,append_row(q.table,t,row));}
+   flush();undo.reserve(undo.size()+added.size());for(auto& a:added){row_undo(q.table,a.first);t.rows[a.first]=row_ref(t,a.second);}Result r;r.affected=added.size();return r;
+  }
+  Result update(const Update& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<std::pair<size_t,Value>> assignments;std::set<size_t> seen;for(auto& a:q.assignments){size_t col=column(t,a.first);if(col==t.primary)fail("UNSUPPORTED","primary key updates are unsupported");if(!seen.insert(col).second)fail("SCHEMA","duplicate assignment");assignments.emplace_back(col,normalize(a.second,t.columns[col]));}if(assignments.empty())fail("SYNTAX","empty UPDATE");

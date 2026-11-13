@@ -1,0 +1,78 @@
+{
+  "binary-context.json": {
+    "bytes": 419,
+    "sha256": "13e2cc9e097dc7e41a61f2d46afeba3f2f15e1409971b258c5e2a146db32a1b6"
+  },
+  "check_sse.py": {
+    "bytes": 1258,
+    "sha256": "2da1cc44f47cb93810a4ce902e3b99f240e8f89f39571a9d8e1c3d98c7cacb9c"
+  },
+  "crash-full.json": {
+    "bytes": 65057,
+    "sha256": "12573d3e11adb4454f367084ead18192497d169ca5c9f62b4c5f0329b3d0cc22"
+  },
+  "official-public-result.json": {
+    "bytes": 2495,
+    "sha256": "0beb5f8e9ae234a53b317f484c54b6a30685a5808f6120d505edf0d72deee294"
+  },
+  "participant-plan-before-test.json": {
+    "bytes": 6624,
+    "sha256": "3c91d5e9c683c87df0dfae12f223c3d8a0a76142d89c87c3c72c0fc91d3aa90b"
+  },
+  "release-context.json": {
+    "bytes": 2999,
+    "sha256": "6dd9daca6c0b4f8c3166549e8eac2d7e37e01b26849f1f9942dd4e3631558891"
+  },
+  "release-core-and-parser.json": {
+    "bytes": 1324,
+    "sha256": "2258a4b12d27b4e9e068f43e4c081cc759cba0f095c5a067e2db6788a9283e33"
+  },
+  "release-core-three.json": {
+    "bytes": 9483,
+    "sha256": "04316851d7da7a00d1fd12dedeb400f804d66bf9ad0a1a572be564b0d62daebe"
+  },
+  "release-crash.json": {
+    "bytes": 3115,
+    "sha256": "9335ab751dd562b05d41802c48f44b6cc4b6f7db99e3ef53ba01163d358ab74d"
+  },
+  "release-forced-sse.json": {
+    "bytes": 1021,
+    "sha256": "1b739e8c744e5fb5748d51635b77a56936e10a2bf946077933453df07047e62e"
+  },
+  "release-material.json": {
+    "bytes": 1048,
+    "sha256": "328554200b52935532bc4cdf917a565c555b4cad1fcc8e10e31f9bbf4fb188bb"
+  },
+  "release-official-public.json": {
+    "bytes": 1040,
+    "sha256": "fdbd992768e8984efb2d28ce395456d60146124db4d50219eca225b3d5b25a2e"
+  },
+  "release-resource.json": {
+    "bytes": 713,
+    "sha256": "ce80357b5decbfd3940d31345e08a29b615197e6835993481b80eedc8a943512"
+  },
+  "release-spec-best.json": {
+    "bytes": 15682,
+    "sha256": "e2360af8eb21b930e78648e1d876d790f620f8cb5fbe92f255d013e90586ec19"
+  },
+  "release-spec-current.json": {
+    "bytes": 15683,
+    "sha256": "7f42afc2688ec0add025951c070100e665b2bee2c56524194e5091b2712ddd20"
+  },
+  "release-stdio.json": {
+    "bytes": 879,
+    "sha256": "2df169628ffa211ff1e25f5036415604be9966e0ef4b975b8057b48e061873c9"
+  },
+  "run_crash_checks.py": {
+    "bytes": 17196,
+    "sha256": "118e90d1e56a900795334f1302f4d56ea9eb7c04bdcb6f9f8b3b4c11ef54a75f"
+  },
+  "summary.json": {
+    "bytes": 2255,
+    "sha256": "3350d4b416d06efa004d0d5bf5f143392035b5be14c19d7af7376c1271b1c2a2"
+  },
+  "validate_release.py": {
+    "bytes": 5788,
+    "sha256": "8ece69a75e8605b0b6deee9633b81aea42aae9fe4466f280f2e593ddc1e15888"
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "schema": "minivectordb-independent-optimization-rounds-v1",
+  "date": "2026-11-13",
+  "base_commit": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "independent_round_count": 12,
+  "counting_rule": "Q1-Q6 + W1-W4 + T9-T10 are twelve different code changes; repeated seeds, combinations, corrections and regression reruns do not add rounds",
+  "scope": "Agent-independent performance work; no participant answers used as optimization evidence; local measurements are not official E; no online evaluation",
+  "rounds": [
+    {
+      "id": "Q1",
+      "count_as_independent_round": true,
+      "group": "query",
+      "hypothesis_and_change": "Reuse heap distance for an identical projected distance expression",
+      "variant": "q1_reuse_projection",
+      "control": "baseline",
+      "source": "query/q1_reuse_projection.cpp",
+      "source_sha256": "cda20fb21d0e9efde411133ac99a9bcfa8710d38b8a3b099c13586ed1deffb81",
+      "result": "query/results.json",
+      "median_json_pointer": "/median/q1_reuse_projection",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.096747715,
+      "candidate_median_seconds": 0.091362155,
+      "reduction_percent": 5.566601753850209,
+      "repetitions": 3,
+      "seeds": [
+        8171,
+        8172,
+        8173
+      ],
+      "decision": "deferred",
+      "reason": "Observed modest improvement, but extra output-path logic deferred to combine fewer changes first",
+      "correctness": "2,439,018 query assertions; every benchmark independently full-sort checked, exact recall 1 for both groups, full-row restart validation"
+    },
+    {
+      "id": "Q2",
+      "count_as_independent_round": true,
+      "group": "query",
+      "hypothesis_and_change": "Conservative partial squared-distance rejection after 64 coordinates",
+      "variant": "q2_partial_screen",
+      "control": "baseline",
+      "source": "query/q2_partial_screen.cpp",
+      "source_sha256": "5e534367f31ad997a3526643c5abde6898164f5b51ae8b6eb1dca55af8f8ae00",
+      "result": "query/results.json",
+      "median_json_pointer": "/median/q2_partial_screen",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.096747715,
+      "candidate_median_seconds": 0.102053387,
+      "reduction_percent": -5.484028227436677,
+      "repetitions": 3,
+      "seeds": [
+        8171,
+        8172,
+        8173
+      ],
+      "decision": "rejected",
+      "reason": "Additional reduction and branches outweigh saved distance work",
+      "correctness": "2,439,018 query assertions; every benchmark independently full-sort checked, exact recall 1 for both groups, full-row restart validation"
+    },
+    {
+      "id": "Q3",
+      "count_as_independent_round": true,
+      "group": "query",
+      "hypothesis_and_change": "Fixed 128-dimensional SIMD loop preserving operation order and exact fallback",
+      "variant": "q3_fixed_128",
+      "control": "baseline",
+      "source": "query/q3_fixed_128.cpp",
+      "source_sha256": "82360f34c694562fbfca063500f72299ffe88066602e714b3dcd522b8fe6fb49",
+      "result": "query/results.json",
+      "median_json_pointer": "/median/q3_fixed_128",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.096747715,
+      "candidate_median_seconds": 0.083732883,
+      "reduction_percent": 13.4523404506246,
+      "repetitions": 3,
+      "seeds": [
+        8171,
+        8172,
+        8173
+      ],
+      "decision": "retained",
+      "reason": "Faster in independent and combined validation",
+      "correctness": "2,439,018 query assertions; every benchmark independently full-sort checked, exact recall 1 for both groups, full-row restart validation"
+    },
+    {
+      "id": "Q4",
+      "count_as_independent_round": true,
+      "group": "query",
+      "hypothesis_and_change": "16-byte cached id/32-bit offsets with a UINT32_MAX log bound and 64-bit streaming fallback",
+      "variant": "q4_compact_offsets",
+      "control": "baseline",
+      "source": "query/q4_compact_offsets.cpp",
+      "source_sha256": "e96ed55aff4e11dc7676a133a60966cbc7e8652a64e1a25dce7fbbe36f6be7f3",
+      "result": "query/results.json",
+      "median_json_pointer": "/median/q4_compact_offsets",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.096747715,
+      "candidate_median_seconds": 0.089446451,
+      "reduction_percent": 7.546704333017063,
+      "repetitions": 3,
+      "seeds": [
+        8171,
+        8172,
+        8173
+      ],
+      "decision": "retained",
+      "reason": "Smaller cache entries and faster independent/combined scans",
+      "correctness": "2,439,018 query assertions; every benchmark independently full-sort checked, exact recall 1 for both groups, full-row restart validation"
+    },
+    {
+      "id": "Q5",
+      "count_as_independent_round": true,
+      "group": "query",
+      "hypothesis_and_change": "Sort cached visible row metadata by vector file offset for physical locality; shuffled primary-key arrival",
+      "variant": "q5_physical_order",
+      "control": "physical_baseline",
+      "source": "query/q5_physical_order.cpp",
+      "source_sha256": "7f17862ee8758d2722dbdf5ef24e9dfe8f49ec275f1176c0937e560e5835d478",
+      "result": "query/physical-results.json",
+      "median_json_pointer": "/median/q5_physical_order",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.121510645,
+      "candidate_median_seconds": 0.096179026,
+      "reduction_percent": 20.847242642815367,
+      "repetitions": 3,
+      "seeds": [
+        8271,
+        8272,
+        8273
+      ],
+      "decision": "retained",
+      "reason": "All three shuffled-order pairs improve; exact distance/PK tie order unchanged",
+      "correctness": "2,439,018 query assertions; every benchmark independently full-sort checked, exact recall 1 for both groups, full-row restart validation"
+    },
+    {
+      "id": "W1",
+      "count_as_independent_round": true,
+      "group": "write",
+      "hypothesis_and_change": "Reuse normalized Row and payload allocations across one INSERT",
+      "variant": "w1_reuse_payload",
+      "control": "baseline",
+      "source": "write/w1_reuse_payload.cpp",
+      "source_sha256": "385a88f096f1906083cadff38550a3fbdd82dcbb6d8b97e638c727087f25677d",
+      "result": "write/results.json",
+      "median_json_pointer": "/medians/w1_reuse_payload",
+      "metric": "write_seconds",
+      "control_median_seconds": 0.646798072,
+      "candidate_median_seconds": 0.655358912,
+      "reduction_percent": -1.3235722817677154,
+      "repetitions": 3,
+      "seeds": [
+        8361,
+        8362,
+        8363
+      ],
+      "decision": "rejected",
+      "reason": "No measured improvement",
+      "correctness": "19,480 core assertions per variant; all benchmark queries checked by independent full sort; full scalar/float32 contents checked after restart"
+    },
+    {
+      "id": "W2",
+      "count_as_independent_round": true,
+      "group": "write",
+      "hypothesis_and_change": "Encode a complete row frame directly in the log buffer without a separate payload allocation/copy",
+      "variant": "w2_direct_frame",
+      "control": "baseline",
+      "source": "write/w2_direct_frame.cpp",
+      "source_sha256": "a3ae57f05cf285b6383b6158621009cde651aa8dc87ccbd1e196ebcbd1f1622f",
+      "result": "write/results.json",
+      "median_json_pointer": "/medians/w2_direct_frame",
+      "metric": "write_seconds",
+      "control_median_seconds": 0.646798072,
+      "candidate_median_seconds": 0.588609568,
+      "reduction_percent": 8.996394163648647,
+      "repetitions": 3,
+      "seeds": [
+        8361,
+        8362,
+        8363
+      ],
+      "decision": "retained",
+      "reason": "Execution CPU reduction retained; total write benefit is not stable because fdatasync dominates",
+      "correctness": "19,480 core assertions per variant; all benchmark queries checked by independent full sort; full scalar/float32 contents checked after restart"
+    },
+    {
+      "id": "W3",
+      "count_as_independent_round": true,
+      "group": "write",
+      "hypothesis_and_change": "INSERT-specific undo, hinted map insertion and a batch hash set for duplicate detection",
+      "variant": "w3_map_insert",
+      "control": "baseline",
+      "source": "write/w3_map_insert.cpp",
+      "source_sha256": "e8259fa419cd1d21ab2717528be1bb732135c8fc462e97a76b5b3da7af7984e9",
+      "result": "write/results.json",
+      "median_json_pointer": "/medians/w3_map_insert",
+      "metric": "write_seconds",
+      "control_median_seconds": 0.646798072,
+      "candidate_median_seconds": 0.670867787,
+      "reduction_percent": -3.721364679639949,
+      "repetitions": 3,
+      "seeds": [
+        8361,
+        8362,
+        8363
+      ],
+      "decision": "rejected",
+      "reason": "Measured slower",
+      "correctness": "19,480 core assertions per variant; all benchmark queries checked by independent full sort; full scalar/float32 contents checked after restart"
+    },
+    {
+      "id": "W4",
+      "count_as_independent_round": true,
+      "group": "write",
+      "hypothesis_and_change": "Single from_chars conversion per vector number, falling back to the legacy grammar on exceptional input",
+      "variant": "w4_single_parse",
+      "control": "baseline",
+      "source": "write/w4_single_parse-initial.cpp",
+      "source_sha256": "d43880ea9b2b6b2fa094a16b623457775849ccb6a4ddce4ac906bac230193be5",
+      "result": "write/results.json",
+      "median_json_pointer": "/medians/w4_single_parse",
+      "metric": "write_seconds",
+      "control_median_seconds": 0.646798072,
+      "candidate_median_seconds": 0.619067465,
+      "reduction_percent": 4.287366985225017,
+      "repetitions": 3,
+      "seeds": [
+        8361,
+        8362,
+        8363
+      ],
+      "decision": "retained_with_fixes",
+      "reason": "Review removed a success-return copy and released partial output before legacy fallback; use refined-combination retest for current conclusions",
+      "correctness": "19,480 core assertions per variant; all benchmark queries checked by independent full sort; full scalar/float32 contents checked after restart",
+      "refined_source": "write/w4_single_parse.cpp",
+      "refined_source_sha256": "d9a564b093e11d7d800569da4f9c7d110c5630e5ad12a3af124ab721398d08ec",
+      "refined_validation": "write/combined-results.json",
+      "refined_validation_note": "211162 parser differential cases including six 4096-dimensional tail boundary inputs; full write median essentially unchanged, INSERT execution -23.04% for W2+W4 combination, not attributable to W4 alone"
+    },
+    {
+      "id": "T9",
+      "count_as_independent_round": true,
+      "group": "transport",
+      "hypothesis_and_change": "Serialize row numbers with to_chars without building a per-row JSON DOM",
+      "variant": "round09_direct_numbers",
+      "control": "baseline",
+      "source": "transport/round09_direct_numbers.cpp",
+      "source_sha256": "5e92211d0f1f758234f96c6315595a3531d3effe3ad52829757eaabc702444b5",
+      "result": "transport/results.json",
+      "median_json_pointer": "/medians/round09_direct_numbers",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.16269482400002744,
+      "candidate_median_seconds": 0.1677884870005073,
+      "reduction_percent": -3.130808267433882,
+      "repetitions": 3,
+      "seeds": [
+        8181,
+        8182,
+        8183
+      ],
+      "decision": "rejected",
+      "reason": "Query time regresses; apparent write fluctuation is not sufficient evidence to alter the response path",
+      "correctness": "All supplemental JSONL suites pass; arbitrary IDs, invalid inputs, continuation, shutdown/EOF and recovery; full benchmark oracle/restart verification"
+    },
+    {
+      "id": "T10",
+      "count_as_independent_round": true,
+      "group": "transport",
+      "hypothesis_and_change": "Detect duplicate JSON keys using a small vector, promoting to a hash set after eight keys",
+      "variant": "round10_small_keys",
+      "control": "baseline",
+      "source": "transport/round10_small_keys.cpp",
+      "source_sha256": "197ce37a5c05e5e2bb9c4b5b9b8df350ecd9b905e11db32387abad6ccba99a06",
+      "result": "transport/results.json",
+      "median_json_pointer": "/medians/round10_small_keys",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.16269482400002744,
+      "candidate_median_seconds": 0.16344700300032855,
+      "reduction_percent": -0.46232509541974665,
+      "repetitions": 3,
+      "seeds": [
+        8181,
+        8182,
+        8183
+      ],
+      "decision": "rejected",
+      "reason": "No meaningful query improvement; retain the existing simpler strict parser",
+      "correctness": "All supplemental JSONL suites pass; arbitrary IDs, invalid inputs, continuation, shutdown/EOF and recovery; full benchmark oracle/restart verification"
+    },
+    {
+      "id": "Q6",
+      "count_as_independent_round": true,
+      "group": "query",
+      "hypothesis_and_change": "Process 64 cached 128-dimensional rough screens inside one AVX2 target call, retaining the original exact heap acceptance",
+      "variant": "candidate",
+      "control": "baseline",
+      "source": "query/q6/candidate/engine.cpp",
+      "source_sha256": "8410391c7e488f17e60a5bc1bb74382d4a6dba36beaf04faea4993be7575fb5c",
+      "control_source": "query/q6/baseline/engine.cpp",
+      "control_source_sha256": "15e057a00f6c1d4503661466bed5404845e778b61187589832f87245d9447aa0",
+      "result": "query/q6/results.json",
+      "median_json_pointer": "/median/candidate",
+      "metric": "query_seconds",
+      "control_median_seconds": 0.236871641,
+      "candidate_median_seconds": 0.260615743,
+      "reduction_percent": -10.024037449041877,
+      "repetitions": 3,
+      "queries_per_run": 3000,
+      "seeds": [
+        8571,
+        8572,
+        8573
+      ],
+      "decision": "rejected",
+      "reason": "All three pairs slower; median +10.02%. Reduced call count did not compensate for added two-pass work; exact microarchitectural cause not isolated. Keep validated merged production candidate unchanged.",
+      "correctness": "4,041,722 query assertions for control/candidate, 3,969,722 forced SSE2 assertions; every timed run independent exact full-sort and full-row restart checked, both recalls 1",
+      "base_note": "This additional independent round starts from the merged Q3/Q4/Q5 plus W2/W4 candidate; it is not another repetition of the initial eleven rounds."
+    }
+  ],
+  "combination_validations": [
+    {
+      "name": "Q3+Q4+Q5",
+      "count_as_independent_round": false,
+      "result": "query/combined-results.json",
+      "seeds": [
+        8371,
+        8372,
+        8373
+      ],
+      "queries_per_run": 3000,
+      "medians": {
+        "sequential": {
+          "baseline": {
+            "write_seconds": 0.623748888,
+            "query_seconds": 0.272945482,
+            "restart_seconds": 0.00557486
+          },
+          "candidate": {
+            "write_seconds": 0.624950936,
+            "query_seconds": 0.246431725,
+            "restart_seconds": 0.005557807
+          }
+        },
+        "shuffled": {
+          "baseline": {
+            "write_seconds": 0.657812827,
+            "query_seconds": 0.348889804,
+            "restart_seconds": 0.00677463
+          },
+          "candidate": {
+            "write_seconds": 0.634799802,
+            "query_seconds": 0.253701309,
+            "restart_seconds": 0.006568518
+          }
+        }
+      }
+    },
+    {
+      "name": "W2+W4 initial",
+      "count_as_independent_round": false,
+      "result": "write/combined-results-initial.json",
+      "note": "Superseded: apparent 12.47% total write improvement varied with commit synchronization time"
+    },
+    {
+      "name": "W2+W4 allocation fixes",
+      "count_as_independent_round": false,
+      "result": "write/combined-results.json",
+      "seeds": [
+        8411,
+        8412,
+        8413
+      ],
+      "medians": {
+        "baseline": {
+          "write_seconds": 0.661804209,
+          "write_parse": 0.00886492,
+          "write_execute": 0.066162,
+          "commit": 0.589767,
+          "query_seconds": 0.090107014,
+          "restart_seconds": 0.005654425,
+          "data_file_bytes": 5650782
+        },
+        "combined": {
+          "write_seconds": 0.658531968,
+          "write_parse": 0.00891053,
+          "write_execute": 0.0509189,
+          "commit": 0.598569,
+          "query_seconds": 0.095631076,
+          "restart_seconds": 0.005450745,
+          "data_file_bytes": 5650782
+        }
+      },
+      "note": "Total core write 0.661804209 to 0.658531968 is effectively flat; INSERT execute 0.066162 to 0.0509189 improves 23.04%; full logs are byte-identical; 5000-row late-duplicate atomicity and 2MiB single-frame checks pass"
+    }
+  ],
+  "final_merged_docker_validation": "Recorded separately by the primary agent; this ledger does not claim final official or cgroup measurements"
+}

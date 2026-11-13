@@ -1,0 +1,62 @@
+{
+  "base": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "build": "/tmp/mvdb-qrounds-gll0krry",
+  "variants": {
+    "physical_baseline": {
+      "engine_sha256": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+      "benchmark_sha256": "8b76c0d1270a5e7e90b68a3f9296861f4ad5442f44b0e19ac9dfacb4e6651108",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/physical_baseline",
+          "/tmp/mvdb-qrounds-gll0krry/physical_baseline/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/physical_baseline/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/physical_baseline/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/physical_baseline/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/physical_baseline",
+          "/tmp/mvdb-qrounds-gll0krry/physical_baseline/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/physical_baseline/query_regression"
+        ]
+      ]
+    },
+    "q5_physical_order": {
+      "engine_sha256": "7f17862ee8758d2722dbdf5ef24e9dfe8f49ec275f1176c0937e560e5835d478",
+      "benchmark_sha256": "8b76c0d1270a5e7e90b68a3f9296861f4ad5442f44b0e19ac9dfacb4e6651108",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q5_physical_order",
+          "/tmp/mvdb-qrounds-gll0krry/q5_physical_order/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q5_physical_order/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q5_physical_order/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q5_physical_order/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q5_physical_order",
+          "/tmp/mvdb-qrounds-gll0krry/q5_physical_order/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q5_physical_order/query_regression"
+        ]
+      ]
+    }
+  }
+}

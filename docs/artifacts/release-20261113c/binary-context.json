@@ -1,0 +1,7 @@
+{
+  "docker_image_inspect_id": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+  "binary_sha256": "68ac8ad732d7a322c6716661eb2b2275211e98d1569b329c7c20e942c414d4cb",
+  "participant_plan_sha256": "3c91d5e9c683c87df0dfae12f223c3d8a0a76142d89c87c3c72c0fc91d3aa90b",
+  "source_context": "../release-context.json",
+  "rerun_scope": "Agent correctness regression only, not a learning interaction"
+}

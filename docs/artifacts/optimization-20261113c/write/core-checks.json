@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    "returncode": 0,
+    "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-write-ten-gykp63tu/checks/baseline/core-tests-320665-8697766025086\n",
+    "stderr": ""
+  },
+  "w1_reuse_payload": {
+    "returncode": 0,
+    "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-write-ten-gykp63tu/checks/w1_reuse_payload/core-tests-320675-8698382828372\n",
+    "stderr": ""
+  },
+  "w2_direct_frame": {
+    "returncode": 0,
+    "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-write-ten-gykp63tu/checks/w2_direct_frame/core-tests-320722-8698913566604\n",
+    "stderr": ""
+  },
+  "w3_map_insert": {
+    "returncode": 0,
+    "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-write-ten-gykp63tu/checks/w3_map_insert/core-tests-320728-8699482901738\n",
+    "stderr": ""
+  },
+  "w4_single_parse": {
+    "returncode": 0,
+    "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-write-ten-gykp63tu/checks/w4_single_parse/core-tests-320757-8700029099147\n",
+    "stderr": ""
+  }
+}

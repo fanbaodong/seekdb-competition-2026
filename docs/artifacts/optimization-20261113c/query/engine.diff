@@ -1,0 +1,60 @@
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -139,6 +139,18 @@
+ }
+ __attribute__((target("avx2")))
+ float distance_screen_avx2(const char* a,const std::vector<float>& q){
++ if(q.size()==128){
++ __m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
++ for(;i<128;i+=16){
++  const __m256 x=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(a+4*i)),_mm256_loadu_ps(q.data()+i));
++  const __m256 y=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(a+4*i+32)),_mm256_loadu_ps(q.data()+i+8));
++  acc0=_mm256_add_ps(acc0,_mm256_mul_ps(x,x));acc1=_mm256_add_ps(acc1,_mm256_mul_ps(y,y));
++ }
++ alignas(32) float lanes[8];_mm256_store_ps(lanes,_mm256_add_ps(acc0,acc1));
++ float sum=((lanes[0]+lanes[1])+(lanes[2]+lanes[3]))+((lanes[4]+lanes[5])+(lanes[6]+lanes[7]));
++
++ return sum;
++ }
+  __m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
+  for(;i+16<=q.size();i+=16){
+   const __m256 x=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(a+4*i)),_mm256_loadu_ps(q.data()+i));
+@@ -175,7 +187,7 @@
+  struct Undo {enum Kind{RowChange,TableCreate,IndexCreate} kind;std::string table,name;int64_t id=0;std::optional<Ref> old;};
+  struct CP {size_t column;std::string op;Value value;};
+  struct CE {size_t column;bool distance;std::vector<float> query;};
+- struct ScanRow {int64_t id;Ref ref;};
++ struct ScanRow {int64_t id;uint32_t row,vector;};
+  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
+  int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;
+  std::string directory;std::map<std::string,Table> tables;std::vector<Undo> undo;std::vector<char> buffered;
+@@ -247,7 +259,7 @@
+  const std::vector<ScanRow>* cached_scan(const std::string& name,const Table& t,const std::vector<CP>& predicates){
+   // Large tables keep the original streaming path. Bound both cache metadata
+   // and temporary construction space independently of database/vector size.
+-  if(t.rows.size()>scan_cache_budget/sizeof(ScanRow)||predicates.size()>16)return nullptr;
++  if(end>UINT32_MAX||t.rows.size()>scan_cache_budget/sizeof(ScanRow)||predicates.size()>16)return nullptr;
+   size_t text_bytes=name.size();for(const auto& p:predicates)if(auto s=std::get_if<std::string>(&p.value))text_bytes+=s->size();
+   if(text_bytes>4096)return nullptr;
+   size_t found=scan_cache.size();
+@@ -267,8 +279,9 @@
+   if(scan_cache[found].ready)return &scan_cache[found].rows;
+   scan_cache.erase(scan_cache.begin()+found);
+   ScanCache entry{name,predicates,{},true,scan_cache_clock};size_t count=t.rows.size();if(!predicates.empty()){count=0;for(const auto& item:t.rows)count+=matches(t,item.second,predicates);}entry.rows.reserve(count);
+-  for(const auto& item:t.rows)if(matches(t,item.second,predicates))entry.rows.push_back({item.first,item.second});
+-
++  for(const auto& item:t.rows)if(matches(t,item.second,predicates))entry.rows.push_back({item.first,static_cast<uint32_t>(item.second.row),static_cast<uint32_t>(item.second.vector)});
++
++  std::sort(entry.rows.begin(),entry.rows.end(),[](const ScanRow& a,const ScanRow& b){return a.vector<b.vector;});
+   const size_t bytes=entry.rows.capacity()*sizeof(ScanRow);
+   while(!scan_cache.empty()&&(scan_cache_bytes+bytes>scan_cache_budget||scan_cache.size()>=16)){
+    evict();
+@@ -330,7 +343,7 @@
+    // for a point lookup. Other scans can reuse contiguous visible row offsets.
+    const std::vector<ScanRow>* scan=nullptr;
+    if(first==t.rows.begin()&&last==t.rows.end())scan=cached_scan(q.table,t,predicates);
+-   if(scan){for(const auto& row:*scan)consider(row.id,row.ref);}
++   if(scan){for(const auto& row:*scan)consider(row.id,Ref{row.row,row.vector});}
+    else{for(auto it=first;it!=last;++it)if(matches(t,it->second,predicates))consider(it->first,it->second);}
+    std::sort(best.begin(),best.end(),better);for(const auto& c:best)project(c.ref);return;
+   }

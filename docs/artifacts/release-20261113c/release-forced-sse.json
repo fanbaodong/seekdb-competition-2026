@@ -1,0 +1,18 @@
+{
+  "scope": "Force only CPU dispatch to SSE2 in an isolated source copy; not a claim about official hardware",
+  "production_engine_sha256": "15e057a00f6c1d4503661466bed5404845e778b61187589832f87245d9447aa0",
+  "forced_engine_sha256": "4a06f802a9181b9eb30126b9c1ab62fa48ce41453e4752bae62af6d706bb4a19",
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-I/tmp/mvdb-r3-sse-hf02vzs7/src",
+    "/tmp/mvdb-r3-sse-hf02vzs7/tests/query_regression.cpp",
+    "-o",
+    "/tmp/mvdb-r3-sse-hf02vzs7/query-sse"
+  ],
+  "exit_code": 0,
+  "stdout": "PASS screening_bound discarded=28800\nPASS extended_visibility tables update delete rollback failed_insert restart constant out_of_range\nPASS cached_visibility\nPASS numeric_rank overflow finite_tie accumulated_error\nPASS exact_oracle rows=1100 dimensions=128\nPASS exact_oracle rows=140 dimensions=33\nPASS exact_oracle rows=50000 dimensions=2\nPASS exact_oracle rows=70000 dimensions=2\nQUERY_REGRESSION passed=true assertions=4041722\n",
+  "stderr": ""
+}

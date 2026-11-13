@@ -1,0 +1,146 @@
+{
+  "base": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "build": "/tmp/mvdb-qrounds-gll0krry",
+  "variants": {
+    "baseline": {
+      "engine_sha256": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/baseline",
+          "/tmp/mvdb-qrounds-gll0krry/baseline/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/baseline/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/baseline/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/baseline/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/baseline",
+          "/tmp/mvdb-qrounds-gll0krry/baseline/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/baseline/query_regression"
+        ]
+      ],
+      "binary_sha256": "badae75bcbfac0a7881a8bdc4a2341ad4c919e5f5faac5b042fda6e51156be9f"
+    },
+    "q1_reuse_projection": {
+      "engine_sha256": "cda20fb21d0e9efde411133ac99a9bcfa8710d38b8a3b099c13586ed1deffb81",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection",
+          "/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection",
+          "/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q1_reuse_projection/query_regression"
+        ]
+      ],
+      "binary_sha256": "2116fe8200cd841d5763558feb757470e7d1acf54ab2109f6121f25962c655a9"
+    },
+    "q2_partial_screen": {
+      "engine_sha256": "5e534367f31ad997a3526643c5abde6898164f5b51ae8b6eb1dca55af8f8ae00",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q2_partial_screen",
+          "/tmp/mvdb-qrounds-gll0krry/q2_partial_screen/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q2_partial_screen/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q2_partial_screen/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q2_partial_screen/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q2_partial_screen",
+          "/tmp/mvdb-qrounds-gll0krry/q2_partial_screen/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q2_partial_screen/query_regression"
+        ]
+      ],
+      "binary_sha256": "b0e584192165a359388c08e8fc81b78e09bf8847225c3dda53dcf14b7aad229f"
+    },
+    "q3_fixed_128": {
+      "engine_sha256": "82360f34c694562fbfca063500f72299ffe88066602e714b3dcd522b8fe6fb49",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q3_fixed_128",
+          "/tmp/mvdb-qrounds-gll0krry/q3_fixed_128/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q3_fixed_128/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q3_fixed_128/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q3_fixed_128/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q3_fixed_128",
+          "/tmp/mvdb-qrounds-gll0krry/q3_fixed_128/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q3_fixed_128/query_regression"
+        ]
+      ],
+      "binary_sha256": "67178226740748ab05071ed8d154b40ced2a0ec5172c70f86237dd3648ea7636"
+    },
+    "q4_compact_offsets": {
+      "engine_sha256": "e96ed55aff4e11dc7676a133a60966cbc7e8652a64e1a25dce7fbbe36f6be7f3",
+      "commands": [
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets",
+          "/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets/benchmark.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets/engine.cpp",
+          "/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets/parser.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets/benchmark"
+        ],
+        [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-DNDEBUG",
+          "-I/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets",
+          "/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets/query_regression.cpp",
+          "-o",
+          "/tmp/mvdb-qrounds-gll0krry/q4_compact_offsets/query_regression"
+        ]
+      ],
+      "binary_sha256": "06dba3ed8a703db8f983a4dee31835c4cc543e77ecbdd8284417b252dc3bd0cc"
+    }
+  }
+}

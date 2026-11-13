@@ -1,0 +1,18 @@
+{
+  "build": "/tmp/mvdb-write-ten-gykp63tu",
+  "base": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "variants": [
+    "baseline",
+    "w1_reuse_payload",
+    "w2_direct_frame",
+    "w3_map_insert",
+    "w4_single_parse"
+  ],
+  "source_sha256": {
+    "baseline": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+    "w1_reuse_payload": "385a88f096f1906083cadff38550a3fbdd82dcbb6d8b97e638c727087f25677d",
+    "w2_direct_frame": "a3ae57f05cf285b6383b6158621009cde651aa8dc87ccbd1e196ebcbd1f1622f",
+    "w3_map_insert": "e8259fa419cd1d21ab2717528be1bb732135c8fc462e97a76b5b3da7af7984e9",
+    "w4_single_parse": "d43880ea9b2b6b2fa094a16b623457775849ccb6a4ddce4ac906bac230193be5"
+  }
+}

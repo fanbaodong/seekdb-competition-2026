@@ -1,0 +1,168 @@
+{
+  "base": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "combined_sha256": "d9a93a56baf335791df7e6e5f0306c30594f8b40ca2bcf08c35c7b6b453aae0e",
+  "checks": {
+    "core": {
+      "returncode": 0,
+      "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-write-ten-gykp63tu/combo-checks/core-tests-329503-9007631369013\n",
+      "stderr": ""
+    },
+    "large_atomic": {
+      "returncode": 0,
+      "stdout": "{\"status\":\"pass\",\"multirow_insert\":5000,\"single_frame_payload\":2097152,\"checked\":\"late duplicate rollback, earlier transaction survivor, commit restart full float32 bits, rollback, single oversized frame\"}\n",
+      "stderr": ""
+    },
+    "vector_differential": {
+      "returncode": 0,
+      "stdout": "{\"status\":\"pass\",\"cases\":211156}\n",
+      "stderr": ""
+    }
+  },
+  "records": [
+    {
+      "kind": "local_core_not_official",
+      "seed": 8391,
+      "rows": 10000,
+      "dimensions": 128,
+      "queries": 1000,
+      "write_seconds": 0.643305352,
+      "query_seconds": 0.095373064,
+      "restart_seconds": 0.005483402,
+      "oracle_seconds": 0.633801124,
+      "recall_unfiltered": 1,
+      "recall_filtered": 1,
+      "data_file_bytes": 5650782,
+      "harness_peak_rss_kib": 119940,
+      "output_bytes": 237766,
+      "write_parse": 0.00825775,
+      "write_execute": 0.0608669,
+      "commit": 0.572698,
+      "variant": "baseline"
+    },
+    {
+      "kind": "local_core_not_official",
+      "seed": 8391,
+      "rows": 10000,
+      "dimensions": 128,
+      "queries": 1000,
+      "write_seconds": 0.657731048,
+      "query_seconds": 0.093383194,
+      "restart_seconds": 0.005493681,
+      "oracle_seconds": 0.62786143,
+      "recall_unfiltered": 1,
+      "recall_filtered": 1,
+      "data_file_bytes": 5650782,
+      "harness_peak_rss_kib": 119680,
+      "output_bytes": 237766,
+      "write_parse": 0.0100932,
+      "write_execute": 0.0587381,
+      "commit": 0.587266,
+      "variant": "combined"
+    },
+    {
+      "kind": "local_core_not_official",
+      "seed": 8392,
+      "rows": 10000,
+      "dimensions": 128,
+      "queries": 1000,
+      "write_seconds": 0.548665571,
+      "query_seconds": 0.090951628,
+      "restart_seconds": 0.005464342,
+      "oracle_seconds": 0.659659509,
+      "recall_unfiltered": 1,
+      "recall_filtered": 1,
+      "data_file_bytes": 5650782,
+      "harness_peak_rss_kib": 119824,
+      "output_bytes": 237805,
+      "write_parse": 0.00902761,
+      "write_execute": 0.0518393,
+      "commit": 0.48625,
+      "variant": "combined"
+    },
+    {
+      "kind": "local_core_not_official",
+      "seed": 8392,
+      "rows": 10000,
+      "dimensions": 128,
+      "queries": 1000,
+      "write_seconds": 0.633671045,
+      "query_seconds": 0.089247782,
+      "restart_seconds": 0.005527188,
+      "oracle_seconds": 0.646807932,
+      "recall_unfiltered": 1,
+      "recall_filtered": 1,
+      "data_file_bytes": 5650782,
+      "harness_peak_rss_kib": 119940,
+      "output_bytes": 237805,
+      "write_parse": 0.0086037,
+      "write_execute": 0.0631674,
+      "commit": 0.560231,
+      "variant": "baseline"
+    },
+    {
+      "kind": "local_core_not_official",
+      "seed": 8393,
+      "rows": 10000,
+      "dimensions": 128,
+      "queries": 1000,
+      "write_seconds": 0.595253961,
+      "query_seconds": 0.091734804,
+      "restart_seconds": 0.005796339,
+      "oracle_seconds": 0.632203043,
+      "recall_unfiltered": 1,
+      "recall_filtered": 1,
+      "data_file_bytes": 5650782,
+      "harness_peak_rss_kib": 119952,
+      "output_bytes": 237819,
+      "write_parse": 0.00834283,
+      "write_execute": 0.0603525,
+      "commit": 0.524868,
+      "variant": "baseline"
+    },
+    {
+      "kind": "local_core_not_official",
+      "seed": 8393,
+      "rows": 10000,
+      "dimensions": 128,
+      "queries": 1000,
+      "write_seconds": 0.554639311,
+      "query_seconds": 0.095902957,
+      "restart_seconds": 0.005426403,
+      "oracle_seconds": 0.641196275,
+      "recall_unfiltered": 1,
+      "recall_filtered": 1,
+      "data_file_bytes": 5650782,
+      "harness_peak_rss_kib": 119852,
+      "output_bytes": 237819,
+      "write_parse": 0.00719784,
+      "write_execute": 0.042655,
+      "commit": 0.503173,
+      "variant": "combined"
+    }
+  ],
+  "medians": {
+    "baseline": {
+      "write_seconds": 0.633671045,
+      "write_parse": 0.00834283,
+      "write_execute": 0.0608669,
+      "commit": 0.560231,
+      "query_seconds": 0.091734804,
+      "restart_seconds": 0.005527188,
+      "data_file_bytes": 5650782
+    },
+    "combined": {
+      "write_seconds": 0.554639311,
+      "write_parse": 0.00902761,
+      "write_execute": 0.0518393,
+      "commit": 0.503173,
+      "query_seconds": 0.093383194,
+      "restart_seconds": 0.005464342,
+      "data_file_bytes": 5650782
+    }
+  },
+  "identical_log_bytes_sha256": {
+    "8391": "41fca3f3126d3c2e7e81bcb9bb0579387d80029f5497cfb07202e93a462b49ad",
+    "8392": "5400e518a5cac0fd5df04364e94f1f3dd940a6a7658139751c0d2b806fd7e372",
+    "8393": "b6c4309b8996ceeedb07d81d0d3c8d93d7e1512f1069afebd4e1c31755360394"
+  }
+}

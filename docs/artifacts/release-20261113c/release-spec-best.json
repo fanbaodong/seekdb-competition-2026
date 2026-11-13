@@ -1,0 +1,357 @@
+{
+  "kind": "local_spec_reconstruction",
+  "passed": true,
+  "trials": [
+    {
+      "phase": "write",
+      "seed": 8491,
+      "image": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+      "T_seconds": 0.7659563019988127,
+      "B_local_all_devices_bytes": 7426048,
+      "M_cgroup_peak_bytes": 9805824,
+      "resource_snapshot": {
+        "memory_peak_bytes": 9805824,
+        "memory_current_bytes": 8863744,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=1400832 wbytes=6025216 rios=13 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-78fcc2f025ea4ffcbc8fa60a40df4a89",
+      "volume": "mvdb-perf-78fcc2f025ea4ffcbc8fa60a40df4a89-data",
+      "preparation_load_seconds": 0.7659563019988127,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 8491,
+      "image": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+      "T_seconds": 0.6060217630001716,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8581120,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8581120,
+        "memory_current_bytes": 7847936,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-21ecfeea0f93402c81c66335776f01c5",
+      "volume": "mvdb-perf-21ecfeea0f93402c81c66335776f01c5-data",
+      "preparation_load_seconds": 0.778375698999298,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "7ca08464386719ad35b8fd91a9017ec296748eaa228d7899d9fd49f73b0f29ff",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 8491,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.7574937009994755,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8163328,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8163328,
+        "memory_current_bytes": 7602176,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-e905b93b024644b0a5a3badc2bd71f94",
+      "volume": "mvdb-perf-e905b93b024644b0a5a3badc2bd71f94-data",
+      "preparation_load_seconds": 0.7574937009994755,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate"
+    },
+    {
+      "phase": "query",
+      "seed": 8491,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.5658848519997264,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8093696,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8093696,
+        "memory_current_bytes": 7671808,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-dce2eaca8642487fa79f568f11f1bcd4",
+      "volume": "mvdb-perf-dce2eaca8642487fa79f568f11f1bcd4-data",
+      "preparation_load_seconds": 0.7339443580003717,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "7ca08464386719ad35b8fd91a9017ec296748eaa228d7899d9fd49f73b0f29ff",
+      "variant": "candidate"
+    },
+    {
+      "phase": "write",
+      "seed": 8492,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.7815777209998487,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8171520,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8171520,
+        "memory_current_bytes": 7729152,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-60d0222de53048b5861f29c6dc29ea31",
+      "volume": "mvdb-perf-60d0222de53048b5861f29c6dc29ea31-data",
+      "preparation_load_seconds": 0.7815777209998487,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate"
+    },
+    {
+      "phase": "query",
+      "seed": 8492,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.5879170900007011,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8298496,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8298496,
+        "memory_current_bytes": 7745536,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-512031c4261a43f88c1e447cbf70289d",
+      "volume": "mvdb-perf-512031c4261a43f88c1e447cbf70289d-data",
+      "preparation_load_seconds": 0.800202630000058,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "7fe7dd2b1a18fee19379bdc3fd368915cf8460fc12947cbbab52705adf1f45a5",
+      "variant": "candidate"
+    },
+    {
+      "phase": "write",
+      "seed": 8492,
+      "image": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+      "T_seconds": 0.8219731859990134,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8167424,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8167424,
+        "memory_current_bytes": 7696384,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-b02799c4ce464ba28b9ec77693b35afc",
+      "volume": "mvdb-perf-b02799c4ce464ba28b9ec77693b35afc-data",
+      "preparation_load_seconds": 0.8219731859990134,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 8492,
+      "image": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+      "T_seconds": 0.6154492959994968,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8175616,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8175616,
+        "memory_current_bytes": 7872512,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-994d54e4411944af8929d36e977f589d",
+      "volume": "mvdb-perf-994d54e4411944af8929d36e977f589d-data",
+      "preparation_load_seconds": 0.7890523050009506,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "7fe7dd2b1a18fee19379bdc3fd368915cf8460fc12947cbbab52705adf1f45a5",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 8493,
+      "image": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+      "T_seconds": 0.8701475039997604,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8396800,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8396800,
+        "memory_current_bytes": 7454720,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-686b74ea12f7412ea41e99cab1c54d68",
+      "volume": "mvdb-perf-686b74ea12f7412ea41e99cab1c54d68-data",
+      "preparation_load_seconds": 0.8701475039997604,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 8493,
+      "image": "sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0",
+      "T_seconds": 0.5982778099987627,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8101888,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8101888,
+        "memory_current_bytes": 7843840,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-f4c2a727e53e4b5193ef4cc6783aab36",
+      "volume": "mvdb-perf-f4c2a727e53e4b5193ef4cc6783aab36-data",
+      "preparation_load_seconds": 0.7990814080003474,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "45be8b7006a95723824958434791d62c55315e6389ce7ea9739cb5a5fce07875",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 8493,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.7692211040011898,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8019968,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8019968,
+        "memory_current_bytes": 7458816,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-447ebb5205e044818463324f03191485",
+      "volume": "mvdb-perf-447ebb5205e044818463324f03191485-data",
+      "preparation_load_seconds": 0.7692211040011898,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate"
+    },
+    {
+      "phase": "query",
+      "seed": 8493,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.5980549450014223,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8126464,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8126464,
+        "memory_current_bytes": 7663616,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Separate helper cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-9fe6e63ef11a4437ab3adb9978670a73",
+      "volume": "mvdb-perf-9fe6e63ef11a4437ab3adb9978670a73-data",
+      "preparation_load_seconds": 0.7483736119993409,
+      "writeback_barrier": "External helper sync -f (syncfs), excluded from T and database M",
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "45be8b7006a95723824958434791d62c55315e6389ce7ea9739cb5a5fce07875",
+      "variant": "candidate"
+    }
+  ],
+  "scope": "No official baseline/hardware/cache reset/data generator was published in the available package. E_local_proxy has 0..1 range and cannot be converted to platform E=3230 or a 4000 target.",
+  "limits": {
+    "cpus": 2,
+    "memory_bytes": 536870912,
+    "swap": false,
+    "network": false,
+    "rows": 10000,
+    "dimensions": 128,
+    "queries": 1000,
+    "K": 10,
+    "filtered_fraction": 0.5,
+    "batch_rows": 100,
+    "warmup_queries": 20
+  },
+  "cache_policy": "Fresh container and data volume per phase; load then fixed warmup. OS-wide cold-cache reset is unavailable and is not claimed.",
+  "timing_scope": "External client wall clock includes JSONL transport; oracle and durability checks run after resource capture.",
+  "aggregation": {
+    "baseline_medians": {
+      "write": {
+        "T_seconds": 0.8219731859990134,
+        "B_local_all_devices_bytes": 6025216,
+        "M_cgroup_peak_bytes": 8396800
+      },
+      "query": {
+        "T_seconds": 0.6060217630001716,
+        "B_local_all_devices_bytes": 6029312,
+        "M_cgroup_peak_bytes": 8175616
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 8491,
+        "write": 0.5134829563893888,
+        "query": 0.5107032970889985,
+        "E_local_proxy": 0.5116298501891287
+      },
+      {
+        "seed": 8492,
+        "write": 0.5087548977971746,
+        "query": 0.5038798707262987,
+        "E_local_proxy": 0.5055048797499241
+      },
+      {
+        "seed": 8493,
+        "write": 0.5119686654396672,
+        "query": 0.5022488110624194,
+        "E_local_proxy": 0.505488762521502
+      }
+    ],
+    "median_E_local_proxy": 0.505505
+  }
+}

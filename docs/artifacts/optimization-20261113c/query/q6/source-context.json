@@ -1,0 +1,11 @@
+{
+  "base_source_sha256": {
+    "src/engine.cpp": "15e057a00f6c1d4503661466bed5404845e778b61187589832f87245d9447aa0",
+    "src/parser.cpp": "add05d6ecbca7412864bd0cf3d705218e7153c2ed46290901f0591c06cdbbfa6",
+    "src/db.hpp": "9dc8e61a569e444ae4fb35b31260e5fd29350f1e0d755fcb15ddd5ccff402d44",
+    "tests/benchmark.cpp": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+    "tests/query_regression.cpp": "05dea8dbd2e7e9eb66b7c1c22159bd1e98dff8316ae17b3f6d95127f549b7369"
+  },
+  "candidate_engine_sha256": "8410391c7e488f17e60a5bc1bb74382d4a6dba36beaf04faea4993be7575fb5c",
+  "scope": "Q6 batch 64 cached candidates through one AVX2 target call; exact acceptance with unchanged original bound. Source generation only, no compilation or timing."
+}

@@ -1,0 +1,17 @@
+{
+  "path": "/tmp/mvdb-transport-r3-i3d2y9_4",
+  "variants": {
+    "baseline": {
+      "source_sha256": "7cc8f6f37550ec2f260e23a5be0e7f5d6a1c011bfc0e69fec150c38d7a2b86a1",
+      "binary_sha256": "10b0cc2880da11caaa815d1b19af1f13e31038c1a1a3cd3b984fc841cd20ece1"
+    },
+    "round09_direct_numbers": {
+      "source_sha256": "5e92211d0f1f758234f96c6315595a3531d3effe3ad52829757eaabc702444b5",
+      "binary_sha256": "12f596a99561f9df14ec1f91979ba30c3ed7fee08c8b7bfd306c9f95817cdf81"
+    },
+    "round10_small_keys": {
+      "source_sha256": "197ce37a5c05e5e2bb9c4b5b9b8df350ecd9b905e11db32387abad6ccba99a06",
+      "binary_sha256": "30f364b602a0ae75271fc54d657a6d6815bbad77a33117f66748c1cac4f00bcf"
+    }
+  }
+}

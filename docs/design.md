@@ -15,6 +15,9 @@ official JSONL protocol from upstream commit
   transaction. Commit appends a marker and calls `fdatasync` before success.
   Rows are mapped at statement completion. The commit-only marker needs no
   remapping for queries; recovery and truncation still map the complete file.
+  INSERT encodes directly into the log buffer, fills length/hash only after the
+  complete frame is constructed, and retains the same persistent bytes and
+  statement-start rollback boundary. It does not defer commit synchronization.
 - Startup validates frame boundaries and hashes, replays only complete committed
   groups, and truncates an incomplete/uncommitted suffix. It does not modify the
   committed prefix. File creation also synchronizes the parent directory.
@@ -28,6 +31,8 @@ official JSONL protocol from upstream commit
   double. Runtime AVX2 dispatch retains the SSE2 fallback. No `-ffast-math`,
   approximate search, FMA contraction or external vector library is used. See
   [the rejection bound](numeric-screen.md).
+  The 128-dimensional AVX2 screen has a fixed loop bound for compiler unrolling;
+  its accumulation order and conservative rejection bound are unchanged.
 - The optional byte index introduced in 0ae4a16 has been removed after the
   participant reported lower official performance. The current implementation
   scans original mapped vectors and retains only ordinary candidate metadata.
@@ -43,7 +48,11 @@ official JSONL protocol from upstream commit
   bounded predicate metadata. Every non-SELECT execution invalidates all entries
   before changes, including transaction boundaries and failed writes. The cache
   contains no vectors or query answers and does not alter persistent storage.
-  Tables over 43,690 rows use the streaming scan on x86_64. Filtered construction
+  Each cached candidate is 16 bytes (64-bit primary key, two 32-bit offsets),
+  sorted by vector offset to scan in physical log order. Final output still uses
+  the distance/primary-key total order. Persistent/map offsets remain 64-bit;
+  files beyond UINT32_MAX bytes bypass the compact cache before any cast.
+  Tables over 65,536 rows use the streaming scan on x86_64. Filtered construction
   counts matches before allocating exactly the needed list, avoiding a full-table
   temporary and shrink-to-fit copy. A new list can occupy at most 1 MiB before
   old entries are evicted; these index limits are not a total cgroup memory bound.
@@ -54,6 +63,10 @@ official JSONL protocol from upstream commit
   intact. Nonfinite values remain rejected.
 - Vector normalization reads the input by const reference and reserves a bounded
   initial result capacity; it avoids an intermediate copy of the quoted vector.
+  Common vector numbers use a single `from_chars` scan. Uncommon syntax or
+  numeric boundaries use the original parser, releasing the partial fast-path
+  vector first. Normal returns move the vector without a conditional-expression
+  copy. Differential checks cover syntax errors, negative zero and underflow.
 - Ordinary quoted query vectors parse directly from character spans without
   allocating a token string per coordinate. Uncommon syntax, comments and numeric
   boundaries fall back to the original parser, preserving its accepted grammar

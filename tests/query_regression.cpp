@@ -146,6 +146,9 @@ void exact_oracle(const std::string& path,size_t n,size_t dim){
 int main(int argc,char** argv){try{
  std::string root=argc>1?argv[1]:"/data/query-regression";root+="-"+std::to_string(getpid());
  check(!std::filesystem::exists(root),"test path exists");
- screening_bound();extended_visibility(root+"/extended");visibility(root+"/visibility");numeric_rank(root+"/numeric");exact_oracle(root+"/screen",1100,128);exact_oracle(root+"/tail",140,33);exact_oracle(root+"/large",70000,2);
+ screening_bound();extended_visibility(root+"/extended");visibility(root+"/visibility");numeric_rank(root+"/numeric");exact_oracle(root+"/screen",1100,128);exact_oracle(root+"/tail",140,33);
+ // 50k fits the 16-byte offset cache but exceeded the former 24-byte cache.
+ // 70k must continue to exercise the bounded streaming fallback.
+ exact_oracle(root+"/compact-cache",50000,2);exact_oracle(root+"/large",70000,2);
  std::cout<<"QUERY_REGRESSION passed=true assertions="<<checks<<"\n";return 0;
  }catch(const std::exception& e){std::cerr<<"QUERY_REGRESSION failed: "<<e.what()<<"\n";return 1;}}

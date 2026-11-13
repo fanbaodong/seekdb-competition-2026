@@ -1,0 +1,10 @@
+{
+  "label": "release-material",
+  "command": [
+    "python3",
+    "tests/check_material.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"passed\": true, \"bytes\": 108716, \"sha256\": \"403e66c1b9cd6ca59dc0d8dcb2fd984b3b9c07229564a700a257d667bfd97725\", \"source_sha256\": \"93e2fb1712cb07dbedf3d6591cb287d78a6bd6190b1198114a8e4fe2504e1e38\", \"changed_json_pointers\": [\"/version_context/runtime_relation\", \"/version_context/prior_platform_feedback\"], \"all_other_bytes_unchanged\": true, \"historical_conversation_records_unchanged\": 13, \"user_records\": 4, \"historical_experiments_unchanged\": 5, \"all_outputs_match_original_artifacts\": true, \"locally_supplied_pointers_checked\": 5, \"serialization_sizes\": {\"ascii=False,indent=None\": 107716, \"ascii=False,indent=2\": 108716, \"ascii=False,indent=4\": 109650, \"ascii=True,indent=None\": 119314, \"ascii=True,indent=2\": 120314, \"ascii=True,indent=4\": 121248}, \"sensitive_pattern_matches\": 0, \"does_not_validate_unknown_grader_report_or_platform_lock\": true}\n",
+  "stderr": ""
+}

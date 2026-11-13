@@ -41,7 +41,7 @@ size_t utf8_count(std::string_view s) {
  }
  return n;
 }
-std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0) {
+std::vector<float> parse_vector_text_legacy(const std::string& text,size_t dimension=0) {
  const char* p=text.c_str(); const char* end=p+text.size();
  auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
  ws();if(p==end||*p++!='[')fail("INVALID_VALUE","vector literal must be [numbers]");
@@ -68,6 +68,26 @@ std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0)
   ws();if(p==end)fail("INVALID_VALUE","unterminated vector");if(*p==']'){++p;break;}if(*p++!=',')fail("INVALID_VALUE","expected vector comma");
  }
  ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;
+}
+
+std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0){
+ const char* p=text.data();const char* end=p+text.size();
+ auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
+ std::vector<float> out;
+ // Preserve the legacy syntax/underflow behavior without keeping two vectors.
+ auto fallback=[&]{std::vector<float>().swap(out);return parse_vector_text_legacy(text,dimension);};
+ ws();if(p==end||*p++!='[')return fallback();ws();if(dimension)out.reserve(std::min({dimension,text.size()/2,size_t(4096)}));
+ if(p<end&&*p==']'){++p;ws();if(p==end)return out;return fallback();}
+ for(;;){
+  ws();if(p==end)return fallback();const char* first=p;
+  if(*first=='+'){++first;if(first==end||*first=='-'||*first=='+')return fallback();}
+  double number=0;auto parsed=std::from_chars(first,end,number,std::chars_format::general);
+  if(parsed.ec!=std::errc{}||parsed.ptr==first||!std::isfinite(number))return fallback();
+  float value=static_cast<float>(number);if(!std::isfinite(value))return fallback();p=parsed.ptr;out.push_back(value);ws();
+  if(p==end)return fallback();
+  if(*p==']'){++p;ws();if(p==end)return out;return fallback();}
+  if(*p++!=',')return fallback();
+ }
 }
 Value normalize(const Value& v,const Column& c) {
  if(c.type==Type::Integer){if(!std::holds_alternative<int64_t>(v))fail("TYPE","BIGINT requires integer literal");}
@@ -139,6 +159,18 @@ double squared_distance_avx2(const char* a,const std::vector<float>& q) {
 }
 __attribute__((target("avx2")))
 float distance_screen_avx2(const char* a,const std::vector<float>& q){
+ if(q.size()==128){
+ __m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
+ for(;i<128;i+=16){
+  const __m256 x=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(a+4*i)),_mm256_loadu_ps(q.data()+i));
+  const __m256 y=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(a+4*i+32)),_mm256_loadu_ps(q.data()+i+8));
+  acc0=_mm256_add_ps(acc0,_mm256_mul_ps(x,x));acc1=_mm256_add_ps(acc1,_mm256_mul_ps(y,y));
+ }
+ alignas(32) float lanes[8];_mm256_store_ps(lanes,_mm256_add_ps(acc0,acc1));
+ float sum=((lanes[0]+lanes[1])+(lanes[2]+lanes[3]))+((lanes[4]+lanes[5])+(lanes[6]+lanes[7]));
+
+ return sum;
+ }
  __m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
  for(;i+16<=q.size();i+=16){
   const __m256 x=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(a+4*i)),_mm256_loadu_ps(q.data()+i));
@@ -175,7 +207,7 @@ struct Engine::Impl {
  struct Undo {enum Kind{RowChange,TableCreate,IndexCreate} kind;std::string table,name;int64_t id=0;std::optional<Ref> old;};
  struct CP {size_t column;std::string op;Value value;};
  struct CE {size_t column;bool distance;std::vector<float> query;};
- struct ScanRow {int64_t id;Ref ref;};
+ struct ScanRow {int64_t id;uint32_t row,vector;};
  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
  int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;
  std::string directory;std::map<std::string,Table> tables;std::vector<Undo> undo;std::vector<char> buffered;
@@ -211,6 +243,16 @@ struct Engine::Impl {
  }
  Row read_row(const Table& t,const Ref& r)const{Row out;out.reserve(t.columns.size());for(size_t i=0;i<t.columns.size();++i)out.push_back(value(t,r,i));return out;}
  void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}
+ uint64_t append_row(const std::string& name,const Table& t,const Row& row){
+  // Complete and checksum a frame before writing it. Any exception is handled
+  // by execute's statement-start truncate, including earlier buffered frames.
+  const size_t frame=buffered.size();u32(buffered,magic);u32(buffered,0);u64(buffered,0);
+  const size_t payload=buffered.size();buffered.push_back(2);str(buffered,name);const size_t row_start=buffered.size();encode_row(buffered,t,row);
+  const size_t size=buffered.size()-payload;if(size>UINT32_MAX)fail("LIMIT","record too large");
+  const auto hash=hash_bytes(buffered.data()+payload,size);for(int i=0;i<4;++i)buffered[frame+4+i]=static_cast<char>(size>>(8*i));for(int i=0;i<8;++i)buffered[frame+8+i]=static_cast<char>(hash>>(8*i));
+  const uint64_t result=end+row_start-frame;end+=header+size;
+  if(buffered.size()>1024*1024){write_all(buffered.data(),buffered.size(),end-buffered.size());buffered.clear();}return result;
+ }
  void apply_frame(uint64_t at){const char* payload=mapped+at+header;Reader r{payload,payload+get32(mapped+at+4)};r.need(1);unsigned kind=static_cast<unsigned char>(*r.p++);if(kind==4)return;
   std::string name=r.text();
   if(kind==1){Table t;uint32_t n=r.n32();for(uint32_t i=0;i<n;++i){Column c;c.name=r.text();auto type=r.n32();if(type>2)fail("CORRUPT","invalid schema type");c.type=static_cast<Type>(type);c.width=r.n32();c.primary=r.n32()!=0;if(c.primary)t.primary=i;if(c.type==Type::Vector)t.vector=static_cast<int>(i);t.columns.push_back(std::move(c));}tables.emplace(name,std::move(t));}
@@ -247,7 +289,8 @@ struct Engine::Impl {
  const std::vector<ScanRow>* cached_scan(const std::string& name,const Table& t,const std::vector<CP>& predicates){
   // Large tables keep the original streaming path. Bound both cache metadata
   // and temporary construction space independently of database/vector size.
-  if(t.rows.size()>scan_cache_budget/sizeof(ScanRow)||predicates.size()>16)return nullptr;
+  // Persistent offsets stay 64-bit. Only this bounded cache uses 32-bit offsets.
+  if(end>UINT32_MAX||t.rows.size()>scan_cache_budget/sizeof(ScanRow)||predicates.size()>16)return nullptr;
   size_t text_bytes=name.size();for(const auto& p:predicates)if(auto s=std::get_if<std::string>(&p.value))text_bytes+=s->size();
   if(text_bytes>4096)return nullptr;
   size_t found=scan_cache.size();
@@ -267,8 +310,9 @@ struct Engine::Impl {
   if(scan_cache[found].ready)return &scan_cache[found].rows;
   scan_cache.erase(scan_cache.begin()+found);
   ScanCache entry{name,predicates,{},true,scan_cache_clock};size_t count=t.rows.size();if(!predicates.empty()){count=0;for(const auto& item:t.rows)count+=matches(t,item.second,predicates);}entry.rows.reserve(count);
-  for(const auto& item:t.rows)if(matches(t,item.second,predicates))entry.rows.push_back({item.first,item.second});
+  for(const auto& item:t.rows)if(matches(t,item.second,predicates))entry.rows.push_back({item.first,static_cast<uint32_t>(item.second.row),static_cast<uint32_t>(item.second.vector)});
 
+  std::sort(entry.rows.begin(),entry.rows.end(),[](const ScanRow& a,const ScanRow& b){return a.vector<b.vector;});
   const size_t bytes=entry.rows.capacity()*sizeof(ScanRow);
   while(!scan_cache.empty()&&(scan_cache_bytes+bytes>scan_cache_budget||scan_cache.size()>=16)){
    evict();
@@ -330,7 +374,7 @@ struct Engine::Impl {
    // for a point lookup. Other scans can reuse contiguous visible row offsets.
    const std::vector<ScanRow>* scan=nullptr;
    if(first==t.rows.begin()&&last==t.rows.end())scan=cached_scan(q.table,t,predicates);
-   if(scan){for(const auto& row:*scan)consider(row.id,row.ref);}
+   if(scan){for(const auto& row:*scan)consider(row.id,Ref{row.row,row.vector});}
    else{for(auto it=first;it!=last;++it)if(matches(t,it->second,predicates))consider(it->first,it->second);}
    std::sort(best.begin(),best.end(),better);for(const auto& c:best)project(c.ref);return;
   }
@@ -350,7 +394,7 @@ struct Engine::Impl {
   if(columns.size()!=t.columns.size())fail("SCHEMA","INSERT must provide all columns");
   if(q.rows.empty())fail("SYNTAX","INSERT requires rows");
   std::set<int64_t> seen;std::vector<std::pair<int64_t,uint64_t>> added;added.reserve(q.rows.size());
-  for(auto& input:q.rows){if(input.size()!=columns.size())fail("SCHEMA","INSERT column count mismatch");Row row(t.columns.size());for(size_t i=0;i<input.size();++i)row[columns[i]]=normalize(input[i],t.columns[columns[i]]);int64_t id=std::get<int64_t>(row[t.primary]);if(t.rows.count(id)||!seen.insert(id).second)fail("DUPLICATE_KEY","duplicate primary key");std::vector<char> b{2};str(b,q.table);size_t off=b.size();encode_row(b,t,row);uint64_t at=append(b);added.emplace_back(id,at+off);}
+  for(auto& input:q.rows){if(input.size()!=columns.size())fail("SCHEMA","INSERT column count mismatch");Row row(t.columns.size());for(size_t i=0;i<input.size();++i)row[columns[i]]=normalize(input[i],t.columns[columns[i]]);int64_t id=std::get<int64_t>(row[t.primary]);if(t.rows.count(id)||!seen.insert(id).second)fail("DUPLICATE_KEY","duplicate primary key");added.emplace_back(id,append_row(q.table,t,row));}
   flush();undo.reserve(undo.size()+added.size());for(auto& a:added){row_undo(q.table,a.first);t.rows[a.first]=row_ref(t,a.second);}Result r;r.affected=added.size();return r;
  }
  Result update(const Update& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<std::pair<size_t,Value>> assignments;std::set<size_t> seen;for(auto& a:q.assignments){size_t col=column(t,a.first);if(col==t.primary)fail("UNSUPPORTED","primary key updates are unsupported");if(!seen.insert(col).second)fail("SCHEMA","duplicate assignment");assignments.emplace_back(col,normalize(a.second,t.columns[col]));}if(assignments.empty())fail("SYNTAX","empty UPDATE");

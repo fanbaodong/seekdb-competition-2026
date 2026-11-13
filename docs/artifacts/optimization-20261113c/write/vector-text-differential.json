@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "cases": 211162,
+  "seed": 118633,
+  "comparison": "legacy error code and exact float32 bytes",
+  "additional_boundary": "six 4096-dimensional vectors ending in underflow/subnormal/float32 boundary values"
+}

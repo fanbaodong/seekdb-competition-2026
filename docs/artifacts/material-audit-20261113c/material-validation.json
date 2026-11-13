@@ -1,0 +1,25 @@
+{
+  "source_commit": "053891820923d4b7f015fadbab747625599b09eb",
+  "source_material_sha256": "93e2fb1712cb07dbedf3d6591cb287d78a6bd6190b1198114a8e4fe2504e1e38",
+  "source_bytes": 108414,
+  "material_sha256": "403e66c1b9cd6ca59dc0d8dcb2fd984b3b9c07229564a700a257d667bfd97725",
+  "raw_bytes": 108716,
+  "changes": [
+    {
+      "pointer": "/version_context/runtime_relation",
+      "before": "提交只更新学习材料、原始回执与复现附件，数据库源码、测试、依赖、构建配置和官方题包均未修改。",
+      "after": "本文件保存2026-11-11形成的历史学习记录，来源提交为053891820923d4b7f015fadbab747625599b09eb。来源提交当时只更新材料和附件，未修改运行时实现。本次提交继续由Agent独立优化源码；下列历史实验不代表对本次源码的新测试，也不将后续性能优化归为参与者贡献。"
+    },
+    {
+      "pointer": "/version_context/prior_platform_feedback",
+      "before": "用户在本轮新记录前提供的平台反馈为MySQL正式用例通过、性能E=2975.859995、Agent原始分0。新材料尚无平台评分。",
+      "after": "这是2026-11-11记录形成前收到的历史反馈：MySQL正式用例通过、性能E=2975.859995、Agent原始分0。这些数值属于此前版本，不是本次提交的成绩；下列对话与实验仍保留其原始时间和版本范围。"
+    }
+  ],
+  "all_other_bytes_unchanged": true,
+  "historical_conversations_unchanged": 13,
+  "historical_experiment_output_strings_unchanged": 5,
+  "same_digest_as_historical_valid_submission": false,
+  "platform_root_cause_confirmed": false,
+  "official_grader_run_or_score_promised": false
+}

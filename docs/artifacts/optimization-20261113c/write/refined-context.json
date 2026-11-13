@@ -1,0 +1,11 @@
+{
+  "base": "65528018bb2a5f761a317fe764f75a4b17d8fdc3",
+  "purpose": "review-refined W2+W4",
+  "source_sha256": {
+    "combined.cpp": "2154fabce1367158a3bbf69afc913659dc5f0fa057abf148b6203756f10b5a0f",
+    "w4_single_parse.cpp": "d9a564b093e11d7d800569da4f9c7d110c5630e5ad12a3af124ab721398d08ec",
+    "combined.patch": "db75a7594b9ff4cabf0c1a7cb28718a3a172654bdc4185036a09f0682abcff6a",
+    "vector_text_diff.cpp": "b27a3023c1fd9d7a4fd11d09c7eec4b475444c22be96daedafe2f040527da4a7",
+    "large_insert_atomic.cpp": "1b622386fce8155c5dae0eef9fba68a21063b79addbfc56a4923833da4ecd53c"
+  }
+}
