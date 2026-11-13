@@ -13,6 +13,8 @@ official JSONL protocol from upstream commit
   are immediately visible in the current session. Failure rolls back only that
   statement's changes and truncates its suffix. ROLLBACK reverts the whole
   transaction. Commit appends a marker and calls `fdatasync` before success.
+  Rows are mapped at statement completion. The commit-only marker needs no
+  remapping for queries; recovery and truncation still map the complete file.
 - Startup validates frame boundaries and hashes, replays only complete committed
   groups, and truncates an incomplete/uncommitted suffix. It does not modify the
   committed prefix. File creation also synchronizes the parent directory.
@@ -20,31 +22,28 @@ official JSONL protocol from upstream commit
   offsets. There is no full-precision vector copy resident in the engine. File pages can be
   reclaimed under cgroup memory pressure. One process holds an exclusive file lock.
 - Admitted L2 candidates and final ordering use the original double kernel over
-  stored float32 values. For ascending queries with 32–4096 dimensions, an AVX2
+  stored float32 values. For ascending queries with 32–4096 dimensions, an AVX2 or SSE2
   float32 screen can reject only candidates outside a conservative relative and
   absolute error bound. Overflow, close candidates and unsupported paths use
   double. Runtime AVX2 dispatch retains the SSE2 fallback. No `-ffast-math`,
   approximate search, FMA contraction or external vector library is used. See
   [the rejection bound](numeric-screen.md).
-- Repeated queries can also use a lossy 8-bit coordinate index, capped at 2 MiB
-  for one table. Its triangle-inequality bound rejects only impossible winners;
-  admitted candidates and returned distances use original float32 data and the
-  unchanged double kernel. Constant/out-of-range, small/large-table and CPU
-  fallback paths remain exact. All mutations invalidate it. See the
-  [byte-index bound and lifecycle](quantized-screen.md).
+- The optional byte index introduced in 0ae4a16 has been removed after the
+  participant reported lower official performance. The current implementation
+  scans original mapped vectors and retains only ordinary candidate metadata.
 - WHERE is evaluated before candidate selection. A bounded heap retains K
   candidates, ordered by distance (or ordinary key) and primary key. The result
   reports Euclidean distance. Index declarations are persisted metadata; queries
   still use exact scanning and therefore always reflect current visible records.
 - Scalar filters compare mapped integer/string bytes without allocating a Value
   per predicate. Distance selection uses a numeric candidate heap. A bounded LRU
-  stores stable row-node pointers and ordinals for repeated table/predicate combinations: first
+  stores contiguous visible row offsets for repeated table/predicate combinations: first
   occurrence registers a probation entry, second occurrence builds the list.
   There are at most 16 entries and 1 MiB of retained candidate capacity, with
   bounded predicate metadata. Every non-SELECT execution invalidates all entries
   before changes, including transaction boundaries and failed writes. The cache
   contains no vectors or query answers and does not alter persistent storage.
-  Tables over 65,536 rows use the streaming scan on x86_64. Filtered construction
+  Tables over 43,690 rows use the streaming scan on x86_64. Filtered construction
   counts matches before allocating exactly the needed list, avoiding a full-table
   temporary and shrink-to-fit copy. A new list can occupy at most 1 MiB before
   old entries are evicted; these index limits are not a total cgroup memory bound.
@@ -53,6 +52,12 @@ official JSONL protocol from upstream commit
   current span. Floating literals use `from_chars`, with the previous `strtod`
   path for out-of-range conversion so finite subnormal/underflow behavior stays
   intact. Nonfinite values remain rejected.
+- Vector normalization reads the input by const reference and reserves a bounded
+  initial result capacity; it avoids an intermediate copy of the quoted vector.
+- Ordinary quoted query vectors parse directly from character spans without
+  allocating a token string per coordinate. Uncommon syntax, comments and numeric
+  boundaries fall back to the original parser, preserving its accepted grammar
+  and errors. This adds no query-result cache.
 - `query()` streams rows through callbacks. Unordered scans and primary-key
   ascending/descending order do not retain output rows. `execute(Select)` is a
   convenience materializing API used by bounded tests/benchmarks. Callbacks must

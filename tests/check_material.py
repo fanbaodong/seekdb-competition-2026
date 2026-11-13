@@ -1,5 +1,6 @@
 """Local input checks, not an implementation of the organizer's Agent grader."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -35,14 +36,23 @@ def main():
         ['git', 'show', source + ':agent/conversation.json'], cwd=ROOT))
     fields = lambda m: (m['id'], m['role'], m['content'])
     assert list(map(fields, data['conversations'])) == list(map(fields, old['conversations']))
-    assert len(data['conversations']) == 45
-    assert sum(m['role'] == 'user' for m in data['conversations']) == 15
-    assert len(data['experiments']) == 21
+    assert len(data['conversations']) == 13
+    assert sum(m['role'] == 'user' for m in data['conversations']) == 4
+    assert sum(m['source_kind'] == 'actual_agent_question' for m in data['conversations']) == 4
+    assert sum(m['source_kind'] == 'agent_result_annotation_not_verbatim_chat' for m in data['conversations']) == 5
+    assert all(m.get('record_type') for m in data['conversations'])
+    assert len(data['experiments']) == 5
+    # Verify that each selected result comes from the historical raw artifact.
+    spec = importlib.util.spec_from_file_location('material_packager', ROOT/'agent/package_material.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    expected_data, _, _ = module.build_data()
+    assert data == expected_data, 'material differs from the declared authentic selection'
     for experiment in data['experiments']:
         assert isinstance(experiment['output'], str)
         json.loads(experiment['output'], object_pairs_hook=no_duplicates,
                    parse_constant=nonstandard)
-    for evidence in data['evidence_locations']:
+    for evidence in data.get('evidence_locations', []):
         value = data
         assert evidence['pointer'].startswith('/')
         for part in evidence['pointer'].split('/')[1:]:
@@ -54,11 +64,12 @@ def main():
     sizes = {f'ascii={ascii},indent={indent}': len(json.dumps(
         data, ensure_ascii=ascii, indent=indent, allow_nan=False).encode()) + 1
         for ascii in (False, True) for indent in (None, 2, 4)}
-    assert max(sizes.values()) < 120000
+    assert max(sizes.values()) < 50000
     print(json.dumps({'passed': True, 'bytes': len(raw), 'sha256': digest,
-                      'serialization_sizes': sizes, 'conversation_contents_unchanged': 45,
-                      'user_records': 15, 'experiments': 21,
-                      'locally_supplied_pointers_checked': len(data['evidence_locations']),
+                      'serialization_sizes': sizes, 'conversation_contents_unchanged': 13,
+                      'user_records': 4, 'actual_questions': 4, 'agent_annotations': 5,
+                      'experiments': 5, 'all_selected_outputs_match_original_artifacts': True,
+                      'locally_supplied_pointers_checked': len(data.get('evidence_locations', [])),
                       'does_not_validate_unknown_grader_report_or_platform_lock': True}))
 
 

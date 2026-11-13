@@ -149,8 +149,12 @@ class Parser {
   }
   std::vector<float> vector(bool allow_string=true) {
     if (allow_string && token.kind==Kind::String) {
-      std::string contents=token.text;
+      std::string contents=std::move(token.text);
       advance();
+      {
+        std::vector<float> direct;
+        if (plain_vector(contents,direct)) return direct;
+      }
       Parser nested(contents);
       auto values=nested.vector(false);
       if (nested.token.kind != Kind::End) fail("trailing vector literal content",nested.token.position);
@@ -172,6 +176,26 @@ class Parser {
     return values;
   }
  private:
+  // Ordinary numeric vectors need no token/string allocation per coordinate.
+  // Any uncommon syntax or conversion boundary goes through the original parser,
+  // preserving comments, separated unary signs and existing error behavior.
+  static bool plain_vector(const std::string& text,std::vector<float>& values) {
+    const char* p=text.data();const char* end=p+text.size();
+    auto ws=[&]{while(p<end&&space(*p))++p;};
+    ws();if(p==end||*p++!='[')return false;ws();
+    if(p<end&&*p==']'){++p;ws();return p==end;}
+    values.reserve(std::min(size_t(256),text.size()/4));
+    for(;;){
+      ws();if(p==end)return false;
+      if(*p=='+'){++p;if(p==end||(*p!='.'&&!ascii_digit(*p)))return false;}
+      double number=0;auto parsed=std::from_chars(p,end,number,std::chars_format::general);
+      if(parsed.ec!=std::errc{}||parsed.ptr==p||!std::isfinite(number))return false;
+      float value=static_cast<float>(number);if(!std::isfinite(value))return false;
+      values.push_back(value);p=parsed.ptr;ws();if(p==end)return false;
+      if(*p==']'){++p;ws();return p==end;}
+      if(*p++!=',')return false;
+    }
+  }
   Lexer lexer;
   Token token;
   size_t condition_depth=0;

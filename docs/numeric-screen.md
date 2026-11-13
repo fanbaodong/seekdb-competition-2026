@@ -4,7 +4,7 @@ The screen changes work performed, not the distance accepted by the heap. Let
 `D` be the existing double squared-distance kernel result for a candidate and
 `T` the worst retained double result. The numeric heap compares `(D, primary key)`;
 equal distances retain the smaller primary key. The screen is used only for
-ascending queries, a full heap, AVX2, and dimension `32 <= n <= 4096`.
+ascending queries, a full heap, SSE2 or AVX2, and dimension `32 <= n <= 4096`.
 
 The implementation computes a float32 squared sum `rough`. It rejects only if
 `rough` is finite and
@@ -19,7 +19,9 @@ A = 16 * n * FLT_MIN
 smallest subnormal. Everything else falls back to the unchanged double kernel.
 The comparison is strict. An inconclusive boundary cannot eliminate a candidate
 that might win through the primary-key tie rule. Descending, smaller/larger
-dimensions and CPUs without AVX2 do not use this screen.
+dimensions and CPUs without SSE2 do not use this screen. AVX2 uses two 8-lane
+accumulators; SSE2 uses two 4-lane accumulators and its own reduction. Both paths
+use fewer than `n+8` rounding factors and the same conservative bound below.
 
 ## Error budget and assumptions
 
@@ -28,7 +30,7 @@ finite stored float32 values; conversions to double are exact. The normal
 execution environment uses round-to-nearest, with no fast-math or FMA contraction.
 The program does not enable denormals-are-zero or change the floating-point
 environment; preservation of float32 inputs during double conversion is assumed.
-AVX2 subtraction, multiplication and addition are separate operations. The
+SSE2/AVX2 subtraction, multiplication and addition are separate operations. The
 vector reduction and scalar tail are explicitly included. Changing precision,
 compiler arithmetic options or the reduction requires revisiting this argument.
 

@@ -1,0 +1,12 @@
+{
+  "label": "release-stdio",
+  "command": [
+    "python3",
+    "tests/stdio_regression.py",
+    "--command",
+    "[\"/mnt/c/Users/Lenovo/Desktop/\\u6570\\u636e\\u5e93\\u5927\\u8d5b/MiniVectorDB/perf-20261113b/crash-release/minivectordb-linux\", \"--data\", \"{data_dir}\"]"
+  ],
+  "exit_code": 0,
+  "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.4944524860002275, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-stdio-qkep1713\"}\n",
+  "stderr": ""
+}

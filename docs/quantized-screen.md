@@ -1,5 +1,9 @@
 # Bounded byte index for exact rejection
 
+Historical design of commit 0ae4a16. This index was subsequently removed after
+the participant reported a performance-score regression. It is not active in
+the current engine; the historical proof and measurements are retained for audit.
+
 This optimization was independently designed and measured by the Agent on
 2026-11-13 after profiling the c493 baseline. It is not a participant contribution
 or a continuation of the learning experiment. It changes the amount of work,

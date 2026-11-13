@@ -6,13 +6,13 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-13 validation:** all **20 public cases pass**, along with 623 JSONL,
-19,480 core and 4,776,619 query assertions, 35 crash scenarios and a 246 MB
-database under 128 MiB. Relative to c493, five alternating Docker pairs reduce
-median JSONL query time **9.20%** and core query time **27.02%**. Write median time
-increases 1.49%; query peak memory increases 0.92 MB. This measured tradeoff does
-not guarantee a higher official E. See the [validation record](docs/validation-20261113.md)
-and [Agent-input investigation](docs/agent-input-check-20261113.md).
+**2026-11-13 second revision:** all **20 public cases pass**, along with 623 JSONL,
+19,480 core and 2,439,018 query assertions, 35 crash scenarios and a 246 MB
+database under 128 MiB. The previous byte index is removed after the reported
+score regression. Normal AVX2 transport time/memory are effectively flat versus
+c493; the newly supported SSE2 screen is 2.887x faster in a forced-path core test.
+No official E above 4000 is claimed. See the [validation record](docs/validation-20261113-second.md)
+and [material audit](docs/agent-audit-20261113-second.md).
 
 ## Build and run
 
@@ -21,10 +21,10 @@ vendored nlohmann/json v3.11.3 (MIT); the engine has no database/index dependenc
 No runtime network, server port, package installation or download is required.
 
 ```sh
-docker build -t minivectordb:release-20261113 .
+docker build -t minivectordb:release-20261113b .
 docker run --rm -i --network none --cpus 2 --memory 2g --memory-swap 2g \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  -v minivectordb-data:/data minivectordb:release-20261113
+  -v minivectordb-data:/data minivectordb:release-20261113b
 ```
 
 The default entry point restores `/data`, proactively emits exactly
@@ -60,9 +60,9 @@ cases and driver are included unchanged from the official commit above.
 Each output path must be new.
 
 ```sh
-python3 protocol_check/run.py --image minivectordb:release-20261113 \
+python3 protocol_check/run.py --image minivectordb:release-20261113b \
   --handshake-only --output protocol-results/handshake
-python3 protocol_check/run.py --image minivectordb:release-20261113 \
+python3 protocol_check/run.py --image minivectordb:release-20261113b \
   --output protocol-results/public
 ```
 
@@ -75,7 +75,7 @@ ctest --test-dir build --output-on-failure
 python3 tests/stdio_regression.py \
   --command '["./build/minivectordb","--data","{data_dir}"]'
 docker run --rm --network none --cpus 2 --memory 128m --memory-swap 128m \
-  --entrypoint resource_test minivectordb:release-20261113 /data/large
+  --entrypoint resource_test minivectordb:release-20261113b /data/large
 ```
 
 `minivectordb-local --local-protocol` remains a separate developer tool accepting
@@ -96,9 +96,9 @@ memory. Historical reports using the older internal observer are labeled.
 See [design and limits](docs/design.md) for record layout, durability and remaining
 index/sort/log-size limits. `agent/conversation.json` contains real development
 excerpts and actual local evidence; root `conversation.json` is an identical
-compatibility copy. The five topic groups retain 15 actual participant messages,
-technical corrections and 21 experiment records within the 128 KiB limit.
-The current material is 78,283 bytes; `python3 tests/check_material.py` verifies
+compatibility copy. One complete TopK chain retains four actual participant
+messages, their questions/corrections and five experiments within the 128 KiB limit.
+The current material is 32,497 bytes; `python3 tests/check_material.py` verifies
 its exact original conversation contents, hashes, pointers and serialization sizes.
-Agent work is not attributed to student learning, and groups are not asserted to
-be separately scoreable instances.
+Agent work is not attributed to student learning; repeated steps are not claimed
+as separately scoreable instances.

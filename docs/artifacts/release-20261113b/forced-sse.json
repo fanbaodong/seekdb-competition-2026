@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "started_at_utc": "2026-11-13T06:41:05.993506+00:00",
+  "base_commit": "c4936141c7c308bfd8f82f4bcee22e3762e6dc5d",
+  "candidate_source_sha256": {
+    "src/db.hpp": "9dc8e61a569e444ae4fb35b31260e5fd29350f1e0d755fcb15ddd5ccff402d44",
+    "src/engine.cpp": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+    "src/parser.cpp": "add05d6ecbca7412864bd0cf3d705218e7153c2ed46290901f0591c06cdbbfa6",
+    "tests/benchmark.cpp": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+    "tests/query_regression.cpp": "96dc045026fe663077b607a81dcc23330a43947d67a356b3941a730e7fc5b00b"
+  },
+  "seeds": [
+    7171,
+    7172,
+    7173
+  ],
+  "build": "/tmp/mvdb-final-sse-cx1blhqn",
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-final-sse-cx1blhqn/baseline",
+      "/tmp/mvdb-final-sse-cx1blhqn/baseline/benchmark.cpp",
+      "/tmp/mvdb-final-sse-cx1blhqn/baseline/engine.cpp",
+      "/tmp/mvdb-final-sse-cx1blhqn/baseline/parser.cpp",
+      "-o",
+      "/tmp/mvdb-final-sse-cx1blhqn/baseline/benchmark"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-final-sse-cx1blhqn/candidate",
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/benchmark.cpp",
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/engine.cpp",
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/parser.cpp",
+      "-o",
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/benchmark"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/mvdb-final-sse-cx1blhqn/candidate",
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/query_regression.cpp",
+      "-o",
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/query_regression"
+    ]
+  ],
+  "trials": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-final-sse-cx1blhqn/baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-final-sse-cx1blhqn/data/baseline",
+        "--seed",
+        "7171"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 7171,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 1000,
+        "write_seconds": 0.668943166,
+        "query_seconds": 0.306011226,
+        "restart_seconds": 0.005297624,
+        "oracle_seconds": 0.635265337,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 119968,
+        "output_bytes": 237888
+      }
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-final-sse-cx1blhqn/candidate/benchmark",
+        "--data-root",
+        "/tmp/mvdb-final-sse-cx1blhqn/data/candidate",
+        "--seed",
+        "7171"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 7171,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 1000,
+        "write_seconds": 0.620917208,
+        "query_seconds": 0.106093987,
+        "restart_seconds": 0.005279179,
+        "oracle_seconds": 0.615130549,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 119716,
+        "output_bytes": 237888
+      }
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-final-sse-cx1blhqn/candidate/benchmark",
+        "--data-root",
+        "/tmp/mvdb-final-sse-cx1blhqn/data/candidate",
+        "--seed",
+        "7172"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 7172,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 1000,
+        "write_seconds": 0.581962657,
+        "query_seconds": 0.104503134,
+        "restart_seconds": 0.005337254,
+        "oracle_seconds": 0.610255864,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 120188,
+        "output_bytes": 237698
+      }
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-final-sse-cx1blhqn/baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-final-sse-cx1blhqn/data/baseline",
+        "--seed",
+        "7172"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 7172,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 1000,
+        "write_seconds": 0.617039546,
+        "query_seconds": 0.314669775,
+        "restart_seconds": 0.005440676,
+        "oracle_seconds": 0.631128716,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 119972,
+        "output_bytes": 237698
+      }
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/tmp/mvdb-final-sse-cx1blhqn/baseline/benchmark",
+        "--data-root",
+        "/tmp/mvdb-final-sse-cx1blhqn/data/baseline",
+        "--seed",
+        "7173"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 7173,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 1000,
+        "write_seconds": 0.644215468,
+        "query_seconds": 0.30624977,
+        "restart_seconds": 0.005432564,
+        "oracle_seconds": 0.634018834,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 119964,
+        "output_bytes": 237815
+      }
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/tmp/mvdb-final-sse-cx1blhqn/candidate/benchmark",
+        "--data-root",
+        "/tmp/mvdb-final-sse-cx1blhqn/data/candidate",
+        "--seed",
+        "7173"
+      ],
+      "result": {
+        "kind": "local_core_not_official",
+        "seed": 7173,
+        "rows": 10000,
+        "dimensions": 128,
+        "queries": 1000,
+        "write_seconds": 0.657236238,
+        "query_seconds": 0.109834498,
+        "restart_seconds": 0.005236417,
+        "oracle_seconds": 0.622841475,
+        "recall_unfiltered": 1,
+        "recall_filtered": 1,
+        "data_file_bytes": 5650782,
+        "harness_peak_rss_kib": 119960,
+        "output_bytes": 237815
+      }
+    }
+  ],
+  "forced_dispatch": {
+    "baseline": {
+      "engine_decisions_replaced": 2,
+      "original_engine_sha256": "9f5aa19e3e01e0315148224416c87611c7ad8ad581f4137fdf912f8185bc92a0",
+      "forced_engine_sha256": "266e98d4bd7b5358c9d952572a3f420cf9c2b2da3e106cd2cc07f7ec2be17d47"
+    },
+    "candidate": {
+      "engine_decisions_replaced": 2,
+      "original_engine_sha256": "83d7346a390b6c33df98d29603b9e5b410628a5db77f129c42ba0c8cd231fd6a",
+      "forced_engine_sha256": "6853d5bda22ed8054b19171fcce2d23759f06d283ea89792420735acd1fda289"
+    }
+  },
+  "binary_sha256": {
+    "baseline": "43c7a0dc60c5ea9b01fbbf9ae0a1abed795724bfb28ef4fe87e522aca187f68f",
+    "candidate": "94b96d357ecca341a0193dd74027a6e6be9b5f18664ac95bac4ae5539d0f58ee"
+  },
+  "scope": "Temporary native builds force both runtime AVX2 decisions false; actual host still supports AVX2. Baseline disables its AVX-only float screen, candidate selects SSE2 float screen. Exact full-sort and restart checks run for every benchmark. Not official hardware or E.",
+  "regression": {
+    "command": [
+      "/tmp/mvdb-final-sse-cx1blhqn/candidate/query_regression",
+      "/tmp/mvdb-final-sse-cx1blhqn/regression-data"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS screening_bound discarded=14400\nPASS extended_visibility tables update delete rollback failed_insert restart constant out_of_range\nPASS cached_visibility\nPASS numeric_rank overflow finite_tie accumulated_error\nPASS exact_oracle rows=1100 dimensions=128\nPASS exact_oracle rows=140 dimensions=33\nPASS exact_oracle rows=70000 dimensions=2\nQUERY_REGRESSION passed=true assertions=2367018\n",
+    "stderr": "",
+    "AVX2_direct_tests_disabled": true
+  },
+  "median": {
+    "baseline": {
+      "write_seconds": 0.644215468,
+      "query_seconds": 0.30624977
+    },
+    "candidate": {
+      "write_seconds": 0.620917208,
+      "query_seconds": 0.106093987
+    }
+  },
+  "ended_at_utc": "2026-11-13T06:41:41.596376+00:00"
+}

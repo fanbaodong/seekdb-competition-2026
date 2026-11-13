@@ -1,0 +1,66 @@
+{
+  "baseline_commit": "c4936141c7c308bfd8f82f4bcee22e3762e6dc5d",
+  "last_submission_commit": "0ae4a164d73bfd9b98b27dc05395018bfae399a8",
+  "baseline_reported_E": 3817.384752,
+  "last_reported_E": 3097.601629,
+  "protocol_medians": {
+    "baseline": {
+      "write_seconds": 0.788846669999657,
+      "query_seconds": 0.581568220999543
+    },
+    "candidate": {
+      "write_seconds": 0.7831626500001221,
+      "query_seconds": 0.5818940079998356
+    }
+  },
+  "core_medians": {
+    "baseline": {
+      "write_seconds": 0.655132187,
+      "query_seconds": 0.089821382
+    },
+    "candidate": {
+      "write_seconds": 0.601251694,
+      "query_seconds": 0.087501827
+    }
+  },
+  "resources": {
+    "baseline": {
+      "write_metrics": 8040448,
+      "query_metrics": 8097792,
+      "write_device_counters": [
+        "8:64 rbytes=1400832 wbytes=6025216 rios=13 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0"
+      ],
+      "query_device_counters": [
+        "8:64 rbytes=1400832 wbytes=6029312 rios=13 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0"
+      ]
+    },
+    "candidate": {
+      "write_metrics": 7983104,
+      "query_metrics": 8101888,
+      "write_device_counters": [
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0"
+      ],
+      "query_device_counters": [
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0"
+      ]
+    }
+  },
+  "formal_platform_attempts_used_by_agent": 0,
+  "limits": "Normal AVX2 transport times and memory are effectively flat. Strong forced-SSE2 improvement is not proof of official hardware. No claim E exceeds 4000 or Agent grader has accepted material."
+}

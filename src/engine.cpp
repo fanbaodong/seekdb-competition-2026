@@ -41,11 +41,11 @@ size_t utf8_count(std::string_view s) {
  }
  return n;
 }
-std::vector<float> parse_vector_text(const std::string& text) {
+std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0) {
  const char* p=text.c_str(); const char* end=p+text.size();
  auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
  ws();if(p==end||*p++!='[')fail("INVALID_VALUE","vector literal must be [numbers]");
- std::vector<float> out;ws();if(p<end&&*p==']'){++p;ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;}
+ std::vector<float> out;if(dimension)out.reserve(std::min({dimension,text.size()/2,size_t(4096)}));ws();if(p<end&&*p==']'){++p;ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;}
  for(;;){
   ws();const char* start=p;
   if(p<end&&(*p=='-'||*p=='+'))++p;
@@ -69,11 +69,11 @@ std::vector<float> parse_vector_text(const std::string& text) {
  }
  ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;
 }
-Value normalize(Value v,const Column& c) {
+Value normalize(const Value& v,const Column& c) {
  if(c.type==Type::Integer){if(!std::holds_alternative<int64_t>(v))fail("TYPE","BIGINT requires integer literal");}
  else if(c.type==Type::Text){auto s=std::get_if<std::string>(&v);if(!s)fail("TYPE","VARCHAR requires string");if(utf8_count(*s)>c.width)fail("INVALID_VALUE","VARCHAR exceeds character limit");}
  else {
-  if(auto s=std::get_if<std::string>(&v))v=parse_vector_text(*s);
+  if(auto s=std::get_if<std::string>(&v)){auto values=parse_vector_text(*s,c.width);if(values.size()!=c.width)fail("INVALID_VALUE","vector dimension mismatch");return values;}
   auto a=std::get_if<std::vector<float>>(&v);if(!a||a->size()!=c.width)fail("INVALID_VALUE","vector dimension mismatch");
   for(float f:*a)if(!std::isfinite(f))fail("INVALID_VALUE","vector must contain finite float32 values");
  }
@@ -92,6 +92,20 @@ struct Reader {
  uint64_t n64(){need(8);auto n=get64(p);p+=8;return n;}
  std::string text(){auto n=n32();need(n);std::string s(p,n);p+=n;return s;}
 };
+
+#ifdef __SSE2__
+float distance_screen_sse2(const char* a,const std::vector<float>& q){
+ __m128 acc0=_mm_setzero_ps(),acc1=_mm_setzero_ps();size_t i=0;
+ for(;i+8<=q.size();i+=8){
+  const __m128 x=_mm_sub_ps(_mm_loadu_ps(reinterpret_cast<const float*>(a+4*i)),_mm_loadu_ps(q.data()+i));
+  const __m128 y=_mm_sub_ps(_mm_loadu_ps(reinterpret_cast<const float*>(a+4*i+16)),_mm_loadu_ps(q.data()+i+4));
+  acc0=_mm_add_ps(acc0,_mm_mul_ps(x,x));acc1=_mm_add_ps(acc1,_mm_mul_ps(y,y));
+ }
+ alignas(16) float lanes[4];_mm_store_ps(lanes,_mm_add_ps(acc0,acc1));float sum=(lanes[0]+lanes[1])+(lanes[2]+lanes[3]);
+ for(;i<q.size();++i){float f;std::memcpy(&f,a+4*i,4);const float d=f-q[i];sum+=d*d;}return sum;
+}
+
+#endif
 // Use double arithmetic over stored float32 values, including very large finite floats.
 double squared_distance_sse2(const char* a,const std::vector<float>& q) {
  size_t i=0;double sum=0;
@@ -136,32 +150,7 @@ float distance_screen_avx2(const char* a,const std::vector<float>& q){
  for(;i<q.size();++i){float f;std::memcpy(&f,a+4*i,4);const float d=f-q[i];sum+=d*d;}
  return sum;
 }
-// Byte codes are a rejection index, never the distances returned to the user.
-// At n<=4096 the largest possible integer sum is 4096*255*255 < 2^32.
-__attribute__((target("avx2")))
-uint32_t quantized_distance(const uint8_t* a,const uint8_t* b,size_t n){
- __m256i sum=_mm256_setzero_si256();size_t i=0;
- for(;i+16<=n;i+=16){
-  const __m256i x=_mm256_cvtepu8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(a+i)));
-  const __m256i y=_mm256_cvtepu8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(b+i)));
-  const __m256i d=_mm256_sub_epi16(x,y);
-  sum=_mm256_add_epi32(sum,_mm256_madd_epi16(d,d));
- }
- alignas(32) uint32_t lanes[8];_mm256_store_si256(reinterpret_cast<__m256i*>(lanes),sum);
- uint32_t result=0;for(auto lane:lanes)result+=lane;
- for(;i<n;++i){int d=int(a[i])-int(b[i]);result+=d*d;}return result;
-}
 #endif
-uint8_t quantize(double x,double lo,double step){
- return static_cast<uint8_t>(std::min(255.0,std::max(0.0,std::floor((x-lo)/step+0.5))));
-}
-double quantized_threshold(double distance,double step,size_t n){
- // Triangle inequality: each reconstruction error is <0.501*step*sqrt(n).
- // The extra relative slack covers the double reference and bound evaluation.
- // See docs/quantized-screen.md for the rounding argument and fallback domain.
- const double radius=std::sqrt(distance)*(1+1e-10)/step+1.002*std::sqrt(double(n));
- return radius*radius*(1+1e-10);
-}
 double squared_distance(const char* a,const std::vector<float>& q) {
  using Kernel=double(*)(const char*,const std::vector<float>&);
 #if defined(__GNUC__) && defined(__x86_64__)
@@ -186,9 +175,7 @@ struct Engine::Impl {
  struct Undo {enum Kind{RowChange,TableCreate,IndexCreate} kind;std::string table,name;int64_t id=0;std::optional<Ref> old;};
  struct CP {size_t column;std::string op;Value value;};
  struct CE {size_t column;bool distance;std::vector<float> query;};
- // Map nodes are stable until a mutation, which invalidates every scan first.
- // The ordinal is the row's PK-order position in this table's quantized index.
- struct ScanRow {const std::pair<const int64_t,Ref>* row;uint32_t quant;};
+ struct ScanRow {int64_t id;Ref ref;};
  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
  int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;
  std::string directory;std::map<std::string,Table> tables;std::vector<Undo> undo;std::vector<char> buffered;
@@ -196,12 +183,6 @@ struct Engine::Impl {
  // entry before changing visibility, including statement failure and rollback.
  static constexpr size_t scan_cache_budget=1024*1024;
  std::vector<ScanCache> scan_cache;size_t scan_cache_bytes=0;uint64_t scan_cache_clock=0;
- // One table's lossy byte index, capped independently of row/vector count.
- // Original vectors remain only in the mapped data file. No query answers are cached.
- static constexpr size_t quantized_budget=2*1024*1024;
- std::vector<uint8_t> quantized;
- std::string quantized_table,quantized_seen,quantized_failed;
- double quantized_min=0,quantized_step=0;
  static constexpr uint32_t magic=0x3146524d;static constexpr size_t header=16;
  explicit Impl(std::string dir):directory(std::move(dir)) {
   std::filesystem::create_directories(directory);std::string path=directory+"/records.mvdb";
@@ -216,7 +197,7 @@ struct Engine::Impl {
  ~Impl(){if(mapped)munmap(mapped,mapped_size);if(fd>=0)close(fd);}
  void write_all(const char* p,size_t n,uint64_t offset){while(n){ssize_t w=pwrite(fd,p,n,static_cast<off_t>(offset));if(w<0){if(errno==EINTR)continue;ioerror("write data");}if(!w)fail("IO","zero-length write");p+=w;n-=w;offset+=w;}}
  void remap(){if(mapped){munmap(mapped,mapped_size);mapped=nullptr;}mapped_size=end;if(end){void* p=mmap(nullptr,mapped_size,PROT_READ,MAP_SHARED,fd,0);if(p==MAP_FAILED)ioerror("map data");mapped=static_cast<char*>(p);}}
- void flush(){if(!buffered.empty()){write_all(buffered.data(),buffered.size(),end-buffered.size());buffered.clear();}remap();}
+ void flush(bool remap_rows=true){if(!buffered.empty()){write_all(buffered.data(),buffered.size(),end-buffered.size());buffered.clear();}if(remap_rows)remap();}
  void truncate(uint64_t offset){buffered.clear();if(ftruncate(fd,offset))ioerror("truncate data");end=offset;remap();}
  uint64_t append(const std::vector<char>& payload){if(payload.size()>UINT32_MAX)fail("LIMIT","record too large");uint64_t at=end+header;u32(buffered,magic);u32(buffered,static_cast<uint32_t>(payload.size()));u64(buffered,hash_bytes(payload.data(),payload.size()));buffered.insert(buffered.end(),payload.begin(),payload.end());end+=header+payload.size();if(buffered.size()>1024*1024){write_all(buffered.data(),buffered.size(),end-buffered.size());buffered.clear();}return at;}
  Table& table(const std::string& n){auto it=tables.find(n);if(it==tables.end())fail("NOT_FOUND","unknown table: "+n);return it->second;}
@@ -243,7 +224,9 @@ struct Engine::Impl {
   }if(end!=committed)truncate(committed);tx_start=committed;
  }
  void undo_to(size_t n){while(undo.size()>n){auto u=std::move(undo.back());undo.pop_back();if(u.kind==Undo::TableCreate)tables.erase(u.table);else if(u.kind==Undo::IndexCreate)table(u.table).indexes.erase(u.name);else{auto& rows=table(u.table).rows;if(u.old)rows[u.id]=*u.old;else rows.erase(u.id);}}}
- void commit(){append(std::vector<char>{4});flush();if(fdatasync(fd))ioerror("commit sync");committed=end;tx_start=end;undo.clear();transaction=false;}
+ // Statements already map their new rows. A commit adds only a marker, which
+ // queries never read; keep the existing mapping but synchronize all writes.
+ void commit(){append(std::vector<char>{4});flush(false);if(fdatasync(fd))ioerror("commit sync");committed=end;tx_start=end;undo.clear();transaction=false;}
  void row_undo(const std::string& name,int64_t id){auto& rows=table(name).rows;auto it=rows.find(id);Undo u{Undo::RowChange,name,"",id,std::nullopt};if(it!=rows.end())u.old=it->second;undo.push_back(std::move(u));}
  std::vector<CP> conditions(const Table& t,const std::vector<Predicate>& in){std::vector<CP> out;for(auto& p:in){size_t col=column(t,p.column);if(t.columns[col].type==Type::Vector)fail("TYPE","vector comparisons are unsupported");matches_op(0,p.op);Value v;
    // A filter string may exceed the column's maximum stored length; it simply cannot equal it.
@@ -283,35 +266,14 @@ struct Engine::Impl {
   scan_cache[found].touched=++scan_cache_clock;
   if(scan_cache[found].ready)return &scan_cache[found].rows;
   scan_cache.erase(scan_cache.begin()+found);
-  ScanCache entry{name,predicates,{},true,scan_cache_clock};
-  size_t count=t.rows.size();if(!predicates.empty()){count=0;for(const auto& item:t.rows)count+=matches(t,item.second,predicates);}
-  entry.rows.reserve(count);
-  uint32_t ordinal=0;for(const auto& item:t.rows){if(matches(t,item.second,predicates))entry.rows.push_back({&item,ordinal});++ordinal;}
+  ScanCache entry{name,predicates,{},true,scan_cache_clock};size_t count=t.rows.size();if(!predicates.empty()){count=0;for(const auto& item:t.rows)count+=matches(t,item.second,predicates);}entry.rows.reserve(count);
+  for(const auto& item:t.rows)if(matches(t,item.second,predicates))entry.rows.push_back({item.first,item.second});
+
   const size_t bytes=entry.rows.capacity()*sizeof(ScanRow);
   while(!scan_cache.empty()&&(scan_cache_bytes+bytes>scan_cache_budget||scan_cache.size()>=16)){
    evict();
   }
   scan_cache_bytes+=bytes;scan_cache.push_back(std::move(entry));return &scan_cache.back().rows;
- }
- bool prepare_quantized(const std::string& name,Table& t,size_t width){
-  if(quantized_table==name&&!quantized.empty())return true;
-  if(width<32||width>4096||t.rows.size()<256||t.rows.size()>quantized_budget/width||quantized_failed==name)return false;
-  // Build only after reuse. A single query between mutations pays no index cost.
-  if(quantized_seen!=name){quantized_seen=name;return false;}
-  double lo=INFINITY,hi=-INFINITY;
-  for(const auto& item:t.rows)for(size_t i=0;i<width;++i){float x;std::memcpy(&x,mapped+item.second.vector+4*i,4);lo=std::min(lo,double(x));hi=std::max(hi,double(x));}
-  if(!(hi>lo)){quantized_failed=name;return false;}
-  quantized_table.clear();const size_t bytes=t.rows.size()*width;
-  // Avoid vector's geometric growth retaining more than the fixed budget.
-  if(bytes>quantized.capacity())std::vector<uint8_t>().swap(quantized);
-  quantized.resize(bytes);
-  quantized_min=lo;quantized_step=(hi-lo)/255;
-  size_t index=0;
-  for(const auto& item:t.rows){
-   for(size_t i=0;i<width;++i){float x;std::memcpy(&x,mapped+item.second.vector+4*i,4);quantized[index*width+i]=quantize(x,lo,quantized_step);}++index;
-  }
-  // Row ordinals and cached node pointers remain valid while visibility is unchanged.
-  quantized_table=name;return true;
  }
  CE expression(const Table& t,const Expr& e){size_t col=column(t,e.column);if(e.distance){if(t.columns[col].type!=Type::Vector||e.query.size()!=t.columns[col].width)fail("INVALID_VALUE","distance dimension mismatch");for(float f:e.query)if(!std::isfinite(f))fail("INVALID_VALUE","distance query must be finite");}return {col,e.distance,e.query};}
  Value eval(const Table& t,const Ref& r,const CE& e)const{if(e.distance)return std::sqrt(squared_distance(mapped+r.vector,e.query));return value(t,r,e.column);}
@@ -334,8 +296,11 @@ struct Engine::Impl {
    std::vector<DistanceCandidate> best;best.reserve(std::min(q.limit,t.rows.size()));
    auto better=[&](const DistanceCandidate& a,const DistanceCandidate& b){if(a.distance==b.distance)return a.id<b.id;return q.descending?a.distance>b.distance:a.distance<b.distance;};
    bool screen=false;
+#ifdef __SSE2__
+   screen=!q.descending&&order.query.size()>=32&&order.query.size()<=4096;
+#endif
 #if defined(__GNUC__) && defined(__x86_64__)
-   screen=!q.descending&&order.query.size()>=32&&order.query.size()<=4096&&__builtin_cpu_supports("avx2");
+   const bool avx_screen=__builtin_cpu_supports("avx2");
 #endif
    // Float SIMD is only a conservative rejection filter. All admitted distances
    // and final ordering still use the original double kernel. For n<=4096 this
@@ -344,37 +309,29 @@ struct Engine::Impl {
    // underflow (including flush-to-zero). Overflow/NaN and close ties fall back.
    const double screen_factor=1.0+8.0*(order.query.size()+4)*std::numeric_limits<float>::epsilon();
    const double screen_floor=16.0*order.query.size()*std::numeric_limits<float>::min();
-   std::vector<uint8_t> query_codes;
-   double quantized_bound=-1;
-   if(screen&&first==t.rows.begin()&&last==t.rows.end()&&prepare_quantized(q.table,t,order.query.size())){
-    query_codes.reserve(order.query.size());
-    for(float x:order.query){const double scaled=(double(x)-quantized_min)/quantized_step;
-     // Clamping a query outside the indexed range would break the error bound.
-     if(!std::isfinite(scaled)||scaled<0||scaled>255){query_codes.clear();break;}
-     query_codes.push_back(quantize(x,quantized_min,quantized_step));
-    }
-   }
-   auto consider=[&](int64_t id,const Ref& ref,uint32_t quant){
+   auto consider=[&](int64_t id,const Ref& ref){
+#ifdef __SSE2__
+    if(screen&&best.size()==q.limit){
 #if defined(__GNUC__) && defined(__x86_64__)
-    if(best.size()==q.limit){
-     if(!query_codes.empty()){
-      if(double(quantized_distance(quantized.data()+size_t(quant)*order.query.size(),query_codes.data(),query_codes.size()))>quantized_bound)return;
-     }else if(screen){const float rough=distance_screen_avx2(mapped+ref.vector,order.query);if(std::isfinite(rough)&&double(rough)>best.front().distance*screen_factor+screen_floor)return;}
+     const float rough=avx_screen?distance_screen_avx2(mapped+ref.vector,order.query):distance_screen_sse2(mapped+ref.vector,order.query);
+#else
+     const float rough=distance_screen_sse2(mapped+ref.vector,order.query);
+#endif
+     if(std::isfinite(rough)&&double(rough)>best.front().distance*screen_factor+screen_floor)return;
     }
 #else
-    (void)screen;(void)screen_factor;(void)screen_floor;(void)quant;
+    (void)screen;(void)screen_factor;(void)screen_floor;
 #endif
     DistanceCandidate c{id,ref,squared_distance(mapped+ref.vector,order.query)};
     if(best.size()<q.limit){best.push_back(c);std::push_heap(best.begin(),best.end(),better);}
     else if(better(c,best.front())){std::pop_heap(best.begin(),best.end(),better);best.back()=c;std::push_heap(best.begin(),best.end(),better);}
-    if(!query_codes.empty()&&best.size()==q.limit)quantized_bound=quantized_threshold(best.front().distance,quantized_step,order.query.size());
    };
    // Retain the primary-key equality shortcut; do not build a full-table cache
    // for a point lookup. Other scans can reuse contiguous visible row offsets.
    const std::vector<ScanRow>* scan=nullptr;
    if(first==t.rows.begin()&&last==t.rows.end())scan=cached_scan(q.table,t,predicates);
-   if(scan){for(const auto& row:*scan)consider(row.row->first,row.row->second,row.quant);}
-   else{uint32_t ordinal=0;for(auto it=first;it!=last;++it,++ordinal)if(matches(t,it->second,predicates))consider(it->first,it->second,ordinal);}
+   if(scan){for(const auto& row:*scan)consider(row.id,row.ref);}
+   else{for(auto it=first;it!=last;++it)if(matches(t,it->second,predicates))consider(it->first,it->second);}
    std::sort(best.begin(),best.end(),better);for(const auto& c:best)project(c.ref);return;
   }
   struct Candidate{int64_t id;Ref ref;Value key;};std::vector<Candidate> best;
@@ -403,7 +360,7 @@ struct Engine::Impl {
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
  Result execute(const Statement& s){
-  if(!std::holds_alternative<Select>(s)){scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;quantized.clear();quantized_table.clear();quantized_seen.clear();quantized_failed.clear();}
+  if(!std::holds_alternative<Select>(s)){scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;}
   if(std::holds_alternative<Begin>(s)){if(transaction)fail("TRANSACTION","nested transaction");transaction=true;tx_start=end;return {};}
   if(std::holds_alternative<Commit>(s)){if(!transaction)fail("TRANSACTION","no active transaction");try{commit();}catch(...){undo_to(0);truncate(tx_start);transaction=false;throw;}return {};}
   if(std::holds_alternative<Rollback>(s)){if(!transaction)fail("TRANSACTION","no active transaction");undo_to(0);truncate(tx_start);transaction=false;return {};}

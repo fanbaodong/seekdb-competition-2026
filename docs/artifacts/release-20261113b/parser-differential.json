@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "PARSER_DIFFERENTIAL passed=true cases=220034\n",
+  "stderr": "",
+  "build": "/tmp/mvdb-parser-diff-cwmwjw_o",
+  "baseline": "c493614",
+  "source_sha256": {
+    "src/parser.cpp": "add05d6ecbca7412864bd0cf3d705218e7153c2ed46290901f0591c06cdbbfa6",
+    "src/db.hpp": "9dc8e61a569e444ae4fb35b31260e5fd29350f1e0d755fcb15ddd5ccff402d44"
+  },
+  "scope": "Quoted and unquoted numeric vector parse status/error codes and exact float32 bit patterns"
+}
