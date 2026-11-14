@@ -1,0 +1,316 @@
+{
+  "requested_image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+  "context": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/repo",
+  "checks": [
+    {
+      "name": "official-public",
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/repo/protocol_check/run.py",
+        "--image",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/official-public"
+      ],
+      "exit": 0,
+      "seconds": 27.30887525500293,
+      "log": "official-public.log",
+      "passed": true
+    },
+    {
+      "name": "stdio",
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/repo/tests/stdio_regression.py",
+        "--command",
+        "[\"/mnt/c/Users/Lenovo/Desktop/\\u6570\\u636e\\u5e93\\u5927\\u8d5b/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/minivectordb-from-image\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/stdio"
+      ],
+      "exit": 0,
+      "seconds": 2.096220321000146,
+      "log": "stdio.log",
+      "passed": true
+    },
+    {
+      "name": "cache-cross",
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/repo/tests/stdio_cache_regression.py",
+        "--binary",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/minivectordb-from-image",
+        "--data-root",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/cache-cross",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/cache-cross.json"
+      ],
+      "exit": 0,
+      "seconds": 1.2862537789987982,
+      "log": "cache-cross.log",
+      "passed": true
+    },
+    {
+      "name": "cmake-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/repo",
+        "-B",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/cmake-build",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "exit": 0,
+      "seconds": 22.19211635099782,
+      "log": "cmake-configure.log",
+      "passed": true
+    },
+    {
+      "name": "cmake-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/cmake-build",
+        "-j2"
+      ],
+      "exit": 0,
+      "seconds": 41.829437738000706,
+      "log": "cmake-build.log",
+      "passed": true
+    },
+    {
+      "name": "cmake-list-tests",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/cmake-build",
+        "--show-only=json-v1"
+      ],
+      "exit": 0,
+      "seconds": 0.2018745389977994,
+      "log": "cmake-list-tests.log",
+      "passed": true
+    },
+    {
+      "name": "cmake-required-tests-present",
+      "passed": true,
+      "grouped": true,
+      "codec": true
+    },
+    {
+      "name": "cmake-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/perf-20261114-jsonmove/final-generation-validation-2/cmake-build",
+        "--output-on-failure"
+      ],
+      "exit": 0,
+      "seconds": 9.46909161900112,
+      "log": "cmake-ctest.log",
+      "passed": true
+    },
+    {
+      "name": "frozen-source-unchanged",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "docker_cli_path": "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+  "docker_version": {
+    "Client": {
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "DefaultAPIVersion": "1.53",
+      "GitCommit": "a5c7197",
+      "GoVersion": "go1.25.6",
+      "Os": "linux",
+      "Arch": "amd64",
+      "BuildTime": "Mon Feb  2 17:16:41 2026",
+      "Context": "default"
+    },
+    "Server": {
+      "Platform": {
+        "Name": "Docker Desktop 4.65.0 (221669)"
+      },
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "MinAPIVersion": "1.44",
+      "Os": "linux",
+      "Arch": "amd64",
+      "Components": [
+        {
+          "Name": "Engine",
+          "Version": "29.2.1",
+          "Details": {
+            "ApiVersion": "1.53",
+            "Arch": "amd64",
+            "BuildTime": "Mon Feb  2 17:17:24 2026",
+            "Experimental": "false",
+            "GitCommit": "6bc6209",
+            "GoVersion": "go1.25.6",
+            "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+            "MinAPIVersion": "1.44",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "containerd",
+          "Version": "v2.2.1",
+          "Details": {
+            "GitCommit": "dea7da592f5d1d2b7755e3a161be07f43fad8f75"
+          }
+        },
+        {
+          "Name": "runc",
+          "Version": "1.3.4",
+          "Details": {
+            "GitCommit": "v1.3.4-0-gd6d73eb8"
+          }
+        },
+        {
+          "Name": "docker-init",
+          "Version": "0.19.0",
+          "Details": {
+            "GitCommit": "de40ad0"
+          }
+        }
+      ],
+      "GitCommit": "6bc6209",
+      "GoVersion": "go1.25.6",
+      "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+      "BuildTime": "2026-02-02T17:17:24.000000000+00:00"
+    }
+  },
+  "docker_daemon_identity": "5a8e48a3-a909-40d4-ba43-c1873acd44f5 docker-desktop",
+  "source_hashes_before_tests": {
+    "CMakeLists.txt": {
+      "sha256": "b71ab95bbe8f83e079e61bbd9186cea188348125cd218be33387f54697e4629a",
+      "bytes": 1748
+    },
+    "Dockerfile": {
+      "sha256": "67c31ba1cf8e185e8c1cc5c972f136c7de5b46977948d9256876ce76b8c264c5",
+      "bytes": 1764
+    },
+    "src/db.hpp": {
+      "sha256": "391d2d922a61687da8de4a4f1dc65fdfaaa1192dbdf7e47a5e9e9ba1074d6fb7",
+      "bytes": 3295
+    },
+    "src/engine.cpp": {
+      "sha256": "a385f8dcf8ddd9eb7d2253e8ab79356a32697ce1738205f1ad7857210875674b",
+      "bytes": 48873
+    },
+    "src/packed_vector.hpp": {
+      "sha256": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+      "bytes": 6927
+    },
+    "src/parser.cpp": {
+      "sha256": "2ec02d5b707317fba747baa43d91f44378dc3bc4942d8c7d7eb2d086e92f833f",
+      "bytes": 18260
+    },
+    "tests/benchmark.cpp": {
+      "sha256": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+      "bytes": 5809
+    },
+    "tests/benchmark_cgroup.py": {
+      "sha256": "e16780ed41f031482068fd432c44e86ce48acfe1353d9ef78710a686746fb139",
+      "bytes": 15718
+    },
+    "tests/benchmark_protocol.py": {
+      "sha256": "d35b4db60d2a8fbe0f5d5e131fe92f3f572421f62996fcaf49f0986c3d87fe19",
+      "bytes": 11846
+    },
+    "tests/benchmark_spec.py": {
+      "sha256": "be25ccd1514ff6d7080eebcd8968a5efa2af63c2b54d33fa50b6be1b442fc5df",
+      "bytes": 7362
+    },
+    "tests/check_material.py": {
+      "sha256": "dc27bd48eeffcceb83926e306169e0d2e0dbc70fe1d7e85d78e6155ddec1df43",
+      "bytes": 2885
+    },
+    "tests/codec_regression.cpp": {
+      "sha256": "b75d1e67f69d478a7678b80d57e9160a7aa5d6c665671c1413fb01a88a3c6415",
+      "bytes": 5298
+    },
+    "tests/core_tests.cpp": {
+      "sha256": "cfd83188341b32dcd7c294c7f338d06a80c5fddbbe042b7bc158a56a8c5fa1c8",
+      "bytes": 22682
+    },
+    "tests/grouped_topk_regression.cpp": {
+      "sha256": "601f3521fd1ae5b3bb59be04e5b9b2bf6e7207d276ab0e9bf22aa854e25b4c2e",
+      "bytes": 8550
+    },
+    "tests/parser_tests.cpp": {
+      "sha256": "010953475a37f9a706db49b1095073e51f3587cb07f5aec81c682d2afa89df43",
+      "bytes": 4141
+    },
+    "tests/query_regression.cpp": {
+      "sha256": "05dea8dbd2e7e9eb66b7c1c22159bd1e98dff8316ae17b3f6d95127f549b7369",
+      "bytes": 11608
+    },
+    "tests/resource_test.cpp": {
+      "sha256": "81a1c4e5633085f491a3baa3663f4757a1706c992e3e3b26ee0b3b1b75fb7e2e",
+      "bytes": 2128
+    },
+    "tests/stdio_cache_regression.py": {
+      "sha256": "d6d83713b2202947e24e063dc8fb0687acf310a6e618bffe8710011b1d853149",
+      "bytes": 5492
+    },
+    "tests/stdio_regression.py": {
+      "sha256": "cdef3e35876431d0532c71ede4d4ca79ad3fa2d94b1f01bc9f792d5fe449e079",
+      "bytes": 15563
+    },
+    "tests/storage_format_regression.py": {
+      "sha256": "2591cd0252735d7cfc1af8361cb7c537ad19db19c7615ff405a77880dd6bb4f2",
+      "bytes": 11171
+    },
+    "tests/vector_parse_benchmark.cpp": {
+      "sha256": "5e24b6cbf946b0dcdecae762e93467501e07e880ce6849387c4fb2b519f53334",
+      "bytes": 3617
+    },
+    "third_party/README.md": {
+      "sha256": "bb5687f1bad849a29e29c548d2fc879f205878a3c98e72511ad5e598229d9b51",
+      "bytes": 949
+    },
+    "third_party/nlohmann/LICENSE.MIT": {
+      "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14",
+      "bytes": 1076
+    },
+    "third_party/nlohmann/json.hpp": {
+      "sha256": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+      "bytes": 919986
+    },
+    "tools/check_local_adapter.py": {
+      "sha256": "3ba48c321a5c7de7dd2c7d519d0d9548b7aa738acdebd8aa5bc6cd0ddbd5102e",
+      "bytes": 1672
+    },
+    "tools/local_runner.cpp": {
+      "sha256": "535d63936942f186fbd05f9b3c7bb12ba12bd692c7747ce13e0af8edf1556333",
+      "bytes": 2750
+    },
+    "tools/stdio_runner.cpp": {
+      "sha256": "0dd99c5210a2eae638bf322db9a629639cb66dd36b3c2578a9dea65847da3a25",
+      "bytes": 7443
+    }
+  },
+  "external_test_sources": {
+    "stdio_regression.py": "cdef3e35876431d0532c71ede4d4ca79ad3fa2d94b1f01bc9f792d5fe449e079",
+    "stdio_cache_regression.py": "d6d83713b2202947e24e063dc8fb0687acf310a6e618bffe8710011b1d853149"
+  },
+  "image": {
+    "id": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+    "entrypoint": [
+      "/usr/local/bin/minivectordb"
+    ],
+    "cmd": null,
+    "working_dir": "/data"
+  },
+  "tested_binary_sha256": "acc4d2c7c8df35222052d5429ca075116dbc1319d4968a1bd0aaa3dc39b0c93b",
+  "cmake_test_names": [
+    "parser",
+    "core",
+    "query_regression",
+    "codec_regression",
+    "grouped_topk_regression"
+  ],
+  "source_changed_during_tests": []
+}

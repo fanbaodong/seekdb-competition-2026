@@ -1,0 +1,59 @@
+{
+  "scope": "Current explicit Dockerfile compiler inputs; no automatic parsing of arbitrary Dockerfiles",
+  "context": "C:\\Users\\Lenovo\\Desktop\\数据库大赛\\MiniVectorDB\\repo",
+  "source_files": {
+    "Dockerfile": {
+      "sha256": "67c31ba1cf8e185e8c1cc5c972f136c7de5b46977948d9256876ce76b8c264c5",
+      "bytes": 1764
+    },
+    "src/db.hpp": {
+      "sha256": "391d2d922a61687da8de4a4f1dc65fdfaaa1192dbdf7e47a5e9e9ba1074d6fb7",
+      "bytes": 3295
+    },
+    "src/engine.cpp": {
+      "sha256": "a385f8dcf8ddd9eb7d2253e8ab79356a32697ce1738205f1ad7857210875674b",
+      "bytes": 48873
+    },
+    "src/packed_vector.hpp": {
+      "sha256": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+      "bytes": 6927
+    },
+    "src/parser.cpp": {
+      "sha256": "2ec02d5b707317fba747baa43d91f44378dc3bc4942d8c7d7eb2d086e92f833f",
+      "bytes": 18260
+    },
+    "tests/benchmark.cpp": {
+      "sha256": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+      "bytes": 5809
+    },
+    "tests/core_tests.cpp": {
+      "sha256": "cfd83188341b32dcd7c294c7f338d06a80c5fddbbe042b7bc158a56a8c5fa1c8",
+      "bytes": 22682
+    },
+    "tests/parser_tests.cpp": {
+      "sha256": "010953475a37f9a706db49b1095073e51f3587cb07f5aec81c682d2afa89df43",
+      "bytes": 4141
+    },
+    "tests/query_regression.cpp": {
+      "sha256": "05dea8dbd2e7e9eb66b7c1c22159bd1e98dff8316ae17b3f6d95127f549b7369",
+      "bytes": 11608
+    },
+    "tests/resource_test.cpp": {
+      "sha256": "81a1c4e5633085f491a3baa3663f4757a1706c992e3e3b26ee0b3b1b75fb7e2e",
+      "bytes": 2128
+    },
+    "third_party/nlohmann/json.hpp": {
+      "sha256": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+      "bytes": 919986
+    },
+    "tools/local_runner.cpp": {
+      "sha256": "535d63936942f186fbd05f9b3c7bb12ba12bd692c7747ce13e0af8edf1556333",
+      "bytes": 2750
+    },
+    "tools/stdio_runner.cpp": {
+      "sha256": "0dd99c5210a2eae638bf322db9a629639cb66dd36b3c2578a9dea65847da3a25",
+      "bytes": 7443
+    }
+  },
+  "provenance_limit": "Create before build and retain build receipt/image ID; a later freeze alone does not establish provenance"
+}

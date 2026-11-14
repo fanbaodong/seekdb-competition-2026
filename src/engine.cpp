@@ -1,4 +1,5 @@
 #include "db.hpp"
+#include "packed_vector.hpp"
 #include <algorithm>
 #include <array>
 #include <cerrno>
@@ -41,8 +42,8 @@ size_t utf8_count(std::string_view s) {
  }
  return n;
 }
-std::vector<float> parse_vector_text_legacy(const std::string& text,size_t dimension=0) {
- const char* p=text.c_str(); const char* end=p+text.size();
+std::vector<float> parse_vector_text_legacy(std::string_view text,size_t dimension=0) {
+ const char* p=text.data(); const char* end=p+text.size();
  auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
  ws();if(p==end||*p++!='[')fail("INVALID_VALUE","vector literal must be [numbers]");
  std::vector<float> out;if(dimension)out.reserve(std::min({dimension,text.size()/2,size_t(4096)}));ws();if(p<end&&*p==']'){++p;ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;}
@@ -70,7 +71,7 @@ std::vector<float> parse_vector_text_legacy(const std::string& text,size_t dimen
  ws();if(p!=end)fail("INVALID_VALUE","trailing vector text");return out;
 }
 
-std::vector<float> parse_vector_text(const std::string& text,size_t dimension=0){
+std::vector<float> parse_vector_text(std::string_view text,size_t dimension=0){
  const char* p=text.data();const char* end=p+text.size();
  auto ws=[&]{while(p<end&&(*p==' '||*p=='\n'||*p=='\r'||*p=='\t'))++p;};
  std::vector<float> out;
@@ -98,6 +99,15 @@ Value normalize(const Value& v,const Column& c) {
   for(float f:*a)if(!std::isfinite(f))fail("INVALID_VALUE","vector must contain finite float32 values");
  }
  return v;
+}
+Value normalize(const InsertInputValue& input,const Column& column) {
+ if(const auto* owned=std::get_if<Value>(&input))return normalize(*owned,column);
+ const auto text=std::get<BorrowedText>(input).text;
+ if(column.type==Type::Integer)fail("TYPE","BIGINT requires integer literal");
+ if(column.type==Type::Text){if(utf8_count(text)>column.width)fail("INVALID_VALUE","VARCHAR exceeds character limit");return std::string(text);}
+ auto values=parse_vector_text(text,column.width);
+ if(values.size()!=column.width)fail("INVALID_VALUE","vector dimension mismatch");
+ return values;
 }
 uint64_t hash_bytes(const char* p,size_t n) { uint64_t h=1469598103934665603ULL;for(size_t i=0;i<n;++i){h^=static_cast<unsigned char>(p[i]);h*=1099511628211ULL;}return h; }
 void u32(std::vector<char>& b,uint32_t n){for(int i=0;i<4;++i)b.push_back(static_cast<char>(n>>(8*i)));}
@@ -192,6 +202,27 @@ double squared_distance(const char* a,const std::vector<float>& q) {
 #endif
  return kernel(a,q);
 }
+
+#if defined(__GNUC__) && defined(__x86_64__)
+__attribute__((target("avx2")))
+void q4_block_lower(const uint8_t* codes,const uint8_t* lut,size_t pairs,uint16_t* result){
+ const __m256i mask=_mm256_set1_epi8(15),zero=_mm256_setzero_si256();
+ __m256i sumlo=zero,sumhi=zero;
+ for(size_t j=0;j<pairs;++j){
+  const __m256i x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(codes+32*j));
+  const __m256i a=_mm256_broadcastsi128_si256(_mm_loadu_si128(reinterpret_cast<const __m128i*>(lut+32*j)));
+  const __m256i b=_mm256_broadcastsi128_si256(_mm_loadu_si128(reinterpret_cast<const __m128i*>(lut+32*j+16)));
+  const __m256i dl=_mm256_shuffle_epi8(a,_mm256_and_si256(x,mask));
+  const __m256i dh=_mm256_shuffle_epi8(b,_mm256_and_si256(_mm256_srli_epi16(x,4),mask));
+  const __m256i both=_mm256_add_epi8(dl,dh);
+  sumlo=_mm256_add_epi16(sumlo,_mm256_unpacklo_epi8(both,zero));
+  sumhi=_mm256_add_epi16(sumhi,_mm256_unpackhi_epi8(both,zero));
+ }
+ _mm256_storeu_si256(reinterpret_cast<__m256i*>(result),_mm256_permute2x128_si256(sumlo,sumhi,0x20));
+ _mm256_storeu_si256(reinterpret_cast<__m256i*>(result+16),_mm256_permute2x128_si256(sumlo,sumhi,0x31));
+}
+#endif
+
 int compare(const Value& a,const Value& b) {
  if(auto x=std::get_if<int64_t>(&a)){auto y=std::get_if<int64_t>(&b);if(!y)fail("TYPE","comparison type mismatch");return (*x>*y)-(*x<*y);}
  if(auto x=std::get_if<std::string>(&a)){auto y=std::get_if<std::string>(&b);if(!y)fail("TYPE","comparison type mismatch");return x->compare(*y);}
@@ -203,13 +234,13 @@ bool matches_op(int cmp,const std::string& op){if(op=="=")return cmp==0;if(op=="
 
 struct Engine::Impl {
  struct Ref { uint64_t row=0,vector=0; };
- struct Table {std::vector<Column> columns;size_t primary=0;int vector=-1;std::map<int64_t,Ref> rows;std::map<std::string,std::string> indexes;};
+ struct Table {std::vector<Column> columns;size_t primary=0;int vector=-1;std::map<int64_t,Ref> rows;std::map<std::string,std::string> indexes;uint64_t q4_weak_generation=0;};
  struct Undo {enum Kind{RowChange,TableCreate,IndexCreate} kind;std::string table,name;int64_t id=0;std::optional<Ref> old;};
  struct CP {size_t column;std::string op;Value value;};
  struct CE {size_t column;bool distance;std::vector<float> query;};
  struct ScanRow {int64_t id;uint32_t row,vector;};
  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
- int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;
+ int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;bool packed_storage=false;
  std::string directory;std::map<std::string,Table> tables;std::vector<Undo> undo;std::vector<char> buffered;
  // Offsets only, never vector copies or query answers. A mutation discards every
  // entry before changing visibility, including statement failure and rollback.
@@ -222,8 +253,8 @@ struct Engine::Impl {
   try {
    if(flock(fd,LOCK_EX|LOCK_NB)!=0)ioerror("lock data");
    struct stat st{};if(fstat(fd,&st))ioerror("stat data");end=st.st_size;
-   if(!end){const char h[]="MVDB0001";write_all(h,8,0);end=8;if(fdatasync(fd))ioerror("sync header");int dfd=::open(directory.c_str(),O_RDONLY|O_DIRECTORY);if(dfd<0)ioerror("open directory");int rc=fsync(dfd);int saved=errno;close(dfd);errno=saved;if(rc)ioerror("sync directory");}
-   remap();if(end<8||std::memcmp(mapped,"MVDB0001",8))fail("CORRUPT","unsupported database header");recover();
+   if(!end){const char h[]="MVDB0005";write_all(h,8,0);end=8;if(fdatasync(fd))ioerror("sync header");int dfd=::open(directory.c_str(),O_RDONLY|O_DIRECTORY);if(dfd<0)ioerror("open directory");int rc=fsync(dfd);int saved=errno;close(dfd);errno=saved;if(rc)ioerror("sync directory");}
+   remap();if(end<8)fail("CORRUPT","unsupported database header");packed_storage=std::memcmp(mapped,"MVDB0005",8)==0;if(!packed_storage&&std::memcmp(mapped,"MVDB0001",8))fail("CORRUPT","unsupported database header");recover();
   }catch(...){if(mapped)munmap(mapped,mapped_size);close(fd);fd=-1;throw;}
  }
  ~Impl(){if(mapped)munmap(mapped,mapped_size);if(fd>=0)close(fd);}
@@ -234,15 +265,61 @@ struct Engine::Impl {
  uint64_t append(const std::vector<char>& payload){if(payload.size()>UINT32_MAX)fail("LIMIT","record too large");uint64_t at=end+header;u32(buffered,magic);u32(buffered,static_cast<uint32_t>(payload.size()));u64(buffered,hash_bytes(payload.data(),payload.size()));buffered.insert(buffered.end(),payload.begin(),payload.end());end+=header+payload.size();if(buffered.size()>1024*1024){write_all(buffered.data(),buffered.size(),end-buffered.size());buffered.clear();}return at;}
  Table& table(const std::string& n){auto it=tables.find(n);if(it==tables.end())fail("NOT_FOUND","unknown table: "+n);return it->second;}
  size_t column(const Table& t,const std::string& n)const{for(size_t i=0;i<t.columns.size();++i)if(t.columns[i].name==n)return i;fail("NOT_FOUND","unknown column: "+n);}
- Ref row_ref(const Table& t,uint64_t offset){Ref r{offset,0};const char* p=mapped+offset;for(size_t i=0;i<t.columns.size();++i){const auto& c=t.columns[i];if(c.type==Type::Integer)p+=8;else if(c.type==Type::Text)p+=4+get32(p);else{r.vector=p-mapped;p+=4*c.width;}}return r;}
+
+ size_t vector_span(const char* p,size_t width,const char* limit=nullptr)const{
+  if(!limit)limit=mapped+mapped_size;
+  if(p>limit)fail("CORRUPT","vector outside row");
+  if(!packed_storage){if(width>size_t(limit-p)/4)fail("CORRUPT","truncated raw vector");return 4*width;}
+  if(size_t(limit-p)<4)fail("CORRUPT","truncated vector descriptor");
+  const unsigned kind=static_cast<unsigned char>(p[0]);const int scale=static_cast<int8_t>(p[1]);
+  if(kind>3||p[2]||p[3]||(kind&&(scale< -126||scale>104)))fail("CORRUPT","invalid vector descriptor");
+  const size_t unit=kind?3:4;if(width>(size_t(limit-p)-4)/unit)fail("CORRUPT","truncated encoded vector");return 4+unit*width;
+ }
+ size_t column_span(const char* p,const Column& c,const char* limit=nullptr)const{
+  if(!limit)limit=mapped+mapped_size;
+  if(p>limit)fail("CORRUPT","column outside row");
+  if(c.type==Type::Integer){if(size_t(limit-p)<8)fail("CORRUPT","truncated integer");return 8;}
+  if(c.type==Type::Text){if(size_t(limit-p)<4)fail("CORRUPT","truncated string length");size_t n=get32(p);if(n>size_t(limit-p)-4)fail("CORRUPT","truncated string");return 4+n;}
+  return vector_span(p,c.width,limit);
+ }
+ float vector_component(uint64_t offset,size_t i)const{
+  const char* p=mapped+offset;if(packed_storage)return packed_vector::scalar(p,i);
+  float value;std::memcpy(&value,p+4*i,4);return value;
+ }
+ double stored_distance(uint64_t offset,const std::vector<float>& query)const{
+  const char* p=mapped+offset;
+  if(!packed_storage)return squared_distance(p,query);
+  if(!p[0])return squared_distance(p+4,query);
+#if defined(__GNUC__) && defined(__x86_64__)
+  if(__builtin_cpu_supports("avx2"))return packed_vector::exact_avx2(p,query);
+#endif
+  auto decoded=packed_vector::decode(p,query.size());return squared_distance(reinterpret_cast<const char*>(decoded.data()),query);
+ }
+#ifdef __SSE2__
+ float stored_screen(uint64_t offset,const std::vector<float>& query)const{
+  const char* p=mapped+offset;
+#if defined(__GNUC__) && defined(__x86_64__)
+  const bool avx=__builtin_cpu_supports("avx2");
+  if(packed_storage&&p[0]&&avx)return packed_vector::screen_avx2(p,query);
+#endif
+  std::vector<float> decoded;
+  if(packed_storage){if(p[0]){decoded=packed_vector::decode(p,query.size());p=reinterpret_cast<const char*>(decoded.data());}else p+=4;}
+#if defined(__GNUC__) && defined(__x86_64__)
+  if(avx)return distance_screen_avx2(p,query);
+#endif
+  return distance_screen_sse2(p,query);
+ }
+#endif
+
+ Ref row_ref(const Table& t,uint64_t offset,const char* record_end=nullptr){if(offset>mapped_size)fail("CORRUPT","row outside file");Ref r{offset,0};const char* p=mapped+offset;for(const auto& c:t.columns){if(c.type==Type::Vector)r.vector=p-mapped;p+=column_span(p,c,record_end);}if(record_end&&p!=record_end)fail("CORRUPT","unexpected row suffix");return r;}
  Value value(const Table& t,const Ref& r,size_t col)const{
   const char* p=mapped+r.row;
-  for(size_t i=0;i<col;++i){const auto& c=t.columns[i];p+=c.type==Type::Integer?8:c.type==Type::Text?4+get32(p):4*c.width;}
+  for(size_t i=0;i<col;++i){const auto& c=t.columns[i];p+=column_span(p,c);}
   const auto& c=t.columns[col];if(c.type==Type::Integer)return static_cast<int64_t>(get64(p));if(c.type==Type::Text)return std::string(p+4,get32(p));
-  std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;
+  if(packed_storage)return packed_vector::decode(p,c.width);std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;
  }
  Row read_row(const Table& t,const Ref& r)const{Row out;out.reserve(t.columns.size());for(size_t i=0;i<t.columns.size();++i)out.push_back(value(t,r,i));return out;}
- void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}
+ void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);if(packed_storage)packed_vector::encode(out,a);else{const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}}
  uint64_t append_row(const std::string& name,const Table& t,const Row& row){
   // Complete and checksum a frame before writing it. Any exception is handled
   // by execute's statement-start truncate, including earlier buffered frames.
@@ -256,7 +333,7 @@ struct Engine::Impl {
  void apply_frame(uint64_t at){const char* payload=mapped+at+header;Reader r{payload,payload+get32(mapped+at+4)};r.need(1);unsigned kind=static_cast<unsigned char>(*r.p++);if(kind==4)return;
   std::string name=r.text();
   if(kind==1){Table t;uint32_t n=r.n32();for(uint32_t i=0;i<n;++i){Column c;c.name=r.text();auto type=r.n32();if(type>2)fail("CORRUPT","invalid schema type");c.type=static_cast<Type>(type);c.width=r.n32();c.primary=r.n32()!=0;if(c.primary)t.primary=i;if(c.type==Type::Vector)t.vector=static_cast<int>(i);t.columns.push_back(std::move(c));}tables.emplace(name,std::move(t));}
-  else if(kind==2){Table& t=table(name);uint64_t offset=r.p-mapped;Ref ref=row_ref(t,offset);int64_t id=std::get<int64_t>(value(t,ref,t.primary));t.rows[id]=ref;}
+  else if(kind==2){Table& t=table(name);uint64_t offset=r.p-mapped;Ref ref=row_ref(t,offset,r.end);int64_t id=std::get<int64_t>(value(t,ref,t.primary));t.rows[id]=ref;}
   else if(kind==3){table(name).rows.erase(static_cast<int64_t>(r.n64()));}
   else if(kind==5){std::string index=r.text(),col=r.text();table(name).indexes.emplace(std::move(index),std::move(col));}
   else fail("CORRUPT","invalid record type");
@@ -278,7 +355,7 @@ struct Engine::Impl {
  bool matches(const Table& t,const Ref& ref,const std::vector<CP>& where)const{
   for(auto& predicate:where){
    const char* p=mapped+ref.row;
-   for(size_t i=0;i<predicate.column;++i){const auto& c=t.columns[i];p+=c.type==Type::Integer?8:c.type==Type::Text?4+get32(p):4*c.width;}
+   for(size_t i=0;i<predicate.column;++i){const auto& c=t.columns[i];p+=column_span(p,c);}
    int cmp;
    if(t.columns[predicate.column].type==Type::Integer){const auto a=static_cast<int64_t>(get64(p)),b=std::get<int64_t>(predicate.value);cmp=(a>b)-(a<b);}
    else cmp=std::string_view(p+4,get32(p)).compare(std::get<std::string>(predicate.value));
@@ -319,8 +396,80 @@ struct Engine::Impl {
   }
   scan_cache_bytes+=bytes;scan_cache.push_back(std::move(entry));return &scan_cache.back().rows;
  }
+
+
+ static constexpr size_t q4_budget=1024*1024,q4_overhead=32768,q4_no_column=SIZE_MAX;
+ struct Q4Group {uint32_t first,count,code;};
+ std::vector<uint8_t> q4_codes;std::vector<ScanRow> q4_rows;std::vector<Q4Group> q4_groups;
+ std::string q4_table,q4_seen,q4_failed;
+ double q4_lo=0,q4_hi=0,q4_step=0,q4_slack=0;
+ size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;uint64_t q4_generation=1;
+ const char* q4_column_data(const Table& t,const ScanRow& row,size_t column)const{
+  const char* p=mapped+row.row;for(size_t i=0;i<column;++i){const auto& c=t.columns[i];p+=column_span(p,c);}return p;
+ }
+ int q4_compare_rows(const Table& t,const ScanRow& a,const ScanRow& b,size_t col)const{
+  const char* x=q4_column_data(t,a,col);const char* y=q4_column_data(t,b,col);
+  if(t.columns[col].type==Type::Integer){int64_t i=static_cast<int64_t>(get64(x)),j=static_cast<int64_t>(get64(y));return (i>j)-(i<j);}
+  return std::string_view(x+4,get32(x)).compare(std::string_view(y+4,get32(y)));
+ }
+ int q4_compare_value(const Table& t,const ScanRow& row,const Value& key)const{
+  const char* p=q4_column_data(t,row,q4_group_column);
+  if(t.columns[q4_group_column].type==Type::Integer){int64_t i=static_cast<int64_t>(get64(p)),j=std::get<int64_t>(key);return (i>j)-(i<j);}
+  return std::string_view(p+4,get32(p)).compare(std::get<std::string>(key));
+ }
+ bool q4_reused_equal_column(const std::string& name,const Table& t,const std::vector<CP>& predicates)const{
+  if(predicates.size()!=1||predicates[0].op!="="||predicates[0].column==t.primary)return false;
+  const auto& p=predicates[0];
+  for(const auto& entry:scan_cache){if(entry.table!=name||entry.predicates.size()!=1)continue;const auto& previous=entry.predicates[0];
+   if(p.column==previous.column&&p.op==previous.op)return true;
+  }
+  return false;
+ }
+ bool prepare_q4(const std::string& name,Table& t,size_t width,const std::vector<CP>& predicates){
+  if(t.q4_weak_generation==q4_generation)return false;
+  const bool same=q4_table==name&&!q4_codes.empty();
+  const bool equality=predicates.size()==1&&predicates[0].op=="="&&predicates[0].column!=t.primary;
+  if(!predicates.empty()&&!equality)return false;
+  size_t grouping=q4_no_column;
+  if(equality&&(!same||!q4_group_attempted)&&q4_reused_equal_column(name,t,predicates))grouping=predicates[0].column;
+  if(same&&grouping==q4_no_column)return predicates.empty()||(equality&&q4_group_column==predicates[0].column);
+  const size_t pairs=(width+1)/2,padded=(t.rows.size()+31)/32*32;
+  if(width<32||width>512||t.rows.size()<256||end>UINT32_MAX||name.size()>4096||padded>(q4_budget-q4_overhead)/(pairs+sizeof(ScanRow))||q4_failed==name)return false;
+  if(!same&&grouping==q4_no_column){if(equality)return false;if(q4_seen!=name){q4_seen=name;return false;}}
+  double lo=INFINITY,hi=-INFINITY;
+  for(const auto& item:t.rows)for(size_t j=0;j<width;++j){float f=vector_component(item.second.vector,j);lo=std::min(lo,double(f));hi=std::max(hi,double(f));}
+  if(!(hi>lo)){q4_failed=name;return false;}
+  q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
+  q4_group_attempted=grouping!=q4_no_column;q4_group_column=grouping;
+  q4_rows.reserve(t.rows.size());
+  for(const auto& item:t.rows)q4_rows.push_back({item.first,static_cast<uint32_t>(item.second.row),static_cast<uint32_t>(item.second.vector)});
+  auto sort_physical=[&]{std::sort(q4_rows.begin(),q4_rows.end(),[](const ScanRow&a,const ScanRow&b){return a.vector<b.vector;});};
+  size_t groups=1,code_bytes=padded*pairs;
+  if(grouping!=q4_no_column){
+   std::sort(q4_rows.begin(),q4_rows.end(),[&](const ScanRow&a,const ScanRow&b){int c=q4_compare_rows(t,a,b,grouping);return c<0||(c==0&&a.vector<b.vector);});
+   groups=0;code_bytes=0;
+   for(size_t first=0;first<q4_rows.size();){size_t last=first+1;while(last<q4_rows.size()&&q4_compare_rows(t,q4_rows[first],q4_rows[last],grouping)==0)++last;++groups;code_bytes+=((last-first+31)/32*32)*pairs;first=last;}
+   if(code_bytes+q4_rows.capacity()*sizeof(ScanRow)+groups*sizeof(Q4Group)+q4_overhead>q4_budget){
+    q4_group_column=q4_no_column;groups=1;code_bytes=padded*pairs;sort_physical();
+   }
+  }else sort_physical();
+  if(code_bytes+q4_rows.capacity()*sizeof(ScanRow)+groups*sizeof(Q4Group)+q4_overhead>q4_budget){q4_rows.clear();return false;}
+  q4_groups.reserve(groups);q4_codes.resize(code_bytes);
+  size_t code_offset=0;
+  for(size_t first=0;first<q4_rows.size();){size_t last=q4_rows.size();if(q4_group_column!=q4_no_column){last=first+1;while(last<q4_rows.size()&&q4_compare_rows(t,q4_rows[first],q4_rows[last],q4_group_column)==0)++last;}
+   q4_groups.push_back({static_cast<uint32_t>(first),static_cast<uint32_t>(last-first),static_cast<uint32_t>(code_offset)});code_offset+=((last-first+31)/32*32)*pairs;first=last;
+  }
+  q4_lo=lo;q4_hi=hi;q4_step=(hi-lo)/15;
+  q4_slack=64*std::numeric_limits<double>::epsilon()*(std::max(std::abs(lo),std::abs(hi))/q4_step+16);
+  for(const auto& group:q4_groups)for(size_t i=0;i<group.count;++i)for(size_t j=0;j<width;++j){float f=vector_component(q4_rows[group.first+i].vector,j);
+   const double scaled=(double(f)-lo)/q4_step;const uint8_t code=static_cast<uint8_t>(std::min(15.0,std::max(0.0,std::floor(scaled+0.5))));
+   q4_codes[group.code+(i/32)*32*pairs+(j/2)*32+i%32]|=code<<((j%2)*4);
+  }
+  q4_table=name;return predicates.empty()||(equality&&q4_group_column==predicates[0].column);
+ }
+
  CE expression(const Table& t,const Expr& e){size_t col=column(t,e.column);if(e.distance){if(t.columns[col].type!=Type::Vector||e.query.size()!=t.columns[col].width)fail("INVALID_VALUE","distance dimension mismatch");for(float f:e.query)if(!std::isfinite(f))fail("INVALID_VALUE","distance query must be finite");}return {col,e.distance,e.query};}
- Value eval(const Table& t,const Ref& r,const CE& e)const{if(e.distance)return std::sqrt(squared_distance(mapped+r.vector,e.query));return value(t,r,e.column);}
+ Value eval(const Table& t,const Ref& r,const CE& e)const{if(e.distance)return std::sqrt(stored_distance(r.vector,e.query));return value(t,r,e.column);}
  void select_into(const Select& q,const std::function<void(const std::vector<std::string>&)>& on_columns,const std::function<void(const Row&)>& on_row){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<CE> projection;std::vector<std::string> names;
   if(q.star){for(size_t i=0;i<t.columns.size();++i){projection.push_back({i,false,{}});names.push_back(t.columns[i].name);}}
   else{if(q.projection.empty())fail("SYNTAX","empty projection");for(auto& e:q.projection){projection.push_back(expression(t,e));names.push_back(e.alias.empty()?(e.distance?"L2_DISTANCE("+e.column+")":e.column):e.alias);}}
@@ -344,7 +493,7 @@ struct Engine::Impl {
    screen=!q.descending&&order.query.size()>=32&&order.query.size()<=4096;
 #endif
 #if defined(__GNUC__) && defined(__x86_64__)
-   const bool avx_screen=__builtin_cpu_supports("avx2");
+   const bool avx_screen=__builtin_cpu_supports("avx2");(void)avx_screen;
 #endif
    // Float SIMD is only a conservative rejection filter. All admitted distances
    // and final ordering still use the original double kernel. For n<=4096 this
@@ -357,30 +506,90 @@ struct Engine::Impl {
 #ifdef __SSE2__
     if(screen&&best.size()==q.limit){
 #if defined(__GNUC__) && defined(__x86_64__)
-     const float rough=avx_screen?distance_screen_avx2(mapped+ref.vector,order.query):distance_screen_sse2(mapped+ref.vector,order.query);
+     const float rough=stored_screen(ref.vector,order.query);
 #else
-     const float rough=distance_screen_sse2(mapped+ref.vector,order.query);
+     const float rough=stored_screen(ref.vector,order.query);
 #endif
      if(std::isfinite(rough)&&double(rough)>best.front().distance*screen_factor+screen_floor)return;
     }
 #else
     (void)screen;(void)screen_factor;(void)screen_floor;
 #endif
-    DistanceCandidate c{id,ref,squared_distance(mapped+ref.vector,order.query)};
+    DistanceCandidate c{id,ref,stored_distance(ref.vector,order.query)};
     if(best.size()<q.limit){best.push_back(c);std::push_heap(best.begin(),best.end(),better);}
     else if(better(c,best.front())){std::pop_heap(best.begin(),best.end(),better);best.back()=c;std::push_heap(best.begin(),best.end(),better);}
    };
    // Retain the primary-key equality shortcut; do not build a full-table cache
    // for a point lookup. Other scans can reuse contiguous visible row offsets.
+
+#if defined(__GNUC__) && defined(__x86_64__)
+   bool fastscan=false;
+   if(screen&&avx_screen&&prepare_q4(q.table,t,order.query.size(),predicates)){
+    bool inside=true;for(float f:order.query)if(double(f)<q4_lo||double(f)>q4_hi){inside=false;break;}
+    if(inside){
+     const size_t pairs=(order.query.size()+1)/2;
+     std::vector<uint8_t> lut(pairs*32);
+     // Codes represent coordinate intervals of radius 0.5 plus normalization error.
+     // Each LUT entry is a downward-rounded squared distance to that interval.
+     // Factor 0.6 gives entries <=126 and pairs <=252, avoiding byte overflow.
+     for(size_t j=0;j<order.query.size();++j){
+      double scaled=(double(order.query[j])-q4_lo)/q4_step;
+      for(int code=0;code<16;++code){
+       double d=std::max(0.0,std::abs(scaled-code)-0.5-2*q4_slack);
+       double lower=std::max(0.0,std::floor(d*d*0.6*(1-1e-10)));
+       lut[16*j+code]=static_cast<uint8_t>(lower);
+      }
+     }
+     const double threshold_factor=(0.6/q4_step)/q4_step*(1+1e-10);
+     size_t first_group=0,last_group=q4_groups.size();
+     if(!predicates.empty()){
+      size_t low=0,high=q4_groups.size();while(low<high){size_t mid=low+(high-low)/2;if(q4_compare_value(t,q4_rows[q4_groups[mid].first],predicates[0].value)<0)low=mid+1;else high=mid;}
+      first_group=low;last_group=low;if(low<q4_groups.size()&&q4_compare_value(t,q4_rows[q4_groups[low].first],predicates[0].value)==0)++last_group;
+     }
+     const size_t selected_rows=predicates.empty()?q4_rows.size():(first_group<last_group?q4_groups[first_group].count:0);
+     bool q4_active=q.limit<selected_rows,q4_abandon=false;size_t q4_probe_left=128,q4_probe_rejected=0;
+     for(size_t gi=first_group;gi<last_group;++gi){const auto& group=q4_groups[gi];
+      for(size_t base=0;base<group.count;base+=32){
+       alignas(32) uint16_t lower[32];
+       const bool have_bounds=q4_active&&best.size()==q.limit;
+       if(have_bounds)q4_block_lower(q4_codes.data()+group.code+base*pairs,lut.data(),pairs,lower);
+       for(size_t i=base;i<std::min(base+32,size_t(group.count));++i){
+        if(have_bounds&&q4_active){
+         const bool reject=double(lower[i-base])>best.front().distance*threshold_factor;
+         if(q4_probe_left){--q4_probe_left;q4_probe_rejected+=reject;
+          // Abandon a weak index and discard partial candidates before the
+          // original physical-order scan. No row can enter the heap twice.
+          if(!q4_probe_left&&q4_probe_rejected<16){q4_abandon=true;break;}
+         }
+         if(reject)continue;
+        }
+        const auto& row=q4_rows[group.first+i];consider(row.id,Ref{row.row,row.vector});
+       }
+       if(q4_abandon)break;
+      }
+      if(q4_abandon)break;
+     }
+     if(q4_abandon){
+      best.clear();t.q4_weak_generation=q4_generation;
+      std::vector<uint8_t>().swap(q4_codes);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
+      q4_table.clear();q4_group_column=q4_no_column;q4_group_attempted=false;
+     }else fastscan=true;
+    }
+   }
+   if(!fastscan){
+#endif
    const std::vector<ScanRow>* scan=nullptr;
    if(first==t.rows.begin()&&last==t.rows.end())scan=cached_scan(q.table,t,predicates);
    if(scan){for(const auto& row:*scan)consider(row.id,Ref{row.row,row.vector});}
    else{for(auto it=first;it!=last;++it)if(matches(t,it->second,predicates))consider(it->first,it->second);}
+#if defined(__GNUC__) && defined(__x86_64__)
+   }
+#endif
    std::sort(best.begin(),best.end(),better);for(const auto& c:best)project(c.ref);return;
   }
   struct Candidate{int64_t id;Ref ref;Value key;};std::vector<Candidate> best;
   auto better=[&](const Candidate& a,const Candidate& b){int c=compare(a.key,b.key);if(c==0)return a.id<b.id;return q.descending?c>0:c<0;};
-  for(auto it=first;it!=last;++it){if(!matches(t,it->second,predicates))continue;Candidate c{it->first,it->second,order.distance?Value(squared_distance(mapped+it->second.vector,order.query)):value(t,it->second,order.column)};
+  for(auto it=first;it!=last;++it){if(!matches(t,it->second,predicates))continue;Candidate c{it->first,it->second,order.distance?Value(stored_distance(it->second.vector,order.query)):value(t,it->second,order.column)};
    if(best.size()<q.limit){best.push_back(std::move(c));std::push_heap(best.begin(),best.end(),better);}else if(better(c,best.front())){std::pop_heap(best.begin(),best.end(),better);best.back()=std::move(c);std::push_heap(best.begin(),best.end(),better);}
   }std::sort(best.begin(),best.end(),better);for(auto& c:best)project(c.ref);
  }
@@ -390,7 +599,7 @@ struct Engine::Impl {
   if(primaries!=1||vectors>1)fail("SCHEMA","requires one BIGINT primary key and at most one vector");
   std::vector<char> b{1};str(b,q.table);u32(b,t.columns.size());for(auto& c:t.columns){str(b,c.name);u32(b,static_cast<uint32_t>(c.type));u32(b,c.width);u32(b,c.primary?1:0);}append(b);flush();undo.push_back({Undo::TableCreate,q.table,"",0,std::nullopt});tables.emplace(q.table,std::move(t));return {};
  }
- Result insert(const Insert& q){auto& t=table(q.table);std::vector<size_t> columns;if(q.columns.empty()){for(size_t i=0;i<t.columns.size();++i)columns.push_back(i);}else{std::set<size_t> seen;for(auto& n:q.columns){size_t i=column(t,n);if(!seen.insert(i).second)fail("SCHEMA","duplicate INSERT column");columns.push_back(i);}}
+ template<class InsertInput> Result insert(const InsertInput& q){auto& t=table(q.table);std::vector<size_t> columns;if(q.columns.empty()){for(size_t i=0;i<t.columns.size();++i)columns.push_back(i);}else{std::set<size_t> seen;for(auto& n:q.columns){size_t i=column(t,n);if(!seen.insert(i).second)fail("SCHEMA","duplicate INSERT column");columns.push_back(i);}}
   if(columns.size()!=t.columns.size())fail("SCHEMA","INSERT must provide all columns");
   if(q.rows.empty())fail("SYNTAX","INSERT requires rows");
   std::set<int64_t> seen;std::vector<std::pair<int64_t,uint64_t>> added;added.reserve(q.rows.size());
@@ -403,8 +612,15 @@ struct Engine::Impl {
  }
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
+ void invalidate_caches(){if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
+ Result execute_borrowed(const BorrowedInsert& q){
+  invalidate_caches();
+  const uint64_t start=end;const size_t before=undo.size();
+  try{Result result=insert(q);if(!transaction)commit();return result;}
+  catch(...){undo_to(before);truncate(start);throw;}
+ }
  Result execute(const Statement& s){
-  if(!std::holds_alternative<Select>(s)){scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;}
+  if(!std::holds_alternative<Select>(s))invalidate_caches();
   if(std::holds_alternative<Begin>(s)){if(transaction)fail("TRANSACTION","nested transaction");transaction=true;tx_start=end;return {};}
   if(std::holds_alternative<Commit>(s)){if(!transaction)fail("TRANSACTION","no active transaction");try{commit();}catch(...){undo_to(0);truncate(tx_start);transaction=false;throw;}return {};}
   if(std::holds_alternative<Rollback>(s)){if(!transaction)fail("TRANSACTION","no active transaction");undo_to(0);truncate(tx_start);transaction=false;return {};}
@@ -415,5 +631,6 @@ struct Engine::Impl {
 Engine::Engine(const std::string& directory):impl(std::make_unique<Impl>(directory)){}
 Engine::~Engine()=default;
 Result Engine::execute(const Statement& statement){return impl->execute(statement);}
+Result Engine::execute(const BorrowedInsert& statement){return impl->execute_borrowed(statement);}
 void Engine::query(const Select& statement,const std::function<void(const std::vector<std::string>&)>& on_columns,const std::function<void(const Row&)>& on_row){impl->select_into(statement,on_columns,on_row);}
 }

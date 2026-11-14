@@ -15,7 +15,7 @@ namespace {
 // protocol. A statement must consume the whole input: no unsupported suffix can
 // silently turn a failed statement into a successful data modification.
 enum class Kind { Word, Identifier, String, Number, Symbol, End };
-struct Token { Kind kind; std::string text; size_t position; };
+struct Token { Kind kind; std::string text; size_t position; std::string_view borrowed{}; };
 
 bool ascii_alpha(char c) {
   return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -35,6 +35,7 @@ std::string lower(std::string s) {
 class Lexer {
  public:
   explicit Lexer(std::string_view input) : input(input) {}
+  void borrow_insert_strings() { borrow_strings=true; }
   Token next() {
     skip();
     const size_t start = pos;
@@ -48,6 +49,10 @@ class Lexer {
       const size_t escape = c == '\'' ? input.substr(pos, closing == std::string_view::npos ? closing : closing-pos).find('\\') : std::string_view::npos;
       if (closing != std::string_view::npos && escape == std::string_view::npos &&
           (closing+1 == input.size() || input[closing+1] != c)) {
+        if (borrow_strings && c == '\'' && closing-pos >= 64) {
+          const auto view=input.substr(pos,closing-pos);pos=closing+1;
+          return {Kind::String,{},start,view};
+        }
         std::string value(input.substr(pos, closing-pos));
         pos = closing+1;
         return {c == '\'' ? Kind::String : Kind::Identifier, std::move(value), start};
@@ -110,6 +115,7 @@ class Lexer {
   }
  private:
   std::string_view input;
+  bool borrow_strings=false;
   size_t pos=0;
   void skip() {
     for (;;) {
@@ -145,6 +151,15 @@ class Parser {
     else fail("unsupported or missing SQL statement", token.position);
     take(";");
     if (token.kind != Kind::End) fail("unexpected trailing SQL", token.position);
+    return result;
+  }
+  ImmediateStatement parse_immediate() {
+    if (!is("insert")) return parse();
+    advance(); // The next token is INTO, before any value can be borrowed.
+    lexer.borrow_insert_strings();
+    BorrowedInsert result=insert_borrowed();
+    take(";");
+    if (token.kind != Kind::End) fail("unexpected trailing SQL",token.position);
     return result;
   }
   std::vector<float> vector(bool allow_string=true) {
@@ -335,6 +350,29 @@ class Parser {
     if (primaries!=1 || vectors>1) throw Error("SYNTAX", "expected one BIGINT PRIMARY KEY and at most one VECTOR column");
     return result;
   }
+  BorrowedInsert insert_borrowed() {
+    expect("into"); BorrowedInsert result; result.table=identifier();
+    if(take("(")) {
+      std::unordered_set<std::string> names;
+      do {
+        auto name=identifier();
+        if(!names.insert(name).second) throw Error("SYNTAX", "duplicate INSERT column");
+        result.columns.push_back(std::move(name));
+      } while(take(","));
+      expect(")");
+    }
+    expect("values");
+    do {
+      expect("("); InsertInputRow row;
+      do {
+        if(token.kind==Kind::String && !token.borrowed.empty()) {
+          row.emplace_back(BorrowedText{token.borrowed});advance();
+        } else row.emplace_back(literal());
+      } while(take(","));
+      expect(")");result.rows.push_back(std::move(row));
+    } while(take(","));
+    return result;
+  }
   Insert insert() {
     expect("into"); Insert result; result.table=identifier();
     if(take("(")) {
@@ -400,4 +438,5 @@ class Parser {
 } // namespace
 
 Statement parse_sql(const std::string& sql) { return Parser(sql).parse(); }
+ImmediateStatement parse_sql_for_immediate_execution(const std::string& sql) { return Parser(sql).parse_immediate(); }
 } // namespace mvdb

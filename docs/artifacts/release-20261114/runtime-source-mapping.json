@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "image_id": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+  "tested_binary_sha256": "acc4d2c7c8df35222052d5429ca075116dbc1319d4968a1bd0aaa3dc39b0c93b",
+  "source_unchanged": true,
+  "source_build_context_mapping": {
+    "Dockerfile": {
+      "repo_sha256": "67c31ba1cf8e185e8c1cc5c972f136c7de5b46977948d9256876ce76b8c264c5",
+      "image_build_context_sha256": "67c31ba1cf8e185e8c1cc5c972f136c7de5b46977948d9256876ce76b8c264c5",
+      "equal": true
+    },
+    "src/db.hpp": {
+      "repo_sha256": "391d2d922a61687da8de4a4f1dc65fdfaaa1192dbdf7e47a5e9e9ba1074d6fb7",
+      "image_build_context_sha256": "391d2d922a61687da8de4a4f1dc65fdfaaa1192dbdf7e47a5e9e9ba1074d6fb7",
+      "equal": true
+    },
+    "src/engine.cpp": {
+      "repo_sha256": "a385f8dcf8ddd9eb7d2253e8ab79356a32697ce1738205f1ad7857210875674b",
+      "image_build_context_sha256": "a385f8dcf8ddd9eb7d2253e8ab79356a32697ce1738205f1ad7857210875674b",
+      "equal": true
+    },
+    "src/parser.cpp": {
+      "repo_sha256": "2ec02d5b707317fba747baa43d91f44378dc3bc4942d8c7d7eb2d086e92f833f",
+      "image_build_context_sha256": "2ec02d5b707317fba747baa43d91f44378dc3bc4942d8c7d7eb2d086e92f833f",
+      "equal": true
+    },
+    "src/packed_vector.hpp": {
+      "repo_sha256": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+      "image_build_context_sha256": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+      "equal": true
+    },
+    "tools/stdio_runner.cpp": {
+      "repo_sha256": "0dd99c5210a2eae638bf322db9a629639cb66dd36b3c2578a9dea65847da3a25",
+      "image_build_context_sha256": "0dd99c5210a2eae638bf322db9a629639cb66dd36b3c2578a9dea65847da3a25",
+      "equal": true
+    },
+    "tools/local_runner.cpp": {
+      "repo_sha256": "535d63936942f186fbd05f9b3c7bb12ba12bd692c7747ce13e0af8edf1556333",
+      "image_build_context_sha256": "535d63936942f186fbd05f9b3c7bb12ba12bd692c7747ce13e0af8edf1556333",
+      "equal": true
+    },
+    "third_party/nlohmann/json.hpp": {
+      "repo_sha256": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+      "image_build_context_sha256": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+      "equal": true
+    }
+  },
+  "official_report": {
+    "scope": "public-protocol-check",
+    "passed": true,
+    "cases": [
+      {
+        "id": "sql_crud",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 991
+      },
+      {
+        "id": "sql_comparisons",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1060
+      },
+      {
+        "id": "sql_ordering",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1014
+      },
+      {
+        "id": "sql_empty",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 952
+      },
+      {
+        "id": "sql_primary_key",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 891
+      },
+      {
+        "id": "sql_unicode",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 959
+      },
+      {
+        "id": "sql_bigint",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1031
+      },
+      {
+        "id": "sql_unsupported",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1056
+      },
+      {
+        "id": "storage_restart",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1852
+      },
+      {
+        "id": "vector_euclidean",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1028
+      },
+      {
+        "id": "transaction_commit",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1016
+      },
+      {
+        "id": "transaction_rollback",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1032
+      },
+      {
+        "id": "storage_mutations",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1822
+      },
+      {
+        "id": "storage_multiple_tables",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1702
+      },
+      {
+        "id": "vector_ties_and_filter",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 929
+      },
+      {
+        "id": "vector_float32",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1038
+      },
+      {
+        "id": "vector_index_maintenance",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1784
+      },
+      {
+        "id": "transaction_failed_insert",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 2098
+      },
+      {
+        "id": "transaction_autocommit_atomic",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 2009
+      },
+      {
+        "id": "transaction_shutdown_rollback",
+        "status": "PASS",
+        "message": "",
+        "duration_ms": 1903
+      }
+    ],
+    "note": "Local diagnostic only; no performance/Agent scores or platform callbacks."
+  },
+  "cache_queries": 56,
+  "cache_passed": true
+}

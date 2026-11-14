@@ -1,0 +1,661 @@
+{
+  "kind": "local_spec_reconstruction_persistent_observer",
+  "passed": true,
+  "images": {
+    "baseline": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+    "candidate": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436"
+  },
+  "seeds": [
+    11521,
+    11522,
+    11523
+  ],
+  "trials": [
+    {
+      "phase": "write",
+      "seed": 11521,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.7606258600026194,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8278016,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8278016,
+        "memory_current_bytes": 7741440,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-dfa27510ea6043a593edeaedadd1e827",
+      "volume": "mvdb-perf-dfa27510ea6043a593edeaedadd1e827-data",
+      "preparation_load_seconds": 0.7606258600026194,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-dfa27510ea6043a593edeaedadd1e827-observer",
+        "id": "b8699df7a029de1e019ce677b5a917815bdd1a7316228a3be0afa185fbce8520",
+        "cgroup": "0::/docker/b8699df7a029de1e019ce677b5a917815bdd1a7316228a3be0afa185fbce8520",
+        "database_id": "4fdc4625019870afabe57e08728b96ce8cc0deec15d3c4454c16d85b10d64b30",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 11521,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.6495968340022955,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8314880,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8314880,
+        "memory_current_bytes": 7729152,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-d20b92d7158f4012bb1158cf43639233",
+      "volume": "mvdb-perf-d20b92d7158f4012bb1158cf43639233-data",
+      "preparation_load_seconds": 0.8166597810013627,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-d20b92d7158f4012bb1158cf43639233-observer",
+        "id": "ce51fc3feb9fbbdb022203db4568b0dd4fa47b81621e4b862d149e7217ef032a",
+        "cgroup": "0::/docker/ce51fc3feb9fbbdb022203db4568b0dd4fa47b81621e4b862d149e7217ef032a",
+        "database_id": "58aeb450ce204b61072041949968129abe0d6a5e627a1fd67cf23debd9a70500",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "c6f33c432f85c3eb0b5d1efd8704c184f9a134b62dd2a198f96aee8f1dbfccaa",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 11521,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "T_seconds": 0.8312273499977891,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7831552,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7831552,
+        "memory_current_bytes": 7344128,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-de3f13f15c0a41c9aff551a49799bfa5",
+      "volume": "mvdb-perf-de3f13f15c0a41c9aff551a49799bfa5-data",
+      "preparation_load_seconds": 0.8312273499977891,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-de3f13f15c0a41c9aff551a49799bfa5-observer",
+        "id": "47957693662b58d20f5b35c060d014b5a5533633abcc748dccb2a26114a098b2",
+        "cgroup": "0::/docker/47957693662b58d20f5b35c060d014b5a5533633abcc748dccb2a26114a098b2",
+        "database_id": "1385c092fdc2cf1702c990a7bbd8afe1feccea9da443a1422641ea8a7f6024ff",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate"
+    },
+    {
+      "phase": "query",
+      "seed": 11521,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "T_seconds": 0.6253627730002336,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8081408,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8081408,
+        "memory_current_bytes": 7553024,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-1ae378d3545844e2aafcb51995c9fe0b",
+      "volume": "mvdb-perf-1ae378d3545844e2aafcb51995c9fe0b-data",
+      "preparation_load_seconds": 0.7793262499981211,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-1ae378d3545844e2aafcb51995c9fe0b-observer",
+        "id": "7b9d81a52d4c95dc952f47d4929931ff2417f11803c6abbb9f53494697708d1c",
+        "cgroup": "0::/docker/7b9d81a52d4c95dc952f47d4929931ff2417f11803c6abbb9f53494697708d1c",
+        "database_id": "6042dae02eb799b8bc17faeca8143dff6a6a29b04acd09f1f9d828a184bcc20c",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "c6f33c432f85c3eb0b5d1efd8704c184f9a134b62dd2a198f96aee8f1dbfccaa",
+      "variant": "candidate"
+    },
+    {
+      "phase": "write",
+      "seed": 11522,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "T_seconds": 0.8042522010000539,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7905280,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7905280,
+        "memory_current_bytes": 7344128,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-abfd349dac724ccd90e79d8a6168f950",
+      "volume": "mvdb-perf-abfd349dac724ccd90e79d8a6168f950-data",
+      "preparation_load_seconds": 0.8042522010000539,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-abfd349dac724ccd90e79d8a6168f950-observer",
+        "id": "da7c11e08c6721fb15ad2e329f606d411e988ed23a84fac0ab74552ae69bd6ce",
+        "cgroup": "0::/docker/da7c11e08c6721fb15ad2e329f606d411e988ed23a84fac0ab74552ae69bd6ce",
+        "database_id": "ee84b766e577fc100f24ecbd347c2a16b294007e307dcd6db4e6ffca8e6fc807",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate"
+    },
+    {
+      "phase": "query",
+      "seed": 11522,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "T_seconds": 0.6061972320021596,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8454144,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8454144,
+        "memory_current_bytes": 7553024,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-b89fd7a56dae42e193745c608bcc6d0e",
+      "volume": "mvdb-perf-b89fd7a56dae42e193745c608bcc6d0e-data",
+      "preparation_load_seconds": 0.8249239619981381,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-b89fd7a56dae42e193745c608bcc6d0e-observer",
+        "id": "7c6b59ab39d04b750a2727057a1da02b45a5e7edd7996e536fc9dedbdb51e528",
+        "cgroup": "0::/docker/7c6b59ab39d04b750a2727057a1da02b45a5e7edd7996e536fc9dedbdb51e528",
+        "database_id": "e1089a81f8de6809f6911d0fb80d585dccfd3381686c83b3cbf74ce50aec8890",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "fc402700c802a647522b4d2a97fb685746de7728158528366aaccae6cd4ae5d9",
+      "variant": "candidate"
+    },
+    {
+      "phase": "write",
+      "seed": 11522,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.7648199539980851,
+      "B_local_all_devices_bytes": 6025216,
+      "M_cgroup_peak_bytes": 8327168,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8327168,
+        "memory_current_bytes": 7733248,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6025216 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-138b032ae7434fddbf6ad4e7673a2f72",
+      "volume": "mvdb-perf-138b032ae7434fddbf6ad4e7673a2f72-data",
+      "preparation_load_seconds": 0.7648199539980851,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-138b032ae7434fddbf6ad4e7673a2f72-observer",
+        "id": "7d12172cd8ea88097af047055cc3c0af47e7c14a7c07521dd9d584adb456d8fb",
+        "cgroup": "0::/docker/7d12172cd8ea88097af047055cc3c0af47e7c14a7c07521dd9d584adb456d8fb",
+        "database_id": "6ec55ae1e9b39d25663867bdfae01124d723a0b7e405b9d3cdd00759338b5b7a",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 11522,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.5871008159992925,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8237056,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8237056,
+        "memory_current_bytes": 7737344,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-9c4ec8755e734a0ca7ef0b92ea138408",
+      "volume": "mvdb-perf-9c4ec8755e734a0ca7ef0b92ea138408-data",
+      "preparation_load_seconds": 0.7639939010005037,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-9c4ec8755e734a0ca7ef0b92ea138408-observer",
+        "id": "66bc67d58cd96303e7544cc69f7b03c631915714dbe4075ecb74d21e72b2c684",
+        "cgroup": "0::/docker/66bc67d58cd96303e7544cc69f7b03c631915714dbe4075ecb74d21e72b2c684",
+        "database_id": "eb62c55814de75abdea4bc09e922bfc5f2f166f39e0cffc9d16ff8dbf84cf9a9",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "fc402700c802a647522b4d2a97fb685746de7728158528366aaccae6cd4ae5d9",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 11523,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.705629546999262,
+      "B_local_all_devices_bytes": 6316032,
+      "M_cgroup_peak_bytes": 8404992,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8404992,
+        "memory_current_bytes": 7749632,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=290816 wbytes=6025216 rios=16 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-61f47f94668c44a8aa0cdaaa73b00cf4",
+      "volume": "mvdb-perf-61f47f94668c44a8aa0cdaaa73b00cf4-data",
+      "preparation_load_seconds": 0.705629546999262,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-61f47f94668c44a8aa0cdaaa73b00cf4-observer",
+        "id": "f9c0ff5fa337ae4ab9a50321b85ec3933194094ed208dfeceaec9f49cc9f0dbe",
+        "cgroup": "0::/docker/f9c0ff5fa337ae4ab9a50321b85ec3933194094ed208dfeceaec9f49cc9f0dbe",
+        "database_id": "766038059e4a17f5b828c3599e11a2da7bfde838326098b08c7b6d28016891b7",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 11523,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "T_seconds": 0.8163239419991442,
+      "B_local_all_devices_bytes": 6029312,
+      "M_cgroup_peak_bytes": 8130560,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8130560,
+        "memory_current_bytes": 7655424,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6029312 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-cc771a17de3c49129dd189fdf53f2440",
+      "volume": "mvdb-perf-cc771a17de3c49129dd189fdf53f2440-data",
+      "preparation_load_seconds": 0.9670645070000319,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-cc771a17de3c49129dd189fdf53f2440-observer",
+        "id": "65e4cb6b61d99bb6673470bcb35a5e4a19eb3c60a6d47956027656ebed43bfdc",
+        "cgroup": "0::/docker/65e4cb6b61d99bb6673470bcb35a5e4a19eb3c60a6d47956027656ebed43bfdc",
+        "database_id": "221d7af914e786c6405b233441ef3013faeba0d99acc3aeb8aec97c7f99a5356",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "e3e77dbcaabc7b4a6dc940e499c7d842c909dc769461d9c6692e75d7f1f91c6f",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 11523,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "T_seconds": 0.7981431690022873,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7933952,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7933952,
+        "memory_current_bytes": 7352320,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-8b418ec7547b4a2fac72e60192d8739a",
+      "volume": "mvdb-perf-8b418ec7547b4a2fac72e60192d8739a-data",
+      "preparation_load_seconds": 0.7981431690022873,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-8b418ec7547b4a2fac72e60192d8739a-observer",
+        "id": "9e9fab41b069820861a6dd4e906b2d4df0e698afde212588292fcc260267c7ff",
+        "cgroup": "0::/docker/9e9fab41b069820861a6dd4e906b2d4df0e698afde212588292fcc260267c7ff",
+        "database_id": "99c222a2e204d25e55589708ad2075bd3b457f49b9578ea6a1e952673dbeead3",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate"
+    },
+    {
+      "phase": "query",
+      "seed": 11523,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "T_seconds": 0.6635971989999234,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8183808,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8183808,
+        "memory_current_bytes": 7553024,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-67e056afe6f84a26855986b645e7ba4c",
+      "volume": "mvdb-perf-67e056afe6f84a26855986b645e7ba4c-data",
+      "preparation_load_seconds": 0.788998577001621,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-67e056afe6f84a26855986b645e7ba4c-observer",
+        "id": "76d2e8be8e7878a14ab24ff628de0342c330e67e399f98d9b5126887c2513d5e",
+        "cgroup": "0::/docker/76d2e8be8e7878a14ab24ff628de0342c330e67e399f98d9b5126887c2513d5e",
+        "database_id": "6c29a22bad0c3f14471c89f73b2e10fcbb2ccca5b67bcb50ef173a14f88bc482",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "e3e77dbcaabc7b4a6dc940e499c7d842c909dc769461d9c6692e75d7f1f91c6f",
+      "variant": "candidate"
+    }
+  ],
+  "attempts": [
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 11521,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-dfa27510ea6043a593edeaedadd1e827",
+      "volume": "mvdb-perf-dfa27510ea6043a593edeaedadd1e827-data",
+      "observer": "mvdb-perf-dfa27510ea6043a593edeaedadd1e827-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 11521,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-d20b92d7158f4012bb1158cf43639233",
+      "volume": "mvdb-perf-d20b92d7158f4012bb1158cf43639233-data",
+      "observer": "mvdb-perf-d20b92d7158f4012bb1158cf43639233-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "write",
+      "seed": 11521,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-de3f13f15c0a41c9aff551a49799bfa5",
+      "volume": "mvdb-perf-de3f13f15c0a41c9aff551a49799bfa5-data",
+      "observer": "mvdb-perf-de3f13f15c0a41c9aff551a49799bfa5-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "query",
+      "seed": 11521,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-1ae378d3545844e2aafcb51995c9fe0b",
+      "volume": "mvdb-perf-1ae378d3545844e2aafcb51995c9fe0b-data",
+      "observer": "mvdb-perf-1ae378d3545844e2aafcb51995c9fe0b-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "write",
+      "seed": 11522,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-abfd349dac724ccd90e79d8a6168f950",
+      "volume": "mvdb-perf-abfd349dac724ccd90e79d8a6168f950-data",
+      "observer": "mvdb-perf-abfd349dac724ccd90e79d8a6168f950-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "query",
+      "seed": 11522,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-b89fd7a56dae42e193745c608bcc6d0e",
+      "volume": "mvdb-perf-b89fd7a56dae42e193745c608bcc6d0e-data",
+      "observer": "mvdb-perf-b89fd7a56dae42e193745c608bcc6d0e-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 11522,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-138b032ae7434fddbf6ad4e7673a2f72",
+      "volume": "mvdb-perf-138b032ae7434fddbf6ad4e7673a2f72-data",
+      "observer": "mvdb-perf-138b032ae7434fddbf6ad4e7673a2f72-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 11522,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-9c4ec8755e734a0ca7ef0b92ea138408",
+      "volume": "mvdb-perf-9c4ec8755e734a0ca7ef0b92ea138408-data",
+      "observer": "mvdb-perf-9c4ec8755e734a0ca7ef0b92ea138408-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 11523,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-61f47f94668c44a8aa0cdaaa73b00cf4",
+      "volume": "mvdb-perf-61f47f94668c44a8aa0cdaaa73b00cf4-data",
+      "observer": "mvdb-perf-61f47f94668c44a8aa0cdaaa73b00cf4-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 11523,
+      "image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-cc771a17de3c49129dd189fdf53f2440",
+      "volume": "mvdb-perf-cc771a17de3c49129dd189fdf53f2440-data",
+      "observer": "mvdb-perf-cc771a17de3c49129dd189fdf53f2440-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "write",
+      "seed": 11523,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-8b418ec7547b4a2fac72e60192d8739a",
+      "volume": "mvdb-perf-8b418ec7547b4a2fac72e60192d8739a-data",
+      "observer": "mvdb-perf-8b418ec7547b4a2fac72e60192d8739a-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "query",
+      "seed": 11523,
+      "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-67e056afe6f84a26855986b645e7ba4c",
+      "volume": "mvdb-perf-67e056afe6f84a26855986b645e7ba4c-data",
+      "observer": "mvdb-perf-67e056afe6f84a26855986b645e7ba4c-observer",
+      "cleanup_errors": []
+    }
+  ],
+  "failures": [],
+  "scope": "Local T/B/M proxy only. Same workload, timing, oracle, restart and aggregation as benchmark_spec; only observer lifecycle changes. No official E prediction.",
+  "limits": {
+    "cpus": 2,
+    "memory_bytes": 536870912,
+    "swap": false,
+    "network": false,
+    "rows": 10000,
+    "dimensions": 128,
+    "queries": 1000,
+    "K": 10,
+    "filtered_fraction": 0.5,
+    "batch_rows": 100,
+    "warmup_queries": 20
+  },
+  "cache_policy": "Fresh database container and data volume per phase; load then fixed warmup. No OS-wide cold-cache reset claimed.",
+  "observer_lifecycle": "One separate live sleep600 container per phase, started only after T ends; exec sync and cat; forced removal in finally before volume disposal.",
+  "timing_scope": "External JSONL client wall clock; observer startup/sync/read/cleanup, oracle and restart are outside T.",
+  "timeouts": {
+    "docker_seconds": 30,
+    "phase_seconds": 300,
+    "response_seconds": 120,
+    "shutdown_seconds": 20
+  },
+  "source_sha256": {
+    "tests/benchmark_cgroup.py": "e16780ed41f031482068fd432c44e86ce48acfe1353d9ef78710a686746fb139",
+    "tests/benchmark_spec.py": "be25ccd1514ff6d7080eebcd8968a5efa2af63c2b54d33fa50b6be1b442fc5df",
+    "tests/benchmark_protocol.py": "d35b4db60d2a8fbe0f5d5e131fe92f3f572421f62996fcaf49f0986c3d87fe19"
+  },
+  "aggregation": {
+    "baseline_medians": {
+      "write": {
+        "T_seconds": 0.7606258600026194,
+        "B_local_all_devices_bytes": 6025216,
+        "M_cgroup_peak_bytes": 8327168
+      },
+      "query": {
+        "T_seconds": 0.6495968340022955,
+        "B_local_all_devices_bytes": 6029312,
+        "M_cgroup_peak_bytes": 8237056
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 11521,
+        "write": 0.4891373153407078,
+        "query": 0.5062500602836707,
+        "E_local_proxy": 0.5005458119693498
+      },
+      {
+        "seed": 11522,
+        "write": 0.4936601392556962,
+        "query": 0.5089074048191076,
+        "E_local_proxy": 0.5038249829646371
+      },
+      {
+        "seed": 11523,
+        "write": 0.4946419051601596,
+        "query": 0.4968055015777972,
+        "E_local_proxy": 0.49608430277191795
+      }
+    ],
+    "median_E_local_proxy": 0.500546
+  },
+  "medians": {
+    "baseline": {
+      "write": {
+        "T_seconds": 0.7606258600026194,
+        "B_local_all_devices_bytes": 6025216,
+        "M_cgroup_peak_bytes": 8327168
+      },
+      "query": {
+        "T_seconds": 0.6495968340022955,
+        "B_local_all_devices_bytes": 6029312,
+        "M_cgroup_peak_bytes": 8237056
+      }
+    },
+    "candidate": {
+      "write": {
+        "T_seconds": 0.8042522010000539,
+        "B_local_all_devices_bytes": 6066176,
+        "M_cgroup_peak_bytes": 7905280
+      },
+      "query": {
+        "T_seconds": 0.6253627730002336,
+        "B_local_all_devices_bytes": 6070272,
+        "M_cgroup_peak_bytes": 8183808
+      }
+    }
+  },
+  "distribution": "normal",
+  "variant_order_verified": true
+}

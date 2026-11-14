@@ -147,7 +147,13 @@ int main(int argc, char** argv) {
         }
         // Exact search is also valid in ann mode: all returned rows and distances
         // are exact, and index/data/transaction visibility use the same engine.
-        const auto statement = mvdb::parse_sql(sql);
+        const auto parsed = mvdb::parse_sql_for_immediate_execution(sql);
+        if (const auto* insert = std::get_if<mvdb::BorrowedInsert>(&parsed)) {
+          const auto result = db->execute(*insert);
+          emit(Json{{"id", id}, {"ok", true}, {"affected_rows", result.affected}});
+          continue;
+        }
+        const auto& statement = std::get<mvdb::Statement>(parsed);
         if (const auto* select = std::get_if<mvdb::Select>(&statement)) {
           query(*db, *select, id, response_started);
         } else {

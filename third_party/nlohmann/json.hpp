@@ -7037,7 +7037,7 @@ class json_sax_dom_callback_parser
 
     bool string(string_t& val)
     {
-        handle_value(val);
+        handle_value(std::move(val));
         return true;
     }
 

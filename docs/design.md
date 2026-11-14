@@ -16,8 +16,10 @@ official JSONL protocol from upstream commit
   Rows are mapped at statement completion. The commit-only marker needs no
   remapping for queries; recovery and truncation still map the complete file.
   INSERT encodes directly into the log buffer, fills length/hash only after the
-  complete frame is constructed, and retains the same persistent bytes and
-  statement-start rollback boundary. It does not defer commit synchronization.
+  complete frame is constructed and retains the same statement-start rollback
+  boundary. New databases use the lossless MVDB0005 vector representation;
+  existing MVDB0001 files retain their original representation. It does not
+  defer commit synchronization. See [storage format](storage-format.md).
 - Startup validates frame boundaries and hashes, replays only complete committed
   groups, and truncates an incomplete/uncommitted suffix. It does not modify the
   committed prefix. File creation also synchronizes the parent directory.
@@ -33,9 +35,14 @@ official JSONL protocol from upstream commit
   [the rejection bound](numeric-screen.md).
   The 128-dimensional AVX2 screen has a fixed loop bound for compiler unrolling;
   its accumulation order and conservative rejection bound are unchanged.
-- The optional byte index introduced in 0ae4a16 has been removed after the
-  participant reported lower official performance. The current implementation
-  scans original mapped vectors and retains only ordinary candidate metadata.
+- A bounded 4-bit interval index can reject candidates using integer SIMD LUT
+  sums. It contains conservative coordinate intervals, not query answers. It is
+  limited to 1 MiB including row/group metadata and to supported dimensions and
+  offsets. Reused ordinary equality columns can share grouped layouts. Final
+  candidates still use the original double comparator. A weak first probe
+  discards its partial heap, releases the index, and runs the original
+  candidate scan. That table remains on the original path until a visibility change;
+  unrelated tables are independent. See [the full bound and fallback](q4-screen.md).
 - WHERE is evaluated before candidate selection. A bounded heap retains K
   candidates, ordered by distance (or ordinary key) and primary key. The result
   reports Euclidean distance. Index declarations are persisted metadata; queries
@@ -61,6 +68,16 @@ official JSONL protocol from upstream commit
   current span. Floating literals use `from_chars`, with the previous `strtod`
   path for out-of-range conversion so finite subnormal/underflow behavior stays
   intact. Nonfinite values remain rejected.
+- The ordinary `parse_sql` API retains ownership of all values. The separate
+  immediate-execution INSERT parser may borrow unescaped text spans from the
+  live request; escaped text remains owned. It validates the complete syntax
+  before execution. Borrowed values are consumed synchronously into durable row
+  frames and never escape into tables, undo records or later requests. Both write
+  entry points invalidate the same scan/Q4 state before changing visibility.
+- The vendored JSON callback parser moves its completed string token into the
+  DOM, avoiding a second large SQL-string copy. The parser still validates UTF-8,
+  nesting depth, duplicate keys, number grammar and trailing content. See
+  `third_party/README.md` for the one-line patch and source hashes.
 - Vector normalization reads the input by const reference and reserves a bounded
   initial result capacity; it avoids an intermediate copy of the quoted vector.
   Common vector numbers use a single `from_chars` scan. Uncommon syntax or

@@ -6,15 +6,16 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-13 third revision:** all **20 public cases pass**, along with 623 JSONL,
-19,480 core and 4,041,722 query assertions, 35 crash scenarios and a 246 MB
-database under 128 MiB. Independent optimization trials retain fixed-dimension
-SIMD, compact/physical-order candidate scans, direct log frames and single-pass
-number parsing. Final local query transport medians improve 3.0% versus c493 and
-5.5% versus 6552801; core gains are larger, while total write time remains noisy.
-No formal evaluation was launched and no E above 4000 is promised. See the
-[validation record](docs/validation-20261113-third.md), [optimization rounds](docs/optimization-rounds-20261113c.md)
-and [material audit](docs/agent-audit-20261113-third.md).
+**2026-11-14 revision:** new databases use lossless adaptive vector storage,
+with exact SIMD screening and a fallback for ineffective indexes. Immediate
+INSERT parsing reduces input copies while preserving strict validation and
+transaction durability. Local validation passes all 20 public cases, 623 JSONL
+assertions, 35 crash scenarios, format compatibility and two datasets larger
+than a 128 MiB memory cap. A three-seed default JSONL comparison reduces query
+T by 3.7%, query I/O by 20.5% and query peak memory by 14.7%, with write time
+approximately unchanged. Other distributions have mixed tradeoffs, including
+slower normal-data writes. These local measurements do not establish an official
+E above 5000. See [results, limitations and reproduction](docs/validation-20261114.md).
 
 ## Build and run
 
@@ -23,10 +24,10 @@ vendored nlohmann/json v3.11.3 (MIT); the engine has no database/index dependenc
 No runtime network, server port, package installation or download is required.
 
 ```sh
-docker build -t minivectordb:release-20261113c .
+docker build -t minivectordb:release-20261114 .
 docker run --rm -i --network none --cpus 2 --memory 2g --memory-swap 2g \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  -v minivectordb-data:/data minivectordb:release-20261113c
+  -v minivectordb-data:/data minivectordb:release-20261114
 ```
 
 The default entry point restores `/data`, proactively emits exactly
@@ -62,9 +63,9 @@ cases and driver are included unchanged from the official commit above.
 Each output path must be new.
 
 ```sh
-python3 protocol_check/run.py --image minivectordb:release-20261113c \
+python3 protocol_check/run.py --image minivectordb:release-20261114 \
   --handshake-only --output protocol-results/handshake
-python3 protocol_check/run.py --image minivectordb:release-20261113c \
+python3 protocol_check/run.py --image minivectordb:release-20261114 \
   --output protocol-results/public
 ```
 
@@ -76,8 +77,11 @@ cmake --build build -j2
 ctest --test-dir build --output-on-failure
 python3 tests/stdio_regression.py \
   --command '["./build/minivectordb","--data","{data_dir}"]'
+python3 tests/stdio_cache_regression.py --binary ./build/minivectordb
+python3 tests/storage_format_regression.py --binary ./build/minivectordb \
+  --legacy-binary /path/to/original-001/minivectordb
 docker run --rm --network none --cpus 2 --memory 128m --memory-swap 128m \
-  --entrypoint resource_test minivectordb:release-20261113c /data/large
+  --entrypoint resource_test minivectordb:release-20261114 /data/large
 ```
 
 `minivectordb-local --local-protocol` remains a separate developer tool accepting
@@ -91,9 +95,11 @@ E/rank/score is claimed; this public package contains no performance baseline.
 
 `tests/benchmark_protocol.py` repeats the workload through the real JSONL
 transport with an independent NumPy oracle and bitwise restart verification.
-NumPy is a test-driver dependency only. The current cgroup sampler uses a separate
-read-only helper cgroup for both variants, excluding the observer from database
-memory. Historical reports using the older internal observer are labeled.
+NumPy is a test-driver dependency only. The complete local T/B/M driver is `tests/benchmark_cgroup.py`. It uses a
+persistent separate observer cgroup, starting only after timed requests finish,
+then syncs the data filesystem and reads cgroup counters before correctness
+checks. Both variants use the same procedure. Historical reports using older
+observers or exploratory ordering are explicitly separate from the final checks.
 
 See [design and limits](docs/design.md) for record layout, durability and remaining
 index/sort/log-size limits. `agent/conversation.json` contains real development

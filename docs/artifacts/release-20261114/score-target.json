@@ -1,0 +1,34 @@
+{
+  "confirmed_commit": "584bfacb406b6ef94011f6d1582459f9adbeb5b7",
+  "user_reported_E": 3901.497126,
+  "target": 5000,
+  "displayed_increase_percent": 28.155931903152197,
+  "published_formula_range": "0 < E < 1",
+  "platform_scale_known": false,
+  "illustration_only": {
+    "assumed_display_scale": 10000,
+    "assumed_equal_six_normalized_components": true,
+    "costs_include_epsilon": true,
+    "scenarios": [
+      {
+        "scenario": "all_six_metrics",
+        "weight": 1,
+        "required_ratio_multiplier": 1.5631186380630437,
+        "required_effective_cost_reduction_percent": 36.02532938643983
+      },
+      {
+        "scenario": "write_and_query_time",
+        "weight": 0.6,
+        "required_ratio_multiplier": 2.0995838687795185,
+        "required_effective_cost_reduction_percent": 52.371514428652155
+      },
+      {
+        "scenario": "query_time_only",
+        "weight": 0.4,
+        "required_ratio_multiplier": 3.0997813492267703,
+        "required_effective_cost_reduction_percent": 67.73966008120391
+      }
+    ]
+  },
+  "warning": "This is not an estimate of the actual platform target. Display scale and six official baseline/current metrics are missing."
+}

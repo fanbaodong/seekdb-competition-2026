@@ -1,0 +1,145 @@
+{
+  "image": "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+  "legacy_image": "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+  "docker_cli": "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+  "runtime_source_sha256": {
+    "src/engine.cpp": "a385f8dcf8ddd9eb7d2253e8ab79356a32697ce1738205f1ad7857210875674b",
+    "src/parser.cpp": "2ec02d5b707317fba747baa43d91f44378dc3bc4942d8c7d7eb2d086e92f833f",
+    "src/db.hpp": "391d2d922a61687da8de4a4f1dc65fdfaaa1192dbdf7e47a5e9e9ba1074d6fb7",
+    "src/packed_vector.hpp": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+    "tools/stdio_runner.cpp": "0dd99c5210a2eae638bf322db9a629639cb66dd36b3c2578a9dea65847da3a25",
+    "third_party/nlohmann/json.hpp": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b"
+  },
+  "checks": [
+    {
+      "label": "prepare-crash",
+      "command": [
+        "python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/prepare_crash005.py",
+        "--image",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--label",
+        "final-generation"
+      ],
+      "returncode": 0,
+      "elapsed_nonperformance_seconds": 1.2435595460010518,
+      "log": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/final-generation-logs/prepare-crash.log"
+    },
+    {
+      "label": "crash-35",
+      "command": [
+        "python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/crash-final-generation/run_crash_checks.py"
+      ],
+      "returncode": 0,
+      "elapsed_nonperformance_seconds": 3.664080066999304,
+      "log": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/final-generation-logs/crash-35.log"
+    },
+    {
+      "label": "storage-format",
+      "command": [
+        "python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/storage_format_regression.py",
+        "--binary",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/crash-final-generation/minivectordb-linux",
+        "--legacy-binary",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/crash-final-generation/legacy001-linux",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/crash-final-generation/storage-format-result.json"
+      ],
+      "returncode": 0,
+      "elapsed_nonperformance_seconds": 1.9105163280000852,
+      "log": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/final-generation-logs/storage-format.log"
+    },
+    {
+      "label": "resource-128",
+      "command": [
+        "python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/validate_release_resource128.py",
+        "--image",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--expected-image",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--source-context",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo",
+        "--output-dir",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/resource-final-generation",
+        "--label",
+        "final-generation"
+      ],
+      "returncode": 0,
+      "elapsed_nonperformance_seconds": 51.09369851899828,
+      "log": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114-write/final-generation-logs/resource-128.log"
+    }
+  ],
+  "passed": true,
+  "scope": "Correctness validation only; elapsed times are not performance measurements",
+  "docker_version": {
+    "Client": {
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "DefaultAPIVersion": "1.53",
+      "GitCommit": "a5c7197",
+      "GoVersion": "go1.25.6",
+      "Os": "linux",
+      "Arch": "amd64",
+      "BuildTime": "Mon Feb  2 17:16:41 2026",
+      "Context": "default"
+    },
+    "Server": {
+      "Platform": {
+        "Name": "Docker Desktop 4.65.0 (221669)"
+      },
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "MinAPIVersion": "1.44",
+      "Os": "linux",
+      "Arch": "amd64",
+      "Components": [
+        {
+          "Name": "Engine",
+          "Version": "29.2.1",
+          "Details": {
+            "ApiVersion": "1.53",
+            "Arch": "amd64",
+            "BuildTime": "Mon Feb  2 17:17:24 2026",
+            "Experimental": "false",
+            "GitCommit": "6bc6209",
+            "GoVersion": "go1.25.6",
+            "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+            "MinAPIVersion": "1.44",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "containerd",
+          "Version": "v2.2.1",
+          "Details": {
+            "GitCommit": "dea7da592f5d1d2b7755e3a161be07f43fad8f75"
+          }
+        },
+        {
+          "Name": "runc",
+          "Version": "1.3.4",
+          "Details": {
+            "GitCommit": "v1.3.4-0-gd6d73eb8"
+          }
+        },
+        {
+          "Name": "docker-init",
+          "Version": "0.19.0",
+          "Details": {
+            "GitCommit": "de40ad0"
+          }
+        }
+      ],
+      "GitCommit": "6bc6209",
+      "GoVersion": "go1.25.6",
+      "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+      "BuildTime": "2026-02-02T17:17:24.000000000+00:00"
+    }
+  },
+  "legacy_binary_sha256": "68ac8ad732d7a322c6716661eb2b2275211e98d1569b329c7c20e942c414d4cb",
+  "candidate_binary_sha256": "acc4d2c7c8df35222052d5429ca075116dbc1319d4968a1bd0aaa3dc39b0c93b",
+  "runtime_source_unchanged": true
+}

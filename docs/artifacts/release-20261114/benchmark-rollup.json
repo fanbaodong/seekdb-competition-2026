@@ -1,0 +1,260 @@
+{
+  "passed": true,
+  "docker_versions": {
+    "Client": {
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "GitCommit": "a5c7197",
+      "Os": "linux",
+      "Arch": "amd64"
+    },
+    "Server": {
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "GitCommit": "6bc6209",
+      "Os": "linux",
+      "Arch": "amd64"
+    }
+  },
+  "driver_sha256": "e16780ed41f031482068fd432c44e86ce48acfe1353d9ef78710a686746fb139",
+  "runs": [
+    {
+      "distribution": "default",
+      "status": "passed",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114/run_spec_distribution.py",
+        "default",
+        "--baseline",
+        "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+        "--candidate",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114/matched-release-default.json",
+        "--seeds",
+        "11521,11522,11523"
+      ],
+      "exit_code": 0,
+      "aggregation": {
+        "baseline_medians": {
+          "write": {
+            "T_seconds": 0.7420932719978737,
+            "B_local_all_devices_bytes": 6918144,
+            "M_cgroup_peak_bytes": 9027584
+          },
+          "query": {
+            "T_seconds": 0.6299508369993418,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8060928
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 11521,
+            "write": 0.5289408913473774,
+            "query": 0.5215735815269791,
+            "E_local_proxy": 0.5240293514671118
+          },
+          {
+            "seed": 11522,
+            "write": 0.5334450412014274,
+            "query": 0.520774846483938,
+            "E_local_proxy": 0.5249982447231011
+          },
+          {
+            "seed": 11523,
+            "write": 0.5161347026563688,
+            "query": 0.5261961203134053,
+            "E_local_proxy": 0.5228423144277264
+          }
+        ],
+        "median_E_local_proxy": 0.524029
+      },
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.7420932719978737,
+            "B_local_all_devices_bytes": 6918144,
+            "M_cgroup_peak_bytes": 9027584
+          },
+          "query": {
+            "T_seconds": 0.6299508369993418,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8060928
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.742534336000972,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 6615040
+          },
+          "query": {
+            "T_seconds": 0.6064675859997806,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6873088
+          }
+        }
+      }
+    },
+    {
+      "distribution": "normal",
+      "status": "passed",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114/run_spec_distribution.py",
+        "normal",
+        "--baseline",
+        "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+        "--candidate",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114/matched-release-normal.json",
+        "--seeds",
+        "11521,11522,11523"
+      ],
+      "exit_code": 0,
+      "aggregation": {
+        "baseline_medians": {
+          "write": {
+            "T_seconds": 0.7606258600026194,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8327168
+          },
+          "query": {
+            "T_seconds": 0.6495968340022955,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8237056
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 11521,
+            "write": 0.4891373153407078,
+            "query": 0.5062500602836707,
+            "E_local_proxy": 0.5005458119693498
+          },
+          {
+            "seed": 11522,
+            "write": 0.4936601392556962,
+            "query": 0.5089074048191076,
+            "E_local_proxy": 0.5038249829646371
+          },
+          {
+            "seed": 11523,
+            "write": 0.4946419051601596,
+            "query": 0.4968055015777972,
+            "E_local_proxy": 0.49608430277191795
+          }
+        ],
+        "median_E_local_proxy": 0.500546
+      },
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.7606258600026194,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8327168
+          },
+          "query": {
+            "T_seconds": 0.6495968340022955,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8237056
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.8042522010000539,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7905280
+          },
+          "query": {
+            "T_seconds": 0.6253627730002336,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8183808
+          }
+        }
+      }
+    },
+    {
+      "distribution": "uniform64",
+      "status": "passed",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114/run_spec_distribution.py",
+        "uniform64",
+        "--baseline",
+        "sha256:702662601e3838319e74193807ebe5e10d7735ef3925006fcdef6c20994858b7",
+        "--candidate",
+        "sha256:4c6adcaecbdfc7177701c169083481a05ed0184b724ff7cfea57cb590fd9f436",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114/matched-release-uniform64.json",
+        "--seeds",
+        "11521,11522,11523"
+      ],
+      "exit_code": 0,
+      "aggregation": {
+        "baseline_medians": {
+          "write": {
+            "T_seconds": 0.8185985070012975,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8237056
+          },
+          "query": {
+            "T_seconds": 0.6120397910017346,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8433664
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 11521,
+            "write": 0.5081263977649185,
+            "query": 0.5016738662036868,
+            "E_local_proxy": 0.5038247100574308
+          },
+          {
+            "seed": 11522,
+            "write": 0.5070949169641511,
+            "query": 0.5068520686934428,
+            "E_local_proxy": 0.5069330181170123
+          },
+          {
+            "seed": 11523,
+            "write": 0.5142540292711738,
+            "query": 0.5059171818002752,
+            "E_local_proxy": 0.5086961309572414
+          }
+        ],
+        "median_E_local_proxy": 0.506933
+      },
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.8185985070012975,
+            "B_local_all_devices_bytes": 6025216,
+            "M_cgroup_peak_bytes": 8237056
+          },
+          "query": {
+            "T_seconds": 0.6120397910017346,
+            "B_local_all_devices_bytes": 6029312,
+            "M_cgroup_peak_bytes": 8433664
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.7816652939982305,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7892992
+          },
+          "query": {
+            "T_seconds": 0.5888101889977406,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8355840
+          }
+        }
+      }
+    }
+  ],
+  "limits": "Matching client is an environment control, not proof of the earlier timeout cause. Original failed runs are retained. No timeout relaxation or automatic retry; shutdown must exit zero."
+}
