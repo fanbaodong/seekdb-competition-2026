@@ -1,0 +1,2266 @@
+{
+  "label": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+  "performance_measurement": false,
+  "results": [
+    {
+      "variant": "baseline",
+      "strategy": "auto_same",
+      "generation": 0,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same-data",
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "container_id": "31f2b26baaed9bba63687e724cd6d0dc3a25da781f360f40d159828a31643b6a",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16729795600258512,
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "strategy": "auto_same",
+      "generation": 1,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same-data",
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "container_id": "1e4c9ffd5fb01867239d80f5584f0c479dc0e2055171682c4495581a07818ace",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16428803199960385,
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "strategy": "auto_unique",
+      "generation": 0,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g0",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-data",
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "container_id": "6e1fd4806da525b4fafbdf1fe4a2e21591280d7884d6c79967b9aa2be27f6a76",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16489309199823765,
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "strategy": "auto_unique",
+      "generation": 1,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g1",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-data",
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "container_id": "2cb621280e28b0add8f9c0d545bbdfc8702ecfd3459e1b3e5b8d18a8e01111bb",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16449645099783083,
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "strategy": "explicit_unique",
+      "generation": 0,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "container_id": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.06394591299613239,
+      "after_exit": {
+        "inspect_code": 0,
+        "inspect": {
+          "Id": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+          "Created": "2026-11-14T09:00:59.753589461Z",
+          "Path": "/usr/local/bin/minivectordb",
+          "Args": [],
+          "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T09:00:59.951110866Z",
+            "FinishedAt": "2026-11-14T09:01:00.144446421Z"
+          },
+          "Image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "ResolvConfPath": "/var/lib/docker/containers/162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888/resolv.conf",
+          "HostnamePath": "/var/lib/docker/containers/162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888/hostname",
+          "HostsPath": "/var/lib/docker/containers/162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888/hosts",
+          "LogPath": "/var/lib/docker/containers/162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888/162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888-json.log",
+          "Name": "/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0",
+          "RestartCount": 0,
+          "Driver": "overlayfs",
+          "Platform": "linux",
+          "MountLabel": "",
+          "ProcessLabel": "",
+          "AppArmorProfile": "",
+          "ExecIDs": null,
+          "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+              "Type": "json-file",
+              "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+              "Name": "no",
+              "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+              0,
+              0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+              "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+              {
+                "Type": "volume",
+                "Source": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+                "Target": "/data"
+              }
+            ],
+            "MaskedPaths": [
+              "/proc/acpi",
+              "/proc/asound",
+              "/proc/interrupts",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/sched_debug",
+              "/proc/scsi",
+              "/proc/timer_list",
+              "/proc/timer_stats",
+              "/sys/devices/virtual/powercap",
+              "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/irq",
+              "/proc/sys",
+              "/proc/sysrq-trigger"
+            ]
+          },
+          "Storage": {
+            "RootFS": {
+              "Snapshot": {
+                "Name": "overlayfs"
+              }
+            }
+          },
+          "Mounts": [
+            {
+              "Type": "volume",
+              "Name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+              "Source": "/var/lib/docker/volumes/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data/_data",
+              "Destination": "/data",
+              "Driver": "local",
+              "Mode": "z",
+              "RW": true,
+              "Propagation": ""
+            }
+          ],
+          "Config": {
+            "Hostname": "162f0f018469",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": true,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": true,
+            "StdinOnce": true,
+            "Env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": null,
+            "Image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+            "Volumes": null,
+            "WorkingDir": "/data",
+            "Entrypoint": [
+              "/usr/local/bin/minivectordb"
+            ],
+            "Labels": {
+              "desktop.docker.io/wsl-distro": "Ubuntu",
+              "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d"
+            },
+            "StopTimeout": 1
+          },
+          "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+              "none": {
+                "IPAMConfig": null,
+                "Links": null,
+                "Aliases": null,
+                "DriverOpts": null,
+                "GwPriority": 0,
+                "NetworkID": "f26d1a4408ae0ca4380a127d5d10d251464e2c4f1e6f1aa33fbe64830d7aa136",
+                "EndpointID": "",
+                "Gateway": "",
+                "IPAddress": "",
+                "MacAddress": "",
+                "IPPrefixLen": 0,
+                "IPv6Gateway": "",
+                "GlobalIPv6Address": "",
+                "GlobalIPv6PrefixLen": 0,
+                "DNSNames": null
+              }
+            }
+          },
+          "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:4fdae69f21888ec95b827af8f8d9ca50ac2006c6773fb22018741122a1d8270c",
+            "size": 861,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          }
+        },
+        "top_code": 1,
+        "top": "",
+        "top_error": "Error response from daemon: container 162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888 is not running\n"
+      },
+      "api_wait": {
+        "http_status": 200,
+        "body": "{\"StatusCode\":0}\n"
+      },
+      "passed": true,
+      "cleanup": {
+        "code": 0,
+        "stdout": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888\n",
+        "stderr": ""
+      }
+    },
+    {
+      "variant": "baseline",
+      "strategy": "explicit_unique",
+      "generation": 1,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "container_id": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.06389465100073721,
+      "after_exit": {
+        "inspect_code": 0,
+        "inspect": {
+          "Id": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+          "Created": "2026-11-14T09:01:00.621990621Z",
+          "Path": "/usr/local/bin/minivectordb",
+          "Args": [],
+          "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T09:01:00.814280736Z",
+            "FinishedAt": "2026-11-14T09:01:01.022491315Z"
+          },
+          "Image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "ResolvConfPath": "/var/lib/docker/containers/29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897/resolv.conf",
+          "HostnamePath": "/var/lib/docker/containers/29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897/hostname",
+          "HostsPath": "/var/lib/docker/containers/29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897/hosts",
+          "LogPath": "/var/lib/docker/containers/29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897/29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897-json.log",
+          "Name": "/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1",
+          "RestartCount": 0,
+          "Driver": "overlayfs",
+          "Platform": "linux",
+          "MountLabel": "",
+          "ProcessLabel": "",
+          "AppArmorProfile": "",
+          "ExecIDs": null,
+          "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+              "Type": "json-file",
+              "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+              "Name": "no",
+              "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+              0,
+              0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+              "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+              {
+                "Type": "volume",
+                "Source": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+                "Target": "/data"
+              }
+            ],
+            "MaskedPaths": [
+              "/proc/acpi",
+              "/proc/asound",
+              "/proc/interrupts",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/sched_debug",
+              "/proc/scsi",
+              "/proc/timer_list",
+              "/proc/timer_stats",
+              "/sys/devices/virtual/powercap",
+              "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/irq",
+              "/proc/sys",
+              "/proc/sysrq-trigger"
+            ]
+          },
+          "Storage": {
+            "RootFS": {
+              "Snapshot": {
+                "Name": "overlayfs"
+              }
+            }
+          },
+          "Mounts": [
+            {
+              "Type": "volume",
+              "Name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+              "Source": "/var/lib/docker/volumes/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data/_data",
+              "Destination": "/data",
+              "Driver": "local",
+              "Mode": "z",
+              "RW": true,
+              "Propagation": ""
+            }
+          ],
+          "Config": {
+            "Hostname": "29af7ca1c7de",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": true,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": true,
+            "StdinOnce": true,
+            "Env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": null,
+            "Image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+            "Volumes": null,
+            "WorkingDir": "/data",
+            "Entrypoint": [
+              "/usr/local/bin/minivectordb"
+            ],
+            "Labels": {
+              "desktop.docker.io/wsl-distro": "Ubuntu",
+              "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d"
+            },
+            "StopTimeout": 1
+          },
+          "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+              "none": {
+                "IPAMConfig": null,
+                "Links": null,
+                "Aliases": null,
+                "DriverOpts": null,
+                "GwPriority": 0,
+                "NetworkID": "f26d1a4408ae0ca4380a127d5d10d251464e2c4f1e6f1aa33fbe64830d7aa136",
+                "EndpointID": "",
+                "Gateway": "",
+                "IPAddress": "",
+                "MacAddress": "",
+                "IPPrefixLen": 0,
+                "IPv6Gateway": "",
+                "GlobalIPv6Address": "",
+                "GlobalIPv6PrefixLen": 0,
+                "DNSNames": null
+              }
+            }
+          },
+          "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:4fdae69f21888ec95b827af8f8d9ca50ac2006c6773fb22018741122a1d8270c",
+            "size": 861,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          }
+        },
+        "top_code": 1,
+        "top": "",
+        "top_error": "Error response from daemon: container 29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897 is not running\n"
+      },
+      "api_wait": {
+        "http_status": 200,
+        "body": "{\"StatusCode\":0}\n"
+      },
+      "passed": true,
+      "cleanup": {
+        "code": 0,
+        "stdout": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897\n",
+        "stderr": ""
+      }
+    },
+    {
+      "variant": "center",
+      "strategy": "auto_same",
+      "generation": 0,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same-data",
+      "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+      "container_id": "030617da7a1973339144e80a4ff5d0c64bf8c2b1c756cacfce77e305c717f657",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16528588800429134,
+      "passed": true
+    },
+    {
+      "variant": "center",
+      "strategy": "auto_same",
+      "generation": 1,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same-data",
+      "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+      "container_id": "7e5147cef04ad763d772f9720e4e427b0dd1f4a196ec249bca83b1a2f7af7a81",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16556893199594924,
+      "passed": true
+    },
+    {
+      "variant": "center",
+      "strategy": "auto_unique",
+      "generation": 0,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g0",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-data",
+      "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+      "container_id": "03599ede7c063b2aafc10e784264f99fba913c44dc5ca3060dfaba2583d2f0fd",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.21499321699957363,
+      "passed": true
+    },
+    {
+      "variant": "center",
+      "strategy": "auto_unique",
+      "generation": 1,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g1",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-data",
+      "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+      "container_id": "49573f8096e2209698234a1918388dc10cda0c887e283b6fd1a39bcc21c2ac8d",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.16436858700035373,
+      "passed": true
+    },
+    {
+      "variant": "center",
+      "strategy": "explicit_unique",
+      "generation": 0,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+      "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+      "container_id": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.0639482470069197,
+      "after_exit": {
+        "inspect_code": 0,
+        "inspect": {
+          "Id": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+          "Created": "2026-11-14T09:01:05.359754822Z",
+          "Path": "/usr/local/bin/minivectordb",
+          "Args": [],
+          "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T09:01:05.570303692Z",
+            "FinishedAt": "2026-11-14T09:01:05.816167875Z"
+          },
+          "Image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "ResolvConfPath": "/var/lib/docker/containers/7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a/resolv.conf",
+          "HostnamePath": "/var/lib/docker/containers/7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a/hostname",
+          "HostsPath": "/var/lib/docker/containers/7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a/hosts",
+          "LogPath": "/var/lib/docker/containers/7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a/7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a-json.log",
+          "Name": "/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0",
+          "RestartCount": 0,
+          "Driver": "overlayfs",
+          "Platform": "linux",
+          "MountLabel": "",
+          "ProcessLabel": "",
+          "AppArmorProfile": "",
+          "ExecIDs": null,
+          "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+              "Type": "json-file",
+              "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+              "Name": "no",
+              "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+              0,
+              0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+              "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+              {
+                "Type": "volume",
+                "Source": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+                "Target": "/data"
+              }
+            ],
+            "MaskedPaths": [
+              "/proc/acpi",
+              "/proc/asound",
+              "/proc/interrupts",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/sched_debug",
+              "/proc/scsi",
+              "/proc/timer_list",
+              "/proc/timer_stats",
+              "/sys/devices/virtual/powercap",
+              "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/irq",
+              "/proc/sys",
+              "/proc/sysrq-trigger"
+            ]
+          },
+          "Storage": {
+            "RootFS": {
+              "Snapshot": {
+                "Name": "overlayfs"
+              }
+            }
+          },
+          "Mounts": [
+            {
+              "Type": "volume",
+              "Name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+              "Source": "/var/lib/docker/volumes/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data/_data",
+              "Destination": "/data",
+              "Driver": "local",
+              "Mode": "z",
+              "RW": true,
+              "Propagation": ""
+            }
+          ],
+          "Config": {
+            "Hostname": "7dfd254ad05e",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": true,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": true,
+            "StdinOnce": true,
+            "Env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": null,
+            "Image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+            "Volumes": null,
+            "WorkingDir": "/data",
+            "Entrypoint": [
+              "/usr/local/bin/minivectordb"
+            ],
+            "Labels": {
+              "desktop.docker.io/wsl-distro": "Ubuntu",
+              "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d"
+            },
+            "StopTimeout": 1
+          },
+          "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+              "none": {
+                "IPAMConfig": null,
+                "Links": null,
+                "Aliases": null,
+                "DriverOpts": null,
+                "GwPriority": 0,
+                "NetworkID": "f26d1a4408ae0ca4380a127d5d10d251464e2c4f1e6f1aa33fbe64830d7aa136",
+                "EndpointID": "",
+                "Gateway": "",
+                "IPAddress": "",
+                "MacAddress": "",
+                "IPPrefixLen": 0,
+                "IPv6Gateway": "",
+                "GlobalIPv6Address": "",
+                "GlobalIPv6PrefixLen": 0,
+                "DNSNames": null
+              }
+            }
+          },
+          "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:6e4806262004554082f91954df1d2d84cd0934257fbd417927311caf19d2cd3d",
+            "size": 1053,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          }
+        },
+        "top_code": 1,
+        "top": "",
+        "top_error": "Error response from daemon: container 7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a is not running\n"
+      },
+      "api_wait": {
+        "http_status": 200,
+        "body": "{\"StatusCode\":0}\n"
+      },
+      "passed": true,
+      "cleanup": {
+        "code": 0,
+        "stdout": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a\n",
+        "stderr": ""
+      }
+    },
+    {
+      "variant": "center",
+      "strategy": "explicit_unique",
+      "generation": 1,
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1",
+      "volume": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+      "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+      "container_id": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+      "oracle_passed": true,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "cli_exit_code": 0,
+      "cli_wait_seconds": 0.11444080200453755,
+      "after_exit": {
+        "inspect_code": 0,
+        "inspect": {
+          "Id": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+          "Created": "2026-11-14T09:01:06.367958889Z",
+          "Path": "/usr/local/bin/minivectordb",
+          "Args": [],
+          "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T09:01:06.586482364Z",
+            "FinishedAt": "2026-11-14T09:01:06.777024075Z"
+          },
+          "Image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "ResolvConfPath": "/var/lib/docker/containers/306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf/resolv.conf",
+          "HostnamePath": "/var/lib/docker/containers/306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf/hostname",
+          "HostsPath": "/var/lib/docker/containers/306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf/hosts",
+          "LogPath": "/var/lib/docker/containers/306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf/306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf-json.log",
+          "Name": "/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1",
+          "RestartCount": 0,
+          "Driver": "overlayfs",
+          "Platform": "linux",
+          "MountLabel": "",
+          "ProcessLabel": "",
+          "AppArmorProfile": "",
+          "ExecIDs": null,
+          "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+              "Type": "json-file",
+              "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+              "Name": "no",
+              "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+              0,
+              0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+              "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+              {
+                "Type": "volume",
+                "Source": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+                "Target": "/data"
+              }
+            ],
+            "MaskedPaths": [
+              "/proc/acpi",
+              "/proc/asound",
+              "/proc/interrupts",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/sched_debug",
+              "/proc/scsi",
+              "/proc/timer_list",
+              "/proc/timer_stats",
+              "/sys/devices/virtual/powercap",
+              "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/irq",
+              "/proc/sys",
+              "/proc/sysrq-trigger"
+            ]
+          },
+          "Storage": {
+            "RootFS": {
+              "Snapshot": {
+                "Name": "overlayfs"
+              }
+            }
+          },
+          "Mounts": [
+            {
+              "Type": "volume",
+              "Name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+              "Source": "/var/lib/docker/volumes/mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data/_data",
+              "Destination": "/data",
+              "Driver": "local",
+              "Mode": "z",
+              "RW": true,
+              "Propagation": ""
+            }
+          ],
+          "Config": {
+            "Hostname": "306e6b9fec89",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": true,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": true,
+            "StdinOnce": true,
+            "Env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": null,
+            "Image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+            "Volumes": null,
+            "WorkingDir": "/data",
+            "Entrypoint": [
+              "/usr/local/bin/minivectordb"
+            ],
+            "Labels": {
+              "desktop.docker.io/wsl-distro": "Ubuntu",
+              "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d"
+            },
+            "StopTimeout": 1
+          },
+          "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+              "none": {
+                "IPAMConfig": null,
+                "Links": null,
+                "Aliases": null,
+                "DriverOpts": null,
+                "GwPriority": 0,
+                "NetworkID": "f26d1a4408ae0ca4380a127d5d10d251464e2c4f1e6f1aa33fbe64830d7aa136",
+                "EndpointID": "",
+                "Gateway": "",
+                "IPAddress": "",
+                "MacAddress": "",
+                "IPPrefixLen": 0,
+                "IPv6Gateway": "",
+                "GlobalIPv6Address": "",
+                "GlobalIPv6PrefixLen": 0,
+                "DNSNames": null
+              }
+            }
+          },
+          "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:6e4806262004554082f91954df1d2d84cd0934257fbd417927311caf19d2cd3d",
+            "size": 1053,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          }
+        },
+        "top_code": 1,
+        "top": "",
+        "top_error": "Error response from daemon: container 306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf is not running\n"
+      },
+      "api_wait": {
+        "http_status": 200,
+        "body": "{\"StatusCode\":0}\n"
+      },
+      "passed": true,
+      "cleanup": {
+        "code": 0,
+        "stdout": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "policy": "12 starts maximum; 20 second CLI shutdown bound; stop on first failure; no failed sample accepted",
+  "version": {
+    "Client": {
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "DefaultAPIVersion": "1.53",
+      "GitCommit": "a5c7197",
+      "GoVersion": "go1.25.6",
+      "Os": "linux",
+      "Arch": "amd64",
+      "BuildTime": "Mon Feb  2 17:16:41 2026",
+      "Context": "default"
+    },
+    "Server": {
+      "Platform": {
+        "Name": "Docker Desktop 4.65.0 (221669)"
+      },
+      "Version": "29.2.1",
+      "ApiVersion": "1.53",
+      "MinAPIVersion": "1.44",
+      "Os": "linux",
+      "Arch": "amd64",
+      "Components": [
+        {
+          "Name": "Engine",
+          "Version": "29.2.1",
+          "Details": {
+            "ApiVersion": "1.53",
+            "Arch": "amd64",
+            "BuildTime": "Mon Feb  2 17:17:24 2026",
+            "Experimental": "false",
+            "GitCommit": "6bc6209",
+            "GoVersion": "go1.25.6",
+            "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+            "MinAPIVersion": "1.44",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "containerd",
+          "Version": "v2.2.1",
+          "Details": {
+            "GitCommit": "dea7da592f5d1d2b7755e3a161be07f43fad8f75"
+          }
+        },
+        {
+          "Name": "runc",
+          "Version": "1.3.4",
+          "Details": {
+            "GitCommit": "v1.3.4-0-gd6d73eb8"
+          }
+        },
+        {
+          "Name": "docker-init",
+          "Version": "0.19.0",
+          "Details": {
+            "GitCommit": "de40ad0"
+          }
+        }
+      ],
+      "GitCommit": "6bc6209",
+      "GoVersion": "go1.25.6",
+      "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+      "BuildTime": "2026-02-02T17:17:24.000000000+00:00"
+    }
+  },
+  "volume_cleanup": [
+    {
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same-data",
+      "code": 0
+    },
+    {
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-data",
+      "code": 0
+    },
+    {
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-data",
+      "code": 0
+    },
+    {
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same-data",
+      "code": 0
+    },
+    {
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-data",
+      "code": 0
+    },
+    {
+      "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-data",
+      "code": 0
+    }
+  ],
+  "passed": true,
+  "events": [
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "31f2b26baaed9bba63687e724cd6d0dc3a25da781f360f40d159828a31643b6a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646855,
+      "timeNano": 1794646855960964191
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "31f2b26baaed9bba63687e724cd6d0dc3a25da781f360f40d159828a31643b6a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646856,
+      "timeNano": 1794646856008573714
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "31f2b26baaed9bba63687e724cd6d0dc3a25da781f360f40d159828a31643b6a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646856,
+      "timeNano": 1794646856215820754
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "31f2b26baaed9bba63687e724cd6d0dc3a25da781f360f40d159828a31643b6a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646856,
+      "timeNano": 1794646856364512615
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "31f2b26baaed9bba63687e724cd6d0dc3a25da781f360f40d159828a31643b6a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646856,
+      "timeNano": 1794646856419586740
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "1e4c9ffd5fb01867239d80f5584f0c479dc0e2055171682c4495581a07818ace",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646856,
+      "timeNano": 1794646856870084037
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "1e4c9ffd5fb01867239d80f5584f0c479dc0e2055171682c4495581a07818ace",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646856,
+      "timeNano": 1794646856911315814
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "1e4c9ffd5fb01867239d80f5584f0c479dc0e2055171682c4495581a07818ace",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646857,
+      "timeNano": 1794646857120393713
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "1e4c9ffd5fb01867239d80f5584f0c479dc0e2055171682c4495581a07818ace",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646857,
+      "timeNano": 1794646857250899761
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "1e4c9ffd5fb01867239d80f5584f0c479dc0e2055171682c4495581a07818ace",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646857,
+      "timeNano": 1794646857306044153
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "6e1fd4806da525b4fafbdf1fe4a2e21591280d7884d6c79967b9aa2be27f6a76",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646857,
+      "timeNano": 1794646857869218978
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "6e1fd4806da525b4fafbdf1fe4a2e21591280d7884d6c79967b9aa2be27f6a76",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646857,
+      "timeNano": 1794646857909338987
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "6e1fd4806da525b4fafbdf1fe4a2e21591280d7884d6c79967b9aa2be27f6a76",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646858,
+      "timeNano": 1794646858134036068
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "6e1fd4806da525b4fafbdf1fe4a2e21591280d7884d6c79967b9aa2be27f6a76",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646858,
+      "timeNano": 1794646858324400768
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "6e1fd4806da525b4fafbdf1fe4a2e21591280d7884d6c79967b9aa2be27f6a76",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646858,
+      "timeNano": 1794646858377140460
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "2cb621280e28b0add8f9c0d545bbdfc8702ecfd3459e1b3e5b8d18a8e01111bb",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646858,
+      "timeNano": 1794646858832392222
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "2cb621280e28b0add8f9c0d545bbdfc8702ecfd3459e1b3e5b8d18a8e01111bb",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646858,
+      "timeNano": 1794646858876381334
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "2cb621280e28b0add8f9c0d545bbdfc8702ecfd3459e1b3e5b8d18a8e01111bb",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646859,
+      "timeNano": 1794646859077407117
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "2cb621280e28b0add8f9c0d545bbdfc8702ecfd3459e1b3e5b8d18a8e01111bb",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646859,
+      "timeNano": 1794646859212932168
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "2cb621280e28b0add8f9c0d545bbdfc8702ecfd3459e1b3e5b8d18a8e01111bb",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646859,
+      "timeNano": 1794646859262383671
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646859,
+      "timeNano": 1794646859838454629
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646859,
+      "timeNano": 1794646859874562139
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646860,
+      "timeNano": 1794646860053785002
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646860,
+      "timeNano": 1794646860207586863
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "162f0f018469b968c8a904d4f9dd627ffc075a62a79dfb6c4cf28b3f3cdf1888",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646860,
+      "timeNano": 1794646860512619753
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646860,
+      "timeNano": 1794646860699540009
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646860,
+      "timeNano": 1794646860735627199
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646860,
+      "timeNano": 1794646860948767862
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646861,
+      "timeNano": 1794646861090792816
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "29af7ca1c7dec990680d31e16128901d3db81f6ec13fc4c8f644ae4db5bf6897",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-baseline-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646861,
+      "timeNano": 1794646861401149648
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "030617da7a1973339144e80a4ff5d0c64bf8c2b1c756cacfce77e305c717f657",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646861,
+      "timeNano": 1794646861728170247
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "030617da7a1973339144e80a4ff5d0c64bf8c2b1c756cacfce77e305c717f657",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646861,
+      "timeNano": 1794646861769695811
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "030617da7a1973339144e80a4ff5d0c64bf8c2b1c756cacfce77e305c717f657",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646861,
+      "timeNano": 1794646861949075851
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "030617da7a1973339144e80a4ff5d0c64bf8c2b1c756cacfce77e305c717f657",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862107785840
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "030617da7a1973339144e80a4ff5d0c64bf8c2b1c756cacfce77e305c717f657",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862161193644
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "7e5147cef04ad763d772f9720e4e427b0dd1f4a196ec249bca83b1a2f7af7a81",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862583290568
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "7e5147cef04ad763d772f9720e4e427b0dd1f4a196ec249bca83b1a2f7af7a81",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862625998625
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "7e5147cef04ad763d772f9720e4e427b0dd1f4a196ec249bca83b1a2f7af7a81",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862811179471
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "7e5147cef04ad763d772f9720e4e427b0dd1f4a196ec249bca83b1a2f7af7a81",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862946748347
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "7e5147cef04ad763d772f9720e4e427b0dd1f4a196ec249bca83b1a2f7af7a81",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_same"
+        }
+      },
+      "scope": "local",
+      "time": 1794646862,
+      "timeNano": 1794646862998448246
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "03599ede7c063b2aafc10e784264f99fba913c44dc5ca3060dfaba2583d2f0fd",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646863,
+      "timeNano": 1794646863558641096
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "03599ede7c063b2aafc10e784264f99fba913c44dc5ca3060dfaba2583d2f0fd",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646863,
+      "timeNano": 1794646863594830128
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "03599ede7c063b2aafc10e784264f99fba913c44dc5ca3060dfaba2583d2f0fd",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646863,
+      "timeNano": 1794646863777535745
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "03599ede7c063b2aafc10e784264f99fba913c44dc5ca3060dfaba2583d2f0fd",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646863,
+      "timeNano": 1794646863985660281
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "03599ede7c063b2aafc10e784264f99fba913c44dc5ca3060dfaba2583d2f0fd",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646864,
+      "timeNano": 1794646864044825925
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "49573f8096e2209698234a1918388dc10cda0c887e283b6fd1a39bcc21c2ac8d",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646864,
+      "timeNano": 1794646864451788865
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "49573f8096e2209698234a1918388dc10cda0c887e283b6fd1a39bcc21c2ac8d",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646864,
+      "timeNano": 1794646864491885993
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "49573f8096e2209698234a1918388dc10cda0c887e283b6fd1a39bcc21c2ac8d",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646864,
+      "timeNano": 1794646864699547464
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "49573f8096e2209698234a1918388dc10cda0c887e283b6fd1a39bcc21c2ac8d",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646864,
+      "timeNano": 1794646864844711119
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "49573f8096e2209698234a1918388dc10cda0c887e283b6fd1a39bcc21c2ac8d",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-auto_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646864,
+      "timeNano": 1794646864894136695
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646865,
+      "timeNano": 1794646865438636792
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646865,
+      "timeNano": 1794646865492503537
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646865,
+      "timeNano": 1794646865705969116
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646865,
+      "timeNano": 1794646865888065324
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "7dfd254ad05e1c19454dea128bf85f37b9ddf86813901a7bc3e25ba8ff96261a",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g0"
+        }
+      },
+      "scope": "local",
+      "time": 1794646866,
+      "timeNano": 1794646866237121314
+    },
+    {
+      "Type": "container",
+      "Action": "create",
+      "Actor": {
+        "ID": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646866,
+      "timeNano": 1794646866444252130
+    },
+    {
+      "Type": "container",
+      "Action": "attach",
+      "Actor": {
+        "ID": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646866,
+      "timeNano": 1794646866495946174
+    },
+    {
+      "Type": "container",
+      "Action": "start",
+      "Actor": {
+        "ID": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646866,
+      "timeNano": 1794646866701885244
+    },
+    {
+      "Type": "container",
+      "Action": "die",
+      "Actor": {
+        "ID": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "execDuration": "0",
+          "exitCode": "0",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646866,
+      "timeNano": 1794646866868032390
+    },
+    {
+      "Type": "container",
+      "Action": "destroy",
+      "Actor": {
+        "ID": "306e6b9fec89765868eb5197e55c5aa464f924aac03d17cafc6116d701c82abf",
+        "Attributes": {
+          "desktop.docker.io/ports.scheme": "v2",
+          "desktop.docker.io/wsl-distro": "Ubuntu",
+          "image": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f",
+          "mvdb.exit-diagnostic": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d",
+          "name": "mvdb-exit-diagnostic-1c2176499b484a10af391c7dc9321f3d-center-explicit_unique-g1"
+        }
+      },
+      "scope": "local",
+      "time": 1794646867,
+      "timeNano": 1794646867255215129
+    }
+  ],
+  "events_command_code": 0
+}

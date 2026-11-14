@@ -1,72 +1,145 @@
 # Exact 4-bit rejection screen
 
-The Q4 index only rejects candidates that cannot enter TopK. Surviving rows use the existing float rejection stage, double squared-distance kernel, heap comparator and final ordering. Equal double distances retain primary-key ordering. Neither quantized distances nor cached query answers are used as results.
+The Q4 index only rejects rows that cannot enter TopK. Surviving rows retain the
+existing float rejection stage, original double squared-distance kernel, heap
+comparator and final projection. Equal double distances retain primary-key
+ordering. Quantized distances are never returned as results, and no query
+answers are cached.
 
-## Eligibility and lifetime
+## Eligibility, layout and lifetime
 
-The screen requires AVX2, ascending distance order, 32–512 dimensions, finite float32 coordinates, at least 256 rows, representable 32-bit row offsets, a nonconstant coordinate range, and a query inside that range. Ineligible requests use the original path. A 1 MiB accounting budget covers padded code arrays, row references, group records and a 32 KiB ancillary allowance; other engine caches and allocator overhead are separate.
+The screen requires AVX2, ascending distance order, 32–512 dimensions, finite
+float32 coordinates, at least 256 rows, representable 32-bit row offsets, a
+nonconstant coordinate range and a query inside that range. Other requests use
+the original path. A 1 MiB accounting budget covers padded code arrays, row
+references, group records, one float radius per 32-row block and a 32 KiB
+ancillary allowance. Other engine caches and allocator overhead are separate.
 
-Construction is deferred until reuse is observed. A repeated single-column equality pattern may group the shared code layout by an ordinary BIGINT or VARCHAR column. Each group starts at a 32-row boundary. An unfiltered query visits all groups; a supported equality query visits its matching group. Other predicates retain the original path. Excessive group padding falls back to the ungrouped layout.
+Construction is deferred until reuse is observed. Repeated single-column
+equality predicates can group the shared code layout by an ordinary BIGINT or
+VARCHAR column. Each group starts on a 32-row boundary. Unfiltered queries
+visit all groups; supported equality queries visit the matching group. Other
+predicates use the original path. Excessive padding falls back to an ungrouped
+layout. Group metadata, row references, codes and radii have the same row order.
 
-Every mutation and transaction boundary invalidates the index before execution, including the borrowed-INSERT path and operations that subsequently fail. Cached state contains row offsets and coordinate codes, not borrowed SQL strings or result rows. Storage decoding must reproduce the original float32 bits before either screening or exact evaluation.
+Every mutation and transaction boundary invalidates the index before execution,
+including borrowed INSERT and operations that subsequently fail. The index
+stores row offsets, coordinate codes and residual bounds, never borrowed SQL
+strings or result rows. Storage decoding must reproduce the original float32
+bits before construction or exact evaluation.
 
-## Coordinate lower bound
+## Computed centers and residual radius
 
-Assume the supplied build's round-to-nearest binary64 arithmetic without fast-math or reassociation. Let `u=2^-53` and `gamma_k=k*u/(1-k*u)`. Let `L,H` be the observed coordinate extrema and `S` the **stored double** value of `(H-L)/15`. All formulas below use this same stored `S`.
+Assume round-to-nearest binary64 arithmetic without fast-math or reassociation.
+Let u=2^-53 and gamma_k=k*u/(1-k*u). Let L,H be observed float32 coordinate
+extrema and S be the stored double result of (H-L)/15. Every formula uses this
+same stored S, rather than an idealized step.
 
-A normalized coordinate `z=(x-L)/S` lies below 16. Its computed value has error below `gamma_2*16 < 33u`; rounding before `floor(z+0.5)` adds less than `17u`. Therefore code `c` confines the exact normalized coordinate to `c ± (0.5+50u)`.
+For a coordinate x, define the real normalized value z=(x-L)/S and its computed
+double value y. Normalization error satisfies |y-z|<33u, with normalized values
+below 16. The four-bit code c is rounded from y and clamped to [0,15]. For each
+row, accumulate its measured squared residual rhat=sum((y-c)^2) in double.
 
-The implementation uses
+The existing slack is
 
-```text
-sigma = 64*epsilon_double*(max(abs(L),abs(H))/S + 16)
-d = max(abs(query_normalized-c) - 0.5 - 2*sigma, 0)
+```
+sigma = 64*epsilon_double*(max(abs(L),abs(H))/S + 16).
 ```
 
-Including rounding in its calculation, `sigma > 2000u`. Source-code error, query normalization error and evaluation of the distance expression together contribute less than `143u`. The subtraction of `2*sigma` covers this entire error, so the **computed** `d` is a lower bound on `abs(x-q)/S`. It also gives `d <= 14.5`, including endpoint queries.
+It exceeds 2000u and remains below 4e-6 even for near-constant binary32 data.
+The implementation stores the maximum of these upward row bounds for each block:
 
-These calculations remain finite at the supported extremes. Binary32 spacing bounds `maxabs/S` even for nearly constant data, keeping `sigma < 4e-6`. Nonzero binary32 differences and their squares are at least `2^-149` and `2^-298`, respectively; binary64 distance arithmetic therefore does not underflow. Maximum finite binary32 inputs and 512 terms do not overflow binary64 either.
-
-## Integer lookup and accumulation
-
-Let `a` be the stored double constant `0.6`. Each lookup entry is
-
-```text
-entry = floor(d*d*a*(1-1e-10))
+```
+Rrow = upward_float(
+    (sqrt(rhat)*(1+1e-10) + 4*sigma*sqrt(n))*(1+1e-10))
+Rblock = max(Rrow).
 ```
 
-The downward margin exceeds the multiplication and constant-representation errors. For values below one the entry is zero, including any underflow case. Hence every entry lower-bounds `a*(x-q)^2/S^2`; summing entries gives
+`upward_float` converts to binary32 and advances one representable value toward
+positive infinity. A gamma_(n+3) bound, below 5.8e-14 for n<=512, covers residual
+subtraction, squaring and summation; the relative margins exceed it and square
+root rounding. The additive slack covers both source and query normalization
+errors, including its own arithmetic. Thus, writing yq for computed query
+normalization and zq for real query normalization,
 
-```text
-B <= a*C/S^2
+```
+Rblock >= ||z-c|| + ||zq-yq||
 ```
 
-where `C` is the candidate's real squared distance.
+for every actual row in that block. This is an upper bound on the measured
+residual, not an average or a distribution assumption. Padding is not queried.
+All nonzero binary32 coordinate differences, normalized residuals and their
+squares remain representable in binary64; its arithmetic neither overflows
+nor underflows over the supported domain.
 
-Because `d <= 14.5`, an entry is at most 126. A byte-pair sum is at most 252, and a 512-coordinate sum is at most 64512. Thus neither the byte addition nor the uint16 accumulation can wrap. The unused coordinate in an odd-dimensional pair has a zero lookup entry. AVX2 shuffles and integer accumulation preserve these exact integer sums for all 32 rows in a block.
+## Integer lookup and block threshold
 
-## Preserving the original double ordering
+Let a be the stored double constant 0.55. Each query lookup entry is
 
-The reference ordering is the existing double kernel, not an ideal real-number ordering. Write its candidate result as `Dhat`, and the current double heap threshold as `T`. Accounting for subtraction, squaring and accumulation gives a conservative error bound `gamma_(n+3) <= gamma_515 < 5.8e-14`. Therefore
-
-```text
-Dhat <= T  implies  C <= T/(1-gamma_515).
+```
+entry(j,c) = floor(abs(yq[j]-c)^2 * a * (1-1e-10)).
 ```
 
-The actual comparison threshold is
+The downward margin covers the expression's rounding. Entries below one become
+zero. The sum B therefore satisfies B<=a*||yq-c||^2. Each entry is at most 123,
+a byte-pair sum at most 246, and a 512-coordinate uint16 sum at most 62976.
+An odd dimension has a zero extra coordinate. Each lookup table is duplicated
+in both AVX2 lanes once per query; the two lane copies contain identical bytes.
+Byte shuffles and integer accumulation preserve the exact integer sum per row.
 
-```text
-R = T*((a/S)/S*(1+1e-10)).
+Lookup construction evaluates four binary64 codes at a time using AVX2. It keeps
+the scalar operation order: subtraction, square, multiplication by a,
+multiplication by the downward margin, then floor. Squaring a signed difference
+is equivalent to squaring its absolute value. Integer conversion and packing
+are exact because every result is in [0,123]; no saturation occurs. Both AVX2
+lanes receive the same sixteen bytes. The unused coordinate of an odd dimension
+retains zero initialization. No FMA or algebraic reassociation is used. The
+regression calls this production helper and compares every byte with the
+original scalar expression before checking geometric and threshold bounds.
+
+The triangle inequality gives sqrt(B/a)<=||z-zq||+Rblock. The reference ordering
+is the original double kernel, not ideal real-number ordering. If that kernel's
+result Dhat is no greater than heap threshold T, its real squared distance C
+satisfies C<=T/(1-gamma_(n+3)). The actual comparison threshold is
+
+```
+N = sqrt(T)/S * (1+1e-10)
+R = (N+Rblock)^2 * a * (1+1e-10).
 ```
 
-Its upward margin covers both the double kernel's error and rounding in the threshold's divisions and products. Combining the two bounds proves `Dhat <= T` implies `B <= R`. Consequently **only `B > R` permits rejection**. A candidate whose double distance is smaller or equal cannot be removed; equality reaches the original comparator and its primary-key rule.
+The upward margins cover the original kernel's possible underestimation and
+threshold arithmetic. Consequently Dhat<=T implies B<=R. Only strict B>R can
+reject a candidate; equal double distances reach the primary-key tie rule.
+
+The threshold is captured at the start of a block. Later heap thresholds can
+only decrease, so this can retain extra candidates but cannot wrongly reject
+one. After the initial effectiveness probe, unsigned 16-bit SIMD comparison
+produces a survivor bitmask. Truncating a finite nonnegative R below 65535 is
+equivalent to floor(R), and integer B>R is equivalent to B>floor(R). XOR with
+0x8000 maps unsigned ordering to signed ordering for the SIMD comparison.
+Packing and lane permutation restore row order before taking the bitmask.
+The final partial block masks nonexistent rows; set bits are visited from low
+to high, preserving the original row traversal order. Nonfinite or unsupported
+thresholds conservatively retain all rows.
 
 ## Weak-screen fallback
 
-Once the heap is full, the executor samples 128 screened rows. If fewer than 16 are rejected, it abandons Q4 for that table's current visibility generation. The partial heap is cleared, the Q4 arrays are released, and the original candidate scan runs from the beginning. This uses physical-offset order when the original candidate cache is available, otherwise its unchanged streaming path. No candidate from the abandoned prefix is retained, so restarting cannot introduce duplicates or omit rows.
+Once the heap is full, the executor samples 128 screened rows. If fewer than 16
+are rejected, it abandons Q4 for that table's current visibility generation.
+The partial heap is cleared, the Q4 arrays are released, and the original scan
+runs from the beginning. It uses physical-offset order when the original
+candidate cache is available, otherwise the unchanged streaming path. No
+partial candidate is retained, so restarting cannot duplicate or omit rows.
 
-Each table records the generation in which its screen was found ineffective. Subsequent queries use the original path directly, without rebuilding the index or repeating the probe. Every non-SELECT operation, including transaction boundaries and borrowed INSERT, advances the visibility generation and invalidates caches, permitting a new trial. The wraparound case resets all table markers. Other tables have independent markers, and restarting the process also discards this performance state.
+Later queries on that table and generation bypass Q4. Every non-SELECT operation
+advances the generation and invalidates caches, permitting another trial. On
+generation wraparound, all table markers are reset. Other tables have separate
+markers; process restart discards this performance state. The heuristic may
+forgo acceleration for a later query but cannot change visibility or ordering.
 
-The 128-row/16-rejection rule is a performance heuristic, not part of the numerical proof. It may forgo a useful screen for a later query on an unchanged table; all such queries still use the original exact evaluator. Neither declining to screen nor discarding an unreported partial heap changes row visibility, double-distance ordering or primary-key ties.
-
-Regression coverage should independently compare the SIMD lookup with scalar integer sums, the lower bound with higher-precision arithmetic, and rejection at the original double kernel's exact boundary. Endpoint, odd-dimension, maximum-sum, zero-distance, extreme/subnormal, grouped-filter and mutation/recovery cases exercise distinct invariants. Changes to compiler arithmetic flags, dimension limits, lookup scaling or integer widths require rechecking these bounds.
+Independent regression coverage should compare SIMD sums and bitmasks with
+scalar integer models, residual bounds with higher precision and rejection at
+the original double boundary. It should include odd dimensions, uint16 lane
+boundaries, exact thresholds, zero distance, extremes, subnormals, grouped
+filters, mutations, rollback and restart. Changes to floating-point flags,
+dimension limits, scaling or integer widths require rechecking these bounds.

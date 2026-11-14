@@ -1,8 +1,0 @@
-{
-  "kind": "participant_float32_overflow_counterexample",
-  "started_at": "2026-11-12T05:30:56.868601+00:00",
-  "prediction": "反例（VECTOR(2)，查询向量 [0,0]，K=1）\n主键向量真实距离（double）float32 平方和1[2.0e19, 0]2.0e194.0e38 → inf 溢出2[1.9e19, 0]1.9e193.61e38 → inf 溢出\n正确顺序：id=2 在前（1.9e19），id=1 在后（2.0e19）。K=1 必须返回 id=2。\n错误结果：float32 两条都成 inf，成了“并列”，按主键升序 → 返回 id=1。\n这组的好处是不用争浮点误差口径 —— 两条真实距离差 1e18，任何容差都不能把顺序反过来，是硬错，不是末位噪声。\n溢出怎么办\n粗算得到 inf 或 NaN 时，不得当作“确定更差”排除，一律回落 double 重算。理由：inf 表示“float32 算不动”，不表示“距离很远”。上面的反例里两条都是 inf，谁近谁远它一点信息都没给。\n非常接近的距离怎么办\n- 粗算只许排除，不许选优：第 K 名的门槛必须用 double 距离维持。\n- 排除要带安全余量：只有粗算值超出当前 double 门槛 一个明确余量（如相对 1e-5 以上）才丢，落在余量内的一律回落 double。余量取得比 float32 最大累积误差宽就行，宁可多算几条。\n- 最终排序和“是否并列”都用 double 判。用 float32 判并列，会把两条不同的距离压成并列，再按主键排序 —— 那就变成上一轮那类“主键优先于真实排序”的错。\n",
-  "agent_transfer": "Participant supplied VECTOR(2). Agent also pads 30 zero coordinates to exercise the SIMD screening path, which starts at 32 dimensions.",
-  "binary_sha256": "b21b210218e8e6f4edfb9a71f12d6ea5d5da3e85e6e19110d72d1824637ea35f",
-  "cases": []
-}

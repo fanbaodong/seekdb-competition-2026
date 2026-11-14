@@ -111,21 +111,10 @@ Full data: [JSONL five pairs](artifacts/release-20261113/release-protocol-five.j
 [core five pairs](artifacts/release-20261113/release-core-five.json),
 [summary](artifacts/release-20261113/summary.json).
 
-## Agent material
-
-The [input investigation](agent-input-check-20261113.md) separates confirmed
-local checks from unconfirmed backend hypotheses. The material is now 78,283
-bytes; common alternative serializations remain below 120,000 bytes. All 15
-real participant messages and all 45 conversation contents remain unchanged.
-Source, Dockerfile and material are bound to the same release commit. Without
-the organizer report, input checks cannot certify grader output or clear a
-pending review.
-
 ## Reproduction
 
 ```sh
 docker build -t minivectordb:release-20261113 .
-python3 tests/check_material.py
 python3 protocol_check/run.py --image minivectordb:release-20261113 --output /tmp/new-public-result
 docker run --rm --network none --cpus 2 --memory 256m --memory-swap 256m --entrypoint /bin/sh minivectordb:release-20261113 -c 'core_tests --data-root /data/core && parser_tests && query_regression /data/query'
 python3 tests/benchmark_protocol.py --docker --baseline sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0 --candidate minivectordb:release-20261113 --seeds 7141,7142,7143,7144,7145 --output /tmp/new-performance-result.json

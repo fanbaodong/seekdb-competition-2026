@@ -3,8 +3,6 @@
 
 # Preserve the exact material bytes used by SHA-256 across checkout platforms.
 /agent/conversation.json -text
-/conversation.json -text
-/agent/material.sha256 -text
 
 # All OceanBase code is auto-formatted using clang-format.
 *.c filter=codeformat

@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "lifecycle": [
+    {
+      "stage": "started",
+      "time": 1794648243.768102,
+      "name": "mvdb-perf-76b9650eaeef49a494ec5813f37f992b-g1",
+      "identity": "9594dc3a020ee55a957cc1e90d30690140ea3872d749807e34657cf365ce439c",
+      "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc"
+    },
+    {
+      "stage": "confirmed_exit",
+      "time": 1794648243.9281616,
+      "name": "mvdb-perf-76b9650eaeef49a494ec5813f37f992b-g1",
+      "identity": "9594dc3a020ee55a957cc1e90d30690140ea3872d749807e34657cf365ce439c",
+      "cli_exit": 0,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-14T09:24:03.594140515Z",
+        "FinishedAt": "2026-11-14T09:24:03.810082761Z"
+      }
+    },
+    {
+      "stage": "removed",
+      "time": 1794648244.046584,
+      "name": "mvdb-perf-76b9650eaeef49a494ec5813f37f992b-g1",
+      "identity": "9594dc3a020ee55a957cc1e90d30690140ea3872d749807e34657cf365ce439c",
+      "forced": false
+    },
+    {
+      "stage": "started",
+      "time": 1794648244.4918387,
+      "name": "mvdb-perf-76b9650eaeef49a494ec5813f37f992b-g2",
+      "identity": "5827fbbc7ce697c056db24013fee04c516a146839fc1314580a2abc93c7b8a4b",
+      "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc"
+    },
+    {
+      "stage": "confirmed_exit",
+      "time": 1794648244.6402664,
+      "name": "mvdb-perf-76b9650eaeef49a494ec5813f37f992b-g2",
+      "identity": "5827fbbc7ce697c056db24013fee04c516a146839fc1314580a2abc93c7b8a4b",
+      "cli_exit": 0,
+      "shutdown_ack": {
+        "id": "shutdown",
+        "ok": true
+      },
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-14T09:24:04.331809669Z",
+        "FinishedAt": "2026-11-14T09:24:04.515827975Z"
+      }
+    },
+    {
+      "stage": "removed",
+      "time": 1794648244.7699652,
+      "name": "mvdb-perf-76b9650eaeef49a494ec5813f37f992b-g2",
+      "identity": "5827fbbc7ce697c056db24013fee04c516a146839fc1314580a2abc93c7b8a4b",
+      "forced": false
+    }
+  ]
+}

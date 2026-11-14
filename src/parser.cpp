@@ -439,4 +439,5 @@ class Parser {
 
 Statement parse_sql(const std::string& sql) { return Parser(sql).parse(); }
 ImmediateStatement parse_sql_for_immediate_execution(const std::string& sql) { return Parser(sql).parse_immediate(); }
+ImmediateStatement parse_sql_view_for_immediate_execution(std::string_view sql) { return Parser(sql).parse_immediate(); }
 } // namespace mvdb

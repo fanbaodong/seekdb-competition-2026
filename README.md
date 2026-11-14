@@ -6,16 +6,16 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-14 revision:** new databases use lossless adaptive vector storage,
-with exact SIMD screening and a fallback for ineffective indexes. Immediate
-INSERT parsing reduces input copies while preserving strict validation and
-transaction durability. Local validation passes all 20 public cases, 623 JSONL
-assertions, 35 crash scenarios, format compatibility and two datasets larger
-than a 128 MiB memory cap. A three-seed default JSONL comparison reduces query
-T by 3.7%, query I/O by 20.5% and query peak memory by 14.7%, with write time
-approximately unchanged. Other distributions have mixed tradeoffs, including
-slower normal-data writes. These local measurements do not establish an official
-E above 5000. See [results, limitations and reproduction](docs/validation-20261114.md).
+**2026-11-14 second revision:** a tighter conservative Q4 screen, SIMD survivor
+masks, adaptive dense primary-key storage and strict borrowed JSON input reduce
+work without changing exact answers or commit durability. Compared with 88687c5,
+three-seed native JSONL medians decrease 24.2% for queries and 13.9% for writes.
+Complete Docker default medians decrease 5.5% and 8.7%; write peak memory falls
+about 10%. All three tested distributions improve their local aggregate, while
+cold query-cache construction costs an additional 0.6–2.6 ms. Public protocol,
+crash, compatibility, eight CTest targets and 128 MiB resource checks pass.
+These local measurements do not establish an official E above 5500. See
+[results, limitations and reproduction](docs/validation-20261114-second.md).
 
 ## Build and run
 
@@ -95,35 +95,29 @@ E/rank/score is claimed; this public package contains no performance baseline.
 
 `tests/benchmark_protocol.py` repeats the workload through the real JSONL
 transport with an independent NumPy oracle and bitwise restart verification.
-NumPy is a test-driver dependency only. The complete local T/B/M driver is `tests/benchmark_cgroup.py`. It uses a
+NumPy is a test-driver dependency only. The complete local T/B/M matrix is
+`tests/benchmark_matrix.py`, using `tests/benchmark_cgroup.py` for measurement
+and `tests/benchmark_lifecycle.py` for immutable-container exit verification. It uses a
 persistent separate observer cgroup, starting only after timed requests finish,
 then syncs the data filesystem and reads cgroup counters before correctness
 checks. Both variants use the same procedure. Historical reports using older
 observers or exploratory ordering are explicitly separate from the final checks.
 
 See [design and limits](docs/design.md) for record layout, durability and remaining
-index/sort/log-size limits. `agent/conversation.json` contains real development
-excerpts and actual local evidence; root `conversation.json` is an identical
-compatibility copy. The canonical input contains 45 historical records, including
-15 actual participant answers and selected results from 21 experiments. One
-answer is explicitly marked as an exact original excerpt ending at a complete
-sentence. Five topics organize the evidence without assigning scores. These
-November 11–12 records are historical, not tests of the current engine; later
-Agent-only performance work is not attributed to participant learning.
+index/sort/log-size limits.
 
-All graded evidence is embedded in `agent/conversation.json`. The file is 88,275
-bytes, below 128 KiB. `agent/material.sha256` identifies the delivered bytes; it
-is not a receipt showing what the platform actually read. No extra manifest or
-external experiment file is required to interpret the selected evidence.
+The sole Agent Prompt input is `agent/conversation.json`. It preserves the
+November 11 TopK learning process from commit `0538918`: 13 historical records,
+including four actual participant answers, and five complete experiment outputs.
+The original records, results and citation pointers are unchanged; an Agent-authored
+neutral `summary` identifies their scope. These are historical learning records,
+not validation of the current runtime. Later Agent-only performance work is not
+attributed to participant learning.
 
-```sh
-python3 agent/package_material.py
-python3 tests/check_material.py
-```
-
-Packaging copies the current canonical input without rewriting it or restoring
-an older fixture. The check validates strict JSON, size, copies, checksums and
-the supplied exact citation pointers. It does not run the unpublished grader,
-verify authorship by itself, or verify the platform's material lock. Release
-validation also reads the final commit's Git blobs rather than relying only on
-the working tree. A valid local check does not guarantee a valid AP score.
+All learning evidence is embedded in this single 108,785-byte UTF-8 JSON object,
+below the 128 KiB limit. Historical file paths inside it describe original
+provenance; the grader does not need external attachments to read the evidence.
+Current runtime verification is documented separately in the validation records.
+Local JSON, exact-reference and committed-byte checks do not run the unpublished
+grader or establish which material digest the platform actually locked. A valid
+local check does not guarantee a valid Agent Prompt result.

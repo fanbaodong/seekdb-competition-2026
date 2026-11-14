@@ -1,0 +1,74 @@
+{
+  "scope": "Static conditional sensitivity calculation, not a new measured score. All medians are from matrix2-default.json; phase metric epsilons/weights match benchmark_spec.py. Median-point score is not median of per-seed scores.",
+  "base": {
+    "write": {
+      "T": 0.7892632369985222,
+      "B": 4788224,
+      "M": 6709248
+    },
+    "query": {
+      "T": 0.6032898970006499,
+      "B": 4792320,
+      "M": 6889472
+    }
+  },
+  "dense": {
+    "write": {
+      "T": 0.7469327879989578,
+      "B": 4788224,
+      "M": 5914624
+    },
+    "query": {
+      "T": 0.5786758829999599,
+      "B": 4792320,
+      "M": 6651904
+    }
+  },
+  "delta": 0.27899792800000006,
+  "orig": 0.5097218886945468,
+  "records": [
+    {
+      "B_ratio": 1,
+      "write_seconds": 0.46793485999895773,
+      "M_increase": 0,
+      "proxy": 0.5324884274686218,
+      "delta_vs_dense": 0.022766538774074974
+    },
+    {
+      "B_ratio": 1.5,
+      "write_seconds": 0.46793485999895773,
+      "M_increase": 0,
+      "proxy": 0.5154684928141599,
+      "delta_vs_dense": 0.00574660411961303
+    },
+    {
+      "B_ratio": 1.8980285520054385,
+      "write_seconds": 0.46793485999895773,
+      "M_increase": 0,
+      "proxy": 0.5055671708854891,
+      "delta_vs_dense": -0.00415471780905774
+    },
+    {
+      "B_ratio": 2,
+      "write_seconds": 0.46793485999895773,
+      "M_increase": 0,
+      "proxy": 0.503399478312931,
+      "delta_vs_dense": -0.0063224103816158506
+    },
+    {
+      "B_ratio": 2.1636363636363636,
+      "write_seconds": 0.46793485999895773,
+      "M_increase": 0,
+      "proxy": 0.5001774730707522,
+      "delta_vs_dense": -0.0095444156237946
+    },
+    {
+      "B_ratio": 2.389530931339225,
+      "write_seconds": 0.46793485999895773,
+      "M_increase": 0,
+      "proxy": 0.4961822970118503,
+      "delta_vs_dense": -0.013539591682696528
+    }
+  ],
+  "break_even_B_ratio_no_M_cost": 1.7185837629108232
+}

@@ -88,20 +88,7 @@ This is a portability and resource-risk improvement over the previous candidate,
 not proof of a general AVX2 speed jump. No official E is calculated, and an E
 above 4000 has not been demonstrated. See the [full summary and raw receipts](artifacts/release-20261113b/summary.json).
 
-## Material and submission
-
-The [material audit](agent-audit-20261113-second.md) found no identified fabricated
-participant answer in the previously submitted file, but did find an incomplete
-received answer and weakened record labels. The replacement selects one complete
-historical TopK chain, preserving four actual answers, their questions, mistakes,
-corrections, five experiments and explicit source labels. It is 32,497 bytes;
-strict Python and independent Node checks pass. It neither invents new learning
-nor claims these old experiments ran on the new engine.
-
-Source, Dockerfile and material are included in one commit. No formal platform
-attempt was initiated by the Agent. The unknown grader's report and locked
-digest cannot be certified locally; validity and the official score remain
-subject to platform evaluation.
+## Reproduction
 
 Reproduce the production checks with the commands in README and tag
 `minivectordb:release-20261113b`; use fresh output paths. The benchmark command is

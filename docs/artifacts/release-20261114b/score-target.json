@@ -1,0 +1,15 @@
+{
+  "current_formal_user_report": 4203.681454,
+  "target_formal": 5500,
+  "document_formula": "E=(E_write+2*E_query)/3; E_phase=.6*f(R_T)+.2*f(R_B)+.2*f(R_M); f(R)=R/(1+R)",
+  "confirmed_official_baseline_metrics": null,
+  "confirmed_platform_display_scale": null,
+  "confirmed_required_speedup": null,
+  "conditional_only_if_platform_displays_10000_times_document_E": {
+    "delta_E": 0.12963185460000004,
+    "optimistic_min_smoothed_cost_factor_all_metrics": 1.6844878599438258,
+    "optimistic_min_smoothed_time_factor_both_phases": 2.406200251116036,
+    "optimistic_min_smoothed_time_factor_query_only": 3.8374007099274716,
+    "bound": "max_R[f(sR)-f(R)]=(sqrt(s)-1)/(sqrt(s)+1); necessary lower bounds, not sufficient targets or measured predictions."
+  }
+}

@@ -1,5 +1,10 @@
 # Release validation — 2026-11-12
 
+The original `learning-20261112` package is archived outside this submission.
+Receipt names marked archived below preserve its provenance without linking
+to removed files. Current retained engineering checks are described in the
+[November 14 validation](validation-20261114.md).
+
 The submitted baseline is `053891820923d4b7f015fadbab747625599b09eb` on
 `2026-competition-round2`. The user reported its formal gate PASS, performance
 `E=2711.933059`, and Agent raw score `1.5`. Earlier scores belong to other
@@ -12,7 +17,7 @@ performance improvement on the platform, or an Agent rank.
 - Baseline image ID: `sha256:7356cd9f9f9dc6adda55f91e41b234a2848de2a51fe8ff9d83b10bfc60ba98f4`.
 - Final image ID: `sha256:67f2c2ef38b0e17f888051fa26bfa62a60ca99b512b8ab963cf81c799decefc0` (`minivectordb:release-20261112`).
 - Final executable SHA-256: `1635332204beef5f54dc3da93b9bdff846efc6e4e607eac4970572c23e9415a0`.
-- [Frozen build-input manifest](artifacts/learning-20261112/release-context.json): source, Dockerfile, CMake, dependencies and tests. Git objects are checked against these hashes when committing.
+- Frozen build-input manifest (`release-context.json`, archived): source, Dockerfile, CMake, dependencies and tests. Git objects are checked against these hashes when committing.
 - Official package: `oceanbase/seekdb`, branch `2026-competition-round2`, commit `f4d4e26653af823a7601668802f80e374ad6643c`; all 49 protocol/driver/case files remain unchanged.
 
 The image ID is a locally inspected content identity, not a platform lock receipt
@@ -25,13 +30,13 @@ separately in the archive.
 
 | Check | Final result | Evidence |
 |---|---|---|
-| Unmodified official driver, Docker default entry point | 20/20 public cases, 95 SQL statements, handshake PASS | [official report](artifacts/learning-20261112/official-public-release/result.json) |
-| Core | 9 suites, 19,480 assertions, no failures | [receipt](artifacts/learning-20261112/release-core-and-parser.json) |
+| Unmodified official driver, Docker default entry point | 20/20 public cases, 95 SQL statements, handshake PASS | official report (`result.json`, archived) |
+| Core | 9 suites, 19,480 assertions, no failures | receipt (`release-core-and-parser.json`, archived) |
 | Parser | 18 valid, 36 invalid, boundaries and 10,000 fuzz inputs PASS | same receipt |
 | Query regression | 1,526,773 assertions PASS | same receipt |
-| Supplemental JSONL | 4 suites, 623 assertions, 9 sessions PASS | [receipt](artifacts/learning-20261112/release-stdio.json) |
-| Crash/acknowledgement/recovery | 35 scenarios PASS | [complete report](artifacts/learning-20261112/transaction-final.json) |
-| Dataset larger than memory | 15,000 rows, 4096 dimensions, 246,272,640-byte file under 128 MiB without swap; write/reopen/query/stream PASS | [receipt](artifacts/learning-20261112/release-resource.json) |
+| Supplemental JSONL | 4 suites, 623 assertions, 9 sessions PASS | receipt (`release-stdio.json`, archived) |
+| Crash/acknowledgement/recovery | 35 scenarios PASS | complete report (`transaction-final.json`, archived) |
+| Dataset larger than memory | 15,000 rows, 4096 dimensions, 246,272,640-byte file under 128 MiB without swap; write/reopen/query/stream PASS | receipt (`release-resource.json`, archived) |
 
 The query regression explicitly includes `cached_visibility`,
 `numeric_rank overflow finite_tie accumulated_error`, and independent
@@ -93,9 +98,9 @@ runs report 6,029,312 local device write bytes at the query endpoint. This
 `io.stat` device is not the official dedicated-device B measurement.
 
 Complete raw runs and command receipts:
-[JSONL](artifacts/learning-20261112/release-protocol-five.json),
-[command](artifacts/learning-20261112/release-protocol-five-receipt.json),
-[core](artifacts/learning-20261112/release-core-five.json).
+JSONL (`release-protocol-five.json`, archived),
+command (`release-protocol-five-receipt.json`, archived),
+core (`release-core-five.json`, archived).
 
 ### Memory exception and recheck
 
@@ -118,24 +123,11 @@ seconds, write medians 0.809108→0.804125. The >5% regression did not recur.
 This resolves the local reassessment, not the causal attribution: page-cache
 accounting and environment changed too, so the original outlier cannot be
 attributed entirely to the reader process. No promise is made that official M
-will stay unchanged. [Raw recheck](artifacts/learning-20261112/memory-recheck.json).
+will stay unchanged. Raw recheck (`memory-recheck.json`, archived).
 
-## Learning material and release decision
+## Release interpretation
 
-The default `agent/conversation.json` and root compatibility copy are identical
-UTF-8 JSON objects, **129,911 bytes**, below 131,072. They retain 15 actual
-participant messages in five problem groups and 21 experiment records. Earlier
-mistakes, Agent corrections, measured outcomes, authorship and evidence-selection
-limits remain visible. All necessary selected results are embedded; external
-files are supplemental. Exact excerpts and JSON pointers are checked.
-
-Material SHA-256: `971dad743a9dbaa9dc7ed5e05f5384a8e120da49e84d80b1efa89e22b8a1b35e`.
-See [validation](artifacts/learning-20261112/material-validation.json).
-
-This is a local release candidate with the requested checks completed. Git
-source/material objects and remote SHA are verified at push time. No formal
-attempt is launched here. Question count does not imply points, independent
-instances are decided by the grader, raw Agent scores are unbounded, and the
-40-point contest maximum depends on rank. The normalized scoring function
-cannot be used to predict an official 2700-scale E without the platform's
-actual inputs and baseline.
+This historical local candidate completed the checks described above. No formal
+attempt was launched during that work. The normalized scoring function cannot
+be used to predict an official 2700-scale E without the platform's actual inputs
+and baseline.

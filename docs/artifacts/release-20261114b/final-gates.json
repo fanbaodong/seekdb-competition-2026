@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+  "build": "/tmp/mvdb-b-release-pnxqnmap",
+  "checks": [
+    {
+      "name": "official-public-20",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/protocol_check/run.py",
+        "--image",
+        "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/final-gates/official-public"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "sql_crud: PASS \nsql_comparisons: PASS \nsql_ordering: PASS \nsql_empty: PASS \nsql_primary_key: PASS \nsql_unicode: PASS \nsql_bigint: PASS \nsql_unsupported: PASS \nstorage_restart: PASS \nvector_euclidean: PASS \ntransaction_commit: PASS \ntransaction_rollback: PASS \nstorage_mutations: PASS \nstorage_multiple_tables: PASS \nvector_ties_and_filter: PASS \nvector_float32: PASS \nvector_index_maintenance: PASS \ntransaction_failed_insert: PASS \ntransaction_autocommit_atomic: PASS \ntransaction_shutdown_rollback: PASS \nReport: /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/final-gates/official-public/result.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "stdio",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/stdio_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-b-release-pnxqnmap/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-b-release-pnxqnmap/stdio"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.1116716059987084, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-b-release-pnxqnmap/stdio/mvdb-stdio-4o5unlr8\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cache-cross",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/stdio_cache_regression.py",
+        "--binary",
+        "/tmp/mvdb-b-release-pnxqnmap/image/minivectordb",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/final-gates/cache.json"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"queries_verified\": 56, \"sessions\": 2, \"scope\": \"Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes\", \"data_root\": \"/tmp/mvdb-stdio-cache-3pnzdmta\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "storage-format",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/storage_format_regression.py",
+        "--binary",
+        "/tmp/mvdb-b-release-pnxqnmap/image/minivectordb",
+        "--legacy-binary",
+        "/tmp/mvdb-b-release-pnxqnmap/legacy/minivectordb",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/final-gates/storage.json"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"checks\": 8351, \"legacy_checks_run\": true}\n",
+      "stderr": ""
+    },
+    {
+      "name": "crash-35",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/final-gates/crash/run_crash_checks.py"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"case\": \"unread-00\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-01\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-02\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-03\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-04\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-05\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-06\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-07\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-08\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-09\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-10\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-11\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-12\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-13\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-14\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-15\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-16\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-17\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-18\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-19\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-20\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-21\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-22\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-23\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-24\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-25\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-26\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-27\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-28\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-29\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"acknowledged\", \"batch_rows\": 64}\n{\"case\": \"no_request\", \"batch_rows\": 0}\n{\"case\": \"large-explicit\", \"batch_rows\": 0, \"pending_frames_before_recovery\": 560}\n{\"case\": \"large-autocommit-early\", \"batch_rows\": 0, \"pending_frames_before_recovery\": 857}\n{\"case\": \"large-autocommit-later\", \"batch_rows\": 5000, \"pending_frames_before_recovery\": 0}\n{\"unread_commit_trials\": 30, \"unread_commit_row_count_set\": [64], \"cases\": 35, \"all_confirmed_sentinel_rows_retained\": true, \"all_observed_content_and_float32_bits_correct\": true, \"all_independent_committed_frame_views_match_sql\": true, \"interrupted_recovery_claimed\": false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cmake-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo",
+        "-B",
+        "/tmp/mvdb-b-release-pnxqnmap/cmake",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (15.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/mvdb-b-release-pnxqnmap/cmake\n",
+      "stderr": ""
+    },
+    {
+      "name": "cmake-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/mvdb-b-release-pnxqnmap/cmake",
+        "-j2"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "[  3%] Building CXX object CMakeFiles/query_regression.dir/tests/query_regression.cpp.o\n[  7%] Building CXX object CMakeFiles/mvdb.dir/src/engine.cpp.o\n[ 11%] Building CXX object CMakeFiles/mvdb.dir/src/parser.cpp.o\n[ 14%] Linking CXX executable query_regression\n[ 14%] Built target query_regression\n[ 18%] Building CXX object CMakeFiles/codec_regression.dir/tests/codec_regression.cpp.o\n[ 22%] Linking CXX static library libmvdb.a\n[ 22%] Built target mvdb\n[ 25%] Building CXX object CMakeFiles/q4_screen_regression.dir/tests/q4_screen_regression.cpp.o\n[ 29%] Linking CXX executable codec_regression\n[ 29%] Built target codec_regression\n[ 33%] Building CXX object CMakeFiles/dense_index_regression.dir/tests/dense_index_regression.cpp.o\n[ 37%] Linking CXX executable dense_index_regression\n[ 37%] Built target dense_index_regression\n[ 40%] Building CXX object CMakeFiles/request_fastpath_regression.dir/tests/request_fastpath_regression.cpp.o\n[ 44%] Linking CXX executable q4_screen_regression\n[ 44%] Built target q4_screen_regression\n[ 48%] Building CXX object CMakeFiles/minivectordb.dir/tools/stdio_runner.cpp.o\n[ 51%] Linking CXX executable request_fastpath_regression\n[ 51%] Built target request_fastpath_regression\n[ 55%] Building CXX object CMakeFiles/minivectordb-local.dir/tools/local_runner.cpp.o\n[ 59%] Linking CXX executable minivectordb\n[ 62%] Linking CXX executable minivectordb-local\n[ 62%] Built target minivectordb\n[ 66%] Building CXX object CMakeFiles/core_tests.dir/tests/core_tests.cpp.o\n[ 66%] Built target minivectordb-local\n[ 70%] Building CXX object CMakeFiles/core_benchmark.dir/tests/benchmark.cpp.o\n[ 74%] Linking CXX executable core_benchmark\n[ 77%] Linking CXX executable core_tests\n[ 77%] Built target core_benchmark\n[ 81%] Building CXX object CMakeFiles/resource_test.dir/tests/resource_test.cpp.o\n[ 81%] Built target core_tests\n[ 85%] Building CXX object CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.o\n[ 88%] Linking CXX executable resource_test\n[ 92%] Linking CXX executable parser_tests\n[ 92%] Built target resource_test\n[ 96%] Building CXX object CMakeFiles/grouped_topk_regression.dir/tests/grouped_topk_regression.cpp.o\n[ 96%] Built target parser_tests\n[100%] Linking CXX executable grouped_topk_regression\n[100%] Built target grouped_topk_regression\n",
+      "stderr": "gmake[2]: Warning: File 'CMakeFiles/mvdb.dir/flags.make' has modification time 0.68 s in the future\ngmake[2]: Warning: File 'CMakeFiles/query_regression.dir/flags.make' has modification time 0.7 s in the future\nIn file included from /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/engine.cpp:2:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/dense_index.hpp: In member function \u2018Ref& DenseIndex<Ref>::operator[](int64_t)\u2019:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/dense_index.hpp:72:4: warning: this \u2018if\u2019 clause does not guard... [-Wmisleading-indentation]\n   72 |    if(dense())return slots_[offset(id)];return it->second;\n      |    ^~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/dense_index.hpp:72:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n   72 |    if(dense())return slots_[offset(id)];return it->second;\n      |                                         ^~~~~~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/engine.cpp: In member function \u2018mvdb::Value mvdb::Engine::Impl::value(const Table&, const Ref&, size_t) const\u2019:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/engine.cpp:356:3: warning: this \u2018if\u2019 clause does not guard... [-Wmisleading-indentation]\n  356 |   if(packed_storage)return packed_vector::decode(p,c.width);std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;\n      |   ^~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/src/engine.cpp:356:61: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n  356 |   if(packed_storage)return packed_vector::decode(p,c.width);std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;\n      |                                                             ^~~\ngmake[2]: warning:  Clock skew detected.  Your build may be incomplete.\ngmake[2]: warning:  Clock skew detected.  Your build may be incomplete.\n"
+    },
+    {
+      "name": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/mvdb-b-release-pnxqnmap/cmake",
+        "--output-on-failure"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "Internal ctest changing into directory: /tmp/mvdb-b-release-pnxqnmap/cmake\nTest project /tmp/mvdb-b-release-pnxqnmap/cmake\n    Start 1: parser\n1/8 Test #1: parser ...........................   Passed    0.03 sec\n    Start 2: core\n2/8 Test #2: core .............................   Passed    0.55 sec\n    Start 3: query_regression\n3/8 Test #3: query_regression .................   Passed    8.00 sec\n    Start 4: codec_regression\n4/8 Test #4: codec_regression .................   Passed    0.01 sec\n    Start 5: grouped_topk_regression\n5/8 Test #5: grouped_topk_regression ..........   Passed    0.14 sec\n    Start 6: q4_screen_regression\n6/8 Test #6: q4_screen_regression .............   Passed    0.35 sec\n    Start 7: dense_index_regression\n7/8 Test #7: dense_index_regression ...........   Passed    0.15 sec\n    Start 8: request_fastpath_regression\n8/8 Test #8: request_fastpath_regression ......   Passed    0.73 sec\n\n100% tests passed, 0 tests failed out of 8\n\nTotal Test time (real) =   9.96 sec\n",
+      "stderr": ""
+    }
+  ],
+  "binaries": {
+    "parser_tests": "5cb05cfe896c4eea64b8db0c7545f39de87387aab8723f512d20fcf467c361b6",
+    "minivectordb-local": "504054e21d3f14f522dd8319a36f91a2222e758a53b961e88038f847a0816926",
+    "resource_test": "69d9f7c9050595719ab694e7295658502a0ac163ab6f9a68fb303f1d94d23090",
+    "core_benchmark": "29614e1657b5ee07d1a550859040c8ba041b9a3e735d9402521c073e6e4a9eac",
+    "dense_index_regression": "c3ce8fb555f7a7419bfd50d12802aa79d8a06212a3e23cdfbb77df711da74b1b",
+    "core_tests": "375225394a82ee0e7f0e89b4d9b9264955596ea9c2e51f644b49e2b828d4c6ac",
+    "grouped_topk_regression": "fd7e6b7dc39b53bd54f3b920a7f1f56df554b44294eedd3b70d1a24e6135df8a",
+    "query_regression": "0d32443f118c2be7b93681fa9c06a0f26df77bf2bff0dca2a151ae742f6782b4",
+    "minivectordb": "a9032b8c4f11b5f980ed73bb18638316406b1383f242235defcd06323c127e43"
+  }
+}

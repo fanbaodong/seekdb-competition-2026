@@ -1,0 +1,223 @@
+{
+  "passed": false,
+  "kind": "local_spec_matrix_not_official",
+  "images": {
+    "baseline": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+    "simd": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+    "center": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f"
+  },
+  "seeds": [
+    11661,
+    11662,
+    11663
+  ],
+  "distribution": "default",
+  "orders": [
+    [
+      "baseline",
+      "simd",
+      "center"
+    ],
+    [
+      "center",
+      "baseline",
+      "simd"
+    ],
+    [
+      "simd",
+      "center",
+      "baseline"
+    ]
+  ],
+  "trials": [
+    {
+      "phase": "write",
+      "seed": 11661,
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "T_seconds": 0.8313507009952446,
+      "B_local_all_devices_bytes": 4788224,
+      "M_cgroup_peak_bytes": 6742016,
+      "resource_snapshot": {
+        "memory_peak_bytes": 6742016,
+        "memory_current_bytes": 6025216,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=4788224 rios=0 wios=204 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-d6eae533ac34413ca60cafe17109f141",
+      "volume": "mvdb-perf-d6eae533ac34413ca60cafe17109f141-data",
+      "preparation_load_seconds": 0.8313507009952446,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-d6eae533ac34413ca60cafe17109f141-observer",
+        "id": "433edb82b218f497e40ef157be2be0bea3aab32752f6ab880df6f3b8ca2ceb55",
+        "cgroup": "0::/docker/433edb82b218f497e40ef157be2be0bea3aab32752f6ab880df6f3b8ca2ceb55",
+        "database_id": "994f4fad720521e0ad54e4a0625a87a3a9fcc8691fca4138bd1f4878c20142c4",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline"
+    },
+    {
+      "phase": "query",
+      "seed": 11661,
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "T_seconds": 0.6304158689963515,
+      "B_local_all_devices_bytes": 4792320,
+      "M_cgroup_peak_bytes": 7467008,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7467008,
+        "memory_current_bytes": 6746112,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=4792320 rios=0 wios=205 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-6c5218cd57fd472ea77bb596fd958f81",
+      "volume": "mvdb-perf-6c5218cd57fd472ea77bb596fd958f81-data",
+      "preparation_load_seconds": 0.818736428002012,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-6c5218cd57fd472ea77bb596fd958f81-observer",
+        "id": "f2a5e80a2ea790f664eec908295f1595d7aec4e23014fd0aefa1ea0ac325c01c",
+        "cgroup": "0::/docker/f2a5e80a2ea790f664eec908295f1595d7aec4e23014fd0aefa1ea0ac325c01c",
+        "database_id": "41a076ff027a811b00671229c439854fea9171b21a5d1ff10929d6081804db5a",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "e9e01e1628401dd8571f6bfec22e0c45d3cf10c0c1f81366c2247a804037b5e4",
+      "variant": "baseline"
+    },
+    {
+      "phase": "write",
+      "seed": 11661,
+      "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+      "T_seconds": 0.7930316159981885,
+      "B_local_all_devices_bytes": 4788224,
+      "M_cgroup_peak_bytes": 5877760,
+      "resource_snapshot": {
+        "memory_peak_bytes": 5877760,
+        "memory_current_bytes": 5636096,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:64 rbytes=0 wbytes=4788224 rios=0 wios=204 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-dd93d1631c7e428295d421b2ff00bae2",
+      "volume": "mvdb-perf-dd93d1631c7e428295d421b2ff00bae2-data",
+      "preparation_load_seconds": 0.7930316159981885,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-dd93d1631c7e428295d421b2ff00bae2-observer",
+        "id": "5c78053c2269b5a44e3dabd4216a1f915e10a8a1bdf2ddb06684617615f9cd1c",
+        "cgroup": "0::/docker/5c78053c2269b5a44e3dabd4216a1f915e10a8a1bdf2ddb06684617615f9cd1c",
+        "database_id": "da3bf0ace4cd6a1cbe7e64b45f4b6001be36d614f732220c2df4961194a82bf1",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "simd"
+    }
+  ],
+  "attempts": [
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 11661,
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-d6eae533ac34413ca60cafe17109f141",
+      "volume": "mvdb-perf-d6eae533ac34413ca60cafe17109f141-data",
+      "observer": "mvdb-perf-d6eae533ac34413ca60cafe17109f141-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 11661,
+      "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-6c5218cd57fd472ea77bb596fd958f81",
+      "volume": "mvdb-perf-6c5218cd57fd472ea77bb596fd958f81-data",
+      "observer": "mvdb-perf-6c5218cd57fd472ea77bb596fd958f81-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "simd",
+      "phase": "write",
+      "seed": 11661,
+      "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-dd93d1631c7e428295d421b2ff00bae2",
+      "volume": "mvdb-perf-dd93d1631c7e428295d421b2ff00bae2-data",
+      "observer": "mvdb-perf-dd93d1631c7e428295d421b2ff00bae2-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "simd",
+      "phase": "query",
+      "seed": 11661,
+      "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+      "status": "failed",
+      "stage": "restart_durability",
+      "container": "mvdb-perf-f27f9168992746bb9b9f67db63871980",
+      "volume": "mvdb-perf-f27f9168992746bb9b9f67db63871980-data",
+      "observer": "mvdb-perf-f27f9168992746bb9b9f67db63871980-observer",
+      "cleanup_errors": []
+    }
+  ],
+  "failures": [
+    {
+      "variant": "simd",
+      "phase": "query",
+      "seed": 11661,
+      "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+      "status": "failed",
+      "stage": "restart_durability",
+      "container": "mvdb-perf-f27f9168992746bb9b9f67db63871980",
+      "volume": "mvdb-perf-f27f9168992746bb9b9f67db63871980-data",
+      "observer": "mvdb-perf-f27f9168992746bb9b9f67db63871980-observer",
+      "cleanup_errors": [],
+      "error_type": "TimeoutExpired",
+      "error": "TimeoutExpired(['docker', 'run', '--rm', '-i', '--name', 'mvdb-perf-f27f9168992746bb9b9f67db63871980', '--network', 'none', '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--cpus', '2', '--memory', '512m', '--memory-swap', '512m', '--pids-limit', '128', '--mount', 'type=volume,src=mvdb-perf-f27f9168992746bb9b9f67db63871980-data,dst=/data', 'sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc'], 20)",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/benchmark_matrix.py\", line 59, in <module>\n    result = driver.phase(images[label], seed, prepared, kind, 30, state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_cgroup.py\", line 203, in phase\n    db.close_process()\n  File \"/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_protocol.py\", line 85, in close_process\n    assert self.process.wait(timeout=20) == 0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1264, in wait\n    return self._wait(timeout=timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2045, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['docker', 'run', '--rm', '-i', '--name', 'mvdb-perf-f27f9168992746bb9b9f67db63871980', '--network', 'none', '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--cpus', '2', '--memory', '512m', '--memory-swap', '512m', '--pids-limit', '128', '--mount', 'type=volume,src=mvdb-perf-f27f9168992746bb9b9f67db63871980-data,dst=/data', 'sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc']' timed out after 20 seconds\n"
+    }
+  ],
+  "scope": "Baseline is release 88687c5, not organizer baseline. No official score conversion.",
+  "limits": {
+    "cpus": 2,
+    "memory_mib": 512,
+    "swap": false,
+    "rows": 10000,
+    "dimensions": 128,
+    "queries": 1000,
+    "K": 10,
+    "batch_rows": 100,
+    "warmup_queries": 20
+  },
+  "docker_versions": {
+    "Client": "29.2.1",
+    "Server": "29.2.1"
+  },
+  "source_sha256": {
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-root/benchmark_matrix.py": "5a0589c37f954d29a69dd9f7bd1d73f7a14875da74d1ea7fe9dc865162d7cccc",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_cgroup.py": "e16780ed41f031482068fd432c44e86ce48acfe1353d9ef78710a686746fb139"
+  }
+}

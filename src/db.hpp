@@ -54,5 +54,8 @@ Statement parse_sql(const std::string& sql);
 // Unlike parse_sql, INSERT strings may borrow from sql. This entry point is only
 // for synchronous parse-then-execute while the complete SQL request is alive.
 ImmediateStatement parse_sql_for_immediate_execution(const std::string& sql);
+// A view is valid only while its caller-owned request stays alive and unchanged
+// through synchronous parse AND execute. No engine state retains input spans.
+ImmediateStatement parse_sql_view_for_immediate_execution(std::string_view sql);
 ImmediateStatement parse_sql_for_immediate_execution(std::string&& sql) = delete;
 }

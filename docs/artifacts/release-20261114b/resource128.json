@@ -1,0 +1,108 @@
+{
+  "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+  "image_id": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+  "source_context": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo",
+  "source_sha256": {
+    "src/engine.cpp": "4b009c775fef3e9f8405f4ec93aae65d99b1cabb1b0b6894f19e64ca7f065567",
+    "src/packed_vector.hpp": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+    "src/db.hpp": "3f2444ac28711efb4e13f2d176b0cf5df53895935246ff82ce06f3f8c1a727fb",
+    "src/parser.cpp": "ea0b323ed013495877bc2f72152d5d5b40146c67889b697c187a0c5f319b45e9",
+    "tools/stdio_runner.cpp": "bad82cefd3b63ff5497deaaa423ebd25b15626b1841b7dd500713843df87c704",
+    "third_party/nlohmann/json.hpp": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+    "tests/resource_test.cpp": "81a1c4e5633085f491a3baa3663f4757a1706c992e3e3b26ee0b3b1b75fb7e2e",
+    "Dockerfile": "02bfd27552847ba7d14bc435ddc6d0533db753e963498d7b90887356fbb0d49b"
+  },
+  "limits": {
+    "memory_bytes": 134217728,
+    "swap_bytes": 0,
+    "cpus": 2
+  },
+  "results": [
+    {
+      "label": "selected_image_original",
+      "image_id": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+      "command": [
+        "docker",
+        "run",
+        "--name",
+        "mvdb-resource-be15c364778b4abd9c766df3f0c1622a",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--cpus",
+        "2",
+        "--memory",
+        "128m",
+        "--memory-swap",
+        "128m",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-resource-be15c364778b4abd9c766df3f0c1622a-data,dst=/data",
+        "--entrypoint",
+        "sh",
+        "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+        "-c",
+        "resource_test /data/resource && cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events /sys/fs/cgroup/io.stat"
+      ],
+      "stdout": "resource PASS rows=15000 dimension=4096 data_file_bytes=184892640\n134217728\nlow 0\nhigh 0\nmax 3795\noom 0\noom_kill 0\noom_group_kill 0\n8:64 rbytes=718741504 wbytes=185511936 rios=6013 wios=335 dbytes=0 dios=0\n",
+      "stderr": "",
+      "data_file_bytes": 184892640,
+      "memory_peak_bytes": 134217728,
+      "oom_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "passed": true,
+      "scope": "Functional resource test; post-test shell/cat share the cgroup. Not a scored T/B/M measurement."
+    },
+    {
+      "label": "matching_source_mixed_raw_packed",
+      "image_id": "sha256:6fecf7ee6200faaff7da40bb294134d6b4cc548ba0e8f9fc7312d481d3d6380f",
+      "command": [
+        "docker",
+        "run",
+        "--name",
+        "mvdb-resource-72e170c6cfe94cd59e3f7181defb7214",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--cpus",
+        "2",
+        "--memory",
+        "128m",
+        "--memory-swap",
+        "128m",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-resource-72e170c6cfe94cd59e3f7181defb7214-data,dst=/data",
+        "--entrypoint",
+        "sh",
+        "sha256:6fecf7ee6200faaff7da40bb294134d6b4cc548ba0e8f9fc7312d481d3d6380f",
+        "-c",
+        "resource_mixed /data/resource && cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events /sys/fs/cgroup/io.stat"
+      ],
+      "stdout": "resource PASS rows=15000 dimension=4096 data_file_bytes=205372640\n134217728\nlow 0\nhigh 0\nmax 4292\noom 0\noom_kill 0\noom_group_kill 0\n8:64 rbytes=799817728 wbytes=205991936 rios=6709 wios=454 dbytes=0 dios=0\n",
+      "stderr": "",
+      "data_file_bytes": 205372640,
+      "memory_peak_bytes": 134217728,
+      "oom_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "passed": true,
+      "scope": "Functional resource test; post-test shell/cat share the cgroup. Not a scored T/B/M measurement."
+    }
+  ],
+  "passed": true,
+  "mixed_driver_sha256": "c7e8bc2f9b58926cbee6b2f9f17bde4553bbccd2cc84256d660320b25108cd5e",
+  "mixed_image_id": "sha256:6fecf7ee6200faaff7da40bb294134d6b4cc548ba0e8f9fc7312d481d3d6380f",
+  "selected_binary_sha256": "a9032b8c4f11b5f980ed73bb18638316406b1383f242235defcd06323c127e43",
+  "source_rebuilt_binary_sha256": "a9032b8c4f11b5f980ed73bb18638316406b1383f242235defcd06323c127e43",
+  "source_image_binary_identity_verified": true
+}

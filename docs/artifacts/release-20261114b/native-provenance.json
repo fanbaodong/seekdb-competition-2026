@@ -1,0 +1,31 @@
+{
+  "scope": "Native JSONL from exact production Docker-exported binaries; no Docker wrapper/cgroup B or M; no center ordering in candidate",
+  "build": "/tmp/mvdb-final-simd-jsonl-t8r7gy_9",
+  "baseline": {
+    "path": "/tmp/mvdb-combined-correct-3odyft0y/baseline",
+    "sha256": "acc4d2c7c8df35222052d5429ca075116dbc1319d4968a1bd0aaa3dc39b0c93b",
+    "image": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67"
+  },
+  "candidate": {
+    "path": "/tmp/mvdb-final-simd-jsonl-t8r7gy_9/minivectordb",
+    "sha256": "a9032b8c4f11b5f980ed73bb18638316406b1383f242235defcd06323c127e43",
+    "image": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc"
+  },
+  "driver_sha256": "d35b4db60d2a8fbe0f5d5e131fe92f3f572421f62996fcaf49f0986c3d87fe19",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_protocol.py",
+    "--baseline",
+    "/tmp/mvdb-combined-correct-3odyft0y/baseline",
+    "--candidate",
+    "/tmp/mvdb-final-simd-jsonl-t8r7gy_9/minivectordb",
+    "--seeds",
+    "11671,11672,11673",
+    "--rows",
+    "10000",
+    "--queries",
+    "1000",
+    "--output",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114b-query/final-simd-native-jsonl.json"
+  ]
+}

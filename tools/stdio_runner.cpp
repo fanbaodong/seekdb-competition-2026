@@ -1,6 +1,7 @@
 // Official MiniVectorDB JSONL transport, as specified in STDIO_PROTOCOL.md.
 // Storage and SQL execution remain in the independent Engine implementation.
 #include "db.hpp"
+#include "request_fastpath.hpp"
 #include "nlohmann/json.hpp"
 
 #include <cmath>
@@ -28,6 +29,29 @@ Json strict_request(const std::string& line) {
   };
   // The parser rejects malformed UTF-8, NaN/Infinity and trailing content.
   return Json::parse(line, callback);
+}
+
+
+// SQL ownership stays with the current input line. Returning Json by value does
+// not affect the view, because it never points into that Json or an envelope.
+Json strict_request_borrowed(const std::string& line,std::string_view& sql,bool& borrowed) {
+  borrowed=false;sql={};
+  if(const auto span=request_fastpath::find_ascii_sql(line)) {
+    std::string envelope;
+    envelope.reserve(line.size()-(span->end-span->begin));
+    envelope.append(line.data(),span->begin);
+    envelope.append(line.data()+span->end,line.size()-span->end);
+    try {
+      Json request=strict_request(envelope);
+      sql=std::string_view(line).substr(span->begin,span->end-span->begin);
+      borrowed=true;
+      return request;
+    } catch(const mvdb::Error&) {
+      // Reparse original bytes to preserve the existing code, position and ID.
+    } catch(const Json::exception&) {
+    }
+  }
+  return strict_request(line);
 }
 
 void flush_line() {
@@ -128,7 +152,8 @@ int main(int argc, char** argv) {
       Json id = nullptr;
       bool response_started = false;
       try {
-        const Json request = strict_request(line);
+        std::string_view borrowed_sql;bool borrowed=false;
+        const Json request = strict_request_borrowed(line,borrowed_sql,borrowed);
         if (!request.is_object()) throw mvdb::Error("INVALID_REQUEST", "request must be an object");
         if (!request.contains("id")) throw mvdb::Error("INVALID_REQUEST", "request is missing id");
         id = request.at("id");
@@ -139,7 +164,8 @@ int main(int argc, char** argv) {
           return 0;
         }
         if (operation != "execute") throw mvdb::Error("UNSUPPORTED_OP", "unsupported operation");
-        const std::string& sql = string_field(request, "sql");
+        const std::string& owned_sql = string_field(request, "sql");
+        const std::string_view sql = borrowed ? borrowed_sql : std::string_view(owned_sql);
         if (request.contains("search_mode")) {
           const std::string& mode = string_field(request, "search_mode");
           if (mode != "exact" && mode != "ann")
@@ -147,7 +173,7 @@ int main(int argc, char** argv) {
         }
         // Exact search is also valid in ann mode: all returned rows and distances
         // are exact, and index/data/transaction visibility use the same engine.
-        const auto parsed = mvdb::parse_sql_for_immediate_execution(sql);
+        const auto parsed = mvdb::parse_sql_view_for_immediate_execution(sql);
         if (const auto* insert = std::get_if<mvdb::BorrowedInsert>(&parsed)) {
           const auto result = db->execute(*insert);
           emit(Json{{"id", id}, {"ok", true}, {"affected_rows", result.affected}});

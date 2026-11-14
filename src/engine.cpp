@@ -1,4 +1,5 @@
 #include "db.hpp"
+#include "dense_index.hpp"
 #include "packed_vector.hpp"
 #include <algorithm>
 #include <array>
@@ -204,14 +205,35 @@ double squared_distance(const char* a,const std::vector<float>& q) {
 }
 
 #if defined(__GNUC__) && defined(__x86_64__)
+// Match scalar subtraction, square, scale and downward margin operation order.
+// There is no algebraic reassociation or fused operation in this construction.
+__attribute__((target("avx2")))
+void q4_build_lut(const std::vector<float>& query,double lo,double step,uint8_t* lut){
+ const __m256d factor=_mm256_set1_pd(0.55),margin=_mm256_set1_pd(1-1e-10);
+ for(size_t j=0;j<query.size();++j){
+  const double scaled=(double(query[j])-lo)/step;
+  const __m256d value=_mm256_set1_pd(scaled);__m128i part[4];
+  for(int group=0;group<4;++group){const int first=4*group;
+   const __m256d codes=_mm256_setr_pd(first,first+1,first+2,first+3);
+   const __m256d delta=_mm256_sub_pd(value,codes);
+   const __m256d square=_mm256_mul_pd(delta,delta);
+   const __m256d weighted=_mm256_mul_pd(square,factor);
+   const __m256d downward=_mm256_mul_pd(weighted,margin);
+   part[group]=_mm256_cvttpd_epi32(_mm256_floor_pd(downward));
+  }
+  const __m128i low=_mm_packs_epi32(part[0],part[1]),high=_mm_packs_epi32(part[2],part[3]);
+  const __m128i bytes=_mm_packus_epi16(low,high);
+  _mm256_storeu_si256(reinterpret_cast<__m256i*>(lut+32*j),_mm256_broadcastsi128_si256(bytes));
+ }
+}
 __attribute__((target("avx2")))
 void q4_block_lower(const uint8_t* codes,const uint8_t* lut,size_t pairs,uint16_t* result){
  const __m256i mask=_mm256_set1_epi8(15),zero=_mm256_setzero_si256();
  __m256i sumlo=zero,sumhi=zero;
  for(size_t j=0;j<pairs;++j){
   const __m256i x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(codes+32*j));
-  const __m256i a=_mm256_broadcastsi128_si256(_mm_loadu_si128(reinterpret_cast<const __m128i*>(lut+32*j)));
-  const __m256i b=_mm256_broadcastsi128_si256(_mm_loadu_si128(reinterpret_cast<const __m128i*>(lut+32*j+16)));
+  const __m256i a=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(lut+64*j));
+  const __m256i b=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(lut+64*j+32));
   const __m256i dl=_mm256_shuffle_epi8(a,_mm256_and_si256(x,mask));
   const __m256i dh=_mm256_shuffle_epi8(b,_mm256_and_si256(_mm256_srli_epi16(x,4),mask));
   const __m256i both=_mm256_add_epi8(dl,dh);
@@ -221,6 +243,21 @@ void q4_block_lower(const uint8_t* codes,const uint8_t* lut,size_t pairs,uint16_
  _mm256_storeu_si256(reinterpret_cast<__m256i*>(result),_mm256_permute2x128_si256(sumlo,sumhi,0x20));
  _mm256_storeu_si256(reinterpret_cast<__m256i*>(result+16),_mm256_permute2x128_si256(sumlo,sumhi,0x31));
 }
+// A block-start threshold is no smaller than subsequent heap thresholds. This
+// vectorized rejection can admit extra candidates, but never reject extra ones.
+__attribute__((target("avx2")))
+uint32_t q4_survivors(const uint16_t* lower,double threshold,size_t count){
+ const uint32_t valid=count==32?UINT32_MAX:((uint32_t(1)<<count)-1);
+ if(!(threshold>=0)||threshold>=65535)return valid;
+ const __m256i bias=_mm256_set1_epi16(-32768);
+ const __m256i bound=_mm256_set1_epi16(int(threshold)-32768);
+ const __m256i a=_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(lower)),bias);
+ const __m256i b=_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(lower+16)),bias);
+ __m256i rejected=_mm256_packs_epi16(_mm256_cmpgt_epi16(a,bound),_mm256_cmpgt_epi16(b,bound));
+ rejected=_mm256_permute4x64_epi64(rejected,0xd8);
+ return ~uint32_t(_mm256_movemask_epi8(rejected))&valid;
+}
+
 #endif
 
 int compare(const Value& a,const Value& b) {
@@ -234,7 +271,7 @@ bool matches_op(int cmp,const std::string& op){if(op=="=")return cmp==0;if(op=="
 
 struct Engine::Impl {
  struct Ref { uint64_t row=0,vector=0; };
- struct Table {std::vector<Column> columns;size_t primary=0;int vector=-1;std::map<int64_t,Ref> rows;std::map<std::string,std::string> indexes;uint64_t q4_weak_generation=0;};
+ struct Table {std::vector<Column> columns;size_t primary=0;int vector=-1;DenseIndex<Ref> rows;std::map<std::string,std::string> indexes;uint64_t q4_weak_generation=0;};
  struct Undo {enum Kind{RowChange,TableCreate,IndexCreate} kind;std::string table,name;int64_t id=0;std::optional<Ref> old;};
  struct CP {size_t column;std::string op;Value value;};
  struct CE {size_t column;bool distance;std::vector<float> query;};
@@ -400,7 +437,7 @@ struct Engine::Impl {
 
  static constexpr size_t q4_budget=1024*1024,q4_overhead=32768,q4_no_column=SIZE_MAX;
  struct Q4Group {uint32_t first,count,code;};
- std::vector<uint8_t> q4_codes;std::vector<ScanRow> q4_rows;std::vector<Q4Group> q4_groups;
+ std::vector<uint8_t> q4_codes;std::vector<float> q4_radius;std::vector<ScanRow> q4_rows;std::vector<Q4Group> q4_groups;
  std::string q4_table,q4_seen,q4_failed;
  double q4_lo=0,q4_hi=0,q4_step=0,q4_slack=0;
  size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;uint64_t q4_generation=1;
@@ -439,7 +476,7 @@ struct Engine::Impl {
   double lo=INFINITY,hi=-INFINITY;
   for(const auto& item:t.rows)for(size_t j=0;j<width;++j){float f=vector_component(item.second.vector,j);lo=std::min(lo,double(f));hi=std::max(hi,double(f));}
   if(!(hi>lo)){q4_failed=name;return false;}
-  q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
+  q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
   q4_group_attempted=grouping!=q4_no_column;q4_group_column=grouping;
   q4_rows.reserve(t.rows.size());
   for(const auto& item:t.rows)q4_rows.push_back({item.first,static_cast<uint32_t>(item.second.row),static_cast<uint32_t>(item.second.vector)});
@@ -449,21 +486,28 @@ struct Engine::Impl {
    std::sort(q4_rows.begin(),q4_rows.end(),[&](const ScanRow&a,const ScanRow&b){int c=q4_compare_rows(t,a,b,grouping);return c<0||(c==0&&a.vector<b.vector);});
    groups=0;code_bytes=0;
    for(size_t first=0;first<q4_rows.size();){size_t last=first+1;while(last<q4_rows.size()&&q4_compare_rows(t,q4_rows[first],q4_rows[last],grouping)==0)++last;++groups;code_bytes+=((last-first+31)/32*32)*pairs;first=last;}
-   if(code_bytes+q4_rows.capacity()*sizeof(ScanRow)+groups*sizeof(Q4Group)+q4_overhead>q4_budget){
+   if(code_bytes+(code_bytes/(32*pairs))*sizeof(float)+q4_rows.capacity()*sizeof(ScanRow)+groups*sizeof(Q4Group)+q4_overhead>q4_budget){
     q4_group_column=q4_no_column;groups=1;code_bytes=padded*pairs;sort_physical();
    }
   }else sort_physical();
-  if(code_bytes+q4_rows.capacity()*sizeof(ScanRow)+groups*sizeof(Q4Group)+q4_overhead>q4_budget){q4_rows.clear();return false;}
-  q4_groups.reserve(groups);q4_codes.resize(code_bytes);
+  if(code_bytes+(code_bytes/(32*pairs))*sizeof(float)+q4_rows.capacity()*sizeof(ScanRow)+groups*sizeof(Q4Group)+q4_overhead>q4_budget){q4_rows.clear();return false;}
+  q4_groups.reserve(groups);q4_codes.resize(code_bytes);q4_radius.assign(code_bytes/(32*pairs),0);
   size_t code_offset=0;
   for(size_t first=0;first<q4_rows.size();){size_t last=q4_rows.size();if(q4_group_column!=q4_no_column){last=first+1;while(last<q4_rows.size()&&q4_compare_rows(t,q4_rows[first],q4_rows[last],q4_group_column)==0)++last;}
    q4_groups.push_back({static_cast<uint32_t>(first),static_cast<uint32_t>(last-first),static_cast<uint32_t>(code_offset)});code_offset+=((last-first+31)/32*32)*pairs;first=last;
   }
   q4_lo=lo;q4_hi=hi;q4_step=(hi-lo)/15;
   q4_slack=64*std::numeric_limits<double>::epsilon()*(std::max(std::abs(lo),std::abs(hi))/q4_step+16);
-  for(const auto& group:q4_groups)for(size_t i=0;i<group.count;++i)for(size_t j=0;j<width;++j){float f=vector_component(q4_rows[group.first+i].vector,j);
-   const double scaled=(double(f)-lo)/q4_step;const uint8_t code=static_cast<uint8_t>(std::min(15.0,std::max(0.0,std::floor(scaled+0.5))));
-   q4_codes[group.code+(i/32)*32*pairs+(j/2)*32+i%32]|=code<<((j%2)*4);
+  const double radius_slack=4*q4_slack*std::sqrt(double(width));
+  for(const auto& group:q4_groups)for(size_t i=0;i<group.count;++i){double residual=0;
+   for(size_t j=0;j<width;++j){float f=vector_component(q4_rows[group.first+i].vector,j);
+    const double scaled=(double(f)-lo)/q4_step;const uint8_t code=static_cast<uint8_t>(std::min(15.0,std::max(0.0,std::floor(scaled+0.5))));
+    q4_codes[group.code+(i/32)*32*pairs+(j/2)*32+i%32]|=code<<((j%2)*4);
+    const double delta=scaled-code;residual+=delta*delta;
+   }
+   // Includes rounding in residual summation and both source/query normalization.
+   const float radius=std::nextafter(static_cast<float>((std::sqrt(residual)*(1+1e-10)+radius_slack)*(1+1e-10)),INFINITY);
+   float& block=q4_radius[group.code/(32*pairs)+i/32];block=std::max(block,radius);
   }
   q4_table=name;return predicates.empty()||(equality&&q4_group_column==predicates[0].column);
  }
@@ -480,7 +524,7 @@ struct Engine::Impl {
   auto first=t.rows.begin(),last=t.rows.end();for(auto& p:predicates)if(p.column==t.primary&&p.op=="="){first=t.rows.find(std::get<int64_t>(p.value));last=first;if(last!=t.rows.end())++last;break;}
   if(!q.ordered||(!order.distance&&order.column==t.primary)){
    size_t emitted=0;
-   if(q.ordered&&q.descending){for(auto it=std::make_reverse_iterator(last),stop=std::make_reverse_iterator(first);it!=stop;++it)if(matches(t,it->second,predicates)){project(it->second);if(++emitted==q.limit)break;}}
+   if(q.ordered&&q.descending){for(auto it=last;it!=first;){--it;if(matches(t,it->second,predicates)){project(it->second);if(++emitted==q.limit)break;}}}
    else{for(auto it=first;it!=last;++it)if(matches(t,it->second,predicates)){project(it->second);if(++emitted==q.limit)break;}}
    return;
   }
@@ -528,19 +572,9 @@ struct Engine::Impl {
     bool inside=true;for(float f:order.query)if(double(f)<q4_lo||double(f)>q4_hi){inside=false;break;}
     if(inside){
      const size_t pairs=(order.query.size()+1)/2;
-     std::vector<uint8_t> lut(pairs*32);
-     // Codes represent coordinate intervals of radius 0.5 plus normalization error.
-     // Each LUT entry is a downward-rounded squared distance to that interval.
-     // Factor 0.6 gives entries <=126 and pairs <=252, avoiding byte overflow.
-     for(size_t j=0;j<order.query.size();++j){
-      double scaled=(double(order.query[j])-q4_lo)/q4_step;
-      for(int code=0;code<16;++code){
-       double d=std::max(0.0,std::abs(scaled-code)-0.5-2*q4_slack);
-       double lower=std::max(0.0,std::floor(d*d*0.6*(1-1e-10)));
-       lut[16*j+code]=static_cast<uint8_t>(lower);
-      }
-     }
-     const double threshold_factor=(0.6/q4_step)/q4_step*(1+1e-10);
+     std::vector<uint8_t> lut(pairs*64);
+     q4_build_lut(order.query,q4_lo,q4_step,lut.data());
+     double radius_threshold=-1,normalized_threshold=0;
      size_t first_group=0,last_group=q4_groups.size();
      if(!predicates.empty()){
       size_t low=0,high=q4_groups.size();while(low<high){size_t mid=low+(high-low)/2;if(q4_compare_value(t,q4_rows[q4_groups[mid].first],predicates[0].value)<0)low=mid+1;else high=mid;}
@@ -552,10 +586,21 @@ struct Engine::Impl {
       for(size_t base=0;base<group.count;base+=32){
        alignas(32) uint16_t lower[32];
        const bool have_bounds=q4_active&&best.size()==q.limit;
-       if(have_bounds)q4_block_lower(q4_codes.data()+group.code+base*pairs,lut.data(),pairs,lower);
+       double block_threshold=0;
+       if(have_bounds){
+        q4_block_lower(q4_codes.data()+group.code+base*pairs,lut.data(),pairs,lower);
+        if(radius_threshold!=best.front().distance){radius_threshold=best.front().distance;normalized_threshold=(std::sqrt(radius_threshold)/q4_step)*(1+1e-10);}
+        const double radius=normalized_threshold+double(q4_radius[group.code/(32*pairs)+base/32]);
+        block_threshold=radius*radius*0.55*(1+1e-10);
+       }
+       if(have_bounds&&!q4_probe_left){
+        uint32_t live=q4_survivors(lower,block_threshold,std::min(size_t(32),size_t(group.count)-base));
+        while(live){const size_t i=base+__builtin_ctz(live);live&=live-1;const auto& row=q4_rows[group.first+i];consider(row.id,Ref{row.row,row.vector});}
+        continue;
+       }
        for(size_t i=base;i<std::min(base+32,size_t(group.count));++i){
         if(have_bounds&&q4_active){
-         const bool reject=double(lower[i-base])>best.front().distance*threshold_factor;
+         const bool reject=double(lower[i-base])>block_threshold;
          if(q4_probe_left){--q4_probe_left;q4_probe_rejected+=reject;
           // Abandon a weak index and discard partial candidates before the
           // original physical-order scan. No row can enter the heap twice.
@@ -571,7 +616,7 @@ struct Engine::Impl {
      }
      if(q4_abandon){
       best.clear();t.q4_weak_generation=q4_generation;
-      std::vector<uint8_t>().swap(q4_codes);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
+      std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
       q4_table.clear();q4_group_column=q4_no_column;q4_group_attempted=false;
      }else fastscan=true;
     }
@@ -612,7 +657,7 @@ struct Engine::Impl {
  }
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
- void invalidate_caches(){if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
+ void invalidate_caches(){if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
  Result execute_borrowed(const BorrowedInsert& q){
   invalidate_caches();
   const uint64_t start=end;const size_t before=undo.size();

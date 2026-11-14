@@ -1,0 +1,94 @@
+{
+  "matrix4-default.json": {
+    "bytes": 94763,
+    "sha256": "d626cd74f435e33b1facc910029499d3462276898481120dfde73d3cc45ebeb9"
+  },
+  "matrix4-normal.json": {
+    "bytes": 94754,
+    "sha256": "844be3ac44f11b0f85449424730f7853cf7b0a0ecb3d14959ace0f63ceb565cf"
+  },
+  "matrix4-uniform64.json": {
+    "bytes": 94750,
+    "sha256": "e45bb9daa06021cec796f067191413796b00fd0250cb92e9301ddd1afbaeea2b"
+  },
+  "matrix-config.json": {
+    "bytes": 565,
+    "sha256": "d9b846dbff346e93bfb2c9d25c40051eacd15426f768d0db63cef220f12ea1ec"
+  },
+  "native-jsonl.json": {
+    "bytes": 209915,
+    "sha256": "c6cb256b8860b632ada3135b50943cbce09def761cfa8d54812e6173356331bd"
+  },
+  "native-provenance.json": {
+    "bytes": 1326,
+    "sha256": "732592df3d99121ee6720d5b59a3fd0b14709fabc8d651d4446a7d662245d813"
+  },
+  "cold-queries.json": {
+    "bytes": 18459,
+    "sha256": "51029e4de5d619c40edb3f77c40997969c60534d55214df3bc5f5f9a51da41cf"
+  },
+  "cold-query-driver.py": {
+    "bytes": 6359,
+    "sha256": "f7ac72509dbdae6a596fad1483862be47d2eb54f444897c61ce7f5eb7784b0af"
+  },
+  "score-target.json": {
+    "bytes": 766,
+    "sha256": "19b7a21af2936a89a672bc01aba09538886373bc22ecf9f0400d9fcc3dfc7e36"
+  },
+  "final-gates.json": {
+    "bytes": 14907,
+    "sha256": "72cfa04cba8eb6e927d2cdb72eea977e2ae6c8157402c3945040adee46ca2798"
+  },
+  "official-public.json": {
+    "bytes": 2495,
+    "sha256": "c988c2b9955540d4fc8153a47ce8af83a224cce894d438f842fec0941f560412"
+  },
+  "cache.json": {
+    "bytes": 6754,
+    "sha256": "12ccc8b8712b794ea2d16dfd902e3509e11c6e428b435ad8dfce6b73035f79a4"
+  },
+  "storage.json": {
+    "bytes": 1817,
+    "sha256": "6ad31d04f97ae8ad7768631b88e4d21db6390b74b41fe7b5d9fd94295105896a"
+  },
+  "crash.json": {
+    "bytes": 65005,
+    "sha256": "4a6fb10750c6d34439bfcca84251d2e1d24f548e49bd52869beb42cfc51a8967"
+  },
+  "resource128.json": {
+    "bytes": 4551,
+    "sha256": "056fa6ae57e592a291f39219b230b1e1f2a2f1b96615560825b9cb78fb1a6fe9"
+  },
+  "failed-matrix3.json": {
+    "bytes": 10858,
+    "sha256": "2a01687468a2e3ff4d8d1547b23c2043cb197f098a82d7f1542d13f4f3e4119d"
+  },
+  "failed-matrix3-events.json": {
+    "bytes": 19775,
+    "sha256": "66b3f4bf1945c28a100fddf5a2b0d2ecfc5a6cf5c2a0998e087fd861b83c986a"
+  },
+  "docker-exit-diagnostic.json": {
+    "bytes": 84346,
+    "sha256": "4ed9457d8ea3b6eb68fe62f13196b943388d1ca1190df6f24b751bb7c08c4f3d"
+  },
+  "q5-native-results.json": {
+    "bytes": 19927,
+    "sha256": "f82292faa023dfaa6438d417c8cea1c6a37f9146770f941d0cecbda650fda42a"
+  },
+  "q5-rejection-diagnostics.json": {
+    "bytes": 2026,
+    "sha256": "ae6b03a3016a8175402c360a3a37d100367450a5c2bd4d0cfb2de0c7f183dfe3"
+  },
+  "sync-growth-results.json": {
+    "bytes": 7784,
+    "sha256": "591819be381fd5fe4b33a3e0e69b45cadaed6466752ecb1a8985f2d5c406ed6d"
+  },
+  "zero-cost-model.json": {
+    "bytes": 1906,
+    "sha256": "8a314e21d149700a048a67fb3126d5e17cc588de1209e6c63eabfc345ba8019c"
+  },
+  "repo-lifecycle-smoke.json": {
+    "bytes": 2518,
+    "sha256": "532971bb117ab92e1b86f65dc57e01ea487814502e2619b63ef7147b0f9500f9"
+  }
+}

@@ -15,8 +15,12 @@ RUN mkdir /out && \
     g++ -std=c++17 -O3 -Isrc tests/parser_tests.cpp /out/parser.o -static-libstdc++ -static-libgcc -o /out/parser_tests && \
     g++ -std=c++17 -O3 -DNDEBUG -Isrc tests/query_regression.cpp -static-libstdc++ -static-libgcc -o /out/query_regression
 
+RUN g++ -std=c++17 -O3 -DNDEBUG -Isrc tests/grouped_topk_regression.cpp /out/engine.o /out/parser.o -static-libstdc++ -static-libgcc -o /out/grouped_topk_regression
+RUN g++ -std=c++17 -O3 -DNDEBUG -Isrc tests/dense_index_regression.cpp -static-libstdc++ -static-libgcc -o /out/dense_index_regression
+
 FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
 COPY --from=build /out/minivectordb /out/minivectordb-local /out/core_tests /out/core_benchmark /out/resource_test /out/parser_tests /out/query_regression /usr/local/bin/
+COPY --from=build /out/grouped_topk_regression /out/dense_index_regression /usr/local/bin/
 WORKDIR /data
 ENTRYPOINT ["/usr/local/bin/minivectordb"]
 CMD []

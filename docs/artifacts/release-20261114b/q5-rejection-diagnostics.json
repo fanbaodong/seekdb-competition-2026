@@ -1,0 +1,60 @@
+[
+  {
+    "variant": "residual_mask",
+    "seed": 11521,
+    "rows": 10000,
+    "queries": 1000,
+    "warmup_queries": 20,
+    "passed_full_sort_oracle": true,
+    "statistics": [
+      {
+        "filtered": 0,
+        "active_queries": 509,
+        "lut_rows": 5090000,
+        "lut_rejected": 4707094,
+        "float_rejected": 342661,
+        "exact_double_rows": 40245,
+        "abandoned_queries": 0
+      },
+      {
+        "filtered": 1,
+        "active_queries": 508,
+        "lut_rows": 508000,
+        "lut_rejected": 368644,
+        "float_rejected": 110911,
+        "exact_double_rows": 28445,
+        "abandoned_queries": 0
+      }
+    ],
+    "stderr": "Q4_STATS {\"filtered\":0,\"active_queries\":509,\"lut_rows\":5090000,\"lut_rejected\":4707094,\"float_rejected\":342661,\"exact_double_rows\":40245,\"abandoned_queries\":0}\nQ4_STATS {\"filtered\":1,\"active_queries\":508,\"lut_rows\":508000,\"lut_rejected\":368644,\"float_rejected\":110911,\"exact_double_rows\":28445,\"abandoned_queries\":0}\n"
+  },
+  {
+    "variant": "q5",
+    "seed": 11521,
+    "rows": 10000,
+    "queries": 1000,
+    "warmup_queries": 20,
+    "passed_full_sort_oracle": true,
+    "statistics": [
+      {
+        "filtered": 0,
+        "active_queries": 509,
+        "lut_rows": 5090000,
+        "lut_rejected": 4922228,
+        "float_rejected": 127527,
+        "exact_double_rows": 40245,
+        "abandoned_queries": 0
+      },
+      {
+        "filtered": 1,
+        "active_queries": 508,
+        "lut_rows": 508000,
+        "lut_rejected": 425238,
+        "float_rejected": 54317,
+        "exact_double_rows": 28445,
+        "abandoned_queries": 0
+      }
+    ],
+    "stderr": "Q4_STATS {\"filtered\":0,\"active_queries\":509,\"lut_rows\":5090000,\"lut_rejected\":4922228,\"float_rejected\":127527,\"exact_double_rows\":40245,\"abandoned_queries\":0}\nQ4_STATS {\"filtered\":1,\"active_queries\":508,\"lut_rows\":508000,\"lut_rejected\":425238,\"float_rejected\":54317,\"exact_double_rows\":28445,\"abandoned_queries\":0}\n"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "images": {
+    "baseline": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+    "simd": "sha256:cddf1a640af5fd7d1cc977fa25fb20c05d1f0279feed3ca43c12ca8e5056f7dc",
+    "center": "sha256:3ced203eece983901cb035085e5c98392d7bcde58a656a59e79072e26c3be32f"
+  },
+  "seeds": [
+    11661,
+    11662,
+    11663
+  ],
+  "distribution": "default",
+  "orders": [
+    [
+      "baseline",
+      "simd",
+      "center"
+    ],
+    [
+      "center",
+      "baseline",
+      "simd"
+    ],
+    [
+      "simd",
+      "center",
+      "baseline"
+    ]
+  ]
+}
