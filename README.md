@@ -98,10 +98,26 @@ memory. Historical reports using the older internal observer are labeled.
 See [design and limits](docs/design.md) for record layout, durability and remaining
 index/sort/log-size limits. `agent/conversation.json` contains real development
 excerpts and actual local evidence; root `conversation.json` is an identical
-compatibility copy. One complete TopK chain retains four actual participant
-messages, their questions/corrections and five experiments within the 128 KiB limit.
-The current material is 108,716 bytes. It restores the complete 0538918 evidence,
-changing only two stale version-context strings. `python3 tests/check_material.py`
-verifies original bytes, full experiment outputs, hashes, pointers and sizes.
-Agent work is not attributed to student learning; repeated steps are not claimed
-as separately scoreable instances.
+compatibility copy. The canonical input contains 45 historical records, including
+15 actual participant answers and selected results from 21 experiments. One
+answer is explicitly marked as an exact original excerpt ending at a complete
+sentence. Five topics organize the evidence without assigning scores. These
+November 11–12 records are historical, not tests of the current engine; later
+Agent-only performance work is not attributed to participant learning.
+
+All graded evidence is embedded in `agent/conversation.json`. The file is 88,275
+bytes, below 128 KiB. `agent/material.sha256` identifies the delivered bytes; it
+is not a receipt showing what the platform actually read. No extra manifest or
+external experiment file is required to interpret the selected evidence.
+
+```sh
+python3 agent/package_material.py
+python3 tests/check_material.py
+```
+
+Packaging copies the current canonical input without rewriting it or restoring
+an older fixture. The check validates strict JSON, size, copies, checksums and
+the supplied exact citation pointers. It does not run the unpublished grader,
+verify authorship by itself, or verify the platform's material lock. Release
+validation also reads the final commit's Git blobs rather than relying only on
+the working tree. A valid local check does not guarantee a valid AP score.
