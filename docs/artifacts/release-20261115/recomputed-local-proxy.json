@@ -1,0 +1,218 @@
+{
+  "default": {
+    "vs_68": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.7340953499951866,
+          "B_local_all_devices_bytes": 4788224,
+          "M_cgroup_peak_bytes": 5894144
+        },
+        "query": {
+          "T_seconds": 0.6109604670054978,
+          "B_local_all_devices_bytes": 4792320,
+          "M_cgroup_peak_bytes": 6701056
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 11941,
+          "write": 0.4996679379809697,
+          "query": 0.5243613847561982,
+          "E_local_proxy": 0.516130235831122
+        },
+        {
+          "seed": 11942,
+          "write": 0.5047240832304395,
+          "query": 0.5083935746839902,
+          "E_local_proxy": 0.50717041086614
+        },
+        {
+          "seed": 11943,
+          "write": 0.4985171282003389,
+          "query": 0.5094535895027403,
+          "E_local_proxy": 0.5058081024019399
+        }
+      ],
+      "median_E_local_proxy": 0.50717
+    },
+    "vs_886": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.7990235079996637,
+          "B_local_all_devices_bytes": 4788224,
+          "M_cgroup_peak_bytes": 6656000
+        },
+        "query": {
+          "T_seconds": 0.6375474809974548,
+          "B_local_all_devices_bytes": 4792320,
+          "M_cgroup_peak_bytes": 6922240
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 11941,
+          "write": 0.5175582151835094,
+          "query": 0.5320972113986678,
+          "E_local_proxy": 0.5272508793269484
+        },
+        {
+          "seed": 11942,
+          "write": 0.5226017574786804,
+          "query": 0.5161687556591505,
+          "E_local_proxy": 0.5183130895989939
+        },
+        {
+          "seed": 11943,
+          "write": 0.5164099964533984,
+          "query": 0.5172295981406326,
+          "E_local_proxy": 0.5169563975782212
+        }
+      ],
+      "median_E_local_proxy": 0.518313
+    }
+  },
+  "normal": {
+    "vs_68": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.7556190699979197,
+          "B_local_all_devices_bytes": 6066176,
+          "M_cgroup_peak_bytes": 7184384
+        },
+        "query": {
+          "T_seconds": 0.6587597649995587,
+          "B_local_all_devices_bytes": 6070272,
+          "M_cgroup_peak_bytes": 7991296
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 11941,
+          "write": 0.50213322263561,
+          "query": 0.519989856438307,
+          "E_local_proxy": 0.5140376451707414
+        },
+        {
+          "seed": 11942,
+          "write": 0.5063593293621057,
+          "query": 0.5137221519017362,
+          "E_local_proxy": 0.5112678777218593
+        },
+        {
+          "seed": 11943,
+          "write": 0.4964268922383078,
+          "query": 0.5168129795694683,
+          "E_local_proxy": 0.5100176171257481
+        }
+      ],
+      "median_E_local_proxy": 0.511268
+    },
+    "vs_886": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.8125853749952512,
+          "B_local_all_devices_bytes": 6066176,
+          "M_cgroup_peak_bytes": 7979008
+        },
+        "query": {
+          "T_seconds": 0.656366570998216,
+          "B_local_all_devices_bytes": 6070272,
+          "M_cgroup_peak_bytes": 8146944
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 11941,
+          "write": 0.5176173633785466,
+          "query": 0.5203007955478729,
+          "E_local_proxy": 0.5194063181580975
+        },
+        {
+          "seed": 11942,
+          "write": 0.5218338610496629,
+          "query": 0.5140316769980547,
+          "E_local_proxy": 0.5166324050152574
+        },
+        {
+          "seed": 11943,
+          "write": 0.5119173100545266,
+          "query": 0.5171227934399545,
+          "E_local_proxy": 0.5153876323114784
+        }
+      ],
+      "median_E_local_proxy": 0.516632
+    }
+  },
+  "uniform64": {
+    "vs_68": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.7366462080026395,
+          "B_local_all_devices_bytes": 6066176,
+          "M_cgroup_peak_bytes": 7397376
+        },
+        "query": {
+          "T_seconds": 0.6107502160011791,
+          "B_local_all_devices_bytes": 6070272,
+          "M_cgroup_peak_bytes": 8032256
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 11941,
+          "write": 0.4928997087532325,
+          "query": 0.5089835396330133,
+          "E_local_proxy": 0.5036222626730864
+        },
+        {
+          "seed": 11942,
+          "write": 0.4925253870649946,
+          "query": 0.5089778428818178,
+          "E_local_proxy": 0.5034936909428768
+        },
+        {
+          "seed": 11943,
+          "write": 0.4600290532324118,
+          "query": 0.5064485690929319,
+          "E_local_proxy": 0.49097539713942523
+        }
+      ],
+      "median_E_local_proxy": 0.503494
+    },
+    "vs_886": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.8201498659982462,
+          "B_local_all_devices_bytes": 6066176,
+          "M_cgroup_peak_bytes": 7921664
+        },
+        "query": {
+          "T_seconds": 0.6618853000036324,
+          "B_local_all_devices_bytes": 6070272,
+          "M_cgroup_peak_bytes": 8298496
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 11941,
+          "write": 0.5119923808639751,
+          "query": 0.5224418351610356,
+          "E_local_proxy": 0.5189586837286821
+        },
+        {
+          "seed": 11942,
+          "write": 0.5116157767566173,
+          "query": 0.5224328068024077,
+          "E_local_proxy": 0.5188271301204775
+        },
+        {
+          "seed": 11943,
+          "write": 0.47891192216700534,
+          "query": 0.5199154826921757,
+          "E_local_proxy": 0.5062476291837855
+        }
+      ],
+      "median_E_local_proxy": 0.518827
+    }
+  }
+}

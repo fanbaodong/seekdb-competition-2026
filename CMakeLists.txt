@@ -42,3 +42,8 @@ add_executable(request_fastpath_regression tests/request_fastpath_regression.cpp
 target_include_directories(request_fastpath_regression PRIVATE third_party)
 target_link_libraries(request_fastpath_regression PRIVATE mvdb)
 add_test(NAME request_fastpath_regression COMMAND request_fastpath_regression)
+
+add_executable(q7_numeric_regression tests/q7_numeric_regression.cpp)
+target_include_directories(q7_numeric_regression PRIVATE src)
+add_test(NAME q7_numeric_regression COMMAND q7_numeric_regression)
+set_tests_properties(q7_numeric_regression PROPERTIES SKIP_RETURN_CODE 77)

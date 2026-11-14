@@ -1,0 +1,167 @@
+// Standalone numeric regression: include production headers only.
+// Requires the block4 Q7 API; no engine.cpp, fixtures, Python or snapshot path.
+#ifndef Q7_FAST_UP
+#define Q7_FAST_UP 1
+#endif
+#include "q7_screen.hpp"
+#include "packed_vector.hpp"
+#include <array>
+#include <iostream>
+#include <memory>
+#include <random>
+#include <string>
+#ifdef __linux__
+#include <sys/mman.h>
+#include <unistd.h>
+#endif
+
+namespace {
+uint64_t checks=0;
+void require(bool value,const char* reason){++checks;if(!value)throw std::runtime_error(reason);}
+float from_bits(uint32_t bits){float value;std::memcpy(&value,&bits,4);return value;}
+uint64_t double_bits(double value){uint64_t bits;std::memcpy(&bits,&value,8);return bits;}
+double reference_distance(const std::vector<float>& row,const std::vector<float>& query){
+ // RAW descriptor forces the unchanged original-order exact double kernel.
+ // It does not invoke the adaptive encoder or any Q7 helper.
+ std::vector<char> raw(4+row.size()*4,0);std::memcpy(raw.data()+4,row.data(),row.size()*4);
+ return packed_vector::exact_avx2(raw.data(),query);
+}
+int32_t reference_integer(const q7::Index& index,size_t row,const q7::Query& query){
+ int64_t total=0;for(size_t j=0;j<index.dimensions;++j){const int64_t d=int(index.codes[row*index.stride+j])-int(query.code[j]);total+=d*d;}
+ require(total>=0&&total<=int64_t(index.dimensions)*16129,"integer reference range");return int32_t(total);
+}
+void next_up_cases(){
+ auto one=[](uint64_t bits){double value;std::memcpy(&value,&bits,8);const double actual=q7::upward(value),expected=std::nextafter(value,INFINITY);
+  if(std::isnan(expected))require(std::isnan(actual),"next-up NaN class");else require(double_bits(actual)==double_bits(expected),"next-up bit mismatch");
+ };
+ for(uint64_t bits:{uint64_t(0),uint64_t(0x8000000000000000ull),uint64_t(1),uint64_t(0x8000000000000001ull),uint64_t(0x000fffffffffffffull),uint64_t(0x0010000000000000ull),uint64_t(0x7fefffffffffffffull),uint64_t(0xffefffffffffffffull),uint64_t(0x7ff0000000000000ull),uint64_t(0xfff0000000000000ull),uint64_t(0x7ff0000000000001ull),uint64_t(0x7ff8000000000001ull)})one(bits);
+ std::mt19937_64 rng(0x7170);for(unsigned i=0;i<100000;++i)one(rng());
+}
+
+#ifdef __linux__
+class GuardedBytes {
+ void* memory_=MAP_FAILED;size_t page_=0;
+public:
+ const uint8_t* data=nullptr;
+ GuardedBytes(const void* bytes,size_t size){
+  page_=size_t(sysconf(_SC_PAGESIZE));require(size<=page_,"guard payload size");
+  memory_=mmap(nullptr,page_*2,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+  if(memory_==MAP_FAILED)throw std::runtime_error("guard mmap failed");
+  if(mprotect(static_cast<char*>(memory_)+page_,page_,PROT_NONE)){munmap(memory_,page_*2);memory_=MAP_FAILED;throw std::runtime_error("guard mprotect failed");}
+  auto* address=reinterpret_cast<uint8_t*>(memory_)+page_-size;std::memcpy(address,bytes,size);data=address;
+ }
+ ~GuardedBytes(){if(memory_!=MAP_FAILED)munmap(memory_,page_*2);}
+ GuardedBytes(const GuardedBytes&)=delete;GuardedBytes& operator=(const GuardedBytes&)=delete;
+};
+#endif
+void guarded_block(const q7::Index& index,const q7::Query& query){
+#ifdef __linux__
+ std::array<std::unique_ptr<GuardedBytes>,5> pages;const uint8_t* sources[4];int32_t statistic[4],result[4];
+ for(size_t lane=0;lane<4;++lane){const size_t row=(lane*7)%index.rows;pages[lane]=std::make_unique<GuardedBytes>(index.codes.data()+row*index.stride,index.stride);sources[lane]=pages[lane]->data;statistic[lane]=index.source_stat[row];}
+ pages[4]=std::make_unique<GuardedBytes>(query.shifted.data(),index.stride);
+ q7::integer_distance4_raw(sources,index.stride,reinterpret_cast<const int8_t*>(pages[4]->data),statistic,query.norm,result);
+ for(size_t lane=0;lane<4;++lane)require(result[lane]==reference_integer(index,(lane*7)%index.rows,query),"guarded block result");
+#else
+ (void)index;(void)query;
+#endif
+}
+
+void verify_index(const std::vector<std::vector<float>>& rows,const q7::Index& index,const std::vector<std::vector<float>>& queries){
+ for(size_t row=0;row<rows.size();++row){long double norm=0;
+  for(size_t j=0;j<index.dimensions;++j){const long double z=(static_cast<long double>(rows[row][j])-index.lo)/index.step;const long double d=z-index.codes[row*index.stride+j];norm+=d*d;}
+  require(static_cast<long double>(index.radius[row])>=std::sqrt(norm),"source residual underbound");
+  for(size_t j=index.dimensions;j<index.stride;++j)require(index.codes[row*index.stride+j]==0,"source tail padding");
+ }
+ for(const auto& values:queries){const auto query=index.query(values);require(query.eligible,"inside-range query declined");long double norm=0;
+  for(size_t j=0;j<index.dimensions;++j){const long double z=(static_cast<long double>(values[j])-index.lo)/index.step;const long double d=z-query.code[j];norm+=d*d;require(query.shifted[j]==int(query.code[j])-64,"signed query code");}
+  require(static_cast<long double>(query.radius)>=std::sqrt(norm),"query residual underbound");
+  for(size_t j=index.dimensions;j<index.stride;++j){require(query.code[j]==0,"query code padding");require(query.shifted[j]==-64,"shifted query padding");}
+  for(size_t row=0;row<rows.size();++row){
+   const int32_t expected=reference_integer(index,row,query);require(index.scalar_distance(row,query)==expected,"scalar code distance");require(index.integer_distance(row,query)==expected,"SIMD code distance");
+   const double distance=reference_distance(rows[row],values);
+   require(!index.reject(row,query,index.normalized_threshold(distance,query)),"equal original-double distance rejected");
+   require(!index.reject(row,query,index.normalized_threshold(std::nextafter(distance,INFINITY),query)),"better original-double distance rejected");
+   const size_t ids[4]={row,(row+7)%rows.size(),(row+13)%rows.size(),(row+19)%rows.size()};int32_t batch[4];index.integer_distance4(ids,query,batch);
+   double maximum=0;for(size_t lane=0;lane<4;++lane)maximum=std::max(maximum,double(index.radius[ids[lane]]));
+   for(size_t lane=0;lane<4;++lane){require(batch[lane]==reference_integer(index,ids[lane],query),"batch lane distance");
+    const double threshold=reference_distance(rows[ids[lane]],values);const double total=q7::add_up(index.normalized_threshold(threshold,query),maximum);
+    require(double(batch[lane])<=q7::mul_up(total,total),"block maximum radius rejected equality");
+   }
+  }
+ }
+ guarded_block(index,index.query(queries.front()));
+ auto invalid=queries.front();invalid[0]=INFINITY;require(!index.query(invalid).eligible,"infinite query accepted");
+ invalid[0]=NAN;require(!index.query(invalid).eligible,"NaN query accepted");
+ invalid=queries.front();invalid.pop_back();require(!index.query(invalid).eligible,"wrong dimension query accepted");
+ invalid=queries.front();invalid[0]=std::nextafter(static_cast<float>(index.hi),INFINITY);require(!index.query(invalid).eligible,"outside-range query accepted");
+}
+
+struct Candidate{size_t id;double distance;};
+bool better(const Candidate& a,const Candidate& b){return a.distance<b.distance||(a.distance==b.distance&&a.id<b.id);}
+std::vector<Candidate> heap_query(const std::vector<std::vector<float>>& rows,const q7::Index& index,const std::vector<float>& values,const std::vector<size_t>& ids,size_t limit,bool block){
+ std::vector<Candidate> heap;if(!limit)return heap;heap.reserve(std::min(limit,ids.size()));const auto query=index.query(values);require(query.eligible,"heap query eligibility");
+ auto consider=[&](size_t id){Candidate c{id,reference_distance(rows[id],values)};if(heap.size()<limit){heap.push_back(c);std::push_heap(heap.begin(),heap.end(),better);}else if(better(c,heap.front())){std::pop_heap(heap.begin(),heap.end(),better);heap.back()=c;std::push_heap(heap.begin(),heap.end(),better);}};
+ const size_t seed=std::min(size_t(32),ids.size());for(size_t i=0;i<seed;++i)consider(ids[i]);
+ size_t cached_first=SIZE_MAX;int32_t cached[4]={};double cached_bound=INFINITY;
+ for(size_t i=seed;i<ids.size();++i){bool reject=false;
+  if(heap.size()==limit){const double threshold=index.normalized_threshold(heap.front().distance,query);
+   if(block&&(i-seed)%4==0&&i+4<=ids.size()){
+    index.integer_distance4(ids.data()+i,query,cached);cached_first=i;double maximum=0;
+    for(size_t lane=0;lane<4;++lane)maximum=std::max(maximum,double(index.radius[ids[i+lane]]));
+    const double total=q7::add_up(threshold,maximum);cached_bound=q7::mul_up(total,total);
+   }
+   if(block&&cached_first!=SIZE_MAX&&i-cached_first<4)reject=double(cached[i-cached_first])>cached_bound;
+   else reject=index.reject(ids[i],query,threshold);
+   if(reject)require(reference_distance(rows[ids[i]],values)>heap.front().distance,"dynamic heap false rejection");
+  }
+  if(!reject)consider(ids[i]);
+ }
+ std::sort(heap.begin(),heap.end(),better);return heap;
+}
+void heap_tail_cases(const std::vector<std::vector<float>>& rows,const q7::Index& index){
+ for(size_t count:{size_t(0),size_t(1),size_t(2),size_t(3),size_t(9),size_t(10),size_t(11),size_t(31),size_t(32),size_t(33),size_t(34),size_t(35),size_t(36),size_t(37),size_t(39),size_t(40)}){
+  std::vector<size_t> ids;for(size_t i=0;i<count;++i)ids.push_back((i*7)%rows.size());
+  for(size_t limit:{size_t(0),size_t(1),size_t(10),size_t(31),size_t(32),size_t(33),size_t(50)}){
+   std::vector<Candidate> expected;for(size_t id:ids)expected.push_back({id,reference_distance(rows[id],rows[0])});std::sort(expected.begin(),expected.end(),better);expected.resize(std::min(limit,expected.size()));
+   for(bool block:{false,true}){const auto actual=heap_query(rows,index,rows[0],ids,limit,block);require(actual.size()==expected.size(),"heap result count");for(size_t i=0;i<actual.size();++i){require(actual[i].id==expected[i].id,"heap result identity");require(actual[i].distance==expected[i].distance,"heap result distance");}}
+  }
+ }
+}
+void numeric_cases(){
+ std::mt19937 rng(11751);
+ for(size_t width:{size_t(32),size_t(33),size_t(63),size_t(64),size_t(127),size_t(128),size_t(129),size_t(511),size_t(512)}){
+  for(unsigned kind=0;kind<6;++kind){std::vector<std::vector<float>> rows(40,std::vector<float>(width));
+   for(size_t i=0;i<rows.size();++i)for(size_t j=0;j<width;++j){uint32_t bits;
+    if(kind==0)bits=(uint32_t(rng())&0x807fffffu)|(uint32_t(1+rng()%254)<<23);
+    else if(kind==1)bits=(uint32_t(rng())&0x80000000u)|uint32_t(1+rng()%1000);
+    else if(kind==2)bits=0x7f7fff00u+uint32_t(rng()%256);
+    else if(kind==3)bits=0x3f7fff00u+uint32_t(rng()%513);
+    else if(kind==4)bits=uint32_t((i+j)%3==0?0x80000000u:(i+j)%3==1?0u:1u);
+    else{rows[i][j]=float(int((i+j)%255)-127);continue;}
+    rows[i][j]=from_bits(bits);
+   }
+   const auto index=q7::Index::build(rows);std::vector<std::vector<float>> queries(rows.begin(),rows.begin()+8);verify_index(rows,index,queries);
+   if(width==33&&(kind==3||kind==4))heap_tail_cases(rows,index);
+  }
+  std::vector<std::vector<float>> endpoints(2,std::vector<float>(width));std::fill(endpoints[1].begin(),endpoints[1].end(),127.0f);
+  const auto index=q7::Index::build(endpoints);verify_index(endpoints,index,endpoints);
+  require(index.integer_distance(0,index.query(endpoints[1]))==int32_t(width*16129),"maximum integer distance forward");
+  require(index.integer_distance(1,index.query(endpoints[0]))==int32_t(width*16129),"maximum integer distance reverse");
+ }
+}
+}
+int main(){
+#if defined(__GNUC__) && defined(__x86_64__)
+ if(!__builtin_cpu_supports("avx2")){std::cout<<"Q7 numeric regression skipped: AVX2 unavailable\n";return 77;}
+#else
+ std::cout<<"Q7 numeric regression skipped: unsupported target\n";return 77;
+#endif
+ try{next_up_cases();numeric_cases();std::cout<<"{\"passed\":true,\"checks\":"<<checks<<",\"block4\":true,\"guard_pages\":";
+#ifdef __linux__
+  std::cout<<"true";
+#else
+  std::cout<<"false";
+#endif
+  std::cout<<"}\n";return 0;
+ }catch(const std::exception& error){std::cerr<<"Q7 numeric regression: "<<error.what()<<'\n';return 1;}
+}

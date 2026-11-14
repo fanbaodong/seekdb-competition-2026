@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "selected": {
+    "variant": "noscalar",
+    "context": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-root/production-ablation/noscalar-context",
+    "image": "sha256:8ff7b9736986ad58934ad4e3e73acf0f26c594c1e3d65d723831a6e00c772c57",
+    "binary_sha256": "55772f1567b7b875ada08c4237780520cabc2edbbe4fd41ea3db670bd3893919",
+    "material_sha256": "6dc2f7402bcb752ba7dc12a33d634c13fa69cf7cb364fd75bee8dfca17a742dc",
+    "runtime_source_sha256": {
+      ".dockerignore": "844b907ff72ff30da9fe6d3592bd49ab43da65cc7fb94aa98b31a7f5c8565212",
+      "CMakeLists.txt": "0fb6d0359ccd1f3f3d2b892e500dc9c0f818c56b890a4fbb742bba6efb33d186",
+      "Dockerfile": "02bfd27552847ba7d14bc435ddc6d0533db753e963498d7b90887356fbb0d49b",
+      "src/db.hpp": "3f2444ac28711efb4e13f2d176b0cf5df53895935246ff82ce06f3f8c1a727fb",
+      "src/dense_index.hpp": "f00aaf633491a90569a069f40cbcd30df360ff511e6b895e0c9a520473172b5b",
+      "src/engine.cpp": "0514aa40471c7c10174b6587b26e3a29b80e8c7df54a571eb458092da513eac7",
+      "src/packed_vector.hpp": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+      "src/parser.cpp": "ea0b323ed013495877bc2f72152d5d5b40146c67889b697c187a0c5f319b45e9",
+      "src/q7_screen.hpp": "67c20b5e99c896aab02b1cdd62c637fff199e0cdfcdffe17927b584ce1ad4297",
+      "third_party/README.md": "bb5687f1bad849a29e29c548d2fc879f205878a3c98e72511ad5e598229d9b51",
+      "third_party/nlohmann/LICENSE.MIT": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14",
+      "third_party/nlohmann/json.hpp": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+      "tools/check_local_adapter.py": "3ba48c321a5c7de7dd2c7d519d0d9548b7aa738acdebd8aa5bc6cd0ddbd5102e",
+      "tools/local_runner.cpp": "535d63936942f186fbd05f9b3c7bb12ba12bd692c7747ce13e0af8edf1556333",
+      "tools/request_fastpath.hpp": "6afcb591f371bc3ab34139d9d03d39b5fcf6ccab98d94c13bc56602123c7fe2f",
+      "tools/stdio_runner.cpp": "bad82cefd3b63ff5497deaaa423ebd25b15626b1841b7dd500713843df87c704"
+    }
+  },
+  "official_context": {
+    "88687c5_user_confirmed_E": 4203.681454,
+    "68b42ea_formally_submitted": false
+  },
+  "collector_sha256": "51141377cdea08026e1475c6570a3e580c1203bade69f3e573f110824738d493",
+  "inputs": {
+    "selection/result.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/result.json",
+      "sha256": "0ebff3a4cd5b0bb47de0648471ca30671d608552e06cb240c60635bebb2404d0"
+    },
+    "native-ablation/result.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/native-ablation/result.json",
+      "sha256": "8957192c5e5e1420615b9ef4ba8842d610dc98acbae690ecc81b2cfe58ec72a5"
+    },
+    "gates/result.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/result.json",
+      "sha256": "ed68f884bcde11f8097f46f84c232b8909c411ecc6edf3eefbb83d4660fbd5d8"
+    },
+    "earlier-matrix54/result.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/matrix-final/result.json",
+      "sha256": "02527e5a07ec4cc04b5a42b865c61b731acbf8d76f8dd8c14ea5bf12dae97294"
+    },
+    "earlier-native9/result.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/native-final/result.json",
+      "sha256": "92fa630b89a1922258b0d79034920bc1c0187916adc957261c1ab35a5869e7c3"
+    },
+    "selection/default.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/default.json",
+      "sha256": "0034d350569c3f9eccaeb751dfb787606025fd1fa4f8e6c11987207fa421201c"
+    },
+    "earlier-matrix54/default.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/matrix-final/default.json",
+      "sha256": "4cb093822a6509a7d9db2b580cd931d3e5318651c6c0c8285efe95303d0542ea"
+    },
+    "selection/normal.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/normal.json",
+      "sha256": "7932b5e27f098cf17b86fe5ab3448aac376f55ba4c6075eff5219197ac51f6e4"
+    },
+    "earlier-matrix54/normal.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/matrix-final/normal.json",
+      "sha256": "6b48a29f9cffd89d3d3b6e042f6e4ea32f66fffd5d216ea6a4169c113db5f725"
+    },
+    "selection/uniform64.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/uniform64.json",
+      "sha256": "984c0c6221737725b1737438f5c7d72e896e1bb9765b8b3e58c0bf603bd2573e"
+    },
+    "earlier-matrix54/uniform64.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/matrix-final/uniform64.json",
+      "sha256": "a6a6369595fe7ffe4e9ca5efbef14e61f097bb8edf859bf3a3a8f17344f1088d"
+    },
+    "selected-build.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-root/production-ablation/build.json",
+      "sha256": "b58602d742c903059e7765c7a72c40cc914ab5af468ba6dd5857ff68b641a96b"
+    },
+    "gates/official-public.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/official-public/result.json",
+      "sha256": "ede8043056bf3386d838ab2e38137c18c7821a60b9dbffb22811fd21390a271f"
+    },
+    "gates/cache.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/cache.json",
+      "sha256": "bf558557e11e262de0fd9d9ba3268025e25bcdc4d8530cdb664f220152b622ea"
+    },
+    "gates/storage.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/storage.json",
+      "sha256": "7c1a203f690ef3edb1108ddb252d36472f8884c71736624709c949a5bb8a254a"
+    },
+    "gates/crash35.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/crash/crash-check-result.json",
+      "sha256": "d8ef5a39da0c8e879ee6bcae01eed1e6beb2240517393c94e50ea5d02d16f8ff"
+    },
+    "gates/q7-production.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/q7-runtime/result.json",
+      "sha256": "a37a2082755bb0bdde5b3466fc3c587a3727e7c15e0e8480272305c860397fa6"
+    },
+    "gates/resource128.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/final-gates/resource128/result.json",
+      "sha256": "b3e63e5b35c082259acd2221dcf0dc6ec0d4a5fd87997cebebb3405bd3b1e723"
+    },
+    "mechanism-core-combo.json": {
+      "origin": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-root/final-combo-results.json",
+      "sha256": "7edd48f529f61432a872c24bfe9fc2e8da233c58c15a4f8364fd79d2d490da9d"
+    }
+  },
+  "artifacts": {
+    "mechanism-core-combo.json": "7edd48f529f61432a872c24bfe9fc2e8da233c58c15a4f8364fd79d2d490da9d",
+    "recomputed-local-proxy.json": "ef97fb8df044c422a34736750c3629a56f6050d3d29ba4704f34682aaa4142c9",
+    "selected-build.json": "b58602d742c903059e7765c7a72c40cc914ab5af468ba6dd5857ff68b641a96b",
+    "selected-source.json": "6b84f3a7a938675c9b853d950574abf53ca7c7adec6b145e6e34c55af0316c04",
+    "earlier-matrix54/default.json": "4cb093822a6509a7d9db2b580cd931d3e5318651c6c0c8285efe95303d0542ea",
+    "earlier-matrix54/normal.json": "6b48a29f9cffd89d3d3b6e042f6e4ea32f66fffd5d216ea6a4169c113db5f725",
+    "earlier-matrix54/result.json": "02527e5a07ec4cc04b5a42b865c61b731acbf8d76f8dd8c14ea5bf12dae97294",
+    "earlier-matrix54/uniform64.json": "a6a6369595fe7ffe4e9ca5efbef14e61f097bb8edf859bf3a3a8f17344f1088d",
+    "earlier-native9/result.json": "92fa630b89a1922258b0d79034920bc1c0187916adc957261c1ab35a5869e7c3",
+    "gates/cache.json": "bf558557e11e262de0fd9d9ba3268025e25bcdc4d8530cdb664f220152b622ea",
+    "gates/crash35.json": "d8ef5a39da0c8e879ee6bcae01eed1e6beb2240517393c94e50ea5d02d16f8ff",
+    "gates/official-public.json": "ede8043056bf3386d838ab2e38137c18c7821a60b9dbffb22811fd21390a271f",
+    "gates/q7-production.json": "a37a2082755bb0bdde5b3466fc3c587a3727e7c15e0e8480272305c860397fa6",
+    "gates/resource128.json": "b3e63e5b35c082259acd2221dcf0dc6ec0d4a5fd87997cebebb3405bd3b1e723",
+    "gates/result.json": "ed68f884bcde11f8097f46f84c232b8909c411ecc6edf3eefbb83d4660fbd5d8",
+    "gates/storage.json": "7c1a203f690ef3edb1108ddb252d36472f8884c71736624709c949a5bb8a254a",
+    "native-ablation/result.json": "8957192c5e5e1420615b9ef4ba8842d610dc98acbae690ecc81b2cfe58ec72a5",
+    "selection/default.json": "0034d350569c3f9eccaeb751dfb787606025fd1fa4f8e6c11987207fa421201c",
+    "selection/normal.json": "7932b5e27f098cf17b86fe5ab3448aac376f55ba4c6075eff5219197ac51f6e4",
+    "selection/result.json": "0ebff3a4cd5b0bb47de0648471ca30671d608552e06cb240c60635bebb2404d0",
+    "selection/uniform64.json": "984c0c6221737725b1737438f5c7d72e896e1bb9765b8b3e58c0bf603bd2573e"
+  }
+}

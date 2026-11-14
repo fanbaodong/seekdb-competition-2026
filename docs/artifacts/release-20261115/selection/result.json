@@ -1,0 +1,656 @@
+{
+  "passed": true,
+  "images": {
+    "baseline": "sha256:5f2ae4db69536b5047e7dae2c43e850a2a2983c907e20b60f321b1e93d51eb67",
+    "current68": "sha256:85afdfa3944d4f8b1a111f7a4c8554359c431ec6c20079c7b36fb69b010f021b",
+    "combo": "sha256:a8fd054f1d8cd5c514d1de4e77601023fe04a9edf8a16d29e86c2c628e7ff1bf",
+    "noscalar": "sha256:8ff7b9736986ad58934ad4e3e73acf0f26c594c1e3d65d723831a6e00c772c57"
+  },
+  "seeds": [
+    11941,
+    11942,
+    11943
+  ],
+  "distributions": {
+    "default": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.7990235079996637,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 6656000
+          },
+          "query": {
+            "T_seconds": 0.6375474809974548,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6922240
+          }
+        },
+        "current68": {
+          "write": {
+            "T_seconds": 0.7340953499951866,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 5894144
+          },
+          "query": {
+            "T_seconds": 0.6109604670054978,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6701056
+          }
+        },
+        "combo": {
+          "write": {
+            "T_seconds": 0.7276898369964329,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 6074368
+          },
+          "query": {
+            "T_seconds": 0.5746189600031357,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6647808
+          }
+        },
+        "noscalar": {
+          "write": {
+            "T_seconds": 0.7273703410028247,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 5996544
+          },
+          "query": {
+            "T_seconds": 0.5745200289966306,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6553600
+          }
+        }
+      },
+      "comparisons": {
+        "combo": {
+          "vs_68": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7340953499951866,
+                "B_local_all_devices_bytes": 4788224,
+                "M_cgroup_peak_bytes": 5894144
+              },
+              "query": {
+                "T_seconds": 0.6109604670054978,
+                "B_local_all_devices_bytes": 4792320,
+                "M_cgroup_peak_bytes": 6701056
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5102298002095099,
+                "query": 0.5245227962070631,
+                "E_local_proxy": 0.5197584642078787
+              },
+              {
+                "seed": 11942,
+                "write": 0.5002620096586995,
+                "query": 0.5095251344003742,
+                "E_local_proxy": 0.5064374261531492
+              },
+              {
+                "seed": 11943,
+                "write": 0.49154450005778116,
+                "query": 0.5094419383686767,
+                "E_local_proxy": 0.5034761255983782
+              }
+            ],
+            "median_E_local_proxy": 0.506437
+          },
+          "vs_886": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7990235079996637,
+                "B_local_all_devices_bytes": 4788224,
+                "M_cgroup_peak_bytes": 6656000
+              },
+              "query": {
+                "T_seconds": 0.6375474809974548,
+                "B_local_all_devices_bytes": 4792320,
+                "M_cgroup_peak_bytes": 6922240
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5280831069684756,
+                "query": 0.5322544597947186,
+                "E_local_proxy": 0.5308640088526376
+              },
+              {
+                "seed": 11942,
+                "write": 0.5181515905111495,
+                "query": 0.5173002076097817,
+                "E_local_proxy": 0.5175840019102376
+              },
+              {
+                "seed": 11943,
+                "write": 0.5094435127340264,
+                "query": 0.5172175272032247,
+                "E_local_proxy": 0.5146261890468252
+              }
+            ],
+            "median_E_local_proxy": 0.517584
+          }
+        },
+        "noscalar": {
+          "vs_68": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7340953499951866,
+                "B_local_all_devices_bytes": 4788224,
+                "M_cgroup_peak_bytes": 5894144
+              },
+              "query": {
+                "T_seconds": 0.6109604670054978,
+                "B_local_all_devices_bytes": 4792320,
+                "M_cgroup_peak_bytes": 6701056
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.4996679379809697,
+                "query": 0.5243613847561982,
+                "E_local_proxy": 0.516130235831122
+              },
+              {
+                "seed": 11942,
+                "write": 0.5047240832304395,
+                "query": 0.5083935746839902,
+                "E_local_proxy": 0.50717041086614
+              },
+              {
+                "seed": 11943,
+                "write": 0.4985171282003389,
+                "query": 0.5094535895027403,
+                "E_local_proxy": 0.5058081024019399
+              }
+            ],
+            "median_E_local_proxy": 0.50717
+          },
+          "vs_886": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7990235079996637,
+                "B_local_all_devices_bytes": 4788224,
+                "M_cgroup_peak_bytes": 6656000
+              },
+              "query": {
+                "T_seconds": 0.6375474809974548,
+                "B_local_all_devices_bytes": 4792320,
+                "M_cgroup_peak_bytes": 6922240
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5175582151835094,
+                "query": 0.5320972113986678,
+                "E_local_proxy": 0.5272508793269484
+              },
+              {
+                "seed": 11942,
+                "write": 0.5226017574786804,
+                "query": 0.5161687556591505,
+                "E_local_proxy": 0.5183130895989939
+              },
+              {
+                "seed": 11943,
+                "write": 0.5164099964533984,
+                "query": 0.5172295981406326,
+                "E_local_proxy": 0.5169563975782212
+              }
+            ],
+            "median_E_local_proxy": 0.518313
+          }
+        }
+      }
+    },
+    "normal": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.8125853749952512,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7979008
+          },
+          "query": {
+            "T_seconds": 0.656366570998216,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8146944
+          }
+        },
+        "current68": {
+          "write": {
+            "T_seconds": 0.7556190699979197,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7184384
+          },
+          "query": {
+            "T_seconds": 0.6587597649995587,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 7991296
+          }
+        },
+        "combo": {
+          "write": {
+            "T_seconds": 0.7366521380026825,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7135232
+          },
+          "query": {
+            "T_seconds": 0.5873238429994672,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8675328
+          }
+        },
+        "noscalar": {
+          "write": {
+            "T_seconds": 0.7458027800021227,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7155712
+          },
+          "query": {
+            "T_seconds": 0.5719488300019293,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8638464
+          }
+        }
+      },
+      "comparisons": {
+        "combo": {
+          "vs_68": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7556190699979197,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7184384
+              },
+              "query": {
+                "T_seconds": 0.6587597649995587,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 7991296
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5007515309591771,
+                "query": 0.4947401394201081,
+                "E_local_proxy": 0.4967439365997978
+              },
+              {
+                "seed": 11942,
+                "write": 0.5042016865416143,
+                "query": 0.5137573795517133,
+                "E_local_proxy": 0.510572148548347
+              },
+              {
+                "seed": 11943,
+                "write": 0.5033375161548749,
+                "query": 0.5149705012041662,
+                "E_local_proxy": 0.5110928395210691
+              }
+            ],
+            "median_E_local_proxy": 0.510572
+          },
+          "vs_886": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.8125853749952512,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7979008
+              },
+              "query": {
+                "T_seconds": 0.656366570998216,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 8146944
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5162364412838814,
+                "query": 0.4950477460797945,
+                "E_local_proxy": 0.5021106444811568
+              },
+              {
+                "seed": 11942,
+                "write": 0.5196816022278798,
+                "query": 0.5140668172234621,
+                "E_local_proxy": 0.5159384122249348
+              },
+              {
+                "seed": 11943,
+                "write": 0.5188192148784695,
+                "query": 0.5152801175465274,
+                "E_local_proxy": 0.5164598166571747
+              }
+            ],
+            "median_E_local_proxy": 0.515938
+          }
+        },
+        "noscalar": {
+          "vs_68": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7556190699979197,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7184384
+              },
+              "query": {
+                "T_seconds": 0.6587597649995587,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 7991296
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.50213322263561,
+                "query": 0.519989856438307,
+                "E_local_proxy": 0.5140376451707414
+              },
+              {
+                "seed": 11942,
+                "write": 0.5063593293621057,
+                "query": 0.5137221519017362,
+                "E_local_proxy": 0.5112678777218593
+              },
+              {
+                "seed": 11943,
+                "write": 0.4964268922383078,
+                "query": 0.5168129795694683,
+                "E_local_proxy": 0.5100176171257481
+              }
+            ],
+            "median_E_local_proxy": 0.511268
+          },
+          "vs_886": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.8125853749952512,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7979008
+              },
+              "query": {
+                "T_seconds": 0.656366570998216,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 8146944
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5176173633785466,
+                "query": 0.5203007955478729,
+                "E_local_proxy": 0.5194063181580975
+              },
+              {
+                "seed": 11942,
+                "write": 0.5218338610496629,
+                "query": 0.5140316769980547,
+                "E_local_proxy": 0.5166324050152574
+              },
+              {
+                "seed": 11943,
+                "write": 0.5119173100545266,
+                "query": 0.5171227934399545,
+                "E_local_proxy": 0.5153876323114784
+              }
+            ],
+            "median_E_local_proxy": 0.516632
+          }
+        }
+      }
+    },
+    "uniform64": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.8201498659982462,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7921664
+          },
+          "query": {
+            "T_seconds": 0.6618853000036324,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8298496
+          }
+        },
+        "current68": {
+          "write": {
+            "T_seconds": 0.7366462080026395,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7397376
+          },
+          "query": {
+            "T_seconds": 0.6107502160011791,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8032256
+          }
+        },
+        "combo": {
+          "write": {
+            "T_seconds": 0.7559871060002479,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7061504
+          },
+          "query": {
+            "T_seconds": 0.5966610269970261,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8003584
+          }
+        },
+        "noscalar": {
+          "write": {
+            "T_seconds": 0.7824094750030781,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7139328
+          },
+          "query": {
+            "T_seconds": 0.5790434909940814,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 7852032
+          }
+        }
+      },
+      "comparisons": {
+        "combo": {
+          "vs_68": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7366462080026395,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7397376
+              },
+              "query": {
+                "T_seconds": 0.6107502160011791,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 8032256
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.4970872959536392,
+                "query": 0.5042447174692753,
+                "E_local_proxy": 0.5018589102973966
+              },
+              {
+                "seed": 11942,
+                "write": 0.5088750020952302,
+                "query": 0.507387783213151,
+                "E_local_proxy": 0.5078835228405107
+              },
+              {
+                "seed": 11943,
+                "write": 0.49857755850005403,
+                "query": 0.4593925556246612,
+                "E_local_proxy": 0.47245422324979214
+              }
+            ],
+            "median_E_local_proxy": 0.501859
+          },
+          "vs_886": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.8201498659982462,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7921664
+              },
+              "query": {
+                "T_seconds": 0.6618853000036324,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 8298496
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5161751956704899,
+                "query": 0.5177172155774172,
+                "E_local_proxy": 0.5172032089417747
+              },
+              {
+                "seed": 11942,
+                "write": 0.5279224323396631,
+                "query": 0.5208491300704344,
+                "E_local_proxy": 0.5232068974935107
+              },
+              {
+                "seed": 11943,
+                "write": 0.517663112862289,
+                "query": 0.4727201450408526,
+                "E_local_proxy": 0.4877011343146647
+              }
+            ],
+            "median_E_local_proxy": 0.517203
+          }
+        },
+        "noscalar": {
+          "vs_68": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.7366462080026395,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7397376
+              },
+              "query": {
+                "T_seconds": 0.6107502160011791,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 8032256
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.4928997087532325,
+                "query": 0.5089835396330133,
+                "E_local_proxy": 0.5036222626730864
+              },
+              {
+                "seed": 11942,
+                "write": 0.4925253870649946,
+                "query": 0.5089778428818178,
+                "E_local_proxy": 0.5034936909428768
+              },
+              {
+                "seed": 11943,
+                "write": 0.4600290532324118,
+                "query": 0.5064485690929319,
+                "E_local_proxy": 0.49097539713942523
+              }
+            ],
+            "median_E_local_proxy": 0.503494
+          },
+          "vs_886": {
+            "baseline_medians": {
+              "write": {
+                "T_seconds": 0.8201498659982462,
+                "B_local_all_devices_bytes": 6066176,
+                "M_cgroup_peak_bytes": 7921664
+              },
+              "query": {
+                "T_seconds": 0.6618853000036324,
+                "B_local_all_devices_bytes": 6070272,
+                "M_cgroup_peak_bytes": 8298496
+              }
+            },
+            "per_seed": [
+              {
+                "seed": 11941,
+                "write": 0.5119923808639751,
+                "query": 0.5224418351610356,
+                "E_local_proxy": 0.5189586837286821
+              },
+              {
+                "seed": 11942,
+                "write": 0.5116157767566173,
+                "query": 0.5224328068024077,
+                "E_local_proxy": 0.5188271301204775
+              },
+              {
+                "seed": 11943,
+                "write": 0.47891192216700534,
+                "query": 0.5199154826921757,
+                "E_local_proxy": 0.5062476291837855
+              }
+            ],
+            "median_E_local_proxy": 0.518827
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "default",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_matrix.py",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/default-config.json",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/default.json",
+        "--docker-client",
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker"
+      ],
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "name": "normal",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_matrix.py",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/normal-config.json",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/normal.json",
+        "--docker-client",
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker"
+      ],
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "name": "uniform64",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/repo/tests/benchmark_matrix.py",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/uniform64-config.json",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261114c-release/selection-matrix/uniform64.json",
+        "--docker-client",
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker"
+      ],
+      "status": "passed",
+      "returncode": 0
+    }
+  ],
+  "material_sha256": "6dc2f7402bcb752ba7dc12a33d634c13fa69cf7cb364fd75bee8dfca17a742dc",
+  "docker_versions": {
+    "Client": "29.2.1",
+    "Server": "29.2.1"
+  }
+}
