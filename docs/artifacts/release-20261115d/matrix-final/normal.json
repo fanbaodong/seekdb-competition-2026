@@ -1,0 +1,1609 @@
+{
+  "passed": true,
+  "kind": "local_spec_matrix_not_official",
+  "images": {
+    "baseline": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+    "candidate": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+  },
+  "seeds": [
+    20151,
+    20152,
+    20153
+  ],
+  "distribution": "normal",
+  "orders": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ]
+  ],
+  "trials": [
+    {
+      "phase": "write",
+      "seed": 20151,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "T_seconds": 0.7475212419994932,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7012352,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7012352,
+        "memory_current_bytes": 6955008,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g2",
+      "volume": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-data",
+      "preparation_load_seconds": 0.7475212419994932,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g1-observer",
+        "id": "ceb5bb341dbed5c52bebe2b18f86cc47e510d96341ce6ce98f7fcf69259ba28b",
+        "cgroup": "0::/docker/ceb5bb341dbed5c52bebe2b18f86cc47e510d96341ce6ce98f7fcf69259ba28b",
+        "database_id": "3bd6f2b5370f05495f50c8bdd4f570e2d6fb2fecb14bd0bb8cbcaf07602b91e7",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691957.966708,
+          "name": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g1",
+          "identity": "3bd6f2b5370f05495f50c8bdd4f570e2d6fb2fecb14bd0bb8cbcaf07602b91e7",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691959.7017481,
+          "name": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g1",
+          "identity": "3bd6f2b5370f05495f50c8bdd4f570e2d6fb2fecb14bd0bb8cbcaf07602b91e7",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:37.802186624Z",
+            "FinishedAt": "2026-11-14T21:32:39.549355917Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691959.8187413,
+          "name": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g1",
+          "identity": "3bd6f2b5370f05495f50c8bdd4f570e2d6fb2fecb14bd0bb8cbcaf07602b91e7",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691960.2287188,
+          "name": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g2",
+          "identity": "1d22b64c89f0a60a8d3d5527178f7a61e10d7b28fe1d479ae61b9c439f8b3ba8",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691960.7870517,
+          "name": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g2",
+          "identity": "1d22b64c89f0a60a8d3d5527178f7a61e10d7b28fe1d479ae61b9c439f8b3ba8",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:40.075724905Z",
+            "FinishedAt": "2026-11-14T21:32:40.685490073Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691960.8944073,
+          "name": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g2",
+          "identity": "1d22b64c89f0a60a8d3d5527178f7a61e10d7b28fe1d479ae61b9c439f8b3ba8",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "query",
+      "seed": 20151,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "T_seconds": 0.5288927269994019,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8548352,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8548352,
+        "memory_current_bytes": 8425472,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g2",
+      "volume": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-data",
+      "preparation_load_seconds": 0.7572153119999712,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g1-observer",
+        "id": "2299aa830fade63820dde0c0cd48f91e7d7cd44797fa9d8defbe890e077c7748",
+        "cgroup": "0::/docker/2299aa830fade63820dde0c0cd48f91e7d7cd44797fa9d8defbe890e077c7748",
+        "database_id": "762b5863daadf75aa3728c1a8b35d0ee1e8a4c95867e29ea52d25ca2dbccb23e",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "3a85e0b1383500f0b088622bdce1ec95076eb94b8ff63225bd36a8e5e4d54fa1",
+      "variant": "baseline",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691961.617416,
+          "name": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g1",
+          "identity": "762b5863daadf75aa3728c1a8b35d0ee1e8a4c95867e29ea52d25ca2dbccb23e",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691964.039617,
+          "name": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g1",
+          "identity": "762b5863daadf75aa3728c1a8b35d0ee1e8a4c95867e29ea52d25ca2dbccb23e",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:41.450935274Z",
+            "FinishedAt": "2026-11-14T21:32:43.888845124Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691964.1351283,
+          "name": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g1",
+          "identity": "762b5863daadf75aa3728c1a8b35d0ee1e8a4c95867e29ea52d25ca2dbccb23e",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691964.5785282,
+          "name": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g2",
+          "identity": "00cbfe61c57cff524a3e1d77f8203c35ed23749351bef8c6279d8e653e635927",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691965.1260774,
+          "name": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g2",
+          "identity": "00cbfe61c57cff524a3e1d77f8203c35ed23749351bef8c6279d8e653e635927",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:44.406313883Z",
+            "FinishedAt": "2026-11-14T21:32:45.028769736Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691965.216587,
+          "name": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g2",
+          "identity": "00cbfe61c57cff524a3e1d77f8203c35ed23749351bef8c6279d8e653e635927",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "write",
+      "seed": 20151,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "T_seconds": 0.7451263330003712,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7061504,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7061504,
+        "memory_current_bytes": 6975488,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g2",
+      "volume": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-data",
+      "preparation_load_seconds": 0.7451263330003712,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g1-observer",
+        "id": "ca8d8423ad6a3025e6633fe410ed1c3ea101fd85db40ca75ed6b5b06078d6367",
+        "cgroup": "0::/docker/ca8d8423ad6a3025e6633fe410ed1c3ea101fd85db40ca75ed6b5b06078d6367",
+        "database_id": "dbadc534095fc619305ac3d6ac9463c871992ed879f8781d78fd6158e2e02530",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691965.9685338,
+          "name": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g1",
+          "identity": "dbadc534095fc619305ac3d6ac9463c871992ed879f8781d78fd6158e2e02530",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691967.6944833,
+          "name": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g1",
+          "identity": "dbadc534095fc619305ac3d6ac9463c871992ed879f8781d78fd6158e2e02530",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:45.831227137Z",
+            "FinishedAt": "2026-11-14T21:32:47.540953431Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691967.8225217,
+          "name": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g1",
+          "identity": "dbadc534095fc619305ac3d6ac9463c871992ed879f8781d78fd6158e2e02530",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691968.3272417,
+          "name": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g2",
+          "identity": "b916386649092d903c87b356bf85356dc744954e3717109bf97008412a174f22",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691969.0580342,
+          "name": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g2",
+          "identity": "b916386649092d903c87b356bf85356dc744954e3717109bf97008412a174f22",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:48.128445583Z",
+            "FinishedAt": "2026-11-14T21:32:48.898959328Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691969.1787152,
+          "name": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g2",
+          "identity": "b916386649092d903c87b356bf85356dc744954e3717109bf97008412a174f22",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "query",
+      "seed": 20151,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "T_seconds": 0.48182000199994945,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8695808,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8695808,
+        "memory_current_bytes": 8437760,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g2",
+      "volume": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-data",
+      "preparation_load_seconds": 0.7625685799994244,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g1-observer",
+        "id": "5f43b9978f4d1ed1c648bd2bec195c7c0bedeb3699691ce5c3d01446c39ae017",
+        "cgroup": "0::/docker/5f43b9978f4d1ed1c648bd2bec195c7c0bedeb3699691ce5c3d01446c39ae017",
+        "database_id": "f0b79807fe9ab66b5b2faf1aabe105ac4c0d765420eb2b4302b61366cc28525f",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "3a85e0b1383500f0b088622bdce1ec95076eb94b8ff63225bd36a8e5e4d54fa1",
+      "variant": "candidate",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691970.031049,
+          "name": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g1",
+          "identity": "f0b79807fe9ab66b5b2faf1aabe105ac4c0d765420eb2b4302b61366cc28525f",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691972.4176474,
+          "name": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g1",
+          "identity": "f0b79807fe9ab66b5b2faf1aabe105ac4c0d765420eb2b4302b61366cc28525f",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:49.857808289Z",
+            "FinishedAt": "2026-11-14T21:32:52.267007051Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691972.520784,
+          "name": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g1",
+          "identity": "f0b79807fe9ab66b5b2faf1aabe105ac4c0d765420eb2b4302b61366cc28525f",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691972.9584563,
+          "name": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g2",
+          "identity": "097761951b4353afdfaaf2423b0b15b1911e0a4ed0b697bd35bfef1e9aad229c",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691973.5619423,
+          "name": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g2",
+          "identity": "097761951b4353afdfaaf2423b0b15b1911e0a4ed0b697bd35bfef1e9aad229c",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:52.805072991Z",
+            "FinishedAt": "2026-11-14T21:32:53.459530177Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691973.680342,
+          "name": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g2",
+          "identity": "097761951b4353afdfaaf2423b0b15b1911e0a4ed0b697bd35bfef1e9aad229c",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "write",
+      "seed": 20152,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "T_seconds": 0.7209955060006905,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7204864,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7204864,
+        "memory_current_bytes": 6971392,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g2",
+      "volume": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-data",
+      "preparation_load_seconds": 0.7209955060006905,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g1-observer",
+        "id": "ad9dbac0d8478374bb5ba5f0a4d0f97fd2fb97b9989ee799e63fef7f58812bcb",
+        "cgroup": "0::/docker/ad9dbac0d8478374bb5ba5f0a4d0f97fd2fb97b9989ee799e63fef7f58812bcb",
+        "database_id": "53304b697f3f372036a0fa27ce244bee2cd3ac574cb8bc20294f1a364d9d637f",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691978.155959,
+          "name": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g1",
+          "identity": "53304b697f3f372036a0fa27ce244bee2cd3ac574cb8bc20294f1a364d9d637f",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691979.8354795,
+          "name": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g1",
+          "identity": "53304b697f3f372036a0fa27ce244bee2cd3ac574cb8bc20294f1a364d9d637f",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:32:57.988317099Z",
+            "FinishedAt": "2026-11-14T21:32:59.733743614Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691979.944171,
+          "name": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g1",
+          "identity": "53304b697f3f372036a0fa27ce244bee2cd3ac574cb8bc20294f1a364d9d637f",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691980.4226193,
+          "name": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g2",
+          "identity": "b57d75e4099b0a1817f19409acfd7ff474adc9ac995b13ffec524392f2c755ae",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691980.9939544,
+          "name": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g2",
+          "identity": "b57d75e4099b0a1817f19409acfd7ff474adc9ac995b13ffec524392f2c755ae",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:00.241263383Z",
+            "FinishedAt": "2026-11-14T21:33:00.890912485Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691981.1039257,
+          "name": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g2",
+          "identity": "b57d75e4099b0a1817f19409acfd7ff474adc9ac995b13ffec524392f2c755ae",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "query",
+      "seed": 20152,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "T_seconds": 0.4569569790000969,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8708096,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8708096,
+        "memory_current_bytes": 8445952,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g2",
+      "volume": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-data",
+      "preparation_load_seconds": 0.7419206170015968,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g1-observer",
+        "id": "90963dd06ce1c0bf67477b521b1d353b667667bbabdb227c4a89f47265105fba",
+        "cgroup": "0::/docker/90963dd06ce1c0bf67477b521b1d353b667667bbabdb227c4a89f47265105fba",
+        "database_id": "ae2ad8992db766b43bf8953bca1f565a8d7cbe31064f7d14a08b7aa4f224ab35",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "ef037bd8e84e838c63a32e527c3b3efa40966a64d7704ebd7dcb92e416a5a9dc",
+      "variant": "candidate",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691981.8753285,
+          "name": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g1",
+          "identity": "ae2ad8992db766b43bf8953bca1f565a8d7cbe31064f7d14a08b7aa4f224ab35",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691984.1967938,
+          "name": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g1",
+          "identity": "ae2ad8992db766b43bf8953bca1f565a8d7cbe31064f7d14a08b7aa4f224ab35",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:01.699983842Z",
+            "FinishedAt": "2026-11-14T21:33:04.046320391Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691984.3163054,
+          "name": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g1",
+          "identity": "ae2ad8992db766b43bf8953bca1f565a8d7cbe31064f7d14a08b7aa4f224ab35",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691984.8238745,
+          "name": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g2",
+          "identity": "0640d19b84caf20554271d172b8a706f2cd3cb46bf20a0bcb38c4080c18fbeb3",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691985.4173994,
+          "name": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g2",
+          "identity": "0640d19b84caf20554271d172b8a706f2cd3cb46bf20a0bcb38c4080c18fbeb3",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:04.643787068Z",
+            "FinishedAt": "2026-11-14T21:33:05.313834678Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691985.532656,
+          "name": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g2",
+          "identity": "0640d19b84caf20554271d172b8a706f2cd3cb46bf20a0bcb38c4080c18fbeb3",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "write",
+      "seed": 20152,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "T_seconds": 0.7611091389990179,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7102464,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7102464,
+        "memory_current_bytes": 6950912,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g2",
+      "volume": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-data",
+      "preparation_load_seconds": 0.7611091389990179,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g1-observer",
+        "id": "71d2c16ddd8ed120a5cddb626d4c4aa05c0d4ca4f54b9a57ec16cfcc34ceb4b9",
+        "cgroup": "0::/docker/71d2c16ddd8ed120a5cddb626d4c4aa05c0d4ca4f54b9a57ec16cfcc34ceb4b9",
+        "database_id": "e673b8a778613014d7e6378ffdcce2caec2c876df0b0916725d9cfd3bc4df967",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691986.374422,
+          "name": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g1",
+          "identity": "e673b8a778613014d7e6378ffdcce2caec2c876df0b0916725d9cfd3bc4df967",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691988.146105,
+          "name": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g1",
+          "identity": "e673b8a778613014d7e6378ffdcce2caec2c876df0b0916725d9cfd3bc4df967",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:06.172436365Z",
+            "FinishedAt": "2026-11-14T21:33:07.994107962Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691988.255812,
+          "name": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g1",
+          "identity": "e673b8a778613014d7e6378ffdcce2caec2c876df0b0916725d9cfd3bc4df967",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691988.7136164,
+          "name": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g2",
+          "identity": "3a9297c780c50e3a985dc49e2b0a9c264d3dc07a938722063a8194a73128d3bf",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691989.333204,
+          "name": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g2",
+          "identity": "3a9297c780c50e3a985dc49e2b0a9c264d3dc07a938722063a8194a73128d3bf",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:08.548175826Z",
+            "FinishedAt": "2026-11-14T21:33:09.229999083Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691989.4452057,
+          "name": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g2",
+          "identity": "3a9297c780c50e3a985dc49e2b0a9c264d3dc07a938722063a8194a73128d3bf",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "query",
+      "seed": 20152,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "T_seconds": 0.5615798620001442,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8671232,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8671232,
+        "memory_current_bytes": 8421376,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g2",
+      "volume": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-data",
+      "preparation_load_seconds": 0.7239984250009002,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g1-observer",
+        "id": "83dfdba962c974a563dc00f7b3a923e7b4dd06f9a0c35f5406a7b1b44e548221",
+        "cgroup": "0::/docker/83dfdba962c974a563dc00f7b3a923e7b4dd06f9a0c35f5406a7b1b44e548221",
+        "database_id": "90a8e52af6d2e706077edd17ee4a266f97c6c7bf32338f475711c465aa2333e7",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "ef037bd8e84e838c63a32e527c3b3efa40966a64d7704ebd7dcb92e416a5a9dc",
+      "variant": "baseline",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691990.2543588,
+          "name": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g1",
+          "identity": "90a8e52af6d2e706077edd17ee4a266f97c6c7bf32338f475711c465aa2333e7",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691992.7566636,
+          "name": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g1",
+          "identity": "90a8e52af6d2e706077edd17ee4a266f97c6c7bf32338f475711c465aa2333e7",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:10.066730142Z",
+            "FinishedAt": "2026-11-14T21:33:12.601600305Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691992.8711934,
+          "name": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g1",
+          "identity": "90a8e52af6d2e706077edd17ee4a266f97c6c7bf32338f475711c465aa2333e7",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794691993.3435426,
+          "name": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g2",
+          "identity": "11e0703c5d9e691d6800b75aff05509abe7bc9fa79f0faaaf31f3a4969066597",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794691993.9649475,
+          "name": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g2",
+          "identity": "11e0703c5d9e691d6800b75aff05509abe7bc9fa79f0faaaf31f3a4969066597",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:13.174947485Z",
+            "FinishedAt": "2026-11-14T21:33:13.844382108Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794691994.0759177,
+          "name": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g2",
+          "identity": "11e0703c5d9e691d6800b75aff05509abe7bc9fa79f0faaaf31f3a4969066597",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "write",
+      "seed": 20153,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "T_seconds": 0.757487900000342,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7061504,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7061504,
+        "memory_current_bytes": 6950912,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g2",
+      "volume": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-data",
+      "preparation_load_seconds": 0.757487900000342,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g1-observer",
+        "id": "cbdeec92c68df0b18ed4650ed2efd4793c8c91de51f9f96a7e61af32f27360bb",
+        "cgroup": "0::/docker/cbdeec92c68df0b18ed4650ed2efd4793c8c91de51f9f96a7e61af32f27360bb",
+        "database_id": "091ceb62bcc25ddff68cb011ed789bd6dea81afd020beadba449f912671221bb",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "baseline",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794691998.6489003,
+          "name": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g1",
+          "identity": "091ceb62bcc25ddff68cb011ed789bd6dea81afd020beadba449f912671221bb",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692000.4204836,
+          "name": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g1",
+          "identity": "091ceb62bcc25ddff68cb011ed789bd6dea81afd020beadba449f912671221bb",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:18.490229167Z",
+            "FinishedAt": "2026-11-14T21:33:20.272058134Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692000.5188847,
+          "name": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g1",
+          "identity": "091ceb62bcc25ddff68cb011ed789bd6dea81afd020beadba449f912671221bb",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794692000.9195664,
+          "name": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g2",
+          "identity": "cbd53231f4900615c6a833dda4c472e2bf23ff05d0b67e7146e75b7ee290c86f",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692001.491957,
+          "name": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g2",
+          "identity": "cbd53231f4900615c6a833dda4c472e2bf23ff05d0b67e7146e75b7ee290c86f",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:20.769156443Z",
+            "FinishedAt": "2026-11-14T21:33:21.390114919Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692001.609175,
+          "name": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g2",
+          "identity": "cbd53231f4900615c6a833dda4c472e2bf23ff05d0b67e7146e75b7ee290c86f",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "query",
+      "seed": 20153,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "T_seconds": 0.5103324960000464,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8667136,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8667136,
+        "memory_current_bytes": 8417280,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g2",
+      "volume": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-data",
+      "preparation_load_seconds": 0.7529771600002277,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g1-observer",
+        "id": "bb9797e2c9453c7cd0e54b6280ca065f9cc0a11623228a156bd0bc566e383363",
+        "cgroup": "0::/docker/bb9797e2c9453c7cd0e54b6280ca065f9cc0a11623228a156bd0bc566e383363",
+        "database_id": "ce8a4100d564960a199a28d33ecaababa7f6ed2965a0e3e4f55bdc73b105ee3b",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "27dc3daa916bff2aa0d3780641be9dcac80e3cbab8e10ba689ffabc8da9295cc",
+      "variant": "baseline",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794692002.3605096,
+          "name": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g1",
+          "identity": "ce8a4100d564960a199a28d33ecaababa7f6ed2965a0e3e4f55bdc73b105ee3b",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692004.63643,
+          "name": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g1",
+          "identity": "ce8a4100d564960a199a28d33ecaababa7f6ed2965a0e3e4f55bdc73b105ee3b",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:22.174173886Z",
+            "FinishedAt": "2026-11-14T21:33:24.535461399Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692004.7597406,
+          "name": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g1",
+          "identity": "ce8a4100d564960a199a28d33ecaababa7f6ed2965a0e3e4f55bdc73b105ee3b",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794692005.2428248,
+          "name": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g2",
+          "identity": "4f420841234fc72909d7635e10d4084529b44ec37a4efad493f15aeeeadba989",
+          "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692005.8413663,
+          "name": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g2",
+          "identity": "4f420841234fc72909d7635e10d4084529b44ec37a4efad493f15aeeeadba989",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:25.066676811Z",
+            "FinishedAt": "2026-11-14T21:33:25.736378893Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692005.9440784,
+          "name": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g2",
+          "identity": "4f420841234fc72909d7635e10d4084529b44ec37a4efad493f15aeeeadba989",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "write",
+      "seed": 20153,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "T_seconds": 0.7383719959998416,
+      "B_local_all_devices_bytes": 6066176,
+      "M_cgroup_peak_bytes": 7143424,
+      "resource_snapshot": {
+        "memory_peak_bytes": 7143424,
+        "memory_current_bytes": 6971392,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6066176 rios=0 wios=208 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g2",
+      "volume": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-data",
+      "preparation_load_seconds": 0.7383719959998416,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g1-observer",
+        "id": "120f3f99cd80f66f2809c34e5fbcaca268557c645a37565ef34542481d185cf1",
+        "cgroup": "0::/docker/120f3f99cd80f66f2809c34e5fbcaca268557c645a37565ef34542481d185cf1",
+        "database_id": "2844d1434a16a94f78e050bc5daf6aa2956b43292e1a6421718dc798e2217110",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": false,
+      "recall_unfiltered": null,
+      "recall_filtered": null,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": null,
+      "variant": "candidate",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794692006.83007,
+          "name": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g1",
+          "identity": "2844d1434a16a94f78e050bc5daf6aa2956b43292e1a6421718dc798e2217110",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692008.7306705,
+          "name": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g1",
+          "identity": "2844d1434a16a94f78e050bc5daf6aa2956b43292e1a6421718dc798e2217110",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:26.637392653Z",
+            "FinishedAt": "2026-11-14T21:33:28.564047802Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692008.847847,
+          "name": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g1",
+          "identity": "2844d1434a16a94f78e050bc5daf6aa2956b43292e1a6421718dc798e2217110",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794692009.4021986,
+          "name": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g2",
+          "identity": "04ca6e9098af79c0bd661de00e3972f23d8a1f3e1209d1776f1694aa1558d1b9",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692010.0596454,
+          "name": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g2",
+          "identity": "04ca6e9098af79c0bd661de00e3972f23d8a1f3e1209d1776f1694aa1558d1b9",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:29.191928484Z",
+            "FinishedAt": "2026-11-14T21:33:29.948779365Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692010.1950262,
+          "name": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g2",
+          "identity": "04ca6e9098af79c0bd661de00e3972f23d8a1f3e1209d1776f1694aa1558d1b9",
+          "forced": false
+        }
+      ]
+    },
+    {
+      "phase": "query",
+      "seed": 20153,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "T_seconds": 0.45930006399976264,
+      "B_local_all_devices_bytes": 6070272,
+      "M_cgroup_peak_bytes": 8577024,
+      "resource_snapshot": {
+        "memory_peak_bytes": 8577024,
+        "memory_current_bytes": 8441856,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "io_stat": "8:80 rbytes=0 wbytes=6070272 rios=0 wios=209 dbytes=0 dios=0",
+        "observer_scope": "Persistent separate observer cgroup; no observer process inside measured database"
+      },
+      "container": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g2",
+      "volume": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-data",
+      "preparation_load_seconds": 0.7404595920015709,
+      "writeback_barrier": "Persistent external observer docker exec sync -f (syncfs), excluded from T and database M",
+      "observer": {
+        "container": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g1-observer",
+        "id": "8902bc603623b7152dfaf527e1f5ea541573e78c0fa98fc1541d64dde9d36b20",
+        "cgroup": "0::/docker/8902bc603623b7152dfaf527e1f5ea541573e78c0fa98fc1541d64dde9d36b20",
+        "database_id": "03ca0ad89f282dab61cf3377bc8d1ea8c64497e23f27e9963cb60c9a9d2f89de",
+        "memory_limit_bytes": 67108864,
+        "started_after_timing_before_sync": true,
+        "metrics_read_before_oracle": true
+      },
+      "exact_oracle_pass": true,
+      "recall_unfiltered": 1.0,
+      "recall_filtered": 1.0,
+      "durable_rows_bitwise_verified": 10000,
+      "answers_sha256": "27dc3daa916bff2aa0d3780641be9dcac80e3cbab8e10ba689ffabc8da9295cc",
+      "variant": "candidate",
+      "container_lifecycle": [
+        {
+          "stage": "started",
+          "time": 1794692011.0601664,
+          "name": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g1",
+          "identity": "03ca0ad89f282dab61cf3377bc8d1ea8c64497e23f27e9963cb60c9a9d2f89de",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692013.3659244,
+          "name": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g1",
+          "identity": "03ca0ad89f282dab61cf3377bc8d1ea8c64497e23f27e9963cb60c9a9d2f89de",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:30.887104506Z",
+            "FinishedAt": "2026-11-14T21:33:33.217566848Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692013.4788365,
+          "name": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g1",
+          "identity": "03ca0ad89f282dab61cf3377bc8d1ea8c64497e23f27e9963cb60c9a9d2f89de",
+          "forced": false
+        },
+        {
+          "stage": "started",
+          "time": 1794692014.008368,
+          "name": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g2",
+          "identity": "0f1640099ebbc00593fc94d6ec1a0dcdc0adca82a51da96823a35a7e7e38649c",
+          "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+        },
+        {
+          "stage": "confirmed_exit",
+          "time": 1794692014.6191046,
+          "name": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g2",
+          "identity": "0f1640099ebbc00593fc94d6ec1a0dcdc0adca82a51da96823a35a7e7e38649c",
+          "cli_exit": 0,
+          "shutdown_ack": {
+            "id": "shutdown",
+            "ok": true
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-14T21:33:33.798746726Z",
+            "FinishedAt": "2026-11-14T21:33:34.512771339Z"
+          }
+        },
+        {
+          "stage": "removed",
+          "time": 1794692014.7313647,
+          "name": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g2",
+          "identity": "0f1640099ebbc00593fc94d6ec1a0dcdc0adca82a51da96823a35a7e7e38649c",
+          "forced": false
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 20151,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g1",
+      "volume": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-data",
+      "observer": "mvdb-perf-a74d7dcd8b8441bf8ea24098ea5c6c31-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 20151,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g1",
+      "volume": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-data",
+      "observer": "mvdb-perf-a72e72908fe44b76a70939609068b0cb-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "write",
+      "seed": 20151,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g1",
+      "volume": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-data",
+      "observer": "mvdb-perf-7545cd55a64241e2af47c8d568de1976-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "query",
+      "seed": 20151,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g1",
+      "volume": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-data",
+      "observer": "mvdb-perf-847eede716fd48fdb2710667de1fb1d5-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "write",
+      "seed": 20152,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g1",
+      "volume": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-data",
+      "observer": "mvdb-perf-26abf88ddccd4ab0a98a4c807f4dc96f-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "query",
+      "seed": 20152,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g1",
+      "volume": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-data",
+      "observer": "mvdb-perf-4edf8c3112cf4f3a969e5120003a4709-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 20152,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g1",
+      "volume": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-data",
+      "observer": "mvdb-perf-9077c0c1d39444a7b6b99dff0a8bd685-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 20152,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g1",
+      "volume": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-data",
+      "observer": "mvdb-perf-15966a483031490fb96ddd62cdab24e1-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "write",
+      "seed": 20153,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g1",
+      "volume": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-data",
+      "observer": "mvdb-perf-32232861f1dd4e33802b7460c98b84d7-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "baseline",
+      "phase": "query",
+      "seed": 20153,
+      "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g1",
+      "volume": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-data",
+      "observer": "mvdb-perf-5ae8fd4f7efb40b49b2f2ea2396a01bd-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "write",
+      "seed": 20153,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g1",
+      "volume": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-data",
+      "observer": "mvdb-perf-3da31f099d7c4f1397e3b24f82095690-g1-observer",
+      "cleanup_errors": []
+    },
+    {
+      "variant": "candidate",
+      "phase": "query",
+      "seed": 20153,
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "status": "passed",
+      "stage": "complete",
+      "container": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g1",
+      "volume": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-data",
+      "observer": "mvdb-perf-44ecb41632484344a40ca5b9929c9dd3-g1-observer",
+      "cleanup_errors": []
+    }
+  ],
+  "failures": [],
+  "scope": "Baseline is the configured local image, not an organizer baseline. No official score conversion.",
+  "limits": {
+    "cpus": 2,
+    "memory_mib": 512,
+    "swap": false,
+    "rows": 10000,
+    "dimensions": 128,
+    "queries": 1000,
+    "K": 10,
+    "batch_rows": 100,
+    "warmup_queries": 20
+  },
+  "docker_versions": {
+    "Client": "29.2.1",
+    "Server": "29.2.1"
+  },
+  "docker_client": "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+  "source_sha256": {
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_matrix.py": "4cf285a11a1b1a58fe885e830dbad2c39744158082f3c6de85d85115a2515539",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_cgroup.py": "e16780ed41f031482068fd432c44e86ce48acfe1353d9ef78710a686746fb139",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_lifecycle.py": "4aa723d1f73f519be70ef57b4bd38f9bdb1eb9fac8acf73a9007f61cb09cccc9",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_protocol.py": "d35b4db60d2a8fbe0f5d5e131fe92f3f572421f62996fcaf49f0986c3d87fe19",
+    "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_spec.py": "be25ccd1514ff6d7080eebcd8968a5efa2af63c2b54d33fa50b6be1b442fc5df"
+  },
+  "transport_lifecycle": "Unique names per generation, explicit immutable-ID exit inspection and non-forced removal; CLI exit deadline 20 seconds, Docker controls 30 seconds, phase deadline 300 seconds. Any failure is retained and stops the matrix.",
+  "aggregation": {
+    "candidate": {
+      "baseline_medians": {
+        "write": {
+          "T_seconds": 0.757487900000342,
+          "B_local_all_devices_bytes": 6066176,
+          "M_cgroup_peak_bytes": 7061504
+        },
+        "query": {
+          "T_seconds": 0.5288927269994019,
+          "B_local_all_devices_bytes": 6070272,
+          "M_cgroup_peak_bytes": 8667136
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 20151,
+          "write": 0.5024647315030347,
+          "query": 0.5137972068846398,
+          "E_local_proxy": 0.5100197150907714
+        },
+        {
+          "seed": 20152,
+          "write": 0.5065185964767787,
+          "query": 0.5216358125074336,
+          "E_local_proxy": 0.5165967404972153
+        },
+        {
+          "seed": 20153,
+          "write": 0.5033261307004604,
+          "query": 0.5215504840583421,
+          "E_local_proxy": 0.5154756996057149
+        }
+      ],
+      "median_E_local_proxy": 0.515476
+    }
+  },
+  "medians": {
+    "baseline": {
+      "write": {
+        "T_seconds": 0.757487900000342,
+        "B_local_all_devices_bytes": 6066176,
+        "M_cgroup_peak_bytes": 7061504
+      },
+      "query": {
+        "T_seconds": 0.5288927269994019,
+        "B_local_all_devices_bytes": 6070272,
+        "M_cgroup_peak_bytes": 8667136
+      }
+    },
+    "candidate": {
+      "write": {
+        "T_seconds": 0.7383719959998416,
+        "B_local_all_devices_bytes": 6066176,
+        "M_cgroup_peak_bytes": 7143424
+      },
+      "query": {
+        "T_seconds": 0.45930006399976264,
+        "B_local_all_devices_bytes": 6070272,
+        "M_cgroup_peak_bytes": 8695808
+      }
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "passed": true,
+  "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+  "source_context": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512",
+  "material_sha256": "2dc43d4445eb9e5826e609c3a2f9500ccbf1f19f8c9381f99e9dc2e7ffef5c2c",
+  "checks": [
+    {
+      "name": "official-public-20",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/protocol_check/run.py",
+        "--image",
+        "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/official-public"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "sql_crud: PASS \nsql_comparisons: PASS \nsql_ordering: PASS \nsql_empty: PASS \nsql_primary_key: PASS \nsql_unicode: PASS \nsql_bigint: PASS \nsql_unsupported: PASS \nstorage_restart: PASS \nvector_euclidean: PASS \ntransaction_commit: PASS \ntransaction_rollback: PASS \nstorage_mutations: PASS \nstorage_multiple_tables: PASS \nvector_ties_and_filter: PASS \nvector_float32: PASS \nvector_index_maintenance: PASS \ntransaction_failed_insert: PASS \ntransaction_autocommit_atomic: PASS \ntransaction_shutdown_rollback: PASS \nReport: /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/official-public/result.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "stdio",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/tests/stdio_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-c-release-wai29rbc/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-c-release-wai29rbc/stdio"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.1016998480008624, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-c-release-wai29rbc/stdio/mvdb-stdio-92jwc4mm\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cache-cross",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/tests/stdio_cache_regression.py",
+        "--binary",
+        "/tmp/mvdb-c-release-wai29rbc/image/minivectordb",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/cache.json"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"queries_verified\": 56, \"sessions\": 2, \"scope\": \"Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes\", \"data_root\": \"/tmp/mvdb-stdio-cache-6pgvhhr8\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "q7-production-runtime",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/q7-runtime/q7_runtime_regression.py",
+        "--baseline",
+        "/tmp/mvdb-c-release-wai29rbc/current68/minivectordb",
+        "--candidate",
+        "/tmp/mvdb-c-release-wai29rbc/image/minivectordb",
+        "--suite",
+        "all",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/q7-runtime/result.json"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"cases\": 15, \"oracle_queries\": 389, \"artifact_directory\": \"/tmp/mvdb-q7-runtime-n3au59gk\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "storage-format",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/tests/storage_format_regression.py",
+        "--binary",
+        "/tmp/mvdb-c-release-wai29rbc/image/minivectordb",
+        "--legacy-binary",
+        "/tmp/mvdb-c-release-wai29rbc/legacy/minivectordb",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/storage.json"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"checks\": 8351, \"legacy_checks_run\": true}\n",
+      "stderr": ""
+    },
+    {
+      "name": "crash-35",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/crash/run_crash_checks.py"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "{\"case\": \"unread-00\", \"batch_rows\": 0, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-01\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-02\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-03\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-04\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-05\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-06\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-07\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-08\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-09\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-10\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-11\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-12\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-13\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-14\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-15\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-16\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-17\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-18\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-19\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-20\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-21\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-22\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-23\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-24\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-25\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-26\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-27\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-28\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"unread-29\", \"batch_rows\": 64, \"unread_pipe_bytes\": 0}\n{\"case\": \"acknowledged\", \"batch_rows\": 64}\n{\"case\": \"no_request\", \"batch_rows\": 0}\n{\"case\": \"large-explicit\", \"batch_rows\": 0, \"pending_frames_before_recovery\": 185}\n{\"case\": \"large-autocommit-early\", \"batch_rows\": 0, \"pending_frames_before_recovery\": 619}\n{\"case\": \"large-autocommit-later\", \"batch_rows\": 5000, \"pending_frames_before_recovery\": 0}\n{\"unread_commit_trials\": 30, \"unread_commit_row_count_set\": [0, 64], \"cases\": 35, \"all_confirmed_sentinel_rows_retained\": true, \"all_observed_content_and_float32_bits_correct\": true, \"all_independent_committed_frame_views_match_sql\": true, \"interrupted_recovery_claimed\": false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cmake-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source",
+        "-B",
+        "/tmp/mvdb-c-release-wai29rbc/cmake",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (6.5s)\n-- Generating done (0.1s)\n-- Build files have been written to: /tmp/mvdb-c-release-wai29rbc/cmake\n",
+      "stderr": ""
+    },
+    {
+      "name": "cmake-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/mvdb-c-release-wai29rbc/cmake",
+        "-j2"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "[  3%] Building CXX object CMakeFiles/mvdb.dir/src/engine.cpp.o\n[  6%] Building CXX object CMakeFiles/query_regression.dir/tests/query_regression.cpp.o\n[  9%] Building CXX object CMakeFiles/mvdb.dir/src/parser.cpp.o\n[ 12%] Linking CXX executable query_regression\n[ 12%] Built target query_regression\n[ 16%] Building CXX object CMakeFiles/codec_regression.dir/tests/codec_regression.cpp.o\n[ 19%] Linking CXX executable codec_regression\n[ 22%] Linking CXX static library libmvdb.a\n[ 22%] Built target mvdb\n[ 25%] Building CXX object CMakeFiles/q4_screen_regression.dir/tests/q4_screen_regression.cpp.o\n[ 25%] Built target codec_regression\n[ 29%] Building CXX object CMakeFiles/dense_index_regression.dir/tests/dense_index_regression.cpp.o\n[ 32%] Linking CXX executable dense_index_regression\n[ 32%] Built target dense_index_regression\n[ 35%] Building CXX object CMakeFiles/request_fastpath_regression.dir/tests/request_fastpath_regression.cpp.o\n[ 38%] Linking CXX executable q4_screen_regression\n[ 38%] Built target q4_screen_regression\n[ 41%] Building CXX object CMakeFiles/q7_numeric_regression.dir/tests/q7_numeric_regression.cpp.o\n[ 45%] Linking CXX executable request_fastpath_regression\n[ 45%] Built target request_fastpath_regression\n[ 48%] Building CXX object CMakeFiles/bounded_stdin_wait_regression.dir/tests/bounded_stdin_wait_regression.cpp.o\n[ 51%] Linking CXX executable q7_numeric_regression\n[ 51%] Built target q7_numeric_regression\n[ 54%] Building CXX object CMakeFiles/minivectordb.dir/tools/stdio_runner.cpp.o\n[ 58%] Linking CXX executable bounded_stdin_wait_regression\n[ 58%] Built target bounded_stdin_wait_regression\n[ 61%] Building CXX object CMakeFiles/minivectordb-local.dir/tools/local_runner.cpp.o\n[ 64%] Linking CXX executable minivectordb-local\n[ 64%] Built target minivectordb-local\n[ 67%] Building CXX object CMakeFiles/core_tests.dir/tests/core_tests.cpp.o\n[ 70%] Linking CXX executable minivectordb\n[ 70%] Built target minivectordb\n[ 74%] Building CXX object CMakeFiles/core_benchmark.dir/tests/benchmark.cpp.o\n[ 77%] Linking CXX executable core_tests\n[ 77%] Built target core_tests\n[ 80%] Building CXX object CMakeFiles/resource_test.dir/tests/resource_test.cpp.o\n[ 83%] Linking CXX executable core_benchmark\n[ 83%] Built target core_benchmark\n[ 87%] Building CXX object CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.o\n[ 90%] Linking CXX executable resource_test\n[ 90%] Built target resource_test\n[ 93%] Building CXX object CMakeFiles/grouped_topk_regression.dir/tests/grouped_topk_regression.cpp.o\n[ 96%] Linking CXX executable parser_tests\n[ 96%] Built target parser_tests\n[100%] Linking CXX executable grouped_topk_regression\n[100%] Built target grouped_topk_regression\n",
+      "stderr": "In file included from /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp:2:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/dense_index.hpp: In member function \u2018Ref& DenseIndex<Ref>::operator[](int64_t)\u2019:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/dense_index.hpp:72:4: warning: this \u2018if\u2019 clause does not guard... [-Wmisleading-indentation]\n   72 |    if(dense())return slots_[offset(id)];return it->second;\n      |    ^~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/dense_index.hpp:72:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n   72 |    if(dense())return slots_[offset(id)];return it->second;\n      |                                         ^~~~~~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp: In destructor \u2018mvdb::Engine::Impl::~Impl()\u2019:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp:311:3: warning: this \u2018if\u2019 clause does not guard... [-Wmisleading-indentation]\n  311 |   if(mapped)munmap(mapped,mapped_size);if(fd>=0)close(fd);\n      |   ^~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp:311:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n  311 |   if(mapped)munmap(mapped,mapped_size);if(fd>=0)close(fd);\n      |                                        ^~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp: In member function \u2018mvdb::Value mvdb::Engine::Impl::value(const Table&, const Ref&, size_t) const\u2019:\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp:371:3: warning: this \u2018if\u2019 clause does not guard... [-Wmisleading-indentation]\n  371 |   if(packed_storage)return packed_vector::decode(p,c.width);std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;\n      |   ^~\n/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/engine.cpp:371:61: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n  371 |   if(packed_storage)return packed_vector::decode(p,c.width);std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;\n      |                                                             ^~~\nIn file included from /usr/include/string.h:548,\n                 from /usr/include/c++/13/cstring:42,\n                 from /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/src/q7_screen.hpp:6,\n                 from /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/tests/q7_numeric_regression.cpp:6:\nIn function \u2018void* memcpy(void*, const void*, size_t)\u2019,\n    inlined from \u2018double {anonymous}::reference_distance(const std::vector<float>&, const std::vector<float>&)\u2019 at /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source/tests/q7_numeric_regression.cpp:26:53:\n/usr/include/x86_64-linux-gnu/bits/string_fortified.h:29:33: warning: \u2018void* __builtin_memcpy(void*, const void*, long unsigned int)\u2019 specified bound 18446744073709551612 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]\n   29 |   return __builtin___memcpy_chk (__dest, __src, __len,\n      |          ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~\n   30 |                                  __glibc_objsize0 (__dest));\n      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+    },
+    {
+      "name": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/mvdb-c-release-wai29rbc/cmake",
+        "--output-on-failure"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "Internal ctest changing into directory: /tmp/mvdb-c-release-wai29rbc/cmake\nTest project /tmp/mvdb-c-release-wai29rbc/cmake\n      Start  1: parser\n 1/10 Test  #1: parser ...........................   Passed    0.03 sec\n      Start  2: core\n 2/10 Test  #2: core .............................   Passed    0.53 sec\n      Start  3: query_regression\n 3/10 Test  #3: query_regression .................   Passed    7.73 sec\n      Start  4: codec_regression\n 4/10 Test  #4: codec_regression .................   Passed    0.00 sec\n      Start  5: grouped_topk_regression\n 5/10 Test  #5: grouped_topk_regression ..........   Passed    0.11 sec\n      Start  6: q4_screen_regression\n 6/10 Test  #6: q4_screen_regression .............   Passed    0.30 sec\n      Start  7: dense_index_regression\n 7/10 Test  #7: dense_index_regression ...........   Passed    0.12 sec\n      Start  8: request_fastpath_regression\n 8/10 Test  #8: request_fastpath_regression ......   Passed    0.66 sec\n      Start  9: q7_numeric_regression\n 9/10 Test  #9: q7_numeric_regression ............   Passed    0.02 sec\n      Start 10: bounded_stdin_wait_regression\n10/10 Test #10: bounded_stdin_wait_regression ....   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 10\n\nTotal Test time (real) =   9.51 sec\n",
+      "stderr": ""
+    },
+    {
+      "name": "resource-128m",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/helpers/validate_release_resource128.py",
+        "--image",
+        "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+        "--expected-image",
+        "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+        "--source-context",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/source",
+        "--output-dir",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/resource128",
+        "--label",
+        "d-stdin-poll512"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "stdout": "resource PASS rows=15000 dimension=4096 data_file_bytes=184892640\n134217728\nlow 0\nhigh 0\nmax 3790\noom 0\noom_kill 0\noom_group_kill 0\n8:80 rbytes=717357056 wbytes=185511936 rios=6193 wios=329 dbytes=0 dios=0\n\nresource PASS rows=15000 dimension=4096 data_file_bytes=205372640\n134217728\nlow 0\nhigh 0\nmax 4292\noom 0\noom_kill 0\noom_group_kill 0\n8:80 rbytes=799674368 wbytes=205991936 rios=6705 wios=454 dbytes=0 dios=0\n\n",
+      "stderr": ""
+    }
+  ],
+  "binaries": {
+    "parser_tests": "5cb05cfe896c4eea64b8db0c7545f39de87387aab8723f512d20fcf467c361b6",
+    "minivectordb-local": "9cbd6fce0a4cfbfc30d237f33838f4b9e8a310241dd86c6b3ecb93cc91f4ad06",
+    "resource_test": "de4f35a0a40ccc2d69d326f4b7673b1545dada9335cae381d15b310c68cf9db6",
+    "core_benchmark": "da5ec1e9702ad9ca30ffef634221d62d62979defc120c9c912e3410ad9e1a8fd",
+    "dense_index_regression": "c3ce8fb555f7a7419bfd50d12802aa79d8a06212a3e23cdfbb77df711da74b1b",
+    "core_tests": "49ea05a53b728008208898ce7619252cce3c99e52cecc908a630810cf4b073a7",
+    "grouped_topk_regression": "563cca1fef5f970170b45dca69da125f2a1c5d75ebb89240337a2e2512416cfb",
+    "query_regression": "d90a642414869e8778d653d39e136dbd0e2ae73207f29b190624cea5a42a0d31",
+    "minivectordb": "4fc356c883e21ff98678c25d1237f55628af1fdeb0916d735e1a83be391d1f5a"
+  },
+  "snapshot_sha256": {
+    ".dockerignore": "844b907ff72ff30da9fe6d3592bd49ab43da65cc7fb94aa98b31a7f5c8565212",
+    "CMakeLists.txt": "d3185e614e34eb4e235352063bea5886978c71aae991029f42a9741e3732e59c",
+    "Dockerfile": "02bfd27552847ba7d14bc435ddc6d0533db753e963498d7b90887356fbb0d49b",
+    "agent/conversation.json": "2dc43d4445eb9e5826e609c3a2f9500ccbf1f19f8c9381f99e9dc2e7ffef5c2c",
+    "mysqltest/manifest.json": "a05fc8ff810affb8c899df4a2c1e31c35450178635d62b3efd6ae6ac15056aae",
+    "mysqltest/README.md": "be0f15ff7ce4cce4ff2b9fae4992a8dc4f34f7c2cc998172764c2f8fbb0284c9",
+    "protocol_check/config.json": "63fe51cac3aaaf45c3739b53b1de8420e5d001e8abb6cf88532d9f190d72d904",
+    "protocol_check/example_stdio.py": "b37cb26ff9a4253d6785c2e63ebb3139e4817949368291360ab5ca12b569216a",
+    "protocol_check/README.md": "9044224f625f3e5ab2948755aefc624084d70f0d6ebe1c37a7bdb408f799cb3f",
+    "protocol_check/run.py": "4e8c6ead177da7f9222b36bc04e819c777507e21f6adbe24eb679e238f02f513",
+    "protocol_check/_assertions.py": "e39367c70d689b2cd7927df6d10296127ff8f2f5fed0763ca6262881d5ea4a28",
+    "protocol_check/_transport.py": "fb3a820105e6e94fc348167c7644ce23a270c63f57b026065f4b563d6ef0674f",
+    "src/db.hpp": "3f2444ac28711efb4e13f2d176b0cf5df53895935246ff82ce06f3f8c1a727fb",
+    "src/dense_index.hpp": "f00aaf633491a90569a069f40cbcd30df360ff511e6b895e0c9a520473172b5b",
+    "src/engine.cpp": "0514aa40471c7c10174b6587b26e3a29b80e8c7df54a571eb458092da513eac7",
+    "src/packed_vector.hpp": "6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16",
+    "src/parser.cpp": "ea0b323ed013495877bc2f72152d5d5b40146c67889b697c187a0c5f319b45e9",
+    "src/q7_screen.hpp": "67c20b5e99c896aab02b1cdd62c637fff199e0cdfcdffe17927b584ce1ad4297",
+    "tests/benchmark.cpp": "bea0be56d397cbd92aee01dedea05df0a38d73b7272edad7e90bdad25b2a31af",
+    "tests/benchmark_cgroup.py": "e16780ed41f031482068fd432c44e86ce48acfe1353d9ef78710a686746fb139",
+    "tests/benchmark_lifecycle.py": "4aa723d1f73f519be70ef57b4bd38f9bdb1eb9fac8acf73a9007f61cb09cccc9",
+    "tests/benchmark_matrix.py": "4cf285a11a1b1a58fe885e830dbad2c39744158082f3c6de85d85115a2515539",
+    "tests/benchmark_protocol.py": "d35b4db60d2a8fbe0f5d5e131fe92f3f572421f62996fcaf49f0986c3d87fe19",
+    "tests/benchmark_spec.py": "be25ccd1514ff6d7080eebcd8968a5efa2af63c2b54d33fa50b6be1b442fc5df",
+    "tests/bounded_stdin_wait_regression.cpp": "5ed5a1d933ef13f4d55d98e160afa9c3e1a309aad400a145de8d349e350e0bd6",
+    "tests/codec_regression.cpp": "b75d1e67f69d478a7678b80d57e9160a7aa5d6c665671c1413fb01a88a3c6415",
+    "tests/core_tests.cpp": "cfd83188341b32dcd7c294c7f338d06a80c5fddbbe042b7bc158a56a8c5fa1c8",
+    "tests/dense_index_regression.cpp": "44b62e3437f501d6518afeb645e3e03e375376a4700af92bced7ac025cbd4462",
+    "tests/grouped_topk_regression.cpp": "601f3521fd1ae5b3bb59be04e5b9b2bf6e7207d276ab0e9bf22aa854e25b4c2e",
+    "tests/parser_tests.cpp": "010953475a37f9a706db49b1095073e51f3587cb07f5aec81c682d2afa89df43",
+    "tests/q4_screen_regression.cpp": "e11b811b14bd368032776d4188a2deab3cb44b176b5bd222fa3c110113aba56d",
+    "tests/q7_numeric_regression.cpp": "a737557406863255d42bdda7a2d30a017001c4ead1d3738b2796dc2a5db00ffa",
+    "tests/q7_runtime_regression.py": "29725ee7ca68d5ca55565f1b39a5974d156f978f55c60d7db3a8a88d45e331aa",
+    "tests/query_regression.cpp": "05dea8dbd2e7e9eb66b7c1c22159bd1e98dff8316ae17b3f6d95127f549b7369",
+    "tests/request_fastpath_regression.cpp": "5c2eb802414093f738feefb2bd0d1d9452d4a2e5d5fbd156ae3d9335833a9c7c",
+    "tests/resource_test.cpp": "81a1c4e5633085f491a3baa3663f4757a1706c992e3e3b26ee0b3b1b75fb7e2e",
+    "tests/stdio_cache_regression.py": "d6d83713b2202947e24e063dc8fb0687acf310a6e618bffe8710011b1d853149",
+    "tests/stdio_regression.py": "cdef3e35876431d0532c71ede4d4ca79ad3fa2d94b1f01bc9f792d5fe449e079",
+    "tests/storage_format_regression.py": "2591cd0252735d7cfc1af8361cb7c537ad19db19c7615ff405a77880dd6bb4f2",
+    "tests/vector_parse_benchmark.cpp": "5e24b6cbf946b0dcdecae762e93467501e07e880ce6849387c4fb2b519f53334",
+    "third_party/README.md": "bb5687f1bad849a29e29c548d2fc879f205878a3c98e72511ad5e598229d9b51",
+    "tools/bounded_stdin_wait.hpp": "d2898c307789c18010cff1dd110ce0fe11697a96650796ad8ee8fa8f68b85fa0",
+    "tools/check_local_adapter.py": "3ba48c321a5c7de7dd2c7d519d0d9548b7aa738acdebd8aa5bc6cd0ddbd5102e",
+    "tools/local_runner.cpp": "535d63936942f186fbd05f9b3c7bb12ba12bd692c7747ce13e0af8edf1556333",
+    "tools/request_fastpath.hpp": "6afcb591f371bc3ab34139d9d03d39b5fcf6ccab98d94c13bc56602123c7fe2f",
+    "tools/stdio_runner.cpp": "36f5f6dcc5120b5006706392e9fa1f5f02a4d4405c5e724cf5d8d88cf0dc9014",
+    "mysqltest/cases/sql_bigint.result": "ec2f19a62ffeb7241142324f9ba46855e3d5046204274d5d2b7627f52937864b",
+    "mysqltest/cases/sql_bigint.test": "85131b29d94827de64c31055bd4e4169c65639ee86a2fda2efda2fb62db839bf",
+    "mysqltest/cases/sql_comparisons.result": "91042d560debd503a0499a39febcb736bc032d3c502cfee6a3513712de76a829",
+    "mysqltest/cases/sql_comparisons.test": "bfff03b3f18ca0012369730cd202d2313eab305e819b5d577f9158a701effb60",
+    "mysqltest/cases/sql_crud.result": "241a4249157f7674dcb08d38d444b36aaa930581495d9ee909302f38bbe7eb98",
+    "mysqltest/cases/sql_crud.test": "2dbdc8c792d0a137c4d9654d24e758edc4c07287e5561151d78e9efec87667ae",
+    "mysqltest/cases/sql_empty.result": "1f7145867144221c28ac55035b4732866e351e18c49f3776726fa541ffe408c3",
+    "mysqltest/cases/sql_empty.test": "91c62c80dd6ff9ff1169603b21fb813e96b1ba7ed855946716b8c63f6be04edd",
+    "mysqltest/cases/sql_ordering.result": "43824b4e189a5551d0d5f53095a0d8901e235ee3e3a646e826554d409ae2d645",
+    "mysqltest/cases/sql_ordering.test": "8f6cf80f87365799cfd43604dfa987bb83a450dcef1e5ef815ac59a74633cefd",
+    "mysqltest/cases/sql_primary_key.result": "1749b095cfc531e2ecf6ccce06747058930e7eed14c526c99d1170768cea3170",
+    "mysqltest/cases/sql_primary_key.test": "76296f841f5a5105fffbe0985ae2a7e847e2291f75ea86cdf8d9e624d551ef04",
+    "mysqltest/cases/sql_unicode.result": "9b6c4b01f9a753f4b0e87dd6531e5df40614cfd31c2e6c92d795815bdffcc70b",
+    "mysqltest/cases/sql_unicode.test": "5de827789e19e96bb22bfaf65f06d14647e444baa7589318e6ba139e5a3bd520",
+    "mysqltest/cases/sql_unsupported.result": "7b003c2f63419fccd23c981beefcf8e7c36ff6d8051ad5bc823f614934e41dbe",
+    "mysqltest/cases/sql_unsupported.test": "6cf9a1de73a4e8eafa4595874908c26d8d795b53270211b2e5acbf620434e3f6",
+    "mysqltest/cases/storage_multiple_tables.result": "6a97f61f52656e83d07ea14781dbf1348d5c751411899fdf9a360173ab79fdb8",
+    "mysqltest/cases/storage_multiple_tables.test": "e4343a4644c4f5ff1033ab013ad0c254dc4b1cf24b12d6fe65c948adfe1d7144",
+    "mysqltest/cases/storage_mutations.result": "6c9c49dc99f3e07937d5d2155694289734c85b7d3564f52763e104a51c69808b",
+    "mysqltest/cases/storage_mutations.test": "6ddc9d796c7c76f3987e388cb04674475c85967bb60d20450053f8b4e39e0c6a",
+    "mysqltest/cases/storage_restart.result": "eb8eeb26f8b3db5c9d2da07340679dd4b1ae1fdc02bb83e9df8b493544577881",
+    "mysqltest/cases/storage_restart.test": "700f0026d5fef88421a303454d837fa22011dc3e8759f72b3449cd6046045f80",
+    "mysqltest/cases/transaction_autocommit_atomic.result": "7df96d20e24bbd6361544cc1b01c905288d41e3c51e2de33cc526ae2a305fb12",
+    "mysqltest/cases/transaction_autocommit_atomic.test": "d976bfaa3dbad67f0a6b515103ada46b985cdbaf79a53f0c367210910c5263e8",
+    "mysqltest/cases/transaction_commit.result": "8641156ace82031439b95cafae6a78bce6256b96c11a9e41b95220c0a2cb8832",
+    "mysqltest/cases/transaction_commit.test": "873543181bbaa96b4b3cced4cf8e9a3fba5b447522644d98be7509490dce9cd3",
+    "mysqltest/cases/transaction_failed_insert.result": "1f29ab65a1589d3aced189c6ffdeaa0dd4dad14d107a589b3da54a30f52f4964",
+    "mysqltest/cases/transaction_failed_insert.test": "3fdf65810ba864714dc67abb6142452eb944bdab09c86728e5a69a6d76f3532c",
+    "mysqltest/cases/transaction_rollback.result": "f8d6992bc3e0d62fe4a3e77d62305693840a29fc9685cde7adb2951acccd2e60",
+    "mysqltest/cases/transaction_rollback.test": "7fd2bf54a143d248f4f6c727fb79f79aab9c4490119730ee22c45f97f5dc4df2",
+    "mysqltest/cases/transaction_shutdown_rollback.result": "feca1c43740cc2dac0c5f7b178611cf255ef5022f4479d00dfb65c3386e181d3",
+    "mysqltest/cases/transaction_shutdown_rollback.test": "6f72115a099d8dfee36255e09beafbacd96df03f2f04e107dcd28d493e193f54",
+    "mysqltest/cases/vector_euclidean.result": "548b1ec06db7aaa97c62c775ce03b47d219915f6cb484722c8fb303f95d1fde8",
+    "mysqltest/cases/vector_euclidean.test": "6a5981471416a5cc2ce9ba73ceaa3e714bead80ff767f8f89f15e0dac3c5c39d",
+    "mysqltest/cases/vector_float32.result": "77866950b550e15ee08b57b73a052aa34a97cc2b82586fce062661ae2a731452",
+    "mysqltest/cases/vector_float32.test": "f7bceae16b250b1cb2ac69108633819352126b8c6b2a6d1d46381572a1885b87",
+    "mysqltest/cases/vector_index_maintenance.result": "080799d103aa68b3674042278db499c29c8a759cdffd30453b43094b66b05f97",
+    "mysqltest/cases/vector_index_maintenance.test": "d8315fc0147cc4c389a1f1b1d4a8d9376c8d4ff51df5356b4f9d66835218bfb9",
+    "mysqltest/cases/vector_ties_and_filter.result": "44bed5f7f34874c13846a75089b185a9aeb778ac0c7cf32368817762bd6f02b0",
+    "mysqltest/cases/vector_ties_and_filter.test": "2b0ebf0f09eddf7caa20fa2acc1a90196d0380695e2a3d42663607eff6605296",
+    "third_party/nlohmann/json.hpp": "a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b",
+    "third_party/nlohmann/LICENSE.MIT": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+  },
+  "gate_script_sha256": {
+    "release_common.py": "eb8c4c01815d86814a2b3281ea35c1cc055c1376b9d05c584e5431a48ea8723b",
+    "final_gates.py": "70f482172af4241070feaeb08b0e900c67cf7b75af8f91b48628ac0441ee020d",
+    "matrix_suite.py": "43eba36915de616ba34ec08e3489ebd57cec1abd13deb7dd20549262559c2869",
+    "archive_release.py": "18df765e59a071f536dcdb308802585188b9dea2b3242513d07893ea4afc9701",
+    "selected-material.json": "eb2754ec999cd3cced01593cdca82f84846c39f6fbc982ec8d0c2bb233d9f37a",
+    "helpers/run_crash_checks_005.py": "33ee6d6b2ca79f29d9aa1d9cea841f79cfd401852b9e4a98de19c3ed03f034eb",
+    "helpers/validate_release_resource128.py": "f1701a3f134afc1789e0c724d78efa291143c115471e165be170213860f6a95b",
+    "helpers/q7_runtime_regression.py": "29725ee7ca68d5ca55565f1b39a5974d156f978f55c60d7db3a8a88d45e331aa"
+  },
+  "build": "/tmp/mvdb-c-release-wai29rbc",
+  "docker_versions": {
+    "Client": "29.2.1",
+    "Server": "29.2.1"
+  },
+  "legacy_binaries": {
+    "parser_tests": "f98808fbd25d0e41db0b32afb3019c005f353d449b8cf71724c896b92e639a9b",
+    "minivectordb-local": "d3d5a6b88b917e899a321a3db98db60f606ce55d704ad3698ea6363e2c55470a",
+    "resource_test": "3b24c828ae2fa5d7e879105f5233673d07822223936b04762ecba3e99248983f",
+    "core_benchmark": "02e20f43d4e07df0624ca477085e50e11392b9b80eafd17f92a2a0a477f31da7",
+    "core_tests": "5a7b53c6ebcdf4e93b5402bf5458ca47dd46bd60ac748844785b6f21f835792c",
+    "query_regression": "3d6b35524cad7432af695442939843d432f51a7acf017177ee9952fa971f020b",
+    "minivectordb": "68ac8ad732d7a322c6716661eb2b2275211e98d1569b329c7c20e942c414d4cb"
+  },
+  "q7_baseline": {
+    "image": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+    "binaries": {
+      "parser_tests": "5cb05cfe896c4eea64b8db0c7545f39de87387aab8723f512d20fcf467c361b6",
+      "minivectordb-local": "9cbd6fce0a4cfbfc30d237f33838f4b9e8a310241dd86c6b3ecb93cc91f4ad06",
+      "resource_test": "de4f35a0a40ccc2d69d326f4b7673b1545dada9335cae381d15b310c68cf9db6",
+      "core_benchmark": "da5ec1e9702ad9ca30ffef634221d62d62979defc120c9c912e3410ad9e1a8fd",
+      "dense_index_regression": "c3ce8fb555f7a7419bfd50d12802aa79d8a06212a3e23cdfbb77df711da74b1b",
+      "core_tests": "49ea05a53b728008208898ce7619252cce3c99e52cecc908a630810cf4b073a7",
+      "grouped_topk_regression": "563cca1fef5f970170b45dca69da125f2a1c5d75ebb89240337a2e2512416cfb",
+      "query_regression": "d90a642414869e8778d653d39e136dbd0e2ae73207f29b190624cea5a42a0d31",
+      "minivectordb": "55772f1567b7b875ada08c4237780520cabc2edbbe4fd41ea3db670bd3893919"
+    }
+  },
+  "q7_test_sha256": {
+    "q7_runtime_regression.py": "29725ee7ca68d5ca55565f1b39a5974d156f978f55c60d7db3a8a88d45e331aa",
+    "stdio_regression.py": "cdef3e35876431d0532c71ede4d4ca79ad3fa2d94b1f01bc9f792d5fe449e079"
+  },
+  "q7_production_summary": {
+    "passed": true,
+    "cases": 15,
+    "oracle_queries": 389,
+    "diagnostic_counters_required": false,
+    "result": "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/final-gates/q7-runtime/result.json"
+  },
+  "material_sha256_after": "2dc43d4445eb9e5826e609c3a2f9500ccbf1f19f8c9381f99e9dc2e7ffef5c2c"
+}

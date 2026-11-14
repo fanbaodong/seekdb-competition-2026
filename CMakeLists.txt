@@ -47,3 +47,7 @@ add_executable(q7_numeric_regression tests/q7_numeric_regression.cpp)
 target_include_directories(q7_numeric_regression PRIVATE src)
 add_test(NAME q7_numeric_regression COMMAND q7_numeric_regression)
 set_tests_properties(q7_numeric_regression PROPERTIES SKIP_RETURN_CODE 77)
+
+add_executable(bounded_stdin_wait_regression tests/bounded_stdin_wait_regression.cpp)
+target_include_directories(bounded_stdin_wait_regression PRIVATE tools)
+add_test(NAME bounded_stdin_wait_regression COMMAND bounded_stdin_wait_regression)

@@ -1,0 +1,269 @@
+{
+  "passed": true,
+  "build": "/tmp/mvdb-stdin-policy-8_cveo_p",
+  "commands": [
+    {
+      "command": [
+        "g++-13",
+        "-std=c++17",
+        "-O2",
+        "-I/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/wait_regression.cpp",
+        "-o",
+        "/tmp/mvdb-stdin-policy-8_cveo_p/unit"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++-13",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/wait_regression.cpp",
+        "-o",
+        "/tmp/mvdb-stdin-policy-8_cveo_p/unit-asan"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++-13",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-I/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/policy_probe.cpp",
+        "-o",
+        "/tmp/mvdb-stdin-policy-8_cveo_p/policy-probe"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/mvdb-stdin-policy-8_cveo_p/unit"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"checks\":33,\"live_stdin_policy_enabled\":false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/mvdb-stdin-policy-8_cveo_p/unit-asan"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"checks\":33,\"live_stdin_policy_enabled\":false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/mvdb-stdin-policy-8_cveo_p/policy-probe"
+      ],
+      "returncode": 0,
+      "stdout": "{\"eligible\":false,\"visible_cpu_quota\":false,\"affinity_count\":28,\"pipe_or_socket\":true,\"before_read_calls\":0,\"terminal\":0,\"timed_out\":false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "volume",
+        "create",
+        "mvdb-policy-cb08714022d34660a3df87f3c3f50087-helpers"
+      ],
+      "returncode": 0,
+      "stdout": "mvdb-policy-cb08714022d34660a3df87f3c3f50087-helpers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "create",
+        "-i",
+        "--name",
+        "mvdb-policy-cb08714022d34660a3df87f3c3f50087",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--read-only",
+        "--mount",
+        "type=volume,src=mvdb-policy-cb08714022d34660a3df87f3c3f50087-helpers,dst=/helpers",
+        "--entrypoint",
+        "/helpers/policy-probe",
+        "sha256:4968330940a9f6ae4f27bb2d51a1c17bb1390fcd68a76543430511192b9d5b9f"
+      ],
+      "returncode": 0,
+      "stdout": "69d4d3940eff91f31df86d4aa7cbb501fbe6e3c690ac0bc354f6a55eb5b8785b\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "cp",
+        "/tmp/mvdb-stdin-policy-8_cveo_p/policy-probe",
+        "mvdb-policy-cb08714022d34660a3df87f3c3f50087:/helpers/policy-probe"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "start",
+        "-ai",
+        "mvdb-policy-cb08714022d34660a3df87f3c3f50087"
+      ],
+      "returncode": 0,
+      "stdout": "{\"eligible\":true,\"visible_cpu_quota\":true,\"affinity_count\":28,\"pipe_or_socket\":true,\"before_read_calls\":1,\"terminal\":16,\"timed_out\":false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "volume",
+        "create",
+        "mvdb-policy-23657ce99ea84f5ab912785ec30f3060-helpers"
+      ],
+      "returncode": 0,
+      "stdout": "mvdb-policy-23657ce99ea84f5ab912785ec30f3060-helpers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "create",
+        "-i",
+        "--name",
+        "mvdb-policy-23657ce99ea84f5ab912785ec30f3060",
+        "--cpus",
+        "1",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--read-only",
+        "--mount",
+        "type=volume,src=mvdb-policy-23657ce99ea84f5ab912785ec30f3060-helpers,dst=/helpers",
+        "--entrypoint",
+        "/helpers/policy-probe",
+        "sha256:4968330940a9f6ae4f27bb2d51a1c17bb1390fcd68a76543430511192b9d5b9f"
+      ],
+      "returncode": 0,
+      "stdout": "6a9027db3477bcf102b9774edb6771b30a2170d34df546f2fdcb8cc7a235f069\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "cp",
+        "/tmp/mvdb-stdin-policy-8_cveo_p/policy-probe",
+        "mvdb-policy-23657ce99ea84f5ab912785ec30f3060:/helpers/policy-probe"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "start",
+        "-ai",
+        "mvdb-policy-23657ce99ea84f5ab912785ec30f3060"
+      ],
+      "returncode": 0,
+      "stdout": "{\"eligible\":false,\"visible_cpu_quota\":false,\"affinity_count\":28,\"pipe_or_socket\":true,\"before_read_calls\":0,\"terminal\":0,\"timed_out\":false}\n",
+      "stderr": ""
+    }
+  ],
+  "observations": [
+    {
+      "kind": "native",
+      "binary": "unit",
+      "result": {
+        "passed": true,
+        "checks": 33,
+        "live_stdin_policy_enabled": false
+      }
+    },
+    {
+      "kind": "native",
+      "binary": "unit-asan",
+      "result": {
+        "passed": true,
+        "checks": 33,
+        "live_stdin_policy_enabled": false
+      }
+    },
+    {
+      "kind": "native",
+      "binary": "policy-probe",
+      "result": {
+        "eligible": false,
+        "visible_cpu_quota": false,
+        "affinity_count": 28,
+        "pipe_or_socket": true,
+        "before_read_calls": 0,
+        "terminal": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "actual_Docker_policy_helper",
+      "cpus": 2,
+      "result": {
+        "eligible": true,
+        "visible_cpu_quota": true,
+        "affinity_count": 28,
+        "pipe_or_socket": true,
+        "before_read_calls": 1,
+        "terminal": 16,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "actual_Docker_policy_helper",
+      "cpus": 1,
+      "result": {
+        "eligible": false,
+        "visible_cpu_quota": false,
+        "affinity_count": 28,
+        "pipe_or_socket": true,
+        "before_read_calls": 0,
+        "terminal": 0,
+        "timed_out": false
+      }
+    }
+  ],
+  "scope": "Policy/unit correctness only; no latency or score claim",
+  "image": "sha256:4968330940a9f6ae4f27bb2d51a1c17bb1390fcd68a76543430511192b9d5b9f",
+  "helper_sha256": "26bb535f7e1e4b127db2af31abde073e320c5d05fc167564228dfcc9f3162ec9",
+  "header_sha256": "d2898c307789c18010cff1dd110ce0fe11697a96650796ad8ee8fa8f68b85fa0"
+}

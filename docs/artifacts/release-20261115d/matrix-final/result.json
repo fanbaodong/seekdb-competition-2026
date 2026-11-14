@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "images": {
+    "baseline": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+    "candidate": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+  },
+  "seeds": [
+    20151,
+    20152,
+    20153
+  ],
+  "checks": [
+    {
+      "name": "default",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_matrix.py",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/matrix-final/default-config.json",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/matrix-final/default.json",
+        "--docker-client",
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker"
+      ],
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "name": "normal",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_matrix.py",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/matrix-final/normal-config.json",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/matrix-final/normal.json",
+        "--docker-client",
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker"
+      ],
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "name": "uniform64",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/benchmark_matrix.py",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/matrix-final/uniform64-config.json",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-release/matrix-final/uniform64.json",
+        "--docker-client",
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker"
+      ],
+      "status": "passed",
+      "returncode": 0
+    }
+  ],
+  "distributions": {
+    "default": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.6933425560000614,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 5836800
+          },
+          "query": {
+            "T_seconds": 0.4863661660001526,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6709248
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.6778140530004748,
+            "B_local_all_devices_bytes": 4788224,
+            "M_cgroup_peak_bytes": 5865472
+          },
+          "query": {
+            "T_seconds": 0.4292289619988878,
+            "B_local_all_devices_bytes": 4792320,
+            "M_cgroup_peak_bytes": 6713344
+          }
+        }
+      },
+      "aggregation": {
+        "candidate": {
+          "baseline_medians": {
+            "write": {
+              "T_seconds": 0.6933425560000614,
+              "B_local_all_devices_bytes": 4788224,
+              "M_cgroup_peak_bytes": 5836800
+            },
+            "query": {
+              "T_seconds": 0.4863661660001526,
+              "B_local_all_devices_bytes": 4792320,
+              "M_cgroup_peak_bytes": 6709248
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 20151,
+              "write": 0.5031848084923972,
+              "query": 0.5192686156775661,
+              "E_local_proxy": 0.5139073466158431
+            },
+            {
+              "seed": 20152,
+              "write": 0.5056487541778646,
+              "query": 0.5186277572453573,
+              "E_local_proxy": 0.5143014228895263
+            },
+            {
+              "seed": 20153,
+              "write": 0.4965038678617031,
+              "query": 0.5103458051770571,
+              "E_local_proxy": 0.5057318260719391
+            }
+          ],
+          "median_E_local_proxy": 0.513907
+        }
+      }
+    },
+    "normal": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.757487900000342,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7061504
+          },
+          "query": {
+            "T_seconds": 0.5288927269994019,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8667136
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.7383719959998416,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7143424
+          },
+          "query": {
+            "T_seconds": 0.45930006399976264,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8695808
+          }
+        }
+      },
+      "aggregation": {
+        "candidate": {
+          "baseline_medians": {
+            "write": {
+              "T_seconds": 0.757487900000342,
+              "B_local_all_devices_bytes": 6066176,
+              "M_cgroup_peak_bytes": 7061504
+            },
+            "query": {
+              "T_seconds": 0.5288927269994019,
+              "B_local_all_devices_bytes": 6070272,
+              "M_cgroup_peak_bytes": 8667136
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 20151,
+              "write": 0.5024647315030347,
+              "query": 0.5137972068846398,
+              "E_local_proxy": 0.5100197150907714
+            },
+            {
+              "seed": 20152,
+              "write": 0.5065185964767787,
+              "query": 0.5216358125074336,
+              "E_local_proxy": 0.5165967404972153
+            },
+            {
+              "seed": 20153,
+              "write": 0.5033261307004604,
+              "query": 0.5215504840583421,
+              "E_local_proxy": 0.5154756996057149
+            }
+          ],
+          "median_E_local_proxy": 0.515476
+        }
+      }
+    },
+    "uniform64": {
+      "medians": {
+        "baseline": {
+          "write": {
+            "T_seconds": 0.7362421710004128,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7155712
+          },
+          "query": {
+            "T_seconds": 0.5190275430013571,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 7970816
+          }
+        },
+        "candidate": {
+          "write": {
+            "T_seconds": 0.7097801269992488,
+            "B_local_all_devices_bytes": 6066176,
+            "M_cgroup_peak_bytes": 7118848
+          },
+          "query": {
+            "T_seconds": 0.45873894299984386,
+            "B_local_all_devices_bytes": 6070272,
+            "M_cgroup_peak_bytes": 8019968
+          }
+        }
+      },
+      "aggregation": {
+        "candidate": {
+          "baseline_medians": {
+            "write": {
+              "T_seconds": 0.7362421710004128,
+              "B_local_all_devices_bytes": 6066176,
+              "M_cgroup_peak_bytes": 7155712
+            },
+            "query": {
+              "T_seconds": 0.5190275430013571,
+              "B_local_all_devices_bytes": 6070272,
+              "M_cgroup_peak_bytes": 7970816
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 20151,
+              "write": 0.5014136890573508,
+              "query": 0.5199601587967877,
+              "E_local_proxy": 0.5137780022169754
+            },
+            {
+              "seed": 20152,
+              "write": 0.5051093417236845,
+              "query": 0.5166780908053017,
+              "E_local_proxy": 0.5128218411114293
+            },
+            {
+              "seed": 20153,
+              "write": 0.5069788954062585,
+              "query": 0.5189162969208697,
+              "E_local_proxy": 0.5149371630826659
+            }
+          ],
+          "median_E_local_proxy": 0.513778
+        }
+      }
+    }
+  },
+  "material_sha256": "2dc43d4445eb9e5826e609c3a2f9500ccbf1f19f8c9381f99e9dc2e7ffef5c2c",
+  "docker_versions": {
+    "Client": "29.2.1",
+    "Server": "29.2.1"
+  },
+  "matrix_driver_sha256": "4cf285a11a1b1a58fe885e830dbad2c39744158082f3c6de85d85115a2515539",
+  "selected_material_manifest_sha256": "eb2754ec999cd3cced01593cdca82f84846c39f6fbc982ec8d0c2bb233d9f37a"
+}

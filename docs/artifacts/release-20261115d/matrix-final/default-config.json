@@ -1,0 +1,12 @@
+{
+  "images": {
+    "baseline": "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5",
+    "candidate": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+  },
+  "seeds": [
+    20151,
+    20152,
+    20153
+  ],
+  "distribution": "default"
+}

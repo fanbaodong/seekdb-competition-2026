@@ -1,0 +1,83 @@
+{
+  "fresh": {
+    "directory": "/tmp/mvdb-protocol-perf-qdjnbp_3",
+    "header": "MVDB0005",
+    "modes": {
+      "1": 15,
+      "3": 3,
+      "2": 9,
+      "0": 18
+    },
+    "old001_roundtrip": false,
+    "rows_per_table": 13,
+    "file_sha256": "83dd6f8db4dc45e0e573f65b5c1472098772a21c268d0f42a9b552b21a8e5215",
+    "descriptor_targets": [
+      [
+        124,
+        150,
+        1
+      ],
+      [
+        277,
+        303,
+        3
+      ],
+      [
+        430,
+        456,
+        2
+      ],
+      [
+        583,
+        609,
+        1
+      ],
+      [
+        736,
+        762,
+        0
+      ]
+    ]
+  },
+  "corrupt_descriptors_and_frame_boundaries": [
+    {
+      "kind": "mode",
+      "returncode": 1,
+      "stderr": "MiniVectorDB: invalid vector descriptor\n"
+    },
+    {
+      "kind": "reserved",
+      "returncode": 1,
+      "stderr": "MiniVectorDB: invalid vector descriptor\n"
+    },
+    {
+      "kind": "exponent",
+      "returncode": 1,
+      "stderr": "MiniVectorDB: invalid vector descriptor\n"
+    },
+    {
+      "kind": "frame_local_truncated_3",
+      "returncode": 1,
+      "stderr": "MiniVectorDB: truncated vector descriptor\n"
+    },
+    {
+      "kind": "frame_local_truncated_4",
+      "returncode": 1,
+      "stderr": "MiniVectorDB: truncated encoded vector\n"
+    }
+  ],
+  "legacy_checks_run": true,
+  "old001_read_write_compatibility": {
+    "directory": "/tmp/mvdb-protocol-perf-itzz0425",
+    "header": "MVDB0001",
+    "modes": {},
+    "old001_roundtrip": true,
+    "rows_per_table": 13,
+    "file_sha256": "4e987a054bc62a27f56bd3783c77791acd92274a751a27498f1d4e94a5e0cb00",
+    "descriptor_targets": []
+  },
+  "old_engine_rejects005": true,
+  "checks": 8351,
+  "passed": true,
+  "candidate_binary_sha256": "4fc356c883e21ff98678c25d1237f55628af1fdeb0916d735e1a83be391d1f5a"
+}

@@ -6,16 +6,20 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-14 second revision:** a tighter conservative Q4 screen, SIMD survivor
-masks, adaptive dense primary-key storage and strict borrowed JSON input reduce
-work without changing exact answers or commit durability. Compared with 88687c5,
-three-seed native JSONL medians decrease 24.2% for queries and 13.9% for writes.
-Complete Docker default medians decrease 5.5% and 8.7%; write peak memory falls
-about 10%. All three tested distributions improve their local aggregate, while
-cold query-cache construction costs an additional 0.6–2.6 ms. Public protocol,
-crash, compatibility, eight CTest targets and 128 MiB resource checks pass.
-These local measurements do not establish an official E above 5500. See
-[results, limitations and reproduction](docs/validation-20261114-second.md).
+**2026-11-15 revision:** bounded stdin readiness polling reduces request latency
+when the visible CPU quota and affinity allow at least two CPUs. The original
+blocking reader, response flushing, exact answers and commit durability remain.
+Against the confirmed 5ec7106 baseline, independent two-CPU Docker measurements
+show query medians 11.7%–13.2% lower across three distributions; all nine paired
+queries improve. Write medians decrease 2.2%–3.6%, and I/O bytes are identical.
+Polling uses more CPU. Unknown or restricted resources disable it; native tests
+with polling disabled include query regressions up to 8.6%. These measurements
+do not guarantee a formal E above 5500. See the
+[complete results, slow samples and limits](docs/validation-20261115d.md).
+
+The engine retains its conservative Q4/Q7 screening, adaptive primary-key index
+and lossless packed storage. Earlier changes and measurements remain in the
+[previous validation report](docs/validation-20261114-second.md).
 
 ## Build and run
 

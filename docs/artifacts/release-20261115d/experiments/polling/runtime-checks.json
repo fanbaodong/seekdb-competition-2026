@@ -1,0 +1,454 @@
+{
+  "passed": true,
+  "artifacts": "/tmp/mvdb-poll-checks-1q4r_krb",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll32/tests/stdio_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-rbnqltuo/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-poll-checks-1q4r_krb/poll32-stdio_regression"
+      ],
+      "returncode": 0,
+      "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.10560190900105226, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-poll-checks-1q4r_krb/poll32-stdio_regression/mvdb-stdio-vofz9byq\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll32/tests/stdio_cache_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-rbnqltuo/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-poll-checks-1q4r_krb/poll32-stdio_cache_regression"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"queries_verified\": 56, \"sessions\": 2, \"scope\": \"Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes\", \"data_root\": \"/tmp/mvdb-poll-checks-1q4r_krb/poll32-stdio_cache_regression/mvdb-stdio-cache-voncsjht\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll128/tests/stdio_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-hz04s7cy/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-poll-checks-1q4r_krb/poll128-stdio_regression"
+      ],
+      "returncode": 0,
+      "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.1223211699998501, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-poll-checks-1q4r_krb/poll128-stdio_regression/mvdb-stdio-vs1luamz\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll128/tests/stdio_cache_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-hz04s7cy/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-poll-checks-1q4r_krb/poll128-stdio_cache_regression"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"queries_verified\": 56, \"sessions\": 2, \"scope\": \"Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes\", \"data_root\": \"/tmp/mvdb-poll-checks-1q4r_krb/poll128-stdio_cache_regression/mvdb-stdio-cache-5rubuhqz\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/stdio_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-w3v11tg5/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-poll-checks-1q4r_krb/poll512-stdio_regression"
+      ],
+      "returncode": 0,
+      "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.100918496000304, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-poll-checks-1q4r_krb/poll512-stdio_regression/mvdb-stdio-6g1v54q0\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115d-stdin-poll/poll512/tests/stdio_cache_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-w3v11tg5/image/minivectordb\", \"--data\", \"{data_dir}\"]",
+        "--data-root",
+        "/tmp/mvdb-poll-checks-1q4r_krb/poll512-stdio_cache_regression"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"queries_verified\": 56, \"sessions\": 2, \"scope\": \"Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes\", \"data_root\": \"/tmp/mvdb-poll-checks-1q4r_krb/poll512-stdio_cache_regression/mvdb-stdio-cache-5vzdmjfi\"}\n",
+      "stderr": ""
+    }
+  ],
+  "docker_sessions": [
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-9f8bab4a2938474f9cef040b4329ef7c",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-083e0f5f72c447e98e8e369dc1ffc0af,dst=/data",
+        "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":1,\"ok\":true}\n",
+        "{\"affected_rows\":800,\"id\":2,\"ok\":true}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":3,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[0],[1]]}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 37: syntax error while parsing value - invalid string: control character U+0000 (NUL) must be escaped to \\\\u0000; last read: '\\\"SELECT<U+0000>'\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":5,\"ok\":true}\n",
+        "{\"affected_rows\":1,\"id\":6,\"ok\":true}\n",
+        "{\"id\":7,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[8000]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-2c6f263436634cd2a177722d611c6f25",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-083e0f5f72c447e98e8e369dc1ffc0af,dst=/data",
+        "sha256:24c5bddeddbe0b7afe37a3ee62f1e3a6dfee8c95fa398920963a1f270f6c89f5"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":8,\"ok\":true,\"columns\":[\"id\"],\"rows\":[]}\n",
+        "{\"id\":9,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[799]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-e44be93f8b5e430b95982b40894b3648",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-2a222f98c5934807b830529195641faa,dst=/data",
+        "sha256:4968330940a9f6ae4f27bb2d51a1c17bb1390fcd68a76543430511192b9d5b9f"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":1,\"ok\":true}\n",
+        "{\"affected_rows\":800,\"id\":2,\"ok\":true}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":3,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[0],[1]]}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 37: syntax error while parsing value - invalid string: control character U+0000 (NUL) must be escaped to \\\\u0000; last read: '\\\"SELECT<U+0000>'\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":5,\"ok\":true}\n",
+        "{\"affected_rows\":1,\"id\":6,\"ok\":true}\n",
+        "{\"id\":7,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[8000]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-1044eae2f74b4991aaf34aa104cc1ff9",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-2a222f98c5934807b830529195641faa,dst=/data",
+        "sha256:4968330940a9f6ae4f27bb2d51a1c17bb1390fcd68a76543430511192b9d5b9f"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":8,\"ok\":true,\"columns\":[\"id\"],\"rows\":[]}\n",
+        "{\"id\":9,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[799]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-121a9c64ecfe484699eb5b50abb7f12a",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-4df0692517964026b6fecb683175abb0,dst=/data",
+        "sha256:eae3d080abaa89979a552993c32805bda1d5c6ea4e0843b17521a1f3994e88cb"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":1,\"ok\":true}\n",
+        "{\"affected_rows\":800,\"id\":2,\"ok\":true}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":3,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[0],[1]]}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 37: syntax error while parsing value - invalid string: control character U+0000 (NUL) must be escaped to \\\\u0000; last read: '\\\"SELECT<U+0000>'\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":5,\"ok\":true}\n",
+        "{\"affected_rows\":1,\"id\":6,\"ok\":true}\n",
+        "{\"id\":7,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[8000]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-ec13bf6588784d329cf562ae873e4775",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-4df0692517964026b6fecb683175abb0,dst=/data",
+        "sha256:eae3d080abaa89979a552993c32805bda1d5c6ea4e0843b17521a1f3994e88cb"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":8,\"ok\":true,\"columns\":[\"id\"],\"rows\":[]}\n",
+        "{\"id\":9,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[799]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-a6227de5147b4b2c9e6b0b566ab00207",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-419bbcc447204790b2990767dd115e16,dst=/data",
+        "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":1,\"ok\":true}\n",
+        "{\"affected_rows\":800,\"id\":2,\"ok\":true}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":3,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[0],[1]]}\n",
+        "{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"[json.exception.parse_error.101] parse error at line 1, column 37: syntax error while parsing value - invalid string: control character U+0000 (NUL) must be escaped to \\\\u0000; last read: '\\\"SELECT<U+0000>'\"},\"id\":null,\"ok\":false}\n",
+        "{\"id\":5,\"ok\":true}\n",
+        "{\"affected_rows\":1,\"id\":6,\"ok\":true}\n",
+        "{\"id\":7,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[8000]]}\n"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mvdb-poll-boundary-f36dc64558b8461aba4c17bba155d6c9",
+        "--cpus",
+        "2",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "128",
+        "--mount",
+        "type=volume,src=mvdb-poll-data-419bbcc447204790b2990767dd115e16,dst=/data",
+        "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a"
+      ],
+      "lines": [
+        "{\"type\":\"ready\"}\n",
+        "{\"id\":8,\"ok\":true,\"columns\":[\"id\"],\"rows\":[]}\n",
+        "{\"id\":9,\"ok\":true,\"columns\":[\"id\"],\"rows\":[[799]]}\n"
+      ],
+      "stderr": ""
+    }
+  ],
+  "variants": {
+    "poll32": {
+      "image": "sha256:4968330940a9f6ae4f27bb2d51a1c17bb1390fcd68a76543430511192b9d5b9f",
+      "binary": "/tmp/mvdb-d-production-rbnqltuo/image/minivectordb",
+      "binary_sha256": "692d43bac028978051832edf6ee3b6952e37f5f6acb4288796437f70b97e76a1",
+      "regular_file_responses": [
+        {
+          "type": "ready"
+        },
+        {
+          "id": 1,
+          "ok": true
+        },
+        {
+          "id": 2,
+          "ok": true,
+          "columns": [
+            "id"
+          ],
+          "rows": []
+        }
+      ],
+      "Docker_boundaries_match_baseline": true
+    },
+    "poll128": {
+      "image": "sha256:eae3d080abaa89979a552993c32805bda1d5c6ea4e0843b17521a1f3994e88cb",
+      "binary": "/tmp/mvdb-d-production-hz04s7cy/image/minivectordb",
+      "binary_sha256": "b38a3dc3ee14895678977d31770c2b910db20d58d1e4e31dcfc76fc0d442aeeb",
+      "regular_file_responses": [
+        {
+          "type": "ready"
+        },
+        {
+          "id": 1,
+          "ok": true
+        },
+        {
+          "id": 2,
+          "ok": true,
+          "columns": [
+            "id"
+          ],
+          "rows": []
+        }
+      ],
+      "Docker_boundaries_match_baseline": true
+    },
+    "poll512": {
+      "image": "sha256:988bfaa56ddea8d56cd02f70d2ae95033b75b2e4b4c05d62b8679db578b0902a",
+      "binary": "/tmp/mvdb-d-production-w3v11tg5/image/minivectordb",
+      "binary_sha256": "4fc356c883e21ff98678c25d1237f55628af1fdeb0916d735e1a83be391d1f5a",
+      "regular_file_responses": [
+        {
+          "type": "ready"
+        },
+        {
+          "id": 1,
+          "ok": true
+        },
+        {
+          "id": 2,
+          "ok": true,
+          "columns": [
+            "id"
+          ],
+          "rows": []
+        }
+      ],
+      "Docker_boundaries_match_baseline": true
+    }
+  },
+  "scope": "Correctness only; native policy disabled, Docker policy2CPU enabled by same-header probe"
+}

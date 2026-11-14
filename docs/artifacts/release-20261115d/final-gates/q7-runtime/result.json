@@ -1,0 +1,269 @@
+{
+  "passed": true,
+  "artifact_directory": "/tmp/mvdb-q7-runtime-n3au59gk",
+  "counters_required": false,
+  "binaries": {
+    "baseline": {
+      "path": "/tmp/mvdb-c-release-wai29rbc/current68/minivectordb",
+      "sha256": "55772f1567b7b875ada08c4237780520cabc2edbbe4fd41ea3db670bd3893919"
+    },
+    "candidate": {
+      "path": "/tmp/mvdb-c-release-wai29rbc/image/minivectordb",
+      "sha256": "4fc356c883e21ff98678c25d1237f55628af1fdeb0916d735e1a83be391d1f5a"
+    }
+  },
+  "script_sha256": "29725ee7ca68d5ca55565f1b39a5974d156f978f55c60d7db3a8a88d45e331aa",
+  "cases": [
+    {
+      "name": "mutation",
+      "responses": 141,
+      "oracle_queries": 112,
+      "oracle_cells": 16724,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [
+        {
+          "label": "Q7 warmup before heap boundaries",
+          "responses": 19,
+          "oracle_queries": 8
+        },
+        {
+          "label": "group and fallback filters, query outside code range",
+          "responses": 59,
+          "oracle_queries": 48
+        },
+        {
+          "label": "transaction visibility and rollback",
+          "responses": 86,
+          "oracle_queries": 70
+        },
+        {
+          "label": "failed statement retained earlier transaction rows",
+          "responses": 109,
+          "oracle_queries": 88
+        },
+        {
+          "label": "restart and alternating table/dimension",
+          "responses": 141,
+          "oracle_queries": 112
+        }
+      ],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": true
+      }
+    },
+    {
+      "name": "dim-2",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-31",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-32",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-33",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-127",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-129",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-511",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-512",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-513",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "dim-4096",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "near_constant",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "extreme",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "signed_zero",
+      "responses": 27,
+      "oracle_queries": 19,
+      "oracle_cells": 3266,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": false,
+        "budget_rejection": false,
+        "invalidation": false
+      }
+    },
+    {
+      "name": "budget",
+      "responses": 156,
+      "oracle_queries": 30,
+      "oracle_cells": 756,
+      "restarts": 1,
+      "counters": [],
+      "checkpoints": [],
+      "counter_totals": {},
+      "required_path_evidence": {
+        "screening": true,
+        "budget_rejection": true,
+        "invalidation": false
+      }
+    }
+  ]
+}

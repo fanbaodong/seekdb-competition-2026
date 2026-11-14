@@ -1,0 +1,513 @@
+{
+  "passed": true,
+  "queries_verified": 56,
+  "sessions": 2,
+  "scope": "Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes",
+  "answers": [
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1003,
+        1
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": false,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        2
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 0,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 1,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 2,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    },
+    {
+      "filtered": true,
+      "repeat": 3,
+      "ids": [
+        1001,
+        1,
+        3
+      ]
+    }
+  ],
+  "data_root": "/tmp/mvdb-stdio-cache-6pgvhhr8"
+}

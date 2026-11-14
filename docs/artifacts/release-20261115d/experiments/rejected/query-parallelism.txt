@@ -1,0 +1,90 @@
+Decision: do not implement query threading in this round.
+
+The measurements do not establish enough opportunity to justify a production
+worker, task cancellation, shared-index lifetime rules or additional memory.
+No canonical runtime was changed. No parallel database candidate was built.
+The build/measurement CPU was returned after run.json completed successfully.
+
+Prior evidence
+perf-20261113d/query-layout/README.md and round-ledger-23.json describe seven
+layout/heap hypotheses, not a persistent-worker experiment. The concrete prior
+parallel implementation is perf-20261113e/prepare.py and parallel.cpp. It already
+uses a lazy persistent std::thread, condition-variable dispatch/wait, two local
+exact TopK heaps, >=4096 rows, dimensions>=64 and K<=128, then merges results.
+Its three-seed query median was0.261330 ->0.336151 seconds, +28.63%. Therefore
+route B, two independently screened partitions, is an old failed mechanism.
+Adding a persistent worker is not a new distinction; the earlier worker already
+persisted. Current Q4/Q7 screening shortens each query further. Although adapting
+the old partition loop to compressed indexes would be new code, it does not
+remove wakeup cost or two looser local thresholds and is not justified here.
+
+Route A would differ: a worker computes only independent Q4 integer lower
+bounds or Q7 integer distances, while the main thread keeps the original row
+order, one heap and every conservative threshold/tie decision. This avoids the
+two-heap pruning problem, but still requires dispatch, publication, waiting,
+bounded scratch and an unconditional job-lifetime barrier before cache/remap
+changes. A streaming ring introduces more synchronization points; a single job
+for the latter half of a scan hides some dispatch behind the first half but can
+only remove part of the lower-bound work. Neither design was implemented.
+
+Fresh diagnostic
+Canonical source5ec7106834a39fc6747c23360df91a8f715cd1e3 was exported independently.
+Only diagnostic counters/timers were added to external source. Query output,
+original full-sort oracle and restart bitwise row validation were unchanged.
+One seed16211, three distributions,10000 rows,128 dimensions,1000 timed queries,
+K10, original warmups; the query workload alternates10000-row unfiltered and
+1000-row filtered scans. Taskset allowed guest CPUs0,1; these are not asserted
+to be distinct host physical cores. All three full-oracle/restart runs passed.
+Diagnostic native compiler is GCC13.3, not a new actual production build.
+
+The sampled context measures one in64 Q4/Q7 kernel calls, counts all calls, and
+times complete stages. Samples remain timing-instrumented estimates, not a
+rigorous uniform-cost upper bound. Original preliminary unsampled source and
+manifest remain in the parent directory, unbuilt and unmeasured; sampled/context
+is the compiled diagnostic. No original source/evidence was replaced.
+
+Large-scan stage observations (microseconds per stage/query)
+distribution  stage  queries  actual kernel calls/query  samples  inclusive extrapolated kernel  whole stage
+default       Q4     511      318.973                    2554     27.536                        56.542
+uniform64     Q4     511      318.973                    2555     24.856                        54.392
+normal        Q7     511      2492.000                   19897    75.238                        62.815
+
+Q4's roughly319 calls reflect grouped/padded32-row blocks, not a claim that
+10000/32 is the exact block count. Normal also has one initial weak-Q4 probe:
+four kernel calls, one sample; that tiny sample is not representative or used
+to estimate an optimization. Warmup and first/restart queries are included in
+the aggregate stage counters and explicitly differ from the1000 wall-timed
+queries. run.json retains counters, sample coverage and exact totals.
+
+The Q7 extrapolation exceeds the entire measured Q7 stage. This directly shows
+that sampling/timer overhead and the costs of very small kernels prevent using
+that estimate as removable work. It must not be advertised as75 microseconds
+of parallel opportunity. Subtracting an empty-clock median is not a rigorous
+correction either: the instrumented generated code and cache behavior differ.
+
+Independent persistent-worker empty-task diagnostic
+Three rounds, each100 warmups and10000 sleep/condition-variable roundtrips;
+no busy waiting. Full raw values retained in run.json.
+round  median us  p90 us  p99 us  max us
+0      20.770     24.425  48.280  733.284
+1      20.943     25.284  55.562  723.193
+2      21.437     25.148  51.643  1495.014
+Empty consecutive clock calls have median12ns in all three rounds. The worker
+result measures total dispatch/completion of a sleeping empty worker; actual
+producer work can overlap some cost, so this is not a fixed additive penalty
+or a mathematical proof that every pipeline is slower.
+
+Conservative assessment
+The Q4 inclusive kernel estimate is of the same order as one measured worker
+roundtrip, and only large scans qualify. Q7's sampling estimate is contaminated.
+Neither result supplies a credible large end-to-end gain, much less a route to
+an official5500 score. The old partitioned worker had already regressed. A
+carefully overlapped pipeline might improve some workloads, but that remains
+an unproven possibility; it is not enough to justify a complex implementation.
+Stop this route now and prioritize the independently assigned small projection
+reuse candidate. Do not keep adding thread variants to find a favorable sample.
+
+Evidence: sampled/manifest.json, sampled/change.patch, build.json, run.json,
+prepare.py, build_and_run.py and wakeup.cpp. Database native logs are retained
+at each trial's recorded directory. Native driver RSS is not database M; no
+new B/M or official-score estimate was made. All slow wakeups remain present.
