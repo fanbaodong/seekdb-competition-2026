@@ -93,7 +93,7 @@ void verify_index(const std::vector<std::vector<float>>& rows,const q7::Index& i
  auto invalid=queries.front();invalid[0]=INFINITY;require(!index.query(invalid).eligible,"infinite query accepted");
  invalid[0]=NAN;require(!index.query(invalid).eligible,"NaN query accepted");
  invalid=queries.front();invalid.pop_back();require(!index.query(invalid).eligible,"wrong dimension query accepted");
- invalid=queries.front();invalid[0]=std::nextafter(static_cast<float>(index.hi),INFINITY);require(!index.query(invalid).eligible,"outside-range query accepted");
+ invalid=queries.front();invalid[0]=std::nextafter(static_cast<float>(index.hi),INFINITY);require(index.query(invalid).eligible==std::isfinite(invalid[0]),"finite clipped query eligibility");
 }
 
 struct Candidate{size_t id;double distance;};
@@ -149,6 +149,67 @@ void numeric_cases(){
   require(index.integer_distance(1,index.query(endpoints[0]))==int32_t(width*16129),"maximum integer distance reverse");
  }
 }
+
+q7::Index index_with_clipped_range(const std::vector<std::vector<float>>& rows,float low,float high){
+ // The range is a test input, independent of any sampling policy. Production
+ // normalization, quantization, and radius routines perform every conversion.
+ q7::Index index;index.rows=rows.size();index.dimensions=rows[0].size();index.stride=(index.dimensions+31)/32*32;
+ index.lo=low;index.hi=high;index.step=(index.hi-index.lo)/127.0;
+ require(index.step>0&&std::isfinite(index.step),"clipped test scale");
+ const double g2=q7::gamma(2);index.alpha=q7::div_up(g2,q7::downward(1-g2));
+ index.residual_denominator=q7::downward(1-q7::gamma(index.dimensions+3));index.kernel_denominator=index.residual_denominator;
+ index.codes.assign(index.rows*index.stride,0);index.source_stat.resize(index.rows);index.radius.resize(index.rows);
+ for(size_t i=0;i<index.rows;++i)index.radius[i]=q7::float_up(index.normalized_code(rows[i],index.codes.data()+i*index.stride,&index.source_stat[i]));
+ return index;
+}
+
+void clipped_range_cases(){
+ const float largest=std::numeric_limits<float>::max(),tiny=std::numeric_limits<float>::denorm_min();
+ require(std::isinf(q7::float_up(double(largest)*2)),"overflowing source radius must become infinity");
+ require(std::isinf(q7::float_up(std::numeric_limits<double>::max())),"huge source radius must become infinity");
+ require(std::isinf(q7::float_up(INFINITY)),"infinite source radius must remain infinity");
+ const float large=std::ldexp(1.0f,100);
+ const std::array<std::array<float,2>,5> ranges={{{-1,1},{0,tiny},{1,std::nextafter(1.0f,INFINITY)},
+                                                {-largest/2,largest/2},{large,std::nextafter(large,INFINITY)}}};
+ std::mt19937 rng(0x71626f75);uint64_t infinite_sources=0,outside_sources=0,outside_queries=0;
+ for(size_t width:{size_t(32),size_t(33),size_t(127),size_t(128),size_t(129),size_t(511),size_t(512)}){
+  for(const auto& range:ranges){
+   std::vector<std::vector<float>> rows(40,std::vector<float>(width));
+   for(size_t i=0;i<rows.size();++i)for(size_t j=0;j<width;++j){
+    const uint32_t bits=(uint32_t(rng())&0x807fffffu)|(uint32_t(1+rng()%254)<<23);rows[i][j]=from_bits(bits);
+   }
+   const std::array<float,10> special={0.0f,-0.0f,range[0],range[1],largest,-largest,tiny,-tiny,0.5f,-0.5f};
+   for(size_t i=0;i<special.size();++i)std::fill(rows[i].begin(),rows[i].end(),special[i]);
+   // Late equal-distance rows must survive clipping even after an earlier
+   // candidate fills the heap. Rows 38/39 also test bit-identical duplicates.
+   rows[38]=rows[0];rows[39]=rows[0];
+   const auto index=index_with_clipped_range(rows,range[0],range[1]);
+   for(size_t i=0;i<rows.size();++i){infinite_sources+=std::isinf(index.radius[i]);for(float value:rows[i])outside_sources+=double(value)<index.lo||double(value)>index.hi;}
+   std::vector<std::vector<float>> queries(rows.begin(),rows.begin()+10);
+   auto adjacent=rows[0];adjacent[0]=std::nextafter(range[1],INFINITY);require(std::isfinite(adjacent[0]),"finite adjacent test query");queries.push_back(adjacent);
+   for(const auto& query:queries)for(float value:query)outside_queries+=double(value)<index.lo||double(value)>index.hi;
+   verify_index(rows,index,queries);
+   heap_tail_cases(rows,index);
+   // An infinite radius must disable rejection for that source even when the
+   // integer code distance is maximal and the heap threshold is zero.
+   const auto q=index.query(queries.front());const double threshold=index.normalized_threshold(0,q);
+   for(size_t i=0;i<rows.size();++i)if(std::isinf(index.radius[i]))require(!index.reject(i,q,threshold),"infinite source radius rejected");
+   // Explicitly visit all rows in reverse so equal-distance smaller IDs arrive
+   // after larger IDs. Independent full sorting decides the expected TopK.
+   std::vector<size_t> ids;for(size_t i=rows.size();i>0;--i)ids.push_back(i-1);
+   for(size_t limit:{size_t(1),size_t(2),size_t(3),size_t(10),size_t(33),size_t(50)}){
+    std::vector<Candidate> expected;for(size_t id:ids)expected.push_back({id,reference_distance(rows[id],queries[0])});
+    std::sort(expected.begin(),expected.end(),better);expected.resize(std::min(limit,expected.size()));
+    for(bool block:{false,true}){const auto actual=heap_query(rows,index,queries[0],ids,limit,block);
+     require(actual.size()==expected.size(),"clipped heap size");for(size_t i=0;i<actual.size();++i){require(actual[i].id==expected[i].id,"clipped equal-distance primary key");require(actual[i].distance==expected[i].distance,"clipped exact distance");}
+    }
+   }
+  }
+ }
+ require(infinite_sources>0&&outside_sources>0&&outside_queries>0,"clipped tests did not exercise intended domain");
+ std::cout<<"CLIPPED_DOMAIN infinite_sources="<<infinite_sources<<" outside_sources="<<outside_sources<<" outside_queries="<<outside_queries<<'\n';
+}
+
 }
 int main(){
 #if defined(__GNUC__) && defined(__x86_64__)
@@ -156,7 +217,7 @@ int main(){
 #else
  std::cout<<"Q7 numeric regression skipped: unsupported target\n";return 77;
 #endif
- try{next_up_cases();numeric_cases();std::cout<<"{\"passed\":true,\"checks\":"<<checks<<",\"block4\":true,\"guard_pages\":";
+ try{next_up_cases();numeric_cases();clipped_range_cases();std::cout<<"{\"passed\":true,\"checks\":"<<checks<<",\"block4\":true,\"guard_pages\":";
 #ifdef __linux__
   std::cout<<"true";
 #else

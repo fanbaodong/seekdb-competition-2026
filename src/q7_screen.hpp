@@ -25,7 +25,12 @@ inline double mul_up(double a,double b){return upward(a*b);}
 inline double div_up(double a,double b){return upward(a/b);}
 inline double sqrt_up(double value){return upward(std::sqrt(value));}
 inline double gamma(size_t k){const double ku=mul_up(double(k),0x1p-53);return div_up(ku,downward(1-ku));}
-inline float float_up(double value){return std::nextafter(static_cast<float>(value),std::numeric_limits<float>::infinity());}
+inline float float_up(double value){
+ // A clipping residual can exceed float32 even though all input coordinates
+ // are finite. Infinity disables rejection for that row/block conservatively.
+ if(value>double(std::numeric_limits<float>::max()))return std::numeric_limits<float>::infinity();
+ return std::nextafter(static_cast<float>(value),std::numeric_limits<float>::infinity());
+}
 
 struct Query {
  bool eligible=false;int32_t norm=0;double radius=0;
@@ -94,7 +99,9 @@ struct Index {
  }
  Query query(const std::vector<float>& values)const{
   Query q;if(values.size()!=dimensions)return q;
-  for(float x:values)if(!std::isfinite(x)||double(x)<lo||double(x)>hi)return q;
+  // Out-of-interval values remain eligible because normalized_code measures
+  // the actual unclipped z minus the clamped code in the certified radius.
+  for(float x:values)if(!std::isfinite(x))return q;
   q.code.assign(stride,0);q.shifted.assign(stride,int8_t(-64));
   q.radius=normalized_code(values,q.code.data(),nullptr);
   for(size_t j=0;j<dimensions;++j){q.norm+=int32_t(q.code[j])*int32_t(q.code[j]);q.shifted[j]=int8_t(int(q.code[j])-64);}

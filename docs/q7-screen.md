@@ -1,11 +1,13 @@
-# Exact Q7 screening and packed survivor hints
+# Guarded Q7 screening and packed survivor hints
 
-This note describes the selected implementation. All optimizations preserve the original final distance and primary-key ordering. It makes no official score prediction.
+This note describes the guarded Q7 coding interval implementation. It preserves
+the original final distance and primary-key ordering and makes no official
+score prediction. See validation-20261116g.md for measured benefits and limitations.
 
 | File | SHA-256 |
 | --- | --- |
-| `src/engine.cpp` | `0514aa40471c7c10174b6587b26e3a29b80e8c7df54a571eb458092da513eac7` |
-| `src/q7_screen.hpp` | `67c20b5e99c896aab02b1cdd62c637fff199e0cdfcdffe17927b584ce1ad4297` |
+| `src/engine.cpp` | `533eb3df79cbd1e55727b28258528fe6471b5ba1ab95ba05bd32aae0bb00cebe` |
+| `src/q7_screen.hpp` | `a63761f37f3a3ee9c1bdc51f52019eca7a5e4e0159655183a2d17eea99d03e73` |
 | `src/packed_vector.hpp` | `6cbc2d697cba89f52ae7d601a209a8fd759799251fd4eba3a5f3fe476da99c16` |
 
 ## Contract and arithmetic assumptions
@@ -49,8 +51,13 @@ infinity and cannot justify rejection; an unavailable bound retains candidates.
 
 ## Geometry uses the actual stored scale
 
-Let `L` and `H` be the finite binary32 source extrema represented exactly as
-binary64. The index uses the actual stored positive binary64 value
+Let `L` and `H` be finite binary32 coding-interval endpoints represented exactly
+as binary64. They come from the bounded sampled interval with padding and global
+clamping described in [Q7 clipping bounds](q7-clipped-screen.md), or from its
+observed-range fallback. The sampled interval is adopted only when the observed
+global span is strictly greater than twice its padded, rounded span. This is a
+performance admission rule, not a premise of the residual proof. The index uses
+the actual stored positive binary64 value
 
 ```
 S = fl((H-L)/127).
@@ -66,20 +73,18 @@ with the same stored constants on both sides,
 z - zq = (x-query)/S.
 ```
 
-Nonconstant finite binary32 data give finite positive `S`. Source coordinates
-and admitted query coordinates are within `[L,H]`; a constant range or an
-out-of-range query uses the existing scan. The normalized coordinates are near
-`[0,127]`. The smallest possible nonzero binary32 difference is `2^-149`, while
-the largest relevant scale is below `2^123`. Thus even very small nonzero
-normalized coordinates are above roughly `2^-272`. Their squared nonzero
-residuals remain far above the smallest binary64 normal value. Differences
-near a nonzero integer code are also separated by ordinary binary64 spacing.
-Original-distance differences and squares are similarly safe in binary64:
-nonzero source differences are at least `2^-149`, and a 512-term squared-distance
-sum is far below binary64 overflow. These domain facts justify the relative
-error analysis for the primary subtraction, square, and sum operations.
-The small outward-correction quantities still use outward arithmetic, including
-its explicit zero/subnormal behavior.
+Distinct finite binary32 endpoints give finite positive `S`, between `2^-156`
+and `2^123`. Source and finite query coordinates may lie outside `[L,H]`; codes
+are clamped while the complete residual is retained. Their normalized magnitude
+is below `2^285`. The smallest nonzero normalized coordinate is above roughly
+`2^-272`, and residuals near a nonzero integer code are separated by ordinary
+binary64 spacing. A 512-term normalized residual-square sum stays below
+`2^580`, with nonzero terms far above binary64 underflow. Original-distance
+differences, squares, and sums likewise stay in the safe binary64 domain.
+These facts preserve the relative-error analysis without requiring an
+inside-interval input. Small outward corrections retain their explicit
+zero/subnormal behavior. See the clipping note for the endpoint construction
+and the separate global-range metadata retained across regrouping.
 
 ## Source and query residual bounds
 
@@ -121,11 +126,16 @@ R = add_up(sqrt_up(div_up(rhat,D)),
 ```
 
 Since `0 < D <= 1-gamma(n+3)`, the triangle inequality gives
-`R >= ||z-c||_2`. The source radius is then converted to binary32 and moved one
-representable binary32 value toward positive infinity. This encloses the
-binary64 `R` even when round-to-nearest conversion rounded downward. Conversion
-back to binary64 is exact under the stated environment. A zero radius may be
-represented by a small positive bound; this only weakens rejection.
+`R >= ||z-c||_2`, including values clipped to an endpoint code. A source radius
+above the finite binary32 maximum explicitly becomes positive infinity before
+narrowing. Otherwise it is converted to binary32 and advanced one representable
+value toward positive infinity, enclosing `R` even if the conversion rounded
+downward. Conversion back to binary64 is exact under the stated environment.
+An infinite source radius disables Q7 rejection for that row, or for a four-row
+block that uses it in the maximum radius. A zero radius may become a small
+positive bound; this only weakens rejection. The actual normalization residual
+must never be replaced by the residual of a coordinate already clipped to
+`[L,H]`.
 
 The query uses exactly the same residual construction, retaining its radius
 `Rq` in binary64. Quantizing the query does not eliminate its error term.
@@ -256,8 +266,9 @@ execution path, without applying an unsuitable group map.
 Other admission requirements include AVX2 availability, 32–512 dimensions, at
 least 256 visible rows, 32-bit representable cached offsets, a bounded table
 name, a nonconstant finite source range, and sufficient index capacity.
-Out-of-range query coordinates, unavailable finite query bounds, or unsupported
-dimensions retain the original scan. Queries that decline Q7 do not consume an
+Finite out-of-interval query coordinates remain eligible through their complete
+residual bound. Nonfinite coordinates, unavailable finite query bounds, or
+unsupported dimensions decline Q7. Queries that decline Q7 do not consume an
 incomplete Q7 heap. Original persistent offsets remain 64-bit; only an admitted
 auxiliary index narrows them after checking the file-end bound.
 
@@ -284,7 +295,11 @@ Q4 retains its existing 1 MiB admission limit. Q7 uses a separate explicit
 2 MiB coarse-index limit, with Q4 and Q7 code payloads mutually exclusive.
 Before a Q7 build or regroup, the old payload is released. The builder streams
 one source row at a time through at most 512 floats; it does not use the test
-helper that accepts a full `vector<vector<float>>` table copy.
+helper that accepts a full `vector<vector<float>>` table copy. The interval
+sampler visits at most 8,192 coordinates in whole rows, using four streaming
+extrema and bounded scalar metadata. It allocates no sample array and adds no
+persistent index payload. Its padding is clamped against the true global range,
+which remains separate from the Q7 coding interval across regrouping.
 
 Q7's checked byte expression is
 
@@ -318,7 +333,7 @@ extra index records; it does not imply that physical I/O is invariant.
 
 ## Packed-only prefetch interaction
 
-This release includes packed-only survivor prefetch hints.
+The candidate retains packed-only survivor prefetch hints.
 
 The reviewed combination also issues Q4 prefetch hints only after a successful
 build confirms every referenced vector uses a packed descriptor. Hints visit
@@ -333,7 +348,12 @@ path, and a later successful Q4 build recomputes the flag. No old flag can turn
 the Q7 shared layout into a valid Q4 payload.
 
 The companion numerical, runtime-visibility, recovery, and resource tests are
-independent checks of these invariants. Core timings, complete JSONL/Docker
+independent checks of these invariants. The clipped numeric regression supplies
+coding intervals independently of sampling and checks huge/tiny finite inputs,
+infinite source radii, exact-threshold equality, and primary-key ties. Finite
+out-of-interval queries are expected to remain eligible; NaN, infinity, and
+dimension mismatch are not. These checks do not extend the stated floating-point
+environment contract. Core timings, complete JSONL/Docker
 measurements, and competition results are different measurements and belong
 in their separate reports. This design note changes no Agent Prompt material
 and promises no particular online score.

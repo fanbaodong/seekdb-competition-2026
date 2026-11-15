@@ -638,6 +638,35 @@ struct Engine::Impl {
    for(size_t first=0;first<q4_rows.size();){size_t last=q4_rows.size();if(grouping!=q4_no_column){last=first+1;while(last<q4_rows.size()&&q4_compare_rows(t,q4_rows[first],q4_rows[last],grouping)==0)++last;}
     q4_groups.push_back({static_cast<uint32_t>(first),static_cast<uint32_t>(last-first),0});first=last;
    }
+   // Choose a robust coding interval from a bounded deterministic sample.
+   // This affects codes only: normalized_code retains the full clipping
+   // residual for every source/query coordinate, including unsampled extremes.
+   // Track order statistics with duplicates (not distinct values), so exactly
+   // one sampled low/high outlier is trimmed. No sample array is allocated.
+   const double data_lo=lo,data_hi=hi;
+   const size_t sample_rows=std::min(q4_rows.size(),size_t(8192)/width);
+   double low_first=INFINITY,low_second=INFINITY,high_first=-INFINITY,high_second=-INFINITY;
+   for(size_t sample=0;sample<sample_rows;++sample){
+    const size_t at=static_cast<size_t>(uint64_t(sample)*(q4_rows.size()-1)/(sample_rows-1));
+    for(size_t j=0;j<width;++j){
+     const double value=vector_component(q4_rows[at].vector,j,width);
+     if(value<low_first){low_second=low_first;low_first=value;}else if(value<low_second)low_second=value;
+     if(value>high_first){high_second=high_first;high_first=value;}else if(value>high_second)high_second=value;
+    }
+   }
+   if(std::isfinite(low_second)&&std::isfinite(high_second)&&high_second>low_second){
+    // Allow a small halo around the sample, preserving most ordinary tails.
+    // Endpoints remain finite float32 and never exceed the observed data range.
+    const double padding=(high_second-low_second)*0.125;
+    const double sampled_lo=double(float(std::max(data_lo,low_second-padding)));
+    const double sampled_hi=double(float(std::min(data_hi,high_second+padding)));
+    // Keep ordinary distributions on the original interval. Narrow it only
+    // when the global span is at least twice the padded sampled span; this
+    // is an efficiency heuristic, never a premise of the residual bound.
+    if(data_hi-data_lo>2*(sampled_hi-sampled_lo)){
+     lo=sampled_lo;hi=sampled_hi;
+    }
+   }
    auto& index=q7_index;index.rows=q4_rows.size();index.dimensions=width;index.stride=stride;index.lo=lo;index.hi=hi;index.step=(hi-lo)/127.0;
    const double g2=q7::gamma(2);index.alpha=q7::div_up(g2,q7::downward(1-g2));index.residual_denominator=q7::downward(1-q7::gamma(width+3));index.kernel_denominator=index.residual_denominator;
    index.codes.assign(index.rows*stride,0);index.source_stat.resize(index.rows);index.radius.resize(index.rows);
@@ -648,7 +677,7 @@ struct Engine::Impl {
    for(size_t i=0;i<q4_rows.size();++i){for(size_t j=0;j<width;++j)values[j]=vector_component(q4_rows[i].vector,j,width);
     index.radius[i]=q7::float_up(index.normalized_code(values,index.codes.data()+i*stride,&index.source_stat[i]));
    }
-   q4_lo=lo;q4_hi=hi;q4_group_column=grouping;q4_group_attempted=regroup||(layout&&q4_group_attempted)||grouping!=q4_no_column;
+   q4_lo=data_lo;q4_hi=data_hi;q4_group_column=grouping;q4_group_attempted=regroup||(layout&&q4_group_attempted)||grouping!=q4_no_column;
    q4_table=name;q7_table=name;MVDB_Q7_COUNT(builds,1);if(regroup)MVDB_Q7_COUNT(group_rebuilds,1);
 #ifdef MVDB_Q7_TEST_COUNTERS
    q7_stats.peak_index_bytes=std::max(q7_stats.peak_index_bytes,uint64_t(actual));
