@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "baseline_commit": "5ec7106834a39fc6747c23360df91a8f715cd1e3",
+  "all_binaries": {
+    "core_benchmark": "da5ec1e9702ad9ca30ffef634221d62d62979defc120c9c912e3410ad9e1a8fd",
+    "core_tests": "49ea05a53b728008208898ce7619252cce3c99e52cecc908a630810cf4b073a7",
+    "dense_index_regression": "c3ce8fb555f7a7419bfd50d12802aa79d8a06212a3e23cdfbb77df711da74b1b",
+    "grouped_topk_regression": "563cca1fef5f970170b45dca69da125f2a1c5d75ebb89240337a2e2512416cfb",
+    "minivectordb": "55772f1567b7b875ada08c4237780520cabc2edbbe4fd41ea3db670bd3893919",
+    "minivectordb-local": "9cbd6fce0a4cfbfc30d237f33838f4b9e8a310241dd86c6b3ecb93cc91f4ad06",
+    "parser_tests": "5cb05cfe896c4eea64b8db0c7545f39de87387aab8723f512d20fcf467c361b6",
+    "query_regression": "d90a642414869e8778d653d39e136dbd0e2ae73207f29b190624cea5a42a0d31",
+    "resource_test": "de4f35a0a40ccc2d69d326f4b7673b1545dada9335cae381d15b310c68cf9db6"
+  },
+  "restored_image": "sha256:f96c7b162da1d9d9bec66ea95bf0589419301912afb1933c310095ddb06ff99b",
+  "ap_sha256": "2dc43d4445eb9e5826e609c3a2f9500ccbf1f19f8c9381f99e9dc2e7ffef5c2c"
+}

@@ -2,7 +2,6 @@
 // Storage and SQL execution remain in the independent Engine implementation.
 #include "db.hpp"
 #include "request_fastpath.hpp"
-#include "bounded_stdin_wait.hpp"
 #include "nlohmann/json.hpp"
 
 #include <cmath>
@@ -148,9 +147,8 @@ int main(int argc, char** argv) {
     auto db = std::make_unique<mvdb::Engine>(directory);
     // Recovery has finished before ready, and ready precedes any input read.
     emit(Json{{"type", "ready"}});
-    bounded_stdin::Wait<512> input_wait;
     std::string line;
-    while ((input_wait.before_read(std::cin), std::getline(std::cin, line))) {
+    while (std::getline(std::cin, line)) {
       Json id = nullptr;
       bool response_started = false;
       try {

@@ -6,16 +6,16 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-15 revision:** bounded stdin readiness polling reduces request latency
-when the visible CPU quota and affinity allow at least two CPUs. The original
-blocking reader, response flushing, exact answers and commit durability remain.
-Against the confirmed 5ec7106 baseline, independent two-CPU Docker measurements
-show query medians 11.7%–13.2% lower across three distributions; all nine paired
-queries improve. Write medians decrease 2.2%–3.6%, and I/O bytes are identical.
-Polling uses more CPU. Unknown or restricted resources disable it; native tests
-with polling disabled include query regressions up to 8.6%. These measurements
-do not guarantee a formal E above 5500. See the
-[complete results, slow samples and limits](docs/validation-20261115d.md).
+**2026-11-15 restoration:** runtime and build inputs are restored to `5ec7106`,
+the user-confirmed version with formal E = 4791.770342. The later polling release
+`7054509` passed functionality but scored E = 3889.006948, despite its favorable
+local Docker measurements. Bounded stdin polling has therefore been removed.
+All nine rebuilt executable hashes match the original baseline image; public,
+core, JSONL and cache visibility checks pass. This restoration retains the
+unchanged AP material that received 3.0 in `7054509`. These are two historical
+results, not a combined formal score for the restored commit. See the
+[restoration verification](docs/restoration-20261115e.md). Earlier polling
+measurements remain as [rejected experiment evidence](docs/validation-20261115d.md).
 
 The engine retains its conservative Q4/Q7 screening, adaptive primary-key index
 and lossless packed storage. Earlier changes and measurements remain in the
@@ -111,14 +111,15 @@ See [design and limits](docs/design.md) for record layout, durability and remain
 index/sort/log-size limits.
 
 The sole Agent Prompt input is `agent/conversation.json`. It preserves the
-November 11 TopK learning process from commit `0538918`: 13 historical records,
-including four actual participant answers, and five complete experiment outputs.
-The original records, results and citation pointers are unchanged; an Agent-authored
-neutral `summary` identifies their scope. These are historical learning records,
-not validation of the current runtime. Later Agent-only performance work is not
-attributed to participant learning.
+November 11 TopK learning process from commit `0538918` and the later genuine
+cache prediction, correction and retest chain: 20 records, six participant
+answers and eight embedded experiment entries. An Agent-authored neutral
+`summary` identifies their scope. These are historical learning records,
+not validation of the current runtime. Agent performance engineering is not
+attributed to participant learning. The material is byte-identical to `7054509`,
+for which the user reported a valid AP score of 3.0.
 
-All learning evidence is embedded in this single 108,785-byte UTF-8 JSON object,
+All learning evidence is embedded in this single 128,595-byte UTF-8 JSON object,
 below the 128 KiB limit. Historical file paths inside it describe original
 provenance; the grader does not need external attachments to read the evidence.
 Current runtime verification is documented separately in the validation records.

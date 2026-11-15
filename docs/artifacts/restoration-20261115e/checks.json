@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "image": "sha256:f96c7b162da1d9d9bec66ea95bf0589419301912afb1933c310095ddb06ff99b",
+  "binaries": {
+    "parser_tests": "5cb05cfe896c4eea64b8db0c7545f39de87387aab8723f512d20fcf467c361b6",
+    "minivectordb-local": "9cbd6fce0a4cfbfc30d237f33838f4b9e8a310241dd86c6b3ecb93cc91f4ad06",
+    "resource_test": "de4f35a0a40ccc2d69d326f4b7673b1545dada9335cae381d15b310c68cf9db6",
+    "core_benchmark": "da5ec1e9702ad9ca30ffef634221d62d62979defc120c9c912e3410ad9e1a8fd",
+    "dense_index_regression": "c3ce8fb555f7a7419bfd50d12802aa79d8a06212a3e23cdfbb77df711da74b1b",
+    "core_tests": "49ea05a53b728008208898ce7619252cce3c99e52cecc908a630810cf4b073a7",
+    "grouped_topk_regression": "563cca1fef5f970170b45dca69da125f2a1c5d75ebb89240337a2e2512416cfb",
+    "query_regression": "d90a642414869e8778d653d39e136dbd0e2ae73207f29b190624cea5a42a0d31",
+    "minivectordb": "55772f1567b7b875ada08c4237780520cabc2edbbe4fd41ea3db670bd3893919"
+  },
+  "checks": [
+    {
+      "name": "official-public",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115e/restored/protocol_check/run.py",
+        "--image",
+        "sha256:f96c7b162da1d9d9bec66ea95bf0589419301912afb1933c310095ddb06ff99b",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115e/restore-gates/public"
+      ],
+      "returncode": 0,
+      "stdout": "sql_crud: PASS \nsql_comparisons: PASS \nsql_ordering: PASS \nsql_empty: PASS \nsql_primary_key: PASS \nsql_unicode: PASS \nsql_bigint: PASS \nsql_unsupported: PASS \nstorage_restart: PASS \nvector_euclidean: PASS \ntransaction_commit: PASS \ntransaction_rollback: PASS \nstorage_mutations: PASS \nstorage_multiple_tables: PASS \nvector_ties_and_filter: PASS \nvector_float32: PASS \nvector_index_maintenance: PASS \ntransaction_failed_insert: PASS \ntransaction_autocommit_atomic: PASS \ntransaction_shutdown_rollback: PASS \nReport: /mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115e/restore-gates/public/result.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "stdio",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115e/restored/tests/stdio_regression.py",
+        "--command",
+        "[\"/tmp/mvdb-d-production-bj1ihp8b/image/minivectordb\", \"--data\", \"{data_dir}\"]"
+      ],
+      "returncode": 0,
+      "stdout": "PASS transport_and_types\nPASS failures_and_continuation\nPASS shutdown_and_eof\nPASS crash_and_repeated_recovery\n{\"kind\": \"supplemental_stdio_regression\", \"passed\": true, \"assertions\": 623, \"sessions\": 9, \"seconds\": 0.11332278199552093, \"suites\": [{\"suite\": \"transport_and_types\", \"passed\": true}, {\"suite\": \"failures_and_continuation\", \"passed\": true}, {\"suite\": \"shutdown_and_eof\", \"passed\": true}, {\"suite\": \"crash_and_repeated_recovery\", \"passed\": true}], \"retained_data\": \"/tmp/mvdb-stdio-gb8zprmz\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "core",
+      "command": [
+        "/tmp/mvdb-d-production-bj1ihp8b/image/core_tests",
+        "--data-root",
+        "/tmp/mvdb-restoration-e-core"
+      ],
+      "returncode": 0,
+      "stdout": "PASS basic_sql\nPASS unicode_and_numbers\nPASS vectors\nPASS transactions\nPASS schema_and_parser\nPASS randomized_exact\nPASS randomized_mutations\nPASS crash_recovery\nPASS crash_unconfirmed_request\nLOCAL_SUPPLEMENTAL_TESTS suites=9 failed=0 assertions=19480\nTest data retained at /tmp/mvdb-restoration-e-core/core-tests-24309-37003858652206\n",
+      "stderr": ""
+    },
+    {
+      "name": "cache",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115e/restored/tests/stdio_cache_regression.py",
+        "--binary",
+        "/tmp/mvdb-d-production-bj1ihp8b/image/minivectordb",
+        "--output",
+        "/mnt/c/Users/Lenovo/Desktop/\u6570\u636e\u5e93\u5927\u8d5b/MiniVectorDB/perf-20261115e/restore-gates/cache.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"queries_verified\": 56, \"sessions\": 2, \"scope\": \"Exact black-box results for repeated 600+ row equality/unfiltered queries, INSERT, in-transaction INSERT, ROLLBACK, failed multirow INSERT and restart; no claim about which internal path executes\", \"data_root\": \"/tmp/mvdb-stdio-cache-yxqpdvlx\"}\n",
+      "stderr": ""
+    }
+  ],
+  "official_evaluation_started": false
+}
