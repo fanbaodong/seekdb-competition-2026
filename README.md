@@ -11,9 +11,10 @@ the user-confirmed version with formal E = 4791.770342. The later polling releas
 `7054509` passed functionality but scored E = 3889.006948, despite its favorable
 local Docker measurements. Bounded stdin polling has therefore been removed.
 All nine rebuilt executable hashes match the original baseline image; public,
-core, JSONL and cache visibility checks pass. This restoration retains the
-unchanged AP material that received 3.0 in `7054509`. These are two historical
-results, not a combined formal score for the restored commit. See the
+core, JSONL and cache visibility checks pass. AP material extends the genuine
+learning records that received 3.0 in `7054509` with ten tested question topics.
+The runtime and AP scores are historical results, not a formal score for this
+new combination. See the
 [restoration verification](docs/restoration-20261115e.md). Earlier polling
 measurements remain as [rejected experiment evidence](docs/validation-20261115d.md).
 
@@ -112,14 +113,18 @@ index/sort/log-size limits.
 
 The sole Agent Prompt input is `agent/conversation.json`. It preserves the
 November 11 TopK learning process from commit `0538918` and the later genuine
-cache prediction, correction and retest chain: 20 records, six participant
-answers and eight embedded experiment entries. An Agent-authored neutral
-`summary` identifies their scope. These are historical learning records,
-not validation of the current runtime. Agent performance engineering is not
-attributed to participant learning. The material is byte-identical to `7054509`,
-for which the user reported a valid AP score of 3.0.
+cache prediction, correction and retest chain. Ten additional question topics
+contain actual participant predictions, local tests and Agent feedback. There
+are 53 records, 17 participant messages and 18 embedded experiment entries.
+The original 20 records are unchanged; the eight original experiment outputs
+are preserved losslessly using JSON whitespace reduction and documented event
+columns. New test excerpts retain the observed outcomes, including mismatches
+and the unresolved duplicate-key response-id boundary. Participant answers are
+not silently corrected. Agent performance engineering and tests are not
+attributed to participant work. The historical 3.0 applies to `7054509`, not to
+this expanded material. An Agent-authored `summary` identifies the scope.
 
-All learning evidence is embedded in this single 128,595-byte UTF-8 JSON object,
+All learning evidence is embedded in this single 130,033-byte UTF-8 JSON object,
 below the 128 KiB limit. Historical file paths inside it describe original
 provenance; the grader does not need external attachments to read the evidence.
 Current runtime verification is documented separately in the validation records.
