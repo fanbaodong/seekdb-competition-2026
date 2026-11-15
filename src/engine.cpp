@@ -1,6 +1,7 @@
 #include "db.hpp"
 #include "dense_index.hpp"
 #include "packed_vector.hpp"
+#include "fraction_codec.hpp"
 #define Q7_FAST_UP 1
 #include "q7_screen.hpp"
 #include <cstdio>
@@ -286,7 +287,8 @@ struct Engine::Impl {
  struct CE {size_t column;bool distance;std::vector<float> query;};
  struct ScanRow {int64_t id;uint32_t row,vector;};
  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
- int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;bool packed_storage=false;
+ int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;bool packed_storage=false;bool fraction_storage=false;
+ mutable uint64_t fraction_cached_offset=UINT64_MAX;mutable std::vector<float> fraction_scratch;
  std::string directory;std::map<std::string,Table> tables;std::vector<Undo> undo;std::vector<char> buffered;
  // Offsets only, never vector copies or query answers. A mutation discards every
  // entry before changing visibility, including statement failure and rollback.
@@ -299,8 +301,8 @@ struct Engine::Impl {
   try {
    if(flock(fd,LOCK_EX|LOCK_NB)!=0)ioerror("lock data");
    struct stat st{};if(fstat(fd,&st))ioerror("stat data");end=st.st_size;
-   if(!end){const char h[]="MVDB0005";write_all(h,8,0);end=8;if(fdatasync(fd))ioerror("sync header");int dfd=::open(directory.c_str(),O_RDONLY|O_DIRECTORY);if(dfd<0)ioerror("open directory");int rc=fsync(dfd);int saved=errno;close(dfd);errno=saved;if(rc)ioerror("sync directory");}
-   remap();if(end<8)fail("CORRUPT","unsupported database header");packed_storage=std::memcmp(mapped,"MVDB0005",8)==0;if(!packed_storage&&std::memcmp(mapped,"MVDB0001",8))fail("CORRUPT","unsupported database header");recover();
+   if(!end){const char h[]="MVDB0006";write_all(h,8,0);end=8;if(fdatasync(fd))ioerror("sync header");int dfd=::open(directory.c_str(),O_RDONLY|O_DIRECTORY);if(dfd<0)ioerror("open directory");int rc=fsync(dfd);int saved=errno;close(dfd);errno=saved;if(rc)ioerror("sync directory");}
+   remap();if(end<8)fail("CORRUPT","unsupported database header");fraction_storage=std::memcmp(mapped,"MVDB0006",8)==0;packed_storage=fraction_storage||std::memcmp(mapped,"MVDB0005",8)==0;if(!packed_storage&&std::memcmp(mapped,"MVDB0001",8))fail("CORRUPT","unsupported database header");recover();
   }catch(...){if(mapped)munmap(mapped,mapped_size);close(fd);fd=-1;throw;}
  }
  ~Impl(){
@@ -324,6 +326,8 @@ struct Engine::Impl {
   if(!packed_storage){if(width>size_t(limit-p)/4)fail("CORRUPT","truncated raw vector");return 4*width;}
   if(size_t(limit-p)<4)fail("CORRUPT","truncated vector descriptor");
   const unsigned kind=static_cast<unsigned char>(p[0]);const int scale=static_cast<int8_t>(p[1]);
+  if(kind>=4){size_t bytes=0;if(!fraction_storage||!fraction_codec::valid(p,width,size_t(limit-p),bytes))fail("CORRUPT","invalid fraction vector");return bytes;}
+
   if(kind>3||p[2]||p[3]||(kind&&(scale< -126||scale>104)))fail("CORRUPT","invalid vector descriptor");
   const size_t unit=kind?3:4;if(width>(size_t(limit-p)-4)/unit)fail("CORRUPT","truncated encoded vector");return 4+unit*width;
  }
@@ -334,12 +338,24 @@ struct Engine::Impl {
   if(c.type==Type::Text){if(size_t(limit-p)<4)fail("CORRUPT","truncated string length");size_t n=get32(p);if(n>size_t(limit-p)-4)fail("CORRUPT","truncated string");return 4+n;}
   return vector_span(p,c.width,limit);
  }
- float vector_component(uint64_t offset,size_t i)const{
-  const char* p=mapped+offset;if(packed_storage)return packed_vector::scalar(p,i);
+ __attribute__((noinline)) const char* fraction_data(uint64_t offset,size_t width)const{
+  if(fraction_cached_offset!=offset||fraction_scratch.size()!=width){
+   fraction_cached_offset=UINT64_MAX;fraction_scratch.resize(width);
+#if defined(__GNUC__) && defined(__x86_64__)
+   if(__builtin_cpu_supports("avx2"))fraction_codec::decode_avx2(mapped+offset,width,fraction_scratch.data());else
+#endif
+   fraction_codec::decode_scalar(mapped+offset,width,fraction_scratch.data());
+   fraction_cached_offset=offset;
+  }
+  return reinterpret_cast<const char*>(fraction_scratch.data());
+ }
+ float vector_component(uint64_t offset,size_t i,size_t width)const{
+  const char* p=mapped+offset;if(packed_storage&&uint8_t(p[0])>=4){fraction_data(offset,width);return fraction_scratch[i];}if(packed_storage)return packed_vector::scalar(p,i);
   float value;std::memcpy(&value,p+4*i,4);return value;
  }
  double stored_distance(uint64_t offset,const std::vector<float>& query)const{
   const char* p=mapped+offset;
+  if(packed_storage&&uint8_t(p[0])>=4)return squared_distance(fraction_data(offset,query.size()),query);
   if(!packed_storage)return squared_distance(p,query);
   if(!p[0])return squared_distance(p+4,query);
 #if defined(__GNUC__) && defined(__x86_64__)
@@ -350,6 +366,17 @@ struct Engine::Impl {
 #ifdef __SSE2__
  float stored_screen(uint64_t offset,const std::vector<float>& query)const{
   const char* p=mapped+offset;
+  if(packed_storage&&uint8_t(p[0])>=4){
+#if defined(__GNUC__) && defined(__x86_64__)
+   if(__builtin_cpu_supports("avx2")&&uint8_t(p[1])>=24&&uint8_t(p[1])<=230)return fraction_codec::coarse_screen(p,query);
+#endif
+   const char* values=fraction_data(offset,query.size());
+#if defined(__GNUC__) && defined(__x86_64__)
+   if(__builtin_cpu_supports("avx2"))return distance_screen_avx2(values,query);
+#endif
+   return distance_screen_sse2(values,query);
+  }
+
 #if defined(__GNUC__) && defined(__x86_64__)
   const bool avx=__builtin_cpu_supports("avx2");
   if(packed_storage&&p[0]&&avx)return packed_vector::screen_avx2(p,query);
@@ -368,10 +395,15 @@ struct Engine::Impl {
   const char* p=mapped+r.row;
   for(size_t i=0;i<col;++i){const auto& c=t.columns[i];p+=column_span(p,c);}
   const auto& c=t.columns[col];if(c.type==Type::Integer)return static_cast<int64_t>(get64(p));if(c.type==Type::Text)return std::string(p+4,get32(p));
+  if(packed_storage&&uint8_t(p[0])>=4){fraction_data(uint64_t(p-mapped),c.width);return fraction_scratch;}
   if(packed_storage)return packed_vector::decode(p,c.width);std::vector<float> a(c.width);std::memcpy(a.data(),p,c.width*4);return a;
  }
  Row read_row(const Table& t,const Ref& r)const{Row out;out.reserve(t.columns.size());for(size_t i=0;i<t.columns.size();++i)out.push_back(value(t,r,i));return out;}
- void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);if(packed_storage)packed_vector::encode(out,a);else{const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}}
+ __attribute__((noinline)) void encode_vector(std::vector<char>& out,const std::vector<float>& values){
+  const size_t first=out.size();packed_vector::encode(out,values);
+  if(fraction_storage&&!out[first]){std::vector<char> next;if(fraction_codec::encode(next,values)){out.resize(first);out.insert(out.end(),next.begin(),next.end());}}
+ }
+ void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);if(packed_storage)encode_vector(out,a);else{const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}}
  uint64_t append_row(const std::string& name,const Table& t,const Row& row){
   // Complete and checksum a frame before writing it. Any exception is handled
   // by execute's statement-start truncate, including earlier buffered frames.
@@ -386,6 +418,16 @@ struct Engine::Impl {
   std::string name=r.text();
   if(kind==1){Table t;uint32_t n=r.n32();for(uint32_t i=0;i<n;++i){Column c;c.name=r.text();auto type=r.n32();if(type>2)fail("CORRUPT","invalid schema type");c.type=static_cast<Type>(type);c.width=r.n32();c.primary=r.n32()!=0;if(c.primary)t.primary=i;if(c.type==Type::Vector)t.vector=static_cast<int>(i);t.columns.push_back(std::move(c));}tables.emplace(name,std::move(t));}
   else if(kind==2){Table& t=table(name);uint64_t offset=r.p-mapped;Ref ref=row_ref(t,offset,r.end);int64_t id=std::get<int64_t>(value(t,ref,t.primary));t.rows[id]=ref;}
+  else if(kind==6){
+   if(!fraction_storage)fail("CORRUPT","grouped frame in legacy database");
+   Table& t=table(name);const uint32_t count=r.n32();if(!count)fail("CORRUPT","empty grouped frame");
+   for(uint32_t j=0;j<count;++j){
+    Ref ref{uint64_t(r.p-mapped),0};
+    for(const auto& c:t.columns){if(c.type==Type::Vector)ref.vector=uint64_t(r.p-mapped);r.p+=column_span(r.p,c,r.end);}
+    const int64_t id=std::get<int64_t>(value(t,ref,t.primary));t.rows[id]=ref;
+   }
+   if(r.p!=r.end)fail("CORRUPT","grouped frame trailing bytes");
+  }
   else if(kind==3){table(name).rows.erase(static_cast<int64_t>(r.n64()));}
   else if(kind==5){std::string index=r.text(),col=r.text();table(name).indexes.emplace(std::move(index),std::move(col));}
   else fail("CORRUPT","invalid record type");
@@ -500,7 +542,7 @@ struct Engine::Impl {
   if(width<32||width>512||t.rows.size()<256||end>UINT32_MAX||name.size()>4096||padded>(q4_budget-q4_overhead)/(pairs+sizeof(ScanRow))||q4_failed==name)return false;
   if(!same&&grouping==q4_no_column){if(equality)return false;if(q4_seen!=name){q4_seen=name;return false;}}
   double lo=INFINITY,hi=-INFINITY;
-  for(const auto& item:t.rows)for(size_t j=0;j<width;++j){float f=vector_component(item.second.vector,j);lo=std::min(lo,double(f));hi=std::max(hi,double(f));}
+  for(const auto& item:t.rows)for(size_t j=0;j<width;++j){float f=vector_component(item.second.vector,j,width);lo=std::min(lo,double(f));hi=std::max(hi,double(f));}
   if(!(hi>lo)){q4_failed=name;return false;}
   q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
   q4_group_attempted=grouping!=q4_no_column;q4_group_column=grouping;
@@ -526,7 +568,7 @@ struct Engine::Impl {
   q4_slack=64*std::numeric_limits<double>::epsilon()*(std::max(std::abs(lo),std::abs(hi))/q4_step+16);
   const double radius_slack=4*q4_slack*std::sqrt(double(width));
   for(const auto& group:q4_groups)for(size_t i=0;i<group.count;++i){double residual=0;
-   for(size_t j=0;j<width;++j){float f=vector_component(q4_rows[group.first+i].vector,j);
+   for(size_t j=0;j<width;++j){float f=vector_component(q4_rows[group.first+i].vector,j,width);
     const double scaled=(double(f)-lo)/q4_step;const uint8_t code=static_cast<uint8_t>(std::min(15.0,std::max(0.0,std::floor(scaled+0.5))));
     q4_codes[group.code+(i/32)*32*pairs+(j/2)*32+i%32]|=code<<((j%2)*4);
     const double delta=scaled-code;residual+=delta*delta;
@@ -566,7 +608,7 @@ struct Engine::Impl {
   double lo=q4_lo,hi=q4_hi;
   if(!layout){
    lo=INFINITY;hi=-INFINITY;
-   for(const auto& item:t.rows)for(size_t j=0;j<width;++j){const double f=vector_component(item.second.vector,j);lo=std::min(lo,f);hi=std::max(hi,f);}
+   for(const auto& item:t.rows)for(size_t j=0;j<width;++j){const double f=vector_component(item.second.vector,j,width);lo=std::min(lo,f);hi=std::max(hi,f);}
   }
   if(!(hi>lo)){q7_failed=name;return false;}
   // Release the old representation before allocating or regrouping the new one.
@@ -603,7 +645,7 @@ struct Engine::Impl {
    if(actual>q7_budget)return reject_budget();
    // Reuse one bounded scratch row, never a full vector copy of the table.
    std::vector<float> values(width);
-   for(size_t i=0;i<q4_rows.size();++i){for(size_t j=0;j<width;++j)values[j]=vector_component(q4_rows[i].vector,j);
+   for(size_t i=0;i<q4_rows.size();++i){for(size_t j=0;j<width;++j)values[j]=vector_component(q4_rows[i].vector,j,width);
     index.radius[i]=q7::float_up(index.normalized_code(values,index.codes.data()+i*stride,&index.source_stat[i]));
    }
    q4_lo=lo;q4_hi=hi;q4_group_column=grouping;q4_group_attempted=regroup||(layout&&q4_group_attempted)||grouping!=q4_no_column;
@@ -652,6 +694,8 @@ struct Engine::Impl {
    // underflow (including flush-to-zero). Overflow/NaN and close ties fall back.
    const double screen_factor=1.0+8.0*(order.query.size()+4)*std::numeric_limits<float>::epsilon();
    const double screen_floor=16.0*order.query.size()*std::numeric_limits<float>::min();
+   double fraction_threshold=-1,fraction_root=0;
+   const double fraction_dimension=q7::sqrt_up(double(order.query.size()));
    auto consider=[&](int64_t id,const Ref& ref){
 #ifdef __SSE2__
     if(screen&&best.size()==q.limit){
@@ -660,7 +704,17 @@ struct Engine::Impl {
 #else
      const float rough=stored_screen(ref.vector,order.query);
 #endif
-     if(std::isfinite(rough)&&double(rough)>best.front().distance*screen_factor+screen_floor)return;
+     double exact_threshold=best.front().distance;
+     if(packed_storage&&uint8_t(mapped[ref.vector])>=4){
+      const char* descriptor=mapped+ref.vector;
+      if(uint8_t(descriptor[1])>=24&&uint8_t(descriptor[1])<=230){
+       if(fraction_threshold!=exact_threshold){fraction_threshold=exact_threshold;fraction_root=q7::sqrt_up(q7::mul_up(exact_threshold,1+1e-12));}
+       const int exponent=int(uint8_t(descriptor[1]))-150+int(descriptor[0]==5);
+       const double radius=q7::mul_up(fraction_dimension,std::ldexp(1.0,exponent));
+       const double norm=q7::add_up(fraction_root,radius);exact_threshold=q7::mul_up(norm,norm);
+      }
+     }
+     if(std::isfinite(rough)&&double(rough)>exact_threshold*screen_factor+screen_floor)return;
     }
 #else
     (void)screen;(void)screen_factor;(void)screen_floor;
@@ -800,11 +854,38 @@ struct Engine::Impl {
   if(primaries!=1||vectors>1)fail("SCHEMA","requires one BIGINT primary key and at most one vector");
   std::vector<char> b{1};str(b,q.table);u32(b,t.columns.size());for(auto& c:t.columns){str(b,c.name);u32(b,static_cast<uint32_t>(c.type));u32(b,c.width);u32(b,c.primary?1:0);}append(b);flush();undo.push_back({Undo::TableCreate,q.table,"",0,std::nullopt});tables.emplace(q.table,std::move(t));return {};
  }
+ // Bound the entire group before allocating: no extra whole-statement copy.
+ // Oversized schemas/batches keep the original streaming per-row append path.
+ template<class InsertInput> size_t grouped_bound(const Table& t,const InsertInput& q)const{
+  constexpr size_t budget=256*1024,fixed=header+1+4+4;
+  if(!fraction_storage||q.rows.size()<2||q.rows.size()>UINT32_MAX||q.table.size()>budget-fixed)return 0;
+  size_t row=0;
+  for(const auto& c:t.columns){
+   size_t bytes=8;
+   if(c.type==Type::Text||c.type==Type::Vector){if(c.width>(budget-4)/4)return 0;bytes=4+4*c.width;}
+   if(bytes>budget-row)return 0;row+=bytes;
+  }
+  const size_t remaining=budget-fixed-q.table.size();
+  if(!row||q.rows.size()>remaining/row)return 0;
+  return fixed-header+q.table.size()+q.rows.size()*row;
+ }
  template<class InsertInput> Result insert(const InsertInput& q){auto& t=table(q.table);std::vector<size_t> columns;if(q.columns.empty()){for(size_t i=0;i<t.columns.size();++i)columns.push_back(i);}else{std::set<size_t> seen;for(auto& n:q.columns){size_t i=column(t,n);if(!seen.insert(i).second)fail("SCHEMA","duplicate INSERT column");columns.push_back(i);}}
   if(columns.size()!=t.columns.size())fail("SCHEMA","INSERT must provide all columns");
   if(q.rows.empty())fail("SYNTAX","INSERT requires rows");
+  const size_t group=grouped_bound(t,q),frame=buffered.size();
+  if(group){buffered.reserve(frame+header+group);u32(buffered,magic);u32(buffered,0);u64(buffered,0);buffered.push_back(6);str(buffered,q.table);u32(buffered,uint32_t(q.rows.size()));}
   std::set<int64_t> seen;std::vector<std::pair<int64_t,uint64_t>> added;added.reserve(q.rows.size());
-  for(auto& input:q.rows){if(input.size()!=columns.size())fail("SCHEMA","INSERT column count mismatch");Row row(t.columns.size());for(size_t i=0;i<input.size();++i)row[columns[i]]=normalize(input[i],t.columns[columns[i]]);int64_t id=std::get<int64_t>(row[t.primary]);if(t.rows.count(id)||!seen.insert(id).second)fail("DUPLICATE_KEY","duplicate primary key");added.emplace_back(id,append_row(q.table,t,row));}
+  for(auto& input:q.rows){if(input.size()!=columns.size())fail("SCHEMA","INSERT column count mismatch");Row row(t.columns.size());for(size_t i=0;i<input.size();++i)row[columns[i]]=normalize(input[i],t.columns[columns[i]]);int64_t id=std::get<int64_t>(row[t.primary]);if(t.rows.count(id)||!seen.insert(id).second)fail("DUPLICATE_KEY","duplicate primary key");if(group){const uint64_t position=end+buffered.size()-frame;encode_row(buffered,t,row);added.emplace_back(id,position);}
+   else added.emplace_back(id,append_row(q.table,t,row));
+  }
+  if(group){
+   const size_t payload=frame+header,length=buffered.size()-payload;
+   if(length>group)fail("LIMIT","grouped payload bound exceeded");
+   const uint64_t checksum=hash_bytes(buffered.data()+payload,length);
+   for(int j=0;j<4;++j)buffered[frame+4+j]=char(length>>(8*j));
+   for(int j=0;j<8;++j)buffered[frame+8+j]=char(checksum>>(8*j));
+   end+=header+length;
+  }
   flush();undo.reserve(undo.size()+added.size());for(auto& a:added){row_undo(q.table,a.first);t.rows[a.first]=row_ref(t,a.second);}Result r;r.affected=added.size();return r;
  }
  Result update(const Update& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<std::pair<size_t,Value>> assignments;std::set<size_t> seen;for(auto& a:q.assignments){size_t col=column(t,a.first);if(col==t.primary)fail("UNSUPPORTED","primary key updates are unsupported");if(!seen.insert(col).second)fail("SCHEMA","duplicate assignment");assignments.emplace_back(col,normalize(a.second,t.columns[col]));}if(assignments.empty())fail("SYNTAX","empty UPDATE");
@@ -813,7 +894,7 @@ struct Engine::Impl {
  }
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
- void invalidate_caches(){if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
+ void invalidate_caches(){fraction_cached_offset=UINT64_MAX;if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
  Result execute_borrowed(const BorrowedInsert& q){
   invalidate_caches();
   const uint64_t start=end;const size_t before=undo.size();

@@ -1,3 +1,6 @@
+New databases now use [MVDB0006](storage-format-v6.md). The legacy MVDB0005
+layout below remains readable and keeps its original encoding for new writes.
+
 # MVDB0005 lossless vector storage
 
 New databases use the eight-byte header `MVDB0005`. Opening an existing

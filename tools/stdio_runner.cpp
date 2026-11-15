@@ -5,6 +5,7 @@
 #include "nlohmann/json.hpp"
 
 #include <cmath>
+#include <charconv>
 #include <csignal>
 #include <iostream>
 #include <memory>
@@ -97,6 +98,36 @@ Json row_json(const mvdb::Row& row) {
   return result;
 }
 
+
+// Keep a bounded per-row output buffer, avoiding a JSON DOM for numeric rows.
+// Strings still use the original JSON serializer and its UTF-8 validation.
+void append_number(std::string& output,double number){
+  if(!std::isfinite(number))throw mvdb::Error("INVALID_VALUE","non-finite result");
+  // Reuse the pinned vendored serializer's exact conversion routine. This
+  // keeps its spelling/negative-zero behavior and avoids a second DTOA engine.
+  char buffer[64];const char* end=nlohmann::detail::to_chars(buffer,buffer+sizeof(buffer),number);
+  output.append(buffer,static_cast<size_t>(end-buffer));
+}
+void append_row_json(std::string& output,const mvdb::Row& row){
+  output.clear();output.push_back('[');bool first=true;
+  for(const auto& value:row){
+    if(!first)output.push_back(',');first=false;
+    if(const auto* integer=std::get_if<int64_t>(&value)){
+      char buffer[32];const auto converted=std::to_chars(buffer,buffer+sizeof(buffer),*integer);
+      if(converted.ec!=std::errc{})throw std::runtime_error("formatting integer failed");output.append(buffer,converted.ptr);
+    }else if(const auto* text=std::get_if<std::string>(&value))output+=Json(*text).dump();
+    else if(const auto* number=std::get_if<double>(&value))append_number(output,*number);
+    else{
+      output.push_back('[');bool first_component=true;
+      for(float component:std::get<std::vector<float>>(value)){
+        if(!first_component)output.push_back(',');first_component=false;append_number(output,double(component));
+      }
+      output.push_back(']');
+    }
+  }
+  output.push_back(']');
+}
+
 void close_database(std::unique_ptr<mvdb::Engine>& db) {
   if (!db) return;
   try { db->execute(mvdb::Rollback{}); }
@@ -110,6 +141,7 @@ void close_database(std::unique_ptr<mvdb::Engine>& db) {
 void query(mvdb::Engine& db, const mvdb::Select& statement, const Json& id,
            bool& response_started) {
   bool first = true;
+  std::string encoded;encoded.reserve(256);
   db.query(statement, [&](const std::vector<std::string>& columns) {
     // Engine validates the complete query before invoking this callback.
     const std::string id_text = id.dump();
@@ -118,7 +150,7 @@ void query(mvdb::Engine& db, const mvdb::Select& statement, const Json& id,
     std::cout << "{\"id\":" << id_text << ",\"ok\":true,\"columns\":"
               << columns_text << ",\"rows\":[";
   }, [&](const mvdb::Row& row) {
-    const std::string encoded = row_json(row).dump();
+    append_row_json(encoded,row);
     if (!first) std::cout.put(',');
     first = false;
     std::cout << encoded;

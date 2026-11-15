@@ -6,21 +6,21 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-15 restoration:** runtime and build inputs are restored to `5ec7106`,
-the user-confirmed version with formal E = 4791.770342. The later polling release
-`7054509` passed functionality but scored E = 3889.006948, despite its favorable
-local Docker measurements. Bounded stdin polling has therefore been removed.
-All nine rebuilt executable hashes match the original baseline image; public,
-core, JSONL and cache visibility checks pass. AP material extends the genuine
-learning records that received 3.0 in `7054509` with ten tested question topics.
-The runtime and AP scores are historical results, not a formal score for this
-new combination. See the
-[restoration verification](docs/restoration-20261115e.md). Earlier polling
-measurements remain as [rejected experiment evidence](docs/validation-20261115d.md).
+**2026-11-15 performance candidate:** based on the restored 5ec7106 runtime
+(user-confirmed online E=4791.770342). New lossless residual vector coding and
+bounded grouped INSERT frames reduce local write I/O by 4.6%–20.7%; direct
+numeric JSON output reuses the original vendored float converter. AP material
+is unchanged. Exact distances, tie ordering and commit synchronization remain.
 
-The engine retains its conservative Q4/Q7 screening, adaptive primary-key index
-and lossless packed storage. Earlier changes and measurements remain in the
-[previous validation report](docs/validation-20261114-second.md).
+Fresh three-round T/B/M confirmation improves the combined local median on
+each of three distributions; query time is slightly slower on two. Public,
+core, JSONL, numeric, compatibility and crash gates pass. These are local
+results, not a verified online 5000 score. See the
+[current validation](docs/validation-20261115f.md) and
+[new storage format](docs/storage-format-v6.md).
+
+The earlier polling candidate remains rejected. Its runtime restoration is
+recorded in [the restoration report](docs/restoration-20261115e.md).
 
 ## Build and run
 

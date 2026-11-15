@@ -17,14 +17,15 @@ official JSONL protocol from upstream commit
   remapping for queries; recovery and truncation still map the complete file.
   INSERT encodes directly into the log buffer, fills length/hash only after the
   complete frame is constructed and retains the same statement-start rollback
-  boundary. New databases use the lossless MVDB0005 vector representation;
-  existing MVDB0001 files retain their original representation. It does not
-  defer commit synchronization. See [storage format](storage-format.md).
+  boundary. New databases use the lossless MVDB0006 vector representation;
+  existing MVDB0001/MVDB0005 files retain their original representation. It does not
+  defer commit synchronization. See [storage format](storage-format-v6.md).
 - Startup validates frame boundaries and hashes, replays only complete committed
   groups, and truncates an incomplete/uncommitted suffix. It does not modify the
   committed prefix. File creation also synchronizes the parent directory.
-- Row payloads remain in the mapped file; a `std::map` primary-key index stores
-  offsets. There is no full-precision vector copy resident in the engine. File pages can be
+- Row payloads remain in the mapped file; the adaptive primary-key index stores
+  offsets. Full-vector payloads remain mapped; the new codec retains at most
+  one decoded 16 KiB vector. File pages can be
   reclaimed under cgroup memory pressure. One process holds an exclusive file lock.
 - Admitted L2 candidates and final ordering use the original double kernel over
   stored float32 values. For ascending queries with 32–4096 dimensions, an AVX2 or SSE2

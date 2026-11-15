@@ -1,4 +1,4 @@
-"""Independent v1/v5 decoder, transaction, crash and compatibility tests.
+"""Independent v1/v5/v6 decoder, transaction, crash and compatibility tests.
 
 Run on Linux/WSL from tests/ alongside benchmark_protocol.py. NumPy is a
 test-driver dependency only. No experiment build manifest or fixed temporary
@@ -30,7 +30,7 @@ def fnv(data):
  return h
 
 def decode_file(file):
- data=Path(file).read_bytes();header=data[:8];check(header in (b'MVDB0001',b'MVDB0005'))
+ data=Path(file).read_bytes();header=data[:8];check(header in (b'MVDB0001',b'MVDB0005',b'MVDB0006'))
  schemas={};rows={};pending=[];at=8;committed=8;modes={};vector_positions=[];frames=[]
  while at+16<=len(data):
   magic,length,checksum=struct.unpack_from('<IIQ',data,at)
@@ -55,28 +55,49 @@ def decode_file(file):
     columns=[]
     for _ in range(integer()):columns.append((text(),integer(),integer(),integer()))
     schemas[name]=columns;rows[name]={}
-   elif kind==2:
-    row={};pk=None
-    for col,typ,width,primary in schemas[name]:
-     if typ==0:value=struct.unpack('<q',take(8))[0]
-     elif typ==1:value=text()
-     else:
-      if header==b'MVDB0001':value=take(4*width)
+   elif kind in (2,6):
+    count=integer() if kind==6 else 1
+    check(count>0 and (kind==2 or header==b'MVDB0006'))
+    for _row_number in range(count):
+     row={};pk=None
+     for col,typ,width,primary in schemas[name]:
+      if typ==0:value=struct.unpack('<q',take(8))[0]
+      elif typ==1:value=text()
       else:
-       descriptor_at=at+16+pos;kindv,scale,one,two=struct.unpack('<BbBB',take(4));check(kindv<=3 and one==two==0)
-       if kindv:check(-126<=scale<=104)
-       modes[kindv]=modes.get(kindv,0)+1;vector_positions.append((at,descriptor_at,kindv))
-       if not kindv:value=take(4*width)
+       if header==b'MVDB0001':value=take(4*width)
        else:
-        values=[]
-        for _ in range(width):
-         q=int.from_bytes(take(3),'little');q=q-(1<<24) if kindv==3 and q&(1<<23) else q
-         if kindv==2:q=-q
-         values.append(struct.pack('<f',math.ldexp(q,scale)))
-        value=b''.join(values)
-     row[col]=value
-     if primary:pk=value
-    pending.append((name,pk,row))
+        descriptor_at=at+16+pos;kindv,scale,one,two=struct.unpack('<BbBB',take(4));check(kindv<=(5 if header==b'MVDB0006' else 3) and one==two==0)
+        if 0<kindv<=3:check(-126<=scale<=104)
+        modes[kindv]=modes.get(kindv,0)+1;vector_positions.append((at,descriptor_at,kindv))
+        if not kindv:value=take(4*width)
+        elif kindv>=4:
+         # Independent rational decoder: integer plus exact binary fraction,
+         # scaled arithmetically. No production IEEE-bit assembly is reused.
+         exponent=scale&255;check(1<=exponent<=254 and 0<width<=4096)
+         bits=integer();check(bits<=23*width)
+         bases=[int.from_bytes(take(3),'little') for _ in range(width)]
+         stream=take((bits+7)//8);guard=take(4);check(guard==b'\0'*4)
+         packed=int.from_bytes(stream,'little');offset=0;values=[]
+         for q in bases:
+          if kindv==5 and q&(1<<23):q-=1<<24
+          magnitude=abs(q)
+          if not magnitude:values.append(struct.pack('<f',0.0));continue
+          lost=24-magnitude.bit_length()
+          check(0<=lost<24 and 1<=exponent+(kindv==5)-lost<=exponent)
+          residual=(packed>>offset)&((1<<lost)-1);offset+=lost
+          number=math.ldexp(magnitude+math.ldexp(residual,-lost),exponent-150+(kindv==5))
+          values.append(struct.pack('<f',-number if q<0 else number))
+         check(offset==bits and packed>>bits==0);value=b''.join(values)
+        else:
+         values=[]
+         for _ in range(width):
+          q=int.from_bytes(take(3),'little');q=q-(1<<24) if kindv==3 and q&(1<<23) else q
+          if kindv==2:q=-q
+          values.append(struct.pack('<f',math.ldexp(q,scale)))
+         value=b''.join(values)
+      row[col]=value
+      if primary:pk=value
+     pending.append((name,pk,row))
    elif kind==3:pending.append((name,struct.unpack('<q',take(8))[0],None))
    elif kind==5:text();text()
    else:raise AssertionError('frame kind')
@@ -120,7 +141,7 @@ def scenarios(binary,old_binary=None):
     pk=9007199254741001 if i==10 else -9223372036854775801 if i==11 else i+1
     rows[pk]={'id':pk,'b':i%2,'s':'字'+str(i),'v':v}
    db.sql('INSERT INTO '+table+' VALUES '+','.join(row_sql(columns,row) for row in rows.values())+';');expected[table]=rows
-  verify(db,expected);db.close_process()
+  initial_header=(Path(db.directory)/'records.mvdb').read_bytes()[:8].decode();verify(db,expected);db.close_process()
   if old_binary:db.command[0]=str(binary)
   db.start();verify(db,expected)
   for table,columns in column_orders.items():
@@ -133,7 +154,7 @@ def scenarios(binary,old_binary=None):
    newrow=dict(row,id=101);duplicate=expected[table][1]
    fail_sql(db,'INSERT INTO '+table+' VALUES '+row_sql(columns,newrow)+','+row_sql(columns,duplicate)+';');db.sql('COMMIT;');expected[table][100]=row
   verify(db,expected);file=Path(db.directory)/'records.mvdb';before=independent_matches(file,expected)
-  check(before['header']==('MVDB0001' if old_binary else 'MVDB0005'))
+  check(before['header']==initial_header);check(old_binary or initial_header=='MVDB0006')
   # Explicit transaction killed after an INSERT response and before COMMIT.
   db.sql('BEGIN;');db.sql('INSERT INTO first VALUES '+row_sql(column_orders['first'],{'id':102,'b':0,'s':'pending','v':base})+';')
   pending=decode_file(file);check(pending['pending_count']>0 and pending['committed']==before['committed'])
@@ -141,22 +162,22 @@ def scenarios(binary,old_binary=None):
   after=independent_matches(file,expected);check(after['length']==before['committed']);db.close_process()
   if old_binary:
    db.command[0]=str(old_binary);db.start();verify(db,expected);db.close_process()
-  return {'directory':db.directory,'header':after['header'],'modes':after['modes'],'old001_roundtrip':bool(old_binary),'rows_per_table':len(expected['first']),'file_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'descriptor_targets':after['vector_positions'][:5]}
+  return {'directory':db.directory,'header':after['header'],'modes':after['modes'],'legacy_roundtrip':bool(old_binary),'rows_per_table':len(expected['first']),'file_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'descriptor_targets':after['vector_positions'][:5]}
  finally:db.dispose()
 
 def corruption(binary,source):
  data=(Path(source['directory'])/'records.mvdb').read_bytes();decoded=decode_file(Path(source['directory'])/'records.mvdb')
- frame,descriptor,mode=next(x for x in decoded['vector_positions'] if x[2])
+ frame,descriptor,mode=next(x for x in decoded['vector_positions'] if 0<x[2]<=3)
  results=[]
  for kind in ('mode','reserved','exponent'):
   altered=bytearray(data)
-  if kind=='mode':altered[descriptor]=4
+  if kind=='mode':altered[descriptor]=255
   elif kind=='reserved':altered[descriptor+2]=1
   else:altered[descriptor+1]=127
   length=struct.unpack_from('<I',altered,frame+4)[0];struct.pack_into('<Q',altered,frame+8,fnv(altered[frame+16:frame+16+length]))
   folder=Path(tempfile.mkdtemp(prefix='packed-corrupt-'));(folder/'records.mvdb').write_bytes(altered)
   p=subprocess.run([str(binary),'--data',str(folder)],input=b'',capture_output=True,timeout=10)
-  check(p.returncode==1 and b'invalid vector descriptor' in p.stderr);results.append({'kind':kind,'returncode':p.returncode,'stderr':p.stderr.decode(errors='replace')})
+  check(p.returncode==1 and (b'invalid vector descriptor' in p.stderr or b'invalid fraction vector' in p.stderr));results.append({'kind':kind,'returncode':p.returncode,'stderr':p.stderr.decode(errors='replace')})
  for kept in (3,4):
   # The following frames remain valid and adjacent, so only a frame-local
   # boundary (not the mmap end) can reject this malformed committed row.
@@ -170,21 +191,55 @@ def corruption(binary,source):
   results.append({'kind':'frame_local_truncated_'+str(kept),'returncode':p.returncode,'stderr':p.stderr.decode(errors='replace')})
  return results
 
+def fraction_corruption(binary,source):
+ file=Path(source['directory'])/'records.mvdb';data=file.read_bytes();decoded=decode_file(file)
+ targets=[x for x in decoded['vector_positions'] if x[2]>=4];check(targets)
+ results=[]
+ for frame,descriptor,mode in targets[:2]:
+  width=33;count=struct.unpack_from('<I',data,descriptor+4)[0]
+  guard=descriptor+8+3*width+(count+7)//8
+  for mutation in ['exponent_zero','exponent_nan','reserved','count_too_large','count_mismatch','guard','minimum_signed_base']:
+   altered=bytearray(data)
+   if mutation=='exponent_zero':altered[descriptor+1]=0
+   elif mutation=='exponent_nan':altered[descriptor+1]=255
+   elif mutation=='reserved':altered[descriptor+3]=1
+   elif mutation=='count_too_large':struct.pack_into('<I',altered,descriptor+4,23*width+1)
+   elif mutation=='count_mismatch':struct.pack_into('<I',altered,descriptor+4,count+1)
+   elif mutation=='guard':altered[guard]=1
+   else:
+    altered[descriptor]=5;altered[descriptor+8:descriptor+11]=b'\0\0\x80'
+   length=struct.unpack_from('<I',altered,frame+4)[0]
+   struct.pack_into('<Q',altered,frame+8,fnv(altered[frame+16:frame+16+length]))
+   folder=Path(tempfile.mkdtemp(prefix='fraction-corrupt-'));(folder/'records.mvdb').write_bytes(altered)
+   p=subprocess.run([str(binary),'--data',str(folder)],input=b'',capture_output=True,timeout=10)
+   check(p.returncode==1 and b'invalid fraction vector' in p.stderr)
+   results.append({'mode':mode,'mutation':mutation,'returncode':p.returncode})
+  for kept in [4,7,8,8+3*width-1,guard-descriptor,guard-descriptor+3]:
+   length=struct.unpack_from('<I',data,frame+4)[0];payload=data[frame+16:descriptor+kept]
+   altered=data[:frame]+struct.pack('<IIQ',0x3146524d,len(payload),fnv(payload))+payload+data[frame+16+length:]
+   folder=Path(tempfile.mkdtemp(prefix='fraction-truncated-'));(folder/'records.mvdb').write_bytes(altered)
+   p=subprocess.run([str(binary),'--data',str(folder)],input=b'',capture_output=True,timeout=10)
+   check(p.returncode==1 and b'invalid fraction vector' in p.stderr)
+   results.append({'mode':mode,'mutation':'frame_boundary','kept':kept,'returncode':p.returncode})
+ return results
+
 def main():
- p=argparse.ArgumentParser(description="Independent v1/v5 storage, compatibility and SIGKILL regression. Run on Linux/WSL next to benchmark_protocol.py; NumPy is only a test-driver dependency.")
+ p=argparse.ArgumentParser(description="Independent v1/v5/v6 storage, compatibility and SIGKILL regression. Run on Linux/WSL next to benchmark_protocol.py; NumPy is only a test-driver dependency.")
  p.add_argument("--binary",required=True,help="Path to the candidate Linux stdio executable")
  p.add_argument("--legacy-binary",help="Optional original MVDB0001 executable for bidirectional old-format checks")
+ p.add_argument("--packed-legacy-binary",help="Optional MVDB0005 executable for bidirectional compatibility")
  p.add_argument("--output",type=Path,help="Optional JSON result path")
  args=p.parse_args();binary=Path(args.binary).resolve();check(binary.is_file())
  old=Path(args.legacy_binary).resolve() if args.legacy_binary else None
  if old:check(old.is_file())
  fresh=scenarios(binary)
- result={"fresh":fresh,"corrupt_descriptors_and_frame_boundaries":corruption(binary,fresh),"legacy_checks_run":bool(old)}
+ result={"fresh":fresh,"corrupt_descriptors_and_frame_boundaries":corruption(binary,fresh),"legacy_checks_run":bool(old),"fraction_corruption":fraction_corruption(binary,fresh)}
  if old:
   result["old001_read_write_compatibility"]=scenarios(binary,old)
   old_result=subprocess.run([str(old),"--data",fresh["directory"]],input=b"",capture_output=True,timeout=10)
-  check(old_result.returncode==1);result["old_engine_rejects005"]=True
+  check(old_result.returncode==1);result["old_engine_rejects006"]=True
+ if args.packed_legacy_binary:result["old005_read_write_compatibility"]=scenarios(binary,Path(args.packed_legacy_binary).resolve())
  result.update(checks=checks,passed=True,candidate_binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
  if args.output:args.output.write_text(json.dumps(result,indent=2)+"\n")
- print(json.dumps({"passed":True,"checks":checks,"legacy_checks_run":bool(old)}),flush=True)
+ print(json.dumps({"passed":True,"checks":checks,"legacy_checks_run":bool(old),"fraction_corruption_cases":len(result["fraction_corruption"])}),flush=True)
 if __name__=="__main__":main()
