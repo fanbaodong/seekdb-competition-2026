@@ -1,4 +1,4 @@
-New databases now use [MVDB0006](storage-format-v6.md). The legacy MVDB0005
+New databases now use [MVDB0007](storage-format-v7.md). The legacy MVDB0005
 layout below remains readable and keeps its original encoding for new writes.
 
 # MVDB0005 lossless vector storage

@@ -7,7 +7,7 @@
 #include <random>
 #include <sys/mman.h>
 #include <unistd.h>
-static size_t checks=0,encoded_count=0,rejections=0;
+static size_t checks=0,encoded_count=0,rejections=0,planar_count=0;
 void check(bool value){++checks;if(!value)throw std::runtime_error("fraction numeric check failed");}
 double bound(const char* p,size_t n,double T){
  const double root=q7::sqrt_up(q7::mul_up(T,1+1e-12));
@@ -18,6 +18,8 @@ double bound(const char* p,size_t n,double T){
 int main(){
  if(!__builtin_cpu_supports("avx2"))return 77;
  const unsigned saved=_mm_getcsr();const int saved_round=std::fegetround();
+ for(bool planar:{false,true}){
+ const size_t encoded_before=encoded_count,rejected_before=rejections;
  std::mt19937_64 rng(40151);
  for(int rounding:{FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO})for(bool ftz:{false,true}){
   std::fesetround(rounding);unsigned control=_mm_getcsr();_mm_setcsr(ftz?control|0x8040u:control&~0x8040u);
@@ -34,7 +36,8 @@ int main(){
     else {b=(e<<23)|(uint32_t(rng())&0x7fffffu);if(sign&&(rng()&1))b|=0x80000000u;std::memcpy(&query[i],&b,4);}
    }
    if(iteration%7==0)v[0]=0;
-   std::vector<char> data;if(!fraction_codec::encode(data,v))continue;++encoded_count;
+   std::vector<char> data;if(!fraction_codec::encode(data,v,planar))continue;++encoded_count;
+   check(data[2]==char(planar&&data[0]==4)&&data[3]==0);if(data[2])++planar_count;
    size_t span=0;check(fraction_codec::valid(data.data(),n,data.size(),span)&&span==data.size());
    fraction_codec::decode_avx2(data.data(),n,decoded.data());fraction_codec::decode_scalar(data.data(),n,scalar.data());
    check(std::memcmp(v.data(),decoded.data(),n*4)==0);check(std::memcmp(v.data(),scalar.data(),n*4)==0);
@@ -65,15 +68,17 @@ int main(){
    uint32_t word=((exponent-lost)<<23)|(uint32_t(rng())&0x7fffffu);
    if(sign&&(i%2))word|=0x80000000u;std::memcpy(&values[i],&word,4);
   }
-  std::vector<char> data;check(fraction_codec::encode(data,values));
+  std::vector<char> data;check(fraction_codec::encode(data,values,planar));
   size_t span=0;check(fraction_codec::valid(data.data(),n,data.size(),span)&&span==data.size());
   fraction_codec::decode_scalar(data.data(),n,scalar.data());fraction_codec::decode_avx2(data.data(),n,simd.data());
   check(std::memcmp(values.data(),scalar.data(),n*4)==0);check(std::memcmp(values.data(),simd.data(),n*4)==0);
  }
  std::fesetround(saved_round);_mm_setcsr(saved);
- check(encoded_count>4000&&rejections>1000);
+ check(encoded_count-encoded_before>4000&&rejections-rejected_before>1000);
  for(float edge:{-0.0f,std::numeric_limits<float>::denorm_min(),-std::numeric_limits<float>::denorm_min(),INFINITY,NAN}){
-  std::vector<float> v(128,1);v[0]=edge;std::vector<char> data{42};check(!fraction_codec::encode(data,v)&&data==std::vector<char>{42});
+  std::vector<float> v(128,1);v[0]=edge;std::vector<char> data{42};check(!fraction_codec::encode(data,v,planar)&&data==std::vector<char>{42});
  }
- std::cout<<"fraction numeric PASS checks="<<checks<<" encoded="<<encoded_count<<" safe_rejections="<<rejections<<"\n";
+ }
+ check(planar_count>0);
+ std::cout<<"fraction numeric PASS checks="<<checks<<" encoded="<<encoded_count<<" planar_count="<<planar_count<<" safe_rejections="<<rejections<<"\n";
 }

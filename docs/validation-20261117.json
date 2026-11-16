@@ -1,0 +1,1046 @@
+{
+  "baseline_commit": "4ead8987220857132d535425575635c49a602701",
+  "baseline_confirmed_online_E": 5062.570027,
+  "candidate_image_tested": "sha256:3fedc837a83ab73efddfe0097d13cfe09e3d9e0c6594efc79549e1e78d636ec8",
+  "candidate_ELF_sha256": "36ea4c48ca46a45958b92a023d19f820e020db4a1431cc3ff7e343fa8ce08ed2",
+  "AP_restored_unchanged_sha256": "4def5a74a748e4a0c7ee3a3b88c8e897894ff4caaf0384b0a1a3c8391b331a75",
+  "confirmation_plan": {
+    "purpose": "New coded fused seven-bit candidate; material improvement over confirmed5062.570027. Same acceptance thresholds as prior frozen confirmation, new unused seeds; both fused failures remain unchanged.",
+    "candidate_image": "sha256:3fedc837a83ab73efddfe0097d13cfe09e3d9e0c6594efc79549e1e78d636ec8",
+    "candidate_binary_sha256": "36ea4c48ca46a45958b92a023d19f820e020db4a1431cc3ff7e343fa8ce08ed2",
+    "baseline_commit": "4ead8987220857132d535425575635c49a602701",
+    "seeds": [
+      2026111711,
+      2026111712,
+      2026111713,
+      2026111714,
+      2026111715,
+      2026111716
+    ],
+    "distributions": [
+      "default",
+      "normal",
+      "uniform64"
+    ],
+    "driver_policy": "Unchanged original synchronous1000-query/20-warmup driver; two three-seed AB/BA/AB cohorts,72 phases. No retries, dropped samples, altered timeouts, or source tuning. Keep both raw cohorts.",
+    "aggregation": "For each distribution combine all6 seeds, take fixed baseline T/B/M medians, compute every actual whole-round E then medians. Also compute a separately labeled B-neutral sensitivity with the B term fixed to0.1 in each phase; raw metrics remain untouched.",
+    "acceptance": [
+      "All correctness/crash/resource gates already passed, and all new phases and independent exact oracles must pass.",
+      "Each distribution: positive difference of whole-round composite medians and positive paired median, both raw and B-neutral.",
+      "Each distribution: at least4 of6 B-neutral paired rounds positive; at least12 of18 overall.",
+      "For pooled B-neutral paired median, stratified10000-resample90% percentile interval lower bound >0 (RNG20261117). This is a local diagnostic, not an official distribution assumption.",
+      "Each distribution median write T <=1.05x old, median write M <=1.05x old, median query M <=1.03x old. Median actual wbytes <=1.01x old in both phases.",
+      "Fresh native CPU replay on first3 new seeds: each distribution median improves >=5%, at least7 of9 paired runs faster. This component evidence is separate from official T."
+    ],
+    "scope": "No official baseline metrics or platform E conversion available. Passing establishes local evidence for pushing, not an online score guarantee.",
+    "prior_evidence": "../perf-20261116j-fused/qualification-plan.json and old holdouts; ../perf-20261117k/confirmation-analysis.json. Preserve both fused failures and all slow samples; no retrospective reclassification.",
+    "AP_sha256": "4def5a74a748e4a0c7ee3a3b88c8e897894ff4caaf0384b0a1a3c8391b331a75",
+    "original_wrapper_sha256": "99ca5a5ee6343e469ed5b504e3a424126a29b88a1637ba8ea6527dcfc8980b9d",
+    "confirmation_wrapper_sha256": "08e792a820ccce37f70c45ed956aa24bfd2a728259918129800b14f41baa2a6a",
+    "gate_status_at_freeze": "Coded numeric production/fallback and both sanitizer runs passed. Full gates and legacy-nonlast results are still required; the inherited first acceptance criterion is a release prerequisite, not a claim they already passed for coded.",
+    "cpu_labels": [
+      "baseline",
+      "coded"
+    ],
+    "native_confirmation_seeds": [
+      2026111711,
+      2026111712,
+      2026111713
+    ],
+    "parent_confirmation_plan_sha256": "354e1b2526206e5ff0d0102f83d3de45f0932c1afc4cad2cda89cbd6fd00ec95"
+  },
+  "qualified": true,
+  "distributions": {
+    "default": {
+      "scores": {
+        "raw": {
+          "whole_round_medians": {
+            "baseline": 0.4999619090824182,
+            "candidate": 0.5029900649442586
+          },
+          "difference_of_whole_round_medians": 0.0030281558618403537,
+          "paired_delta": {
+            "n": 6,
+            "median": 0.002371938683119801,
+            "mean": 0.0009781447924009923,
+            "minimum": -0.019811764579360625,
+            "maximum": 0.014781060112079192,
+            "positive": 5,
+            "negative": 1,
+            "zero": 0
+          }
+        },
+        "B_neutral": {
+          "whole_round_medians": {
+            "baseline": 0.4999619090824182,
+            "candidate": 0.5029900649442586
+          },
+          "difference_of_whole_round_medians": 0.0030281558618403537,
+          "paired_delta": {
+            "n": 6,
+            "median": 0.002371938683119801,
+            "mean": 0.00030819967088437555,
+            "minimum": -0.019811764579360625,
+            "maximum": 0.010761389382979492,
+            "positive": 5,
+            "negative": 1,
+            "zero": 0
+          }
+        }
+      },
+      "metric_comparisons": {
+        "write": {
+          "T_seconds": {
+            "baseline_median": 0.7034116224967875,
+            "candidate_median": 0.7182657974990434,
+            "ratio_of_medians": 1.0211173294941167,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.02047638249496231,
+              "mean": 0.02763194099922354,
+              "minimum": -0.019789119993220083,
+              "maximum": 0.08481963000667747,
+              "positive": 5,
+              "negative": 1,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.029509870176548048,
+              "mean": 0.03959243208981048,
+              "minimum": -0.02715356757243259,
+              "maximum": 0.11782313538404177,
+              "positive": 5,
+              "negative": 1,
+              "zero": 0
+            }
+          },
+          "B_local_all_devices_bytes": {
+            "baseline_median": 4567040.0,
+            "candidate_median": 4567040.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": -256682.66666666666,
+              "minimum": -1540096,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 1,
+              "zero": 5
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": -0.04202995752291527,
+              "minimum": -0.25217974513749164,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 1,
+              "zero": 5
+            }
+          },
+          "M_cgroup_peak_bytes": {
+            "baseline_median": 6170624.0,
+            "candidate_median": 5677056.0,
+            "ratio_of_medians": 0.9200132758048457,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -479232.0,
+              "mean": -594602.6666666666,
+              "minimum": -1662976,
+              "maximum": -53248,
+              "positive": 0,
+              "negative": 6,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.07765722322684349,
+              "mean": -0.08931943124822149,
+              "minimum": -0.2312072892938497,
+              "maximum": -0.009420289855072483,
+              "positive": 0,
+              "negative": 6,
+              "zero": 0
+            }
+          },
+          "actual_wbytes": {
+            "baseline_median": 4567040.0,
+            "candidate_median": 4567040.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "actual_rbytes": {
+            "baseline_median": 0.0,
+            "candidate_median": 0.0,
+            "ratio_of_medians": null,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": -256682.66666666666,
+              "minimum": -1540096,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 1,
+              "zero": 5
+            },
+            "paired_fractional_change": null
+          }
+        },
+        "query": {
+          "T_seconds": {
+            "baseline_median": 0.5572606809946592,
+            "candidate_median": 0.5411731444983161,
+            "ratio_of_medians": 0.9711310396641868,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -0.010953660494124051,
+              "mean": 0.008873897335433867,
+              "minimum": -0.03899819699290674,
+              "maximum": 0.13267765399359632,
+              "positive": 2,
+              "negative": 4,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.019735888673648116,
+              "mean": 0.017313167065381014,
+              "minimum": -0.0678151882820408,
+              "maximum": 0.24335013322209575,
+              "positive": 2,
+              "negative": 4,
+              "zero": 0
+            }
+          },
+          "B_local_all_devices_bytes": {
+            "baseline_median": 4575232.0,
+            "candidate_median": 4575232.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "M_cgroup_peak_bytes": {
+            "baseline_median": 6211584.0,
+            "candidate_median": 5847040.0,
+            "ratio_of_medians": 0.9413122321134191,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -378880.0,
+              "mean": -430762.6666666667,
+              "minimum": -798720,
+              "maximum": -176128,
+              "positive": 0,
+              "negative": 6,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.06031556484337858,
+              "mean": -0.06865717321651449,
+              "minimum": -0.12436224489795922,
+              "maximum": -0.02874331550802134,
+              "positive": 0,
+              "negative": 6,
+              "zero": 0
+            }
+          },
+          "actual_wbytes": {
+            "baseline_median": 4575232.0,
+            "candidate_median": 4575232.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "actual_rbytes": {
+            "baseline_median": 0.0,
+            "candidate_median": 0.0,
+            "ratio_of_medians": null,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": null
+          }
+        }
+      }
+    },
+    "normal": {
+      "scores": {
+        "raw": {
+          "whole_round_medians": {
+            "baseline": 0.5011537319957305,
+            "candidate": 0.5016210958618974
+          },
+          "difference_of_whole_round_medians": 0.0004673638661668589,
+          "paired_delta": {
+            "n": 6,
+            "median": 0.002584673276859073,
+            "mean": 0.0017834826748578299,
+            "minimum": -0.0024065946285968254,
+            "maximum": 0.004824203919714054,
+            "positive": 4,
+            "negative": 2,
+            "zero": 0
+          }
+        },
+        "B_neutral": {
+          "whole_round_medians": {
+            "baseline": 0.5011537319957305,
+            "candidate": 0.5016210958618974
+          },
+          "difference_of_whole_round_medians": 0.0004673638661668589,
+          "paired_delta": {
+            "n": 6,
+            "median": 0.002584673276859073,
+            "mean": 0.0017834826748578299,
+            "minimum": -0.0024065946285968254,
+            "maximum": 0.004824203919714054,
+            "positive": 4,
+            "negative": 2,
+            "zero": 0
+          }
+        }
+      },
+      "metric_comparisons": {
+        "write": {
+          "T_seconds": {
+            "baseline_median": 0.7250351145048626,
+            "candidate_median": 0.7123057649951079,
+            "ratio_of_medians": 0.9824431268843472,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0004628054957720451,
+              "mean": -0.0074966580044322955,
+              "minimum": -0.0641970639990177,
+              "maximum": 0.03272729199670721,
+              "positive": 3,
+              "negative": 3,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0009263504653626575,
+              "mean": -0.009223042185889077,
+              "minimum": -0.08396079404448475,
+              "maximum": 0.04545479582956302,
+              "positive": 3,
+              "negative": 3,
+              "zero": 0
+            }
+          },
+          "B_local_all_devices_bytes": {
+            "baseline_median": 5201920.0,
+            "candidate_median": 5201920.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "M_cgroup_peak_bytes": {
+            "baseline_median": 6344704.0,
+            "candidate_median": 6299648.0,
+            "ratio_of_medians": 0.9928986442866365,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -61440.0,
+              "mean": -30720,
+              "minimum": -204800,
+              "maximum": 253952,
+              "positive": 2,
+              "negative": 4,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.009636351874998672,
+              "mean": -0.004515636473693814,
+              "minimum": -0.031505986137366104,
+              "maximum": 0.040843214756258295,
+              "positive": 2,
+              "negative": 4,
+              "zero": 0
+            }
+          },
+          "actual_wbytes": {
+            "baseline_median": 5201920.0,
+            "candidate_median": 5201920.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "actual_rbytes": {
+            "baseline_median": 0.0,
+            "candidate_median": 0.0,
+            "ratio_of_medians": null,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": null
+          }
+        },
+        "query": {
+          "T_seconds": {
+            "baseline_median": 0.5628526070067892,
+            "candidate_median": 0.55428378200304,
+            "ratio_of_medians": 0.9847760765481435,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -0.015621688493411057,
+              "mean": -0.006724645500071347,
+              "minimum": -0.026655491994461045,
+              "maximum": 0.03535972398822196,
+              "positive": 2,
+              "negative": 4,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.027897123692897652,
+              "mean": -0.012017176863994986,
+              "minimum": -0.04771525572178925,
+              "maximum": 0.06232859093877341,
+              "positive": 2,
+              "negative": 4,
+              "zero": 0
+            }
+          },
+          "B_local_all_devices_bytes": {
+            "baseline_median": 5206016.0,
+            "candidate_median": 5206016.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "M_cgroup_peak_bytes": {
+            "baseline_median": 7534592.0,
+            "candidate_median": 7559168.0,
+            "ratio_of_medians": 1.0032617559119326,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 18432.0,
+              "mean": 17749.333333333332,
+              "minimum": -135168,
+              "maximum": 266240,
+              "positive": 4,
+              "negative": 2,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0024313922594688675,
+              "mean": 0.002388462690260144,
+              "minimum": -0.01795429815016325,
+              "maximum": 0.03532608695652173,
+              "positive": 4,
+              "negative": 2,
+              "zero": 0
+            }
+          },
+          "actual_wbytes": {
+            "baseline_median": 5206016.0,
+            "candidate_median": 5206016.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "actual_rbytes": {
+            "baseline_median": 0.0,
+            "candidate_median": 0.0,
+            "ratio_of_medians": null,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": null
+          }
+        }
+      }
+    },
+    "uniform64": {
+      "scores": {
+        "raw": {
+          "whole_round_medians": {
+            "baseline": 0.4997811170102845,
+            "candidate": 0.502012828562431
+          },
+          "difference_of_whole_round_medians": 0.0022317115521465203,
+          "paired_delta": {
+            "n": 6,
+            "median": 0.0041907841090835785,
+            "mean": 0.000343763766004664,
+            "minimum": -0.017988179507253177,
+            "maximum": 0.008652915752232926,
+            "positive": 4,
+            "negative": 2,
+            "zero": 0
+          }
+        },
+        "B_neutral": {
+          "whole_round_medians": {
+            "baseline": 0.4997811170102845,
+            "candidate": 0.502012828562431
+          },
+          "difference_of_whole_round_medians": 0.0022317115521465203,
+          "paired_delta": {
+            "n": 6,
+            "median": 0.004190784109083523,
+            "mean": 0.00034376376600464553,
+            "minimum": -0.017988179507253177,
+            "maximum": 0.008652915752232926,
+            "positive": 4,
+            "negative": 2,
+            "zero": 0
+          }
+        }
+      },
+      "metric_comparisons": {
+        "write": {
+          "T_seconds": {
+            "baseline_median": 0.713901008508401,
+            "candidate_median": 0.719502742496843,
+            "ratio_of_medians": 1.007846653698033,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.006772523986001033,
+              "mean": 0.00577939949046898,
+              "minimum": -0.08132191900222097,
+              "maximum": 0.0912497999961488,
+              "positive": 4,
+              "negative": 2,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.00933292504597516,
+              "mean": 0.012261596613805012,
+              "minimum": -0.10419369749120688,
+              "maximum": 0.1431193041576777,
+              "positive": 4,
+              "negative": 2,
+              "zero": 0
+            }
+          },
+          "B_local_all_devices_bytes": {
+            "baseline_median": 4812800.0,
+            "candidate_median": 4812800.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "M_cgroup_peak_bytes": {
+            "baseline_median": 5902336.0,
+            "candidate_median": 5892096.0,
+            "ratio_of_medians": 0.998265093684941,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -6144.0,
+              "mean": -46421.333333333336,
+              "minimum": -274432,
+              "maximum": 253952,
+              "positive": 3,
+              "negative": 3,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.0010351153039832584,
+              "mean": -0.007247852609463053,
+              "minimum": -0.04468517264725791,
+              "maximum": 0.04347826086956519,
+              "positive": 3,
+              "negative": 3,
+              "zero": 0
+            }
+          },
+          "actual_wbytes": {
+            "baseline_median": 4812800.0,
+            "candidate_median": 4812800.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "actual_rbytes": {
+            "baseline_median": 0.0,
+            "candidate_median": 0.0,
+            "ratio_of_medians": null,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": null
+          }
+        },
+        "query": {
+          "T_seconds": {
+            "baseline_median": 0.5778228444978595,
+            "candidate_median": 0.5817385594928055,
+            "ratio_of_medians": 1.0067766704487928,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -0.0004050940042361617,
+              "mean": 0.011035319165481875,
+              "minimum": -0.06216737399518024,
+              "maximum": 0.12935039700823836,
+              "positive": 3,
+              "negative": 3,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.001037239823515168,
+              "mean": 0.02121388874290712,
+              "minimum": -0.1018660448685359,
+              "maximum": 0.22578958608810273,
+              "positive": 3,
+              "negative": 3,
+              "zero": 0
+            }
+          },
+          "B_local_all_devices_bytes": {
+            "baseline_median": 4816896.0,
+            "candidate_median": 4816896.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "M_cgroup_peak_bytes": {
+            "baseline_median": 6451200.0,
+            "candidate_median": 5947392.0,
+            "ratio_of_medians": 0.9219047619047619,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": -507904.0,
+              "mean": -500394.6666666667,
+              "minimum": -946176,
+              "maximum": -20480,
+              "positive": 0,
+              "negative": 6,
+              "zero": 0
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": -0.07944259307899404,
+              "mean": -0.0765829285238142,
+              "minimum": -0.14076782449725778,
+              "maximum": -0.0031928480204341803,
+              "positive": 0,
+              "negative": 6,
+              "zero": 0
+            }
+          },
+          "actual_wbytes": {
+            "baseline_median": 4816896.0,
+            "candidate_median": 4816896.0,
+            "ratio_of_medians": 1.0,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            }
+          },
+          "actual_rbytes": {
+            "baseline_median": 0.0,
+            "candidate_median": 0.0,
+            "ratio_of_medians": null,
+            "paired_absolute_change": {
+              "n": 6,
+              "median": 0.0,
+              "mean": 0,
+              "minimum": 0,
+              "maximum": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 6
+            },
+            "paired_fractional_change": null
+          }
+        }
+      }
+    }
+  },
+  "pooled_B_neutral": {
+    "paired_delta": {
+      "n": 18,
+      "median": 0.0034144188565973232,
+      "mean": 0.0008118153705822836,
+      "minimum": -0.019811764579360625,
+      "maximum": 0.010761389382979492,
+      "positive": 13,
+      "negative": 5,
+      "zero": 0
+    },
+    "bootstrap_90_percent": {
+      "resamples": 10000,
+      "rng_seed": 20261117,
+      "confidence": 0.9,
+      "percentile_method": "linear interpolation at (N-1)*p, p=.05 and .95",
+      "lower": 0.001033692053238222,
+      "upper": 0.00481986616071034,
+      "observed_median": 0.0034144188565973232,
+      "resampling_unit": "matched baseline/candidate pair within distribution; six per stratum",
+      "references": "Fixed six-seed baseline metric medians, not recomputed in resamples",
+      "scope": "Local diagnostic with equal local stratum weights; no official-score or population guarantee"
+    }
+  },
+  "native_cpu": {
+    "default": {
+      "baseline_median": 0.562925,
+      "candidate_median": 0.5205250000000001,
+      "ratio_of_medians": 0.9246791313230006,
+      "median_improvement": 0.07532086867699939,
+      "paired_change": {
+        "n": 3,
+        "median": -0.06256073189145972,
+        "mean": -0.071965490225544,
+        "minimum": -0.10390660176344835,
+        "maximum": -0.04942913702172391,
+        "positive": 0,
+        "negative": 3,
+        "zero": 0
+      },
+      "all_pairs": [
+        {
+          "seed": 2026111711,
+          "baseline_cpu": 0.564122,
+          "candidate_cpu": 0.505506,
+          "fractional_change": -0.10390660176344835,
+          "baseline_data_bytes": 4153370,
+          "candidate_data_bytes": 4153370
+        },
+        {
+          "seed": 2026111712,
+          "baseline_cpu": 0.547592,
+          "candidate_cpu": 0.5205250000000001,
+          "fractional_change": -0.04942913702172391,
+          "baseline_data_bytes": 4153370,
+          "candidate_data_bytes": 4153370
+        },
+        {
+          "seed": 2026111713,
+          "baseline_cpu": 0.562925,
+          "candidate_cpu": 0.5277080000000001,
+          "fractional_change": -0.06256073189145972,
+          "baseline_data_bytes": 4153370,
+          "candidate_data_bytes": 4153370
+        }
+      ]
+    },
+    "normal": {
+      "baseline_median": 0.6986590000000004,
+      "candidate_median": 0.592271,
+      "ratio_of_medians": 0.8477254282847565,
+      "median_improvement": 0.1522745717152435,
+      "paired_change": {
+        "n": 3,
+        "median": -0.12788642241780368,
+        "mean": -0.14636959754374268,
+        "minimum": -0.18827108930123648,
+        "maximum": -0.12295128091218788,
+        "positive": 0,
+        "negative": 3,
+        "zero": 0
+      },
+      "all_pairs": [
+        {
+          "seed": 2026111711,
+          "baseline_cpu": 0.6986590000000004,
+          "candidate_cpu": 0.60931,
+          "fractional_change": -0.12788642241780368,
+          "baseline_data_bytes": 4784896,
+          "candidate_data_bytes": 4784896
+        },
+        {
+          "seed": 2026111712,
+          "baseline_cpu": 0.6753000000000006,
+          "candidate_cpu": 0.592271,
+          "fractional_change": -0.12295128091218788,
+          "baseline_data_bytes": 4785426,
+          "candidate_data_bytes": 4785426
+        },
+        {
+          "seed": 2026111713,
+          "baseline_cpu": 0.7063059999999998,
+          "candidate_cpu": 0.5733290000000006,
+          "fractional_change": -0.18827108930123648,
+          "baseline_data_bytes": 4785048,
+          "candidate_data_bytes": 4785048
+        }
+      ]
+    },
+    "uniform64": {
+      "baseline_median": 0.6442850000000008,
+      "candidate_median": 0.5817279999999997,
+      "ratio_of_medians": 0.9029047704044002,
+      "median_improvement": 0.0970952295955998,
+      "paired_change": {
+        "n": 3,
+        "median": -0.10202006875839331,
+        "mean": -0.10642461558212539,
+        "minimum": -0.15778744892966035,
+        "maximum": -0.0594663290583225,
+        "positive": 0,
+        "negative": 3,
+        "zero": 0
+      },
+      "all_pairs": [
+        {
+          "seed": 2026111711,
+          "baseline_cpu": 0.6442850000000008,
+          "candidate_cpu": 0.5785549999999993,
+          "fractional_change": -0.10202006875839331,
+          "baseline_data_bytes": 4397622,
+          "candidate_data_bytes": 4397622
+        },
+        {
+          "seed": 2026111712,
+          "baseline_cpu": 0.6192579999999998,
+          "candidate_cpu": 0.5824330000000011,
+          "fractional_change": -0.0594663290583225,
+          "baseline_data_bytes": 4397892,
+          "candidate_data_bytes": 4397892
+        },
+        {
+          "seed": 2026111713,
+          "baseline_cpu": 0.6907140000000013,
+          "candidate_cpu": 0.5817279999999997,
+          "fractional_change": -0.15778744892966035,
+          "baseline_data_bytes": 4397679,
+          "candidate_data_bytes": 4397679
+        }
+      ]
+    }
+  },
+  "evidence_sha256": {
+    "confirmation-plan.json": "bec0676ea98881c589489031c63c551fe8ae81c8638e8c7365019a88f317f78d",
+    "confirmation-analysis.json": "3e952f651d63a5842e6cb09eb5e4e603d91f0e67930e357823daf5f2a490c365",
+    "fresh1/result.json": "8e985c5f2b6800148af7bf5b790f081016eb66e2af078c773528125606574523",
+    "fresh2/result.json": "36a57f32c20a91cdc11087b0715fc7eb651a87c6e4406e175aac7aa5d6673312",
+    "fresh-cpu/result.json": "2cde28ed1f3a0d5289928823b91b46a6316fe28fb038781b5a2641a6242ccb3f",
+    "full-gates/result.json": "4f84f902ccddc3c4241c6c339a573fd949dc3bd86d4bc083be847337efecda6e",
+    "legacy-nonlast.json": "2273b7f19bdd6c9b2dfbf68254cc4013247b3be76ac88a6766329b987c67f4fe",
+    "delivery-tests/result.json": "93c58d0c3d35f5446937f33a134b104fd89eb7a7893e2143631edde09ee583c1"
+  },
+  "scope": "Local fixed-sample evidence only. No online evaluation was run; official E and its mapping remain unverified."
+}

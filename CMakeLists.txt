@@ -62,3 +62,17 @@ add_test(NAME response_serialization_regression COMMAND response_serialization_r
 add_executable(input_buffer_regression tests/input_buffer_regression.cpp)
 target_include_directories(input_buffer_regression PRIVATE tools)
 add_test(NAME input_buffer_regression COMMAND input_buffer_regression)
+
+# These standalone tests include production headers; they do not link mvdb or
+# alter the explicit Docker build/copy list for the nine production executables.
+add_executable(coded_q7_regression tests/coded_q7_regression.cpp)
+target_include_directories(coded_q7_regression PRIVATE src)
+add_test(NAME coded_q7_regression COMMAND coded_q7_regression)
+set_tests_properties(coded_q7_regression PROPERTIES SKIP_RETURN_CODE 77)
+
+add_executable(coded_q7_fallback_regression tests/coded_q7_regression.cpp)
+target_include_directories(coded_q7_fallback_regression PRIVATE src)
+target_compile_definitions(coded_q7_fallback_regression PRIVATE MVDB_Q7_DISABLE_VNNI)
+add_test(NAME coded_q7_fallback_regression COMMAND coded_q7_fallback_regression)
+# The release host must execute this AVX2 fallback test. A missing AVX2 ISA is
+# reported as a failure, not silently accepted through SKIP_RETURN_CODE.

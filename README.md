@@ -6,18 +6,19 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-15 performance candidate:** based on the restored 5ec7106 runtime
-(user-confirmed online E=4791.770342). New lossless residual vector coding and
-bounded grouped INSERT frames reduce local write I/O by 4.6%–20.7%; direct
-numeric JSON output reuses the original vendored float converter. AP material
-is unchanged. Exact distances, tie ordering and commit synchronization remain.
+**2026-11-17 performance candidate:** based on the runtime with user-confirmed
+online E=5062.570027. New lossless planar vector storage lets eligible exact
+queries read high-byte codes directly from the mapped file. Four-row SIMD
+screening and bounded prefetch retain conservative rejection and exact final
+distance/primary-key ordering. Non-direct seven-bit Q7 codes use the same fused
+screening approach when AVX-VNNI is available, retaining the AVX2 fallback.
+AP material is unchanged.
 
-Fresh three-round T/B/M confirmation improves the combined local median on
-each of three distributions; query time is slightly slower on two. Public,
-core, JSONL, numeric, compatibility and crash gates pass. These are local
-results, not a verified online 5000 score. See the
-[current validation](docs/validation-20261115f.md) and
-[new storage format](docs/storage-format-v6.md).
+New databases use MVDB0007; existing versions 1, 5 and 6 keep their original
+read/write format. Release validation covers public, core, JSONL, numeric,
+compatibility, crash and resource checks, with a receipt tying results to the
+selected image and binaries. Local performance results do not guarantee an
+online score. See the [format and validation scope](docs/storage-format-v7.md).
 
 The earlier polling candidate remains rejected. Its runtime restoration is
 recorded in [the restoration report](docs/restoration-20261115e.md).

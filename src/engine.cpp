@@ -287,7 +287,7 @@ struct Engine::Impl {
  struct CE {size_t column;bool distance;std::vector<float> query;};
  struct ScanRow {int64_t id;uint32_t row,vector;};
  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
- int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;bool packed_storage=false;bool fraction_storage=false;
+ int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;bool packed_storage=false;bool fraction_storage=false;bool planar_storage=false;
  mutable uint64_t fraction_cached_offset=UINT64_MAX;mutable std::vector<float> fraction_scratch;
  std::string directory;std::map<std::string,Table> tables;std::vector<Undo> undo;std::vector<char> buffered;
  // Offsets only, never vector copies or query answers. A mutation discards every
@@ -301,8 +301,8 @@ struct Engine::Impl {
   try {
    if(flock(fd,LOCK_EX|LOCK_NB)!=0)ioerror("lock data");
    struct stat st{};if(fstat(fd,&st))ioerror("stat data");end=st.st_size;
-   if(!end){const char h[]="MVDB0006";write_all(h,8,0);end=8;if(fdatasync(fd))ioerror("sync header");int dfd=::open(directory.c_str(),O_RDONLY|O_DIRECTORY);if(dfd<0)ioerror("open directory");int rc=fsync(dfd);int saved=errno;close(dfd);errno=saved;if(rc)ioerror("sync directory");}
-   remap();if(end<8)fail("CORRUPT","unsupported database header");fraction_storage=std::memcmp(mapped,"MVDB0006",8)==0;packed_storage=fraction_storage||std::memcmp(mapped,"MVDB0005",8)==0;if(!packed_storage&&std::memcmp(mapped,"MVDB0001",8))fail("CORRUPT","unsupported database header");recover();
+   if(!end){const char h[]="MVDB0007";write_all(h,8,0);end=8;if(fdatasync(fd))ioerror("sync header");int dfd=::open(directory.c_str(),O_RDONLY|O_DIRECTORY);if(dfd<0)ioerror("open directory");int rc=fsync(dfd);int saved=errno;close(dfd);errno=saved;if(rc)ioerror("sync directory");}
+   remap();if(end<8)fail("CORRUPT","unsupported database header");planar_storage=std::memcmp(mapped,"MVDB0007",8)==0;fraction_storage=planar_storage||std::memcmp(mapped,"MVDB0006",8)==0;packed_storage=fraction_storage||std::memcmp(mapped,"MVDB0005",8)==0;if(!packed_storage&&std::memcmp(mapped,"MVDB0001",8))fail("CORRUPT","unsupported database header");recover();
   }catch(...){if(mapped)munmap(mapped,mapped_size);close(fd);fd=-1;throw;}
  }
  ~Impl(){
@@ -326,9 +326,12 @@ struct Engine::Impl {
   if(!packed_storage){if(width>size_t(limit-p)/4)fail("CORRUPT","truncated raw vector");return 4*width;}
   if(size_t(limit-p)<4)fail("CORRUPT","truncated vector descriptor");
   const unsigned kind=static_cast<unsigned char>(p[0]);const int scale=static_cast<int8_t>(p[1]);
+  // Reserved-byte interpretation is file-version gated. Old databases
+  // keep their original validation and writer behavior; no in-place upgrade.
+  if(p[3]||(p[2]&&(!planar_storage||p[2]!=1||(kind!=1&&kind!=4))))fail("CORRUPT","invalid vector descriptor");
   if(kind>=4){size_t bytes=0;if(!fraction_storage||!fraction_codec::valid(p,width,size_t(limit-p),bytes))fail("CORRUPT","invalid fraction vector");return bytes;}
 
-  if(kind>3||p[2]||p[3]||(kind&&(scale< -126||scale>104)))fail("CORRUPT","invalid vector descriptor");
+  if(kind>3||(kind&&(scale< -126||scale>104)))fail("CORRUPT","invalid vector descriptor");
   const size_t unit=kind?3:4;if(width>(size_t(limit-p)-4)/unit)fail("CORRUPT","truncated encoded vector");return 4+unit*width;
  }
  size_t column_span(const char* p,const Column& c,const char* limit=nullptr)const{
@@ -350,7 +353,7 @@ struct Engine::Impl {
   return reinterpret_cast<const char*>(fraction_scratch.data());
  }
  float vector_component(uint64_t offset,size_t i,size_t width)const{
-  const char* p=mapped+offset;if(packed_storage&&uint8_t(p[0])>=4){fraction_data(offset,width);return fraction_scratch[i];}if(packed_storage)return packed_vector::scalar(p,i);
+  const char* p=mapped+offset;if(packed_storage&&uint8_t(p[0])>=4){fraction_data(offset,width);return fraction_scratch[i];}if(packed_storage)return packed_vector::scalar(p,i,width);
   float value;std::memcpy(&value,p+4*i,4);return value;
  }
  double stored_distance(uint64_t offset,const std::vector<float>& query)const{
@@ -400,8 +403,8 @@ struct Engine::Impl {
  }
  Row read_row(const Table& t,const Ref& r)const{Row out;out.reserve(t.columns.size());for(size_t i=0;i<t.columns.size();++i)out.push_back(value(t,r,i));return out;}
  __attribute__((noinline)) void encode_vector(std::vector<char>& out,const std::vector<float>& values){
-  const size_t first=out.size();packed_vector::encode(out,values);
-  if(fraction_storage&&!out[first]){std::vector<char> next;if(fraction_codec::encode(next,values)){out.resize(first);out.insert(out.end(),next.begin(),next.end());}}
+  const size_t first=out.size();packed_vector::encode(out,values,planar_storage);
+  if(fraction_storage&&!out[first]){std::vector<char> next;if(fraction_codec::encode(next,values,planar_storage)){out.resize(first);out.insert(out.end(),next.begin(),next.end());}}
  }
  void encode_row(std::vector<char>& out,const Table& t,const Row& row){for(size_t i=0;i<row.size();++i){auto& c=t.columns[i];if(c.type==Type::Integer)u64(out,static_cast<uint64_t>(std::get<int64_t>(row[i])));else if(c.type==Type::Text)str(out,std::get<std::string>(row[i]));else{auto& a=std::get<std::vector<float>>(row[i]);if(packed_storage)encode_vector(out,a);else{const char* p=reinterpret_cast<const char*>(a.data());out.insert(out.end(),p,p+a.size()*4);}}}}
  uint64_t append_row(const std::string& name,const Table& t,const Row& row){
@@ -499,7 +502,7 @@ struct Engine::Impl {
  double q4_lo=0,q4_hi=0,q4_step=0,q4_slack=0;
  size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;uint64_t q4_generation=1;bool q4_prefetch_packed=false;
  static constexpr size_t q7_budget=2*1024*1024,q7_overhead=65536;
- q7::Index q7_index;std::string q7_table,q7_failed;
+ q7::Index q7_index;std::string q7_table,q7_failed,direct_failed;
 #ifdef MVDB_Q7_TEST_COUNTERS
  struct Q7Stats {uint64_t builds=0,eligible_queries=0,scanned=0,screened=0,rejected=0,budget_rejects=0,invalidations=0,group_rebuilds=0,weak_triggers=0,peak_index_bytes=0;}q7_stats;
 #endif
@@ -525,7 +528,7 @@ struct Engine::Impl {
   return false;
  }
  bool prepare_q4(const std::string& name,Table& t,size_t width,const std::vector<CP>& predicates){
-  if(!q7_index.codes.empty()){
+  if(q7_index.active()){
    if(q7_table==name)return false;
    // The single coarse-index slot changes table. Never retain two payloads.
    q7_index=q7::Index{};q7_table.clear();q4_table.clear();
@@ -586,11 +589,12 @@ struct Engine::Impl {
 
  // Q4 and Q7 share this one visible-row/group layout. Q7's larger explicitly
  // bounded payload is only attempted after Q4 has actually been retired.
- bool prepare_q7(const std::string& name,Table& t,size_t width,const std::vector<CP>& predicates){
+ bool prepare_q7(const std::string& name,Table& t,size_t width,const std::vector<CP>& predicates,bool direct_only=false){
   if(width<32||width>512||t.rows.size()<256||end>UINT32_MAX||name.size()>4096||q7_failed==name)return false;
   const bool equality=predicates.size()==1&&predicates[0].op=="="&&predicates[0].column!=t.primary;
   if(!predicates.empty()&&!equality)return false;
-  const bool same=q7_table==name&&!q7_index.codes.empty();
+  if(direct_only&&(direct_failed==name||!packed_storage||width%32||!q7::avx_vnni_supported()))return false;
+  const bool same=q7_table==name&&q7_index.active();
   const bool layout=q4_table==name&&q4_rows.size()==t.rows.size()&&!q4_rows.empty();
   size_t grouping=layout?q4_group_column:q4_no_column;
   bool regroup=false;
@@ -598,13 +602,25 @@ struct Engine::Impl {
    if((layout&&q4_group_attempted)||!q4_reused_equal_column(name,t,predicates))return false;
    grouping=predicates[0].column;regroup=true;
   }
-  if(same&&!regroup)return true;
+  if(same&&!regroup)return !direct_only||q7_index.direct;
+  bool direct=packed_storage&&width%32==0&&q7::avx_vnni_supported()&&direct_failed!=name;
+  int direct_exponent=0;bool first_descriptor=true;
+  if(direct)for(const auto& item:t.rows){
+   const char* descriptor=mapped+item.second.vector;const unsigned kind=uint8_t(descriptor[0]);
+   if((kind!=1&&kind!=4)||descriptor[2]!=1){direct=false;break;}
+   const int exponent=kind==1?int(int8_t(descriptor[1]))+16:int(uint8_t(descriptor[1]))-134;
+   if(first_descriptor){direct_exponent=exponent;first_descriptor=false;}
+   else if(exponent!=direct_exponent){direct=false;break;}
+  }
+  if(!direct)direct_failed=name;
+  if(direct_only&&!direct)return false;
   const size_t stride=(width+31)/32*32;
+  const size_t code_row_bytes=direct?sizeof(uint32_t):stride;
   auto reject_budget=[&]{
    MVDB_Q7_COUNT(budget_rejects,1);q7_index=q7::Index{};q7_table.clear();q7_failed=name;q4_table.clear();
    std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);q4_group_column=q4_no_column;q4_group_attempted=false;return false;
   };
-  if(t.rows.size()>(q7_budget-q7_overhead-sizeof(Q4Group))/(stride+sizeof(ScanRow)+sizeof(int32_t)+sizeof(float)))return reject_budget();
+  if(t.rows.size()>(q7_budget-q7_overhead-sizeof(Q4Group))/(code_row_bytes+sizeof(ScanRow)+sizeof(int32_t)+sizeof(float)))return reject_budget();
   double lo=q4_lo,hi=q4_hi;
   if(!layout){
    lo=INFINITY;hi=-INFINITY;
@@ -625,7 +641,7 @@ struct Engine::Impl {
     std::sort(q4_rows.begin(),q4_rows.end(),[&](const ScanRow& a,const ScanRow& b){const int c=q4_compare_rows(t,a,b,grouping);return c<0||(c==0&&a.vector<b.vector);});
     groups=0;for(size_t first=0;first<q4_rows.size();){size_t last=first+1;while(last<q4_rows.size()&&q4_compare_rows(t,q4_rows[first],q4_rows[last],grouping)==0)++last;++groups;first=last;}
    }else physical();
-   const size_t payload=q4_rows.size()*(stride+sizeof(int32_t)+sizeof(float));
+   const size_t payload=q4_rows.size()*(code_row_bytes+sizeof(int32_t)+sizeof(float));
    const size_t fixed=payload+q4_rows.capacity()*sizeof(ScanRow)+q7_overhead;
    if(fixed>q7_budget)return reject_budget();
    // High-cardinality grouping may not fit even when the physical index does.
@@ -667,15 +683,22 @@ struct Engine::Impl {
      lo=sampled_lo;hi=sampled_hi;
     }
    }
-   auto& index=q7_index;index.rows=q4_rows.size();index.dimensions=width;index.stride=stride;index.lo=lo;index.hi=hi;index.step=(hi-lo)/127.0;
+   auto& index=q7_index;index.rows=q4_rows.size();index.dimensions=width;index.stride=stride;index.direct=direct;index.wide=direct;
+   index.lo=direct?0:lo;index.hi=hi;index.step=direct?std::ldexp(1.0,direct_exponent):(hi-lo)/127.0;index.direct_base=direct?mapped:nullptr;
+   if(direct)index.lo=0.5*index.step;
+   if(direct)index.hi=255.5*index.step;
    const double g2=q7::gamma(2);index.alpha=q7::div_up(g2,q7::downward(1-g2));index.residual_denominator=q7::downward(1-q7::gamma(width+3));index.kernel_denominator=index.residual_denominator;
-   index.codes.assign(index.rows*stride,0);index.source_stat.resize(index.rows);index.radius.resize(index.rows);
+   if(direct)index.direct_offsets.resize(index.rows);else index.codes.assign(index.rows*stride,0);index.source_stat.resize(index.rows);index.radius.resize(index.rows);
    const size_t actual=index.payload_bytes()+q4_rows.capacity()*sizeof(ScanRow)+q4_groups.capacity()*sizeof(Q4Group)+q7_overhead;
    if(actual>q7_budget)return reject_budget();
    // Reuse one bounded scratch row, never a full vector copy of the table.
    std::vector<float> values(width);
    for(size_t i=0;i<q4_rows.size();++i){for(size_t j=0;j<width;++j)values[j]=vector_component(q4_rows[i].vector,j,width);
-    index.radius[i]=q7::float_up(index.normalized_code(values,index.codes.data()+i*stride,&index.source_stat[i]));
+    if(direct){
+     const uint32_t offset=q4_rows[i].vector+uint32_t(uint8_t(mapped[q4_rows[i].vector])==4?8:4)+uint32_t(2*width);
+     index.direct_offsets[i]=offset;
+     index.radius[i]=q7::float_up(index.direct_source_radius(values,reinterpret_cast<const uint8_t*>(mapped+offset),&index.source_stat[i]));
+    }else index.radius[i]=q7::float_up(index.normalized_code(values,index.codes.data()+i*stride,&index.source_stat[i]));
    }
    q4_lo=data_lo;q4_hi=data_hi;q4_group_column=grouping;q4_group_attempted=regroup||(layout&&q4_group_attempted)||grouping!=q4_no_column;
    q4_table=name;q7_table=name;MVDB_Q7_COUNT(builds,1);if(regroup)MVDB_Q7_COUNT(group_rebuilds,1);
@@ -781,15 +804,19 @@ struct Engine::Impl {
       // make this bound looser; admitted rows still use current exact ordering.
       uint32_t live=0;
       for(size_t offset=0;offset<count;offset+=4){
-       const size_t row_ids[4]={i+offset,i+offset+1,i+offset+2,i+offset+3};int32_t code_distance[4];
-       q7_index.integer_distance4(row_ids,query,code_distance);
-       double maximum=0;for(size_t lane=0;lane<4;++lane)maximum=std::max(maximum,double(q7_index.radius[i+offset+lane]));
-       const double total=q7::add_up(threshold,maximum),bound=q7::mul_up(total,total);
-       uint32_t admitted=0;
-       for(unsigned lane=0;lane<4;++lane){
-        if(code_distance[lane]<0)throw std::logic_error("negative block code distance");
-        if(!(double(code_distance[lane])>bound))admitted|=uint32_t(1)<<lane;
+       // Fetch only future rows in this same visible group. No extra source
+       // copies and no result/threshold change. Every hinted address belongs
+       // to the validated high-byte plane of an eligible direct index.
+       if(q7_index.direct){
+        const size_t future=i+offset+16;
+        for(size_t lane=0;lane<4&&future+lane<stop;++lane){
+         const char* high=q7_index.direct_base+q7_index.direct_offsets[future+lane];
+         __builtin_prefetch(high,0,3);
+         if(q7_index.dimensions>64)__builtin_prefetch(high+64,0,3);
+         __builtin_prefetch(high+q7_index.dimensions-1,0,3);
+        }
        }
+       const uint32_t admitted=q7_index.survivors4(i+offset,query,threshold);
        live|=admitted<<offset;
        // Start fetching each admitted four-row group while subsequent groups
        // still compute integer bounds. All offsets lie inside every encoding.
@@ -816,7 +843,10 @@ struct Engine::Impl {
     }
     return true;
    };
-   if(screen&&avx_screen&&q7_table==q.table&&!q7_index.codes.empty()){
+   if(screen&&avx_screen&&prepare_q7(q.table,t,order.query.size(),predicates,true)){
+    q7_attempted=true;fastscan=run_q7();
+   }
+   if(!fastscan&&screen&&avx_screen&&q7_table==q.table&&q7_index.active()){
     q7_attempted=true;if(prepare_q7(q.table,t,order.query.size(),predicates))fastscan=run_q7();
    }
    if(!fastscan&&screen&&avx_screen&&prepare_q4(q.table,t,order.query.size(),predicates)){
@@ -949,7 +979,7 @@ struct Engine::Impl {
  }
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
- void invalidate_caches(){fraction_cached_offset=UINT64_MAX;if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
+ void invalidate_caches(){fraction_cached_offset=UINT64_MAX;if(q7_index.active())MVDB_Q7_COUNT(invalidations,1);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();direct_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
  Result execute_borrowed(const BorrowedInsert& q){
   invalidate_caches();
   const uint64_t start=end;const size_t before=undo.size();

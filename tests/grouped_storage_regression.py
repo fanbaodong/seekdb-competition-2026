@@ -15,6 +15,7 @@ def run(binary):
    statement='INSERT INTO t VALUES '+','.join("(%d,%d,'[1,0,0,0]')"%(i,i%2) for i in range(1,count+1))+';'
    answer=db.sql(statement);assert answer['affected_rows']==count
    file=Path(db.directory)/'records.mvdb';decoded=decode_file(file)
+   assert decoded['header']=='MVDB0007'
    rowframes=[f for f in decoded['frames'] if f['kind'] in (2,6)]
    assert len(rowframes)==(1 if count==limit else count)
    assert {f['kind'] for f in rowframes}==({6} if count==limit else {2})
