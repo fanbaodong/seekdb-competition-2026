@@ -2,6 +2,7 @@
 // Storage and SQL execution remain in the independent Engine implementation.
 #include "db.hpp"
 #include "request_fastpath.hpp"
+#include "input_buffer_reclaim.hpp"
 #include "nlohmann/json.hpp"
 
 #include <cmath>
@@ -180,7 +181,9 @@ int main(int argc, char** argv) {
     // Recovery has finished before ready, and ready precedes any input read.
     emit(Json{{"type", "ready"}});
     std::string line;
+    input_buffer_reclaim::State reclaim;
     while (std::getline(std::cin, line)) {
+      reclaim.after_read(line);
       Json id = nullptr;
       bool response_started = false;
       try {

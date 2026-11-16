@@ -58,3 +58,7 @@ add_executable(response_serialization_regression tests/response_serialization_re
 target_include_directories(response_serialization_regression PRIVATE third_party)
 target_link_libraries(response_serialization_regression PRIVATE mvdb)
 add_test(NAME response_serialization_regression COMMAND response_serialization_regression)
+
+add_executable(input_buffer_regression tests/input_buffer_regression.cpp)
+target_include_directories(input_buffer_regression PRIVATE tools)
+add_test(NAME input_buffer_regression COMMAND input_buffer_regression)

@@ -766,25 +766,51 @@ struct Engine::Impl {
     }
     MVDB_Q7_COUNT(eligible_queries,1);size_t seeds_left=32;double cached=-1,threshold=INFINITY;
     for(size_t gi=first_group;gi<last_group;++gi){const auto& group=q4_groups[gi];
-     const size_t stop=size_t(group.first)+group.count;size_t batch_first=SIZE_MAX;int32_t code_distance[4]={};double batch_bound=INFINITY;
-     for(size_t i=group.first;i<stop;++i){MVDB_Q7_COUNT(scanned,1);
-      if(seeds_left)--seeds_left;
-      else if(best.size()==q.limit){
-       // A four-row bound uses the largest true source radius and the heap
-       // threshold at block entry. Later heap improvements only make it looser.
-       if(batch_first==SIZE_MAX||i-batch_first>=4){
-        if(cached!=best.front().distance){cached=best.front().distance;threshold=q7_index.normalized_threshold(cached,query);}
-        if(stop-i>=4){
-         const size_t row_ids[4]={i,i+1,i+2,i+3};q7_index.integer_distance4(row_ids,query,code_distance);batch_first=i;
-         double maximum=0;for(size_t lane=0;lane<4;++lane)maximum=std::max(maximum,double(q7_index.radius[i+lane]));
-         const double total=q7::add_up(threshold,maximum);batch_bound=q7::mul_up(total,total);
-        }
+     const size_t stop=size_t(group.first)+group.count;size_t i=group.first;
+     // Preserve the first 32 selected rows and keep filling a larger heap
+     // without Q7 rejection. Groups can end before either condition is met.
+     while(i<stop&&(seeds_left||best.size()<q.limit)){
+      MVDB_Q7_COUNT(scanned,1);if(seeds_left)--seeds_left;
+      const auto& row=q4_rows[i++];consider(row.id,Ref{row.row,row.vector});
+     }
+     while(stop-i>=4){
+      const size_t count=std::min(size_t(32),(stop-i)/4*4);
+      MVDB_Q7_COUNT(scanned,count);MVDB_Q7_COUNT(screened,count);
+      if(cached!=best.front().distance){cached=best.front().distance;threshold=q7_index.normalized_threshold(cached,query);}
+      // Freeze the heap threshold for this batch. Later improvements can only
+      // make this bound looser; admitted rows still use current exact ordering.
+      uint32_t live=0;
+      for(size_t offset=0;offset<count;offset+=4){
+       const size_t row_ids[4]={i+offset,i+offset+1,i+offset+2,i+offset+3};int32_t code_distance[4];
+       q7_index.integer_distance4(row_ids,query,code_distance);
+       double maximum=0;for(size_t lane=0;lane<4;++lane)maximum=std::max(maximum,double(q7_index.radius[i+offset+lane]));
+       const double total=q7::add_up(threshold,maximum),bound=q7::mul_up(total,total);
+       uint32_t admitted=0;
+       for(unsigned lane=0;lane<4;++lane){
+        if(code_distance[lane]<0)throw std::logic_error("negative block code distance");
+        if(!(double(code_distance[lane])>bound))admitted|=uint32_t(1)<<lane;
        }
-       MVDB_Q7_COUNT(screened,1);bool rejected;
-       if(batch_first!=SIZE_MAX&&i-batch_first<4){const int32_t b=code_distance[i-batch_first];if(b<0)throw std::logic_error("negative block code distance");rejected=double(b)>batch_bound;}
-       else rejected=q7_index.reject(i,query,threshold);
-       if(rejected){MVDB_Q7_COUNT(rejected,1);continue;}
+       live|=admitted<<offset;
+       // Start fetching each admitted four-row group while subsequent groups
+       // still compute integer bounds. All offsets lie inside every encoding.
+       for(uint32_t warm=admitted;warm;warm&=warm-1){
+        const auto& row=q4_rows[i+offset+__builtin_ctz(warm)];const char* data=mapped+row.vector;
+        __builtin_prefetch(data,0,3);
+        if(order.query.size()>=64)__builtin_prefetch(data+128,0,3);
+        if(order.query.size()>=96)__builtin_prefetch(data+256,0,3);
+        if(order.query.size()>=128)__builtin_prefetch(data+384,0,3);
+       }
       }
+      MVDB_Q7_COUNT(rejected,count-size_t(__builtin_popcount(live)));
+      while(live){const auto& row=q4_rows[i+__builtin_ctz(live)];live&=live-1;consider(row.id,Ref{row.row,row.vector});}
+      i+=count;
+     }
+     // A final one-to-three rows keep the original single-row bound and a
+     // current heap threshold. No integer block crosses a group boundary.
+     for(;i<stop;++i){
+      MVDB_Q7_COUNT(scanned,1);MVDB_Q7_COUNT(screened,1);
+      if(cached!=best.front().distance){cached=best.front().distance;threshold=q7_index.normalized_threshold(cached,query);}
+      if(q7_index.reject(i,query,threshold)){MVDB_Q7_COUNT(rejected,1);continue;}
       const auto& row=q4_rows[i];consider(row.id,Ref{row.row,row.vector});
      }
     }
