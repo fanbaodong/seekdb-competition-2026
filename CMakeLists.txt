@@ -67,3 +67,16 @@ add_executable(q4_lane_hints_regression tests/q4_lane_hints_regression.cpp)
 target_include_directories(q4_lane_hints_regression PRIVATE src)
 add_test(NAME q4_lane_hints_regression COMMAND q4_lane_hints_regression)
 set_tests_properties(q4_lane_hints_regression PROPERTIES SKIP_RETURN_CODE 77)
+
+add_executable(common_request_regression tests/common_request_regression.cpp)
+target_include_directories(common_request_regression PRIVATE tools third_party)
+add_test(NAME common_request_regression COMMAND common_request_regression)
+
+add_executable(coarse_fma_regression tests/coarse_fma_regression.cpp)
+target_include_directories(coarse_fma_regression PRIVATE src)
+add_test(NAME coarse_fma_regression COMMAND coarse_fma_regression)
+set_tests_properties(coarse_fma_regression PROPERTIES SKIP_RETURN_CODE 77)
+
+add_executable(fast_float_regression tests/fast_float_regression.cpp)
+target_include_directories(fast_float_regression PRIVATE third_party)
+add_test(NAME fast_float_regression COMMAND fast_float_regression)

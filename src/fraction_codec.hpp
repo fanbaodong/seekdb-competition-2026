@@ -125,5 +125,22 @@ inline float coarse_screen(const char* p,const std::vector<float>& query){
  for(;i<query.size();++i){const float value=std::ldexp(float(base(p,i)),exponent);const float d=value-query[i];sum+=d*d;}
  return sum;
 }
+__attribute__((target("avx2,fma"),noinline,optimize("fp-contract=off")))
+inline float coarse_fma_kernel(const char* p,const std::vector<float>& query){
+ const unsigned kind=p[0]==5?3:1;
+ const int exponent=int(uint8_t(p[1]))-150+int(p[0]==5);
+ const __m256 scale=_mm256_set1_ps(std::ldexp(1.0f,exponent));
+ __m256 a=_mm256_setzero_ps(),b=_mm256_setzero_ps();size_t i=0;
+ for(;i+16<=query.size();i+=16){
+  const __m256 x=_mm256_sub_ps(packed_vector::load8(p+8+3*i,kind,scale),_mm256_loadu_ps(query.data()+i));
+  const __m256 y=_mm256_sub_ps(packed_vector::load8(p+8+3*i+24,kind,scale,i+18>query.size()),_mm256_loadu_ps(query.data()+i+8));
+  a=_mm256_fmadd_ps(x,x,a);b=_mm256_fmadd_ps(y,y,b);
+ }
+ alignas(32)float lanes[8];_mm256_store_ps(lanes,_mm256_add_ps(a,b));
+ float sum=((lanes[0]+lanes[1])+(lanes[2]+lanes[3]))+((lanes[4]+lanes[5])+(lanes[6]+lanes[7]));
+ for(;i<query.size();++i){const float value=std::ldexp(float(base(p,i)),exponent);const float d=value-query[i];sum+=d*d;}
+ return sum;
+}
+
 
 }
