@@ -12,8 +12,6 @@
 // vector fits a common binary scale and 24-bit integers. Arbitrary finite
 // float32 vectors, including negative zero and subnormals, have a RAW fallback.
 // Four descriptor bytes are followed by either 3*n packed bytes or 4*n raw.
-// MVDB0007 permits positive kind 1 with descriptor[2]==1: low, middle,
-// high planes of n bytes each. Flags zero retain the original layout.
 namespace packed_vector {
 inline uint32_t bits(float x){uint32_t b;std::memcpy(&b,&x,4);return b;}
 inline size_t bytes(const char* p,size_t n){return 4+(p[0]?3:4)*n;}
@@ -42,14 +40,13 @@ inline unsigned mode(const std::vector<float>& a,int& scale){
  if(scale<(kind==3?signed_required:unsigned_required))return 0;
  return kind;
 }
-inline void encode(std::vector<char>& out,const std::vector<float>& a,bool planar=false){
+inline void encode(std::vector<char>& out,const std::vector<float>& a){
  int scale=0;unsigned kind=mode(a,scale);
  const size_t start=out.size(),unit=kind?3:4;
  if(start>out.max_size()-4||a.size()>(out.max_size()-start-4)/unit)throw std::length_error("packed vector too large");
  out.resize(start+4+unit*a.size());char* p=out.data()+start;
- planar=planar&&kind==1;p[0]=static_cast<char>(kind);p[1]=static_cast<char>(scale);p[2]=char(planar);p[3]=0;p+=4;
+ p[0]=static_cast<char>(kind);p[1]=static_cast<char>(scale);p[2]=p[3]=0;p+=4;
  if(!kind){if(!a.empty())std::memcpy(p,a.data(),4*a.size());return;}
- size_t coordinate=0;
  for(float f:a){
   const uint32_t b=bits(f),m=b&0x7fffffff;uint32_t n=0;
   if(m){const uint32_t significand=(m&0x7fffff)|0x800000;const int exponent=int((m>>23)&255)-150;
@@ -57,39 +54,18 @@ inline void encode(std::vector<char>& out,const std::vector<float>& a,bool plana
    const unsigned shift=static_cast<unsigned>(scale-exponent);n=significand>>shift;
    if(kind==3&&(b>>31))n=0u-n;
   }
-  if(planar){p[coordinate]=char(n);p[a.size()+coordinate]=char(n>>8);p[2*a.size()+coordinate]=char(n>>16);++coordinate;}
-  else{p[0]=static_cast<char>(n);p[1]=static_cast<char>(n>>8);p[2]=static_cast<char>(n>>16);p+=3;}
+  p[0]=static_cast<char>(n);p[1]=static_cast<char>(n>>8);p[2]=static_cast<char>(n>>16);p+=3;
  }
 }
-inline float scalar(const char* p,size_t i,size_t width=0){
+inline float scalar(const char* p,size_t i){
  unsigned kind=static_cast<unsigned char>(p[0]);if(!kind){float f;std::memcpy(&f,p+4+4*i,4);return f;}
- int scale=static_cast<int8_t>(p[1]);int32_t n;
- if(p[2]==1){
-  if(kind!=1||i>=width)throw std::invalid_argument("planar scalar needs vector width");
-  const auto* v=reinterpret_cast<const uint8_t*>(p+4);
-  n=int32_t(v[i])|(int32_t(v[width+i])<<8)|(int32_t(v[2*width+i])<<16);
- }else{
-  const auto* v=reinterpret_cast<const uint8_t*>(p+4+3*i);
-  n=int32_t(v[0])|(int32_t(v[1])<<8)|(int32_t(v[2])<<16);
- }
+ int scale=static_cast<int8_t>(p[1]);const unsigned char* v=reinterpret_cast<const unsigned char*>(p+4+3*i);
+ int32_t n=int32_t(v[0])|(int32_t(v[1])<<8)|(int32_t(v[2])<<16);
  if(kind==3)n=static_cast<int32_t>(static_cast<uint32_t>(n)<<8)>>8;else if(kind==2)n=-n;
  return static_cast<float>(std::ldexp(double(n),scale));
 }
-inline std::vector<float> decode(const char* p,size_t n){std::vector<float> a(n);for(size_t i=0;i<n;++i)a[i]=scalar(p,i,n);return a;}
+inline std::vector<float> decode(const char* p,size_t n){std::vector<float> a(n);for(size_t i=0;i<n;++i)a[i]=scalar(p,i);return a;}
 #if defined(__GNUC__) && defined(__x86_64__)
-// Every 8-byte read stays inside its own plane for first+8<=width.
-// There is no suffix access, including the final eight coordinates.
-__attribute__((target("avx2")))
-inline __m256i load8_planar_int(const char* base,size_t width,size_t first){
- const __m256i low=_mm256_cvtepu8_epi32(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(base+first)));
- const __m256i middle=_mm256_cvtepu8_epi32(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(base+width+first)));
- const __m256i high=_mm256_cvtepu8_epi32(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(base+2*width+first)));
- return _mm256_or_si256(low,_mm256_or_si256(_mm256_slli_epi32(middle,8),_mm256_slli_epi32(high,16)));
-}
-__attribute__((target("avx2")))
-inline __m256 load8_planar(const char* base,size_t width,size_t first,__m256 scale){
- return _mm256_mul_ps(_mm256_cvtepi32_ps(load8_planar_int(base,width,first)),scale);
-}
 __attribute__((target("avx2")))
 inline __m256 load8(const char* p,unsigned kind,__m256 scale,bool final=false){
  // The final group reads exactly 24 bytes, never the following frame or page.
@@ -113,9 +89,9 @@ inline float screen_avx2(const char* p,const std::vector<float>& query){
  }
  const int exponent=static_cast<int8_t>(p[1]);const __m256 scale=_mm256_set1_ps(std::ldexp(1.0f,exponent));
  __m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
- for(;i+16<=query.size();i+=16){__m256 x=_mm256_sub_ps((p[2]==1?load8_planar(p+4,query.size(),i,scale):load8(p+4+3*i,kind,scale)),_mm256_loadu_ps(query.data()+i));__m256 y=_mm256_sub_ps((p[2]==1?load8_planar(p+4,query.size(),i+8,scale):load8(p+4+3*i+24,kind,scale,i+18>query.size())),_mm256_loadu_ps(query.data()+i+8));acc0=_mm256_add_ps(acc0,_mm256_mul_ps(x,x));acc1=_mm256_add_ps(acc1,_mm256_mul_ps(y,y));}
+ for(;i+16<=query.size();i+=16){__m256 x=_mm256_sub_ps(load8(p+4+3*i,kind,scale),_mm256_loadu_ps(query.data()+i));__m256 y=_mm256_sub_ps(load8(p+4+3*i+24,kind,scale,i+18>query.size()),_mm256_loadu_ps(query.data()+i+8));acc0=_mm256_add_ps(acc0,_mm256_mul_ps(x,x));acc1=_mm256_add_ps(acc1,_mm256_mul_ps(y,y));}
  alignas(32)float a[8];_mm256_store_ps(a,_mm256_add_ps(acc0,acc1));float s=((a[0]+a[1])+(a[2]+a[3]))+((a[4]+a[5])+(a[6]+a[7]));
- for(;i<query.size();++i){float d=scalar(p,i,query.size())-query[i];s+=d*d;}return s;
+ for(;i<query.size();++i){float d=scalar(p,i)-query[i];s+=d*d;}return s;
 }
 __attribute__((target("avx2")))
 inline double exact_avx2(const char* p,const std::vector<float>& query){
@@ -123,13 +99,13 @@ inline double exact_avx2(const char* p,const std::vector<float>& query){
  const __m256 scale=_mm256_set1_ps(kind?std::ldexp(1.0f,static_cast<int8_t>(p[1])):1.0f);
  __m256d acc0=_mm256_setzero_pd(),acc1=_mm256_setzero_pd();size_t i=0;
  for(;i+8<=query.size();i+=8){
-  __m256 values=kind?(p[2]==1?load8_planar(p+4,query.size(),i,scale):load8(p+4+3*i,kind,scale,i+10>query.size())):_mm256_loadu_ps(reinterpret_cast<const float*>(p+4+4*i));
+  __m256 values=kind?load8(p+4+3*i,kind,scale,i+10>query.size()):_mm256_loadu_ps(reinterpret_cast<const float*>(p+4+4*i));
   __m256d x=_mm256_sub_pd(_mm256_cvtps_pd(_mm256_castps256_ps128(values)),_mm256_cvtps_pd(_mm_loadu_ps(query.data()+i)));
   __m256d y=_mm256_sub_pd(_mm256_cvtps_pd(_mm256_extractf128_ps(values,1)),_mm256_cvtps_pd(_mm_loadu_ps(query.data()+i+4)));
   acc0=_mm256_add_pd(acc0,_mm256_mul_pd(x,x));acc1=_mm256_add_pd(acc1,_mm256_mul_pd(y,y));
  }
  alignas(32)double lanes[4];_mm256_store_pd(lanes,_mm256_add_pd(acc0,acc1));double sum=(lanes[0]+lanes[1])+(lanes[2]+lanes[3]);
- for(;i<query.size();++i){double d=double(scalar(p,i,query.size()))-double(query[i]);sum+=d*d;}return sum;
+ for(;i<query.size();++i){double d=double(scalar(p,i))-double(query[i]);sum+=d*d;}return sum;
 }
 #endif
 }

@@ -1,9 +1,6 @@
 # MVDB0006 lossless storage
 
-This page describes the v6 format retained for existing databases. Fresh files
-now use [MVDB0007](storage-format-v7.md); v6 files are not migrated on opening.
-
-Files created by the v6 writer have the eight-byte header MVDB0006. Existing MVDB0001 and MVDB0005
+New files have the eight-byte header MVDB0006. Existing MVDB0001 and MVDB0005
 databases continue using their original encodings for subsequent writes.
 There is no implicit migration. Old executables reject a new-format file;
 compatibility means new-reader/old-writer and old-reader/new-writes-to-old-file.

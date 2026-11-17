@@ -17,9 +17,9 @@ official JSONL protocol from upstream commit
   remapping for queries; recovery and truncation still map the complete file.
   INSERT encodes directly into the log buffer, fills length/hash only after the
   complete frame is constructed and retains the same statement-start rollback
-  boundary. New databases use the lossless MVDB0007 vector representation;
-  existing MVDB0001/MVDB0005/MVDB0006 files retain their original representation.
-  Commit synchronization is unchanged. See [storage format](storage-format-v7.md).
+  boundary. New databases use the lossless MVDB0006 vector representation;
+  existing MVDB0001/MVDB0005 files retain their original representation. It does not
+  defer commit synchronization. See [storage format](storage-format-v6.md).
 - Startup validates frame boundaries and hashes, replays only complete committed
   groups, and truncates an incomplete/uncommitted suffix. It does not modify the
   committed prefix. File creation also synchronizes the parent directory.
@@ -44,15 +44,6 @@ official JSONL protocol from upstream commit
   discards its partial heap, releases the index, and runs the original
   candidate scan. That table remains on the original path until a visibility change;
   unrelated tables are independent. See [the full bound and fallback](q4-screen.md).
-- Eligible positive planar vectors share their mapped high-byte plane with the
-  Q7 screen, avoiding a duplicate coordinate-code array. Per-row source residuals
-  include all low bytes and fractional bits, with outward numerical bounds. Four-row
-  AVX-VNNI screening and bounded prefetch keep exact final distance/primary-key
-  ordering. Ineligible CPUs, layouts or scales retain the original paths; mutation
-  invalidation occurs before remapping. Non-direct seven-bit Q7 codes also use
-  a fused distance/radius routine when AVX-VNNI is available, with the original
-  codes, residuals, AVX2 fallback and scalar tails. This adds no format or precision
-  change. See [v7 storage and screening](storage-format-v7.md).
 - WHERE is evaluated before candidate selection. A bounded heap retains K
   candidates, ordered by distance (or ordinary key) and primary key. The result
   reports Euclidean distance. Index declarations are persisted metadata; queries

@@ -1,7 +1,5 @@
 #pragma once
 // Lossless extension for MVDB0006; low significand bits are retained exactly.
-// MVDB0007 positive kind 4 may use descriptor[2]==1 for three base-byte
-// planes. The low-significand residual stream and its sentinel are unchanged.
 #include <algorithm>
 #include "packed_vector.hpp"
 #include <cmath>
@@ -14,19 +12,12 @@ namespace fraction_codec {
 inline uint32_t bits(float x){uint32_t u;std::memcpy(&u,&x,4);return u;}
 inline uint32_t u32(const char* p){uint32_t u;std::memcpy(&u,p,4);return u;}
 inline unsigned extra(uint32_t q){return q?unsigned(__builtin_clz(q)-8):0;}
-inline int32_t base(const char* p,size_t i,size_t width=0){
- uint32_t q;
- if(p[2]==1){
-  if(p[0]!=4||i>=width)throw std::invalid_argument("planar fraction base needs vector width");
-  const auto* b=reinterpret_cast<const uint8_t*>(p+8);
-  q=uint32_t(b[i])|(uint32_t(b[width+i])<<8)|(uint32_t(b[2*width+i])<<16);
- }else{
-  const auto* b=reinterpret_cast<const uint8_t*>(p+8+3*i);
-  q=uint32_t(b[0])|(uint32_t(b[1])<<8)|(uint32_t(b[2])<<16);
- }
+inline int32_t base(const char* p,size_t i){
+ const auto* b=reinterpret_cast<const uint8_t*>(p+8+3*i);
+ uint32_t q=uint32_t(b[0])|(uint32_t(b[1])<<8)|(uint32_t(b[2])<<16);
  return p[0]==5?(int32_t(q<<8)>>8):int32_t(q);
 }
-inline bool encode(std::vector<char>& out,const std::vector<float>& values,bool planar=false){
+inline bool encode(std::vector<char>& out,const std::vector<float>& values){
  if(values.empty()||values.size()>4096)return false;
  unsigned maximum=0;bool sign=false;
  for(float f:values){uint32_t b=bits(f);unsigned e=(b>>23)&255;
@@ -42,14 +33,13 @@ inline bool encode(std::vector<char>& out,const std::vector<float>& values,bool 
  const size_t n=values.size(),size=12+3*n+(size_t(total)+7)/8;
  if(size>=4+4*n)return false;
  const size_t start=out.size();out.resize(start+size,0);char* p=out.data()+start;
- planar=planar&&!sign;p[0]=sign?5:4;p[1]=char(maximum);p[2]=char(planar);uint32_t count=uint32_t(total);std::memcpy(p+4,&count,4);
+ p[0]=sign?5:4;p[1]=char(maximum);uint32_t count=uint32_t(total);std::memcpy(p+4,&count,4);
  char* residual=p+8+3*n;size_t at=0;
  for(size_t i=0;i<n;++i){const uint32_t b=bits(values[i]);const unsigned e=(b>>23)&255;
   if(!e)continue;
   const unsigned lost=maximum+unsigned(sign)-e;const uint32_t mant=(b&0x7fffff)|0x800000;
   const uint32_t magnitude=mant>>lost;const int32_t q=b>>31?-int32_t(magnitude):int32_t(magnitude);
-  if(planar){p[8+i]=char(q);p[8+n+i]=char(uint32_t(q)>>8);p[8+2*n+i]=char(uint32_t(q)>>16);}
-  else{p[8+3*i]=char(q);p[9+3*i]=char(uint32_t(q)>>8);p[10+3*i]=char(uint32_t(q)>>16);}
+  p[8+3*i]=char(q);p[9+3*i]=char(uint32_t(q)>>8);p[10+3*i]=char(uint32_t(q)>>16);
   const uint32_t tail=mant&((uint32_t(1)<<lost)-1);
   uint32_t word=u32(residual+at/8);word|=tail<<unsigned(at%8);std::memcpy(residual+at/8,&word,4);at+=lost;
  }
@@ -57,12 +47,12 @@ inline bool encode(std::vector<char>& out,const std::vector<float>& values,bool 
 }
 // Validate every length and inferred exponent before any scalar/SIMD decode.
 inline bool valid(const char* p,size_t n,size_t available,size_t& length){
- if(available<12||n>4096||!n||(p[0]!=4&&p[0]!=5)||(p[2]&&(p[2]!=1||p[0]!=4))||p[3])return false;
+ if(available<12||n>4096||!n||(p[0]!=4&&p[0]!=5)||p[2]||p[3])return false;
  const unsigned maximum=uint8_t(p[1]);if(!maximum||maximum>=255)return false;
  const uint32_t count=u32(p+4);if(count>23*n)return false;
  length=12+3*n+(size_t(count)+7)/8;if(length>available)return false;
  size_t expected=0;
- for(size_t i=0;i<n;++i){const int32_t q=base(p,i,n);if(!q)continue;
+ for(size_t i=0;i<n;++i){const int32_t q=base(p,i);if(!q)continue;
   const uint32_t mag=q<0?uint32_t(-q):uint32_t(q);
   if(p[0]==5&&mag>=0x800000)return false;
   const unsigned lost=extra(mag);const int exponent=int(maximum)+int(p[0]==5)-int(lost);
@@ -75,7 +65,7 @@ inline bool valid(const char* p,size_t n,size_t available,size_t& length){
  return true;
 }
 inline uint32_t decode_bits(const char* p,size_t n,size_t i,size_t& bit_offset){
- const int32_t q=base(p,i,n);if(!q)return 0;
+ const int32_t q=base(p,i);if(!q)return 0;
  const uint32_t magnitude=q<0?uint32_t(-q):uint32_t(q);const unsigned lost=extra(magnitude);
  const char* residual=p+8+3*n;
  const uint32_t tail=(u32(residual+bit_offset/8)>>unsigned(bit_offset%8))&((uint32_t(1)<<lost)-1);bit_offset+=lost;
@@ -85,16 +75,12 @@ inline uint32_t decode_bits(const char* p,size_t n,size_t i,size_t& bit_offset){
 inline void decode_scalar(const char* p,size_t n,float* out){size_t offset=0;for(size_t i=0;i<n;++i){uint32_t b=decode_bits(p,n,i,offset);std::memcpy(out+i,&b,4);}}
 __attribute__((target("avx2")))
 inline __m256 decode8(const char* p,size_t n,size_t first,size_t& bit_offset){
- __m256i q;
- if(p[2]==1)q=packed_vector::load8_planar_int(p+8,n,first);
- else{
-  // Exactly 24 bytes; no load from the following vector is required.
-  const __m128i a=_mm_loadu_si128(reinterpret_cast<const __m128i*>(p+8+3*first));
-  const __m128i b=_mm_loadu_si128(reinterpret_cast<const __m128i*>(p+8+3*first+8));
-  const __m128i lo=_mm_shuffle_epi8(a,_mm_setr_epi8(0,1,2,-1,3,4,5,-1,6,7,8,-1,9,10,11,-1));
-  const __m128i hi=_mm_shuffle_epi8(b,_mm_setr_epi8(4,5,6,-1,7,8,9,-1,10,11,12,-1,13,14,15,-1));
-  q=_mm256_inserti128_si256(_mm256_castsi128_si256(lo),hi,1);
- }
+ // Exactly 24 bytes; no load from the following vector is required.
+ const __m128i a=_mm_loadu_si128(reinterpret_cast<const __m128i*>(p+8+3*first));
+ const __m128i b=_mm_loadu_si128(reinterpret_cast<const __m128i*>(p+8+3*first+8));
+ const __m128i lo=_mm_shuffle_epi8(a,_mm_setr_epi8(0,1,2,-1,3,4,5,-1,6,7,8,-1,9,10,11,-1));
+ const __m128i hi=_mm_shuffle_epi8(b,_mm_setr_epi8(4,5,6,-1,7,8,9,-1,10,11,12,-1,13,14,15,-1));
+ __m256i q=_mm256_inserti128_si256(_mm256_castsi128_si256(lo),hi,1);
  if(p[0]==5)q=_mm256_srai_epi32(_mm256_slli_epi32(q,8),8);
  const __m256i magnitude=_mm256_abs_epi32(q),zero=_mm256_setzero_si256();
  const __m256i exponent=_mm256_srli_epi32(_mm256_castps_si256(_mm256_cvtepi32_ps(magnitude)),23);
@@ -130,13 +116,13 @@ inline float coarse_screen(const char* p,const std::vector<float>& query){
  const __m256 scale=_mm256_set1_ps(std::ldexp(1.0f,exponent));
  __m256 a=_mm256_setzero_ps(),b=_mm256_setzero_ps();size_t i=0;
  for(;i+16<=query.size();i+=16){
-  const __m256 x=_mm256_sub_ps((p[2]==1?packed_vector::load8_planar(p+8,query.size(),i,scale):packed_vector::load8(p+8+3*i,kind,scale)),_mm256_loadu_ps(query.data()+i));
-  const __m256 y=_mm256_sub_ps((p[2]==1?packed_vector::load8_planar(p+8,query.size(),i+8,scale):packed_vector::load8(p+8+3*i+24,kind,scale,i+18>query.size())),_mm256_loadu_ps(query.data()+i+8));
+  const __m256 x=_mm256_sub_ps(packed_vector::load8(p+8+3*i,kind,scale),_mm256_loadu_ps(query.data()+i));
+  const __m256 y=_mm256_sub_ps(packed_vector::load8(p+8+3*i+24,kind,scale,i+18>query.size()),_mm256_loadu_ps(query.data()+i+8));
   a=_mm256_add_ps(a,_mm256_mul_ps(x,x));b=_mm256_add_ps(b,_mm256_mul_ps(y,y));
  }
  alignas(32)float lanes[8];_mm256_store_ps(lanes,_mm256_add_ps(a,b));
  float sum=((lanes[0]+lanes[1])+(lanes[2]+lanes[3]))+((lanes[4]+lanes[5])+(lanes[6]+lanes[7]));
- for(;i<query.size();++i){const float value=std::ldexp(float(base(p,i,query.size())),exponent);const float d=value-query[i];sum+=d*d;}
+ for(;i<query.size();++i){const float value=std::ldexp(float(base(p,i)),exponent);const float d=value-query[i];sum+=d*d;}
  return sum;
 }
 
