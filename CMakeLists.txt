@@ -62,3 +62,8 @@ add_test(NAME response_serialization_regression COMMAND response_serialization_r
 add_executable(input_buffer_regression tests/input_buffer_regression.cpp)
 target_include_directories(input_buffer_regression PRIVATE tools)
 add_test(NAME input_buffer_regression COMMAND input_buffer_regression)
+
+add_executable(q4_lane_hints_regression tests/q4_lane_hints_regression.cpp)
+target_include_directories(q4_lane_hints_regression PRIVATE src)
+add_test(NAME q4_lane_hints_regression COMMAND q4_lane_hints_regression)
+set_tests_properties(q4_lane_hints_regression PROPERTIES SKIP_RETURN_CODE 77)

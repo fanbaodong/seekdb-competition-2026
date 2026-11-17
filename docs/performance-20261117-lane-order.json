@@ -1,0 +1,732 @@
+{
+  "schema": "minivectordb-performance-evidence-1",
+  "baseline_commit": "4ead8987220857132d535425575635c49a602701",
+  "baseline_confirmed_online_E": 5062.570027,
+  "baseline_elf_sha256": "833e969316db15b81e35ea694671ea3311cc8ca3f57bc2c2088a0f3b84e07b1f",
+  "candidate": "Q4 lane hints with reusable effectiveness probing",
+  "candidate_elf_sha256": "f7e5df23d1a354218d808cdc213f04e1c7df20b95736dc4c955a872dc46973e1",
+  "candidate_image": "sha256:41378c76bc95c43c6ae2f507d363572cf3072b79702743604f6798b0ca109c1c",
+  "AP_unchanged_sha256": "4def5a74a748e4a0c7ee3a3b88c8e897894ff4caaf0384b0a1a3c8391b331a75",
+  "adopted_changes": [
+    "Use lane-minimum coarse scores only to choose which source rows to refine first; every remaining row still goes through the unchanged conservative filter and exact distance/primary-key ordering.",
+    "Reuse an established Q4 effectiveness decision across reads, retire weak filtering for subsequent queries, and invalidate this state on every mutation.",
+    "Bound scratch by the existing Q4 index admission; skip already-refined seed rows in both heap-filling and mask loops."
+  ],
+  "unchanged": [
+    "storage v6 and source float32 bits",
+    "commit durability and write path",
+    "exact distance arithmetic and primary-key tie rule",
+    "JSONL protocol",
+    "Agent Prompt material"
+  ],
+  "rejected_experiments": [
+    "Scalar heap lookahead",
+    "Q7 lookahead",
+    "Decoded-vector cache",
+    "Codec-specific seed selection",
+    "Allocator trim",
+    "Two-block bound kernel",
+    "Shorter Q7 seed prefix"
+  ],
+  "native_confirmation": {
+    "seeds": [
+      2041,
+      2042,
+      2043,
+      2044,
+      2045,
+      2046
+    ],
+    "trials": 36,
+    "all_oracles_and_restart_bytes_passed": true,
+    "distributions": {
+      "default": {
+        "baseline": {
+          "write_seconds": 0.6051494510029443,
+          "query_seconds": 0.10514829750172794,
+          "startup_seconds": 0.008754743510507978,
+          "create_index_seconds": 0.005066805999376811,
+          "warmup_seconds": 0.04574119349126704,
+          "preparation_seconds": 0.6628442599758273
+        },
+        "candidate": {
+          "write_seconds": 0.6195647839922458,
+          "query_seconds": 0.08789791699382477,
+          "startup_seconds": 0.007143264985643327,
+          "create_index_seconds": 0.0058210005081491545,
+          "warmup_seconds": 0.045617301992024295,
+          "preparation_seconds": 0.6770488460024353
+        },
+        "query_change_percent": -16.405763020195064,
+        "write_change_percent": 2.382111223171446,
+        "faster_query_pairs": 6,
+        "paired_samples": 6
+      },
+      "normal": {
+        "baseline": {
+          "write_seconds": 0.6517448179947678,
+          "query_seconds": 0.11173099000006914,
+          "startup_seconds": 0.009113049498409964,
+          "create_index_seconds": 0.005077646506833844,
+          "warmup_seconds": 0.03715310500410851,
+          "preparation_seconds": 0.7025175465096254
+        },
+        "candidate": {
+          "write_seconds": 0.6401453739963472,
+          "query_seconds": 0.11056162251043133,
+          "startup_seconds": 0.008495700501953252,
+          "create_index_seconds": 0.005741552493418567,
+          "warmup_seconds": 0.03744376449321862,
+          "preparation_seconds": 0.6882617759983987
+        },
+        "query_change_percent": -1.0465918986639955,
+        "write_change_percent": -1.7797523935991988,
+        "faster_query_pairs": 4,
+        "paired_samples": 6
+      },
+      "uniform64": {
+        "baseline": {
+          "write_seconds": 0.6130688859993825,
+          "query_seconds": 0.10604955749295186,
+          "startup_seconds": 0.00816521050001029,
+          "create_index_seconds": 0.0050987099966732785,
+          "warmup_seconds": 0.032280526487738825,
+          "preparation_seconds": 0.6546979835111415
+        },
+        "candidate": {
+          "write_seconds": 0.6082371325028362,
+          "query_seconds": 0.09287283600133378,
+          "startup_seconds": 0.007756134495139122,
+          "create_index_seconds": 0.005443384012323804,
+          "warmup_seconds": 0.032316062483005226,
+          "preparation_seconds": 0.6503646460041637
+        },
+        "query_change_percent": -12.425060323796089,
+        "write_change_percent": -0.7881257077122616,
+        "faster_query_pairs": 6,
+        "paired_samples": 6
+      }
+    }
+  },
+  "native_prior_same_binary": {
+    "seeds": [
+      1971,
+      1972,
+      1973,
+      1974,
+      1975,
+      1976
+    ],
+    "trials": 36,
+    "all_oracles_and_restart_bytes_passed": true,
+    "distributions": {
+      "default": {
+        "baseline": {
+          "write_seconds": 0.5926763455063337,
+          "query_seconds": 0.09728145849658176,
+          "startup_seconds": 0.007414057487039827,
+          "create_index_seconds": 0.005073430002084933,
+          "warmup_seconds": 0.04715742700500414,
+          "preparation_seconds": 0.6489816060347948
+        },
+        "candidate": {
+          "write_seconds": 0.5839884974993765,
+          "query_seconds": 0.08905677800066769,
+          "startup_seconds": 0.008267874509328976,
+          "create_index_seconds": 0.006018737520207651,
+          "warmup_seconds": 0.04624808600055985,
+          "preparation_seconds": 0.6407591390016023
+        },
+        "query_change_percent": -8.45452013469048,
+        "write_change_percent": -1.465867175707014,
+        "faster_query_pairs": 5,
+        "paired_samples": 6
+      },
+      "normal": {
+        "baseline": {
+          "write_seconds": 0.6002304764988367,
+          "query_seconds": 0.11142648149689194,
+          "startup_seconds": 0.00916850550856907,
+          "create_index_seconds": 0.005520511986105703,
+          "warmup_seconds": 0.03823929150530603,
+          "preparation_seconds": 0.6501837314863224
+        },
+        "candidate": {
+          "write_seconds": 0.5939477764914045,
+          "query_seconds": 0.11380707650096156,
+          "startup_seconds": 0.00965810549678281,
+          "create_index_seconds": 0.005001789497327991,
+          "warmup_seconds": 0.03743724650121294,
+          "preparation_seconds": 0.6401984914991772
+        },
+        "query_change_percent": 2.1364714851343614,
+        "write_change_percent": -1.0467145960463942,
+        "faster_query_pairs": 2,
+        "paired_samples": 6
+      },
+      "uniform64": {
+        "baseline": {
+          "write_seconds": 0.6093738680065144,
+          "query_seconds": 0.10884071349573787,
+          "startup_seconds": 0.008537525500287302,
+          "create_index_seconds": 0.005641279989504255,
+          "warmup_seconds": 0.03343969698471483,
+          "preparation_seconds": 0.6575732390047051
+        },
+        "candidate": {
+          "write_seconds": 0.6145263395010261,
+          "query_seconds": 0.09187458197993692,
+          "startup_seconds": 0.007652629996300675,
+          "create_index_seconds": 0.005103806499391794,
+          "warmup_seconds": 0.0323853049922036,
+          "preparation_seconds": 0.6571123165194876
+        },
+        "query_change_percent": -15.588037758008022,
+        "write_change_percent": 0.8455353544068567,
+        "faster_query_pairs": 6,
+        "paired_samples": 6
+      }
+    }
+  },
+  "container_controls": {
+    "original_affinity": {
+      "default": {
+        "result_sha256": "4d238794a7bb88c4a5856384094ca408b802fe1cf15464c0262350787d612d11",
+        "scope": "local_spec_matrix_not_official",
+        "seeds": [
+          1961,
+          1962,
+          1963
+        ],
+        "medians": {
+          "baseline": {
+            "write": {
+              "T_seconds": 0.7105845749902073,
+              "B_local_all_devices_bytes": 5066752,
+              "M_cgroup_peak_bytes": 6127616
+            },
+            "query": {
+              "T_seconds": 0.5172953250003047,
+              "B_local_all_devices_bytes": 4575232,
+              "M_cgroup_peak_bytes": 6381568
+            }
+          },
+          "candidate": {
+            "write": {
+              "T_seconds": 0.7126709670119453,
+              "B_local_all_devices_bytes": 4567040,
+              "M_cgroup_peak_bytes": 5734400
+            },
+            "query": {
+              "T_seconds": 0.5219118439999875,
+              "B_local_all_devices_bytes": 4575232,
+              "M_cgroup_peak_bytes": 6320128
+            }
+          }
+        },
+        "changes_percent": {
+          "write": {
+            "T_seconds": 0.2936162837149592,
+            "B_local_all_devices_bytes": -9.862570735650767,
+            "M_cgroup_peak_bytes": -6.417112299465244
+          },
+          "query": {
+            "T_seconds": 0.8924339302080586,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": -0.9627727856225898
+          }
+        },
+        "complete_round_scores": {
+          "baseline": [
+            {
+              "seed": 1961,
+              "E_local_proxy": 0.4892991937040295
+            },
+            {
+              "seed": 1962,
+              "E_local_proxy": 0.4943113681490342
+            },
+            {
+              "seed": 1963,
+              "E_local_proxy": 0.5003209720040094
+            }
+          ],
+          "candidate": [
+            {
+              "seed": 1961,
+              "E_local_proxy": 0.5027589343675917
+            },
+            {
+              "seed": 1962,
+              "E_local_proxy": 0.501098224038342
+            },
+            {
+              "seed": 1963,
+              "E_local_proxy": 0.4921274209730844
+            }
+          ]
+        },
+        "median_complete_round_scores": {
+          "baseline": 0.4943113681490342,
+          "candidate": 0.501098224038342
+        },
+        "local_proxy_difference": 0.00678685588930783,
+        "note": "Formula uses this optimized old version as the local reference, not the organizer reference. Baseline complete-round median is recomputed and is not assumed to be 0.5. B is all local devices, not the dedicated official data device."
+      },
+      "normal": {
+        "result_sha256": "0cd854daa377f14ee1da2d6537f3a7489f80592bb7b2757f369ba1cf7ba3429f",
+        "scope": "local_spec_matrix_not_official",
+        "seeds": [
+          1961,
+          1962,
+          1963
+        ],
+        "medians": {
+          "baseline": {
+            "write": {
+              "T_seconds": 0.7466549789824057,
+              "B_local_all_devices_bytes": 5201920,
+              "M_cgroup_peak_bytes": 6316032
+            },
+            "query": {
+              "T_seconds": 0.5454360010044184,
+              "B_local_all_devices_bytes": 5206016,
+              "M_cgroup_peak_bytes": 7589888
+            }
+          },
+          "candidate": {
+            "write": {
+              "T_seconds": 0.7243150440044701,
+              "B_local_all_devices_bytes": 5201920,
+              "M_cgroup_peak_bytes": 6488064
+            },
+            "query": {
+              "T_seconds": 0.53339718101779,
+              "B_local_all_devices_bytes": 5206016,
+              "M_cgroup_peak_bytes": 7516160
+            }
+          }
+        },
+        "changes_percent": {
+          "write": {
+            "T_seconds": -2.992002411660344,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": 2.7237354085603016
+          },
+          "query": {
+            "T_seconds": -2.207192038013428,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": -0.9713977334052881
+          }
+        },
+        "complete_round_scores": {
+          "baseline": [
+            {
+              "seed": 1961,
+              "E_local_proxy": 0.4985799391185022
+            },
+            {
+              "seed": 1962,
+              "E_local_proxy": 0.4978979154186539
+            },
+            {
+              "seed": 1963,
+              "E_local_proxy": 0.5055961606955582
+            }
+          ],
+          "candidate": [
+            {
+              "seed": 1961,
+              "E_local_proxy": 0.5061335432874554
+            },
+            {
+              "seed": 1962,
+              "E_local_proxy": 0.5027754576529562
+            },
+            {
+              "seed": 1963,
+              "E_local_proxy": 0.503808429921378
+            }
+          ]
+        },
+        "median_complete_round_scores": {
+          "baseline": 0.4985799391185022,
+          "candidate": 0.503808429921378
+        },
+        "local_proxy_difference": 0.005228490802875796,
+        "note": "Formula uses this optimized old version as the local reference, not the organizer reference. Baseline complete-round median is recomputed and is not assumed to be 0.5. B is all local devices, not the dedicated official data device."
+      },
+      "uniform64": {
+        "result_sha256": "ed965d266ae7c08a5928cae634d284613108516b22c4ab2ec4e3a2a7664f36d1",
+        "scope": "local_spec_matrix_not_official",
+        "seeds": [
+          1961,
+          1962,
+          1963
+        ],
+        "medians": {
+          "baseline": {
+            "write": {
+              "T_seconds": 0.7407505220035091,
+              "B_local_all_devices_bytes": 5320704,
+              "M_cgroup_peak_bytes": 6373376
+            },
+            "query": {
+              "T_seconds": 0.5315936190017965,
+              "B_local_all_devices_bytes": 4816896,
+              "M_cgroup_peak_bytes": 6393856
+            }
+          },
+          "candidate": {
+            "write": {
+              "T_seconds": 0.7272104529838543,
+              "B_local_all_devices_bytes": 4812800,
+              "M_cgroup_peak_bytes": 5881856
+            },
+            "query": {
+              "T_seconds": 0.5177692379802465,
+              "B_local_all_devices_bytes": 4816896,
+              "M_cgroup_peak_bytes": 6451200
+            }
+          }
+        },
+        "changes_percent": {
+          "write": {
+            "T_seconds": -1.8278851809692798,
+            "B_local_all_devices_bytes": -9.54580446497305,
+            "M_cgroup_peak_bytes": -7.712082262210796
+          },
+          "query": {
+            "T_seconds": -2.600554357200291,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": 0.8968609865470878
+          }
+        },
+        "complete_round_scores": {
+          "baseline": [
+            {
+              "seed": 1961,
+              "E_local_proxy": 0.50095044148819
+            },
+            {
+              "seed": 1962,
+              "E_local_proxy": 0.5028364643069019
+            },
+            {
+              "seed": 1963,
+              "E_local_proxy": 0.4981904497532643
+            }
+          ],
+          "candidate": [
+            {
+              "seed": 1961,
+              "E_local_proxy": 0.508886396766424
+            },
+            {
+              "seed": 1962,
+              "E_local_proxy": 0.5049656417998699
+            },
+            {
+              "seed": 1963,
+              "E_local_proxy": 0.5050180180400049
+            }
+          ]
+        },
+        "median_complete_round_scores": {
+          "baseline": 0.50095044148819,
+          "candidate": 0.5050180180400049
+        },
+        "local_proxy_difference": 0.004067576551814889,
+        "note": "Formula uses this optimized old version as the local reference, not the organizer reference. Baseline complete-round median is recomputed and is not assumed to be 0.5. B is all local devices, not the dedicated official data device."
+      }
+    },
+    "fixed_affinity": {
+      "default": {
+        "result_sha256": "21517a65321e6e229610136be737b3894a2c54a701c1d37ef5d104dfa837e9b1",
+        "scope": "fixed_affinity_local_diagnostic_not_official",
+        "seeds": [
+          2031,
+          2032,
+          2033
+        ],
+        "medians": {
+          "baseline": {
+            "write": {
+              "T_seconds": 0.7104350219888147,
+              "B_local_all_devices_bytes": 4747264,
+              "M_cgroup_peak_bytes": 5668864
+            },
+            "query": {
+              "T_seconds": 0.4953348209965043,
+              "B_local_all_devices_bytes": 4575232,
+              "M_cgroup_peak_bytes": 6205440
+            }
+          },
+          "global-first": {
+            "write": {
+              "T_seconds": 0.7028466060000937,
+              "B_local_all_devices_bytes": 4567040,
+              "M_cgroup_peak_bytes": 5595136
+            },
+            "query": {
+              "T_seconds": 0.4885737570002675,
+              "B_local_all_devices_bytes": 4575232,
+              "M_cgroup_peak_bytes": 6242304
+            }
+          }
+        },
+        "changes_percent": {
+          "write": {
+            "T_seconds": -1.068136529569963,
+            "B_local_all_devices_bytes": -3.796376186367556,
+            "M_cgroup_peak_bytes": -1.3005780346820761
+          },
+          "query": {
+            "T_seconds": -1.3649482551287284,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": 0.5940594059405946
+          }
+        },
+        "complete_round_scores": {
+          "baseline": [
+            {
+              "seed": 2031,
+              "E_local_proxy": 0.4851524577043823
+            },
+            {
+              "seed": 2032,
+              "E_local_proxy": 0.5008946735422033
+            },
+            {
+              "seed": 2033,
+              "E_local_proxy": 0.4999507607757291
+            }
+          ],
+          "global-first": [
+            {
+              "seed": 2031,
+              "E_local_proxy": 0.5024347373132368
+            },
+            {
+              "seed": 2032,
+              "E_local_proxy": 0.501613467264991
+            },
+            {
+              "seed": 2033,
+              "E_local_proxy": 0.49783760198188026
+            }
+          ]
+        },
+        "median_complete_round_scores": {
+          "baseline": 0.4999507607757291,
+          "global-first": 0.501613467264991
+        },
+        "local_proxy_difference": 0.0016627064892619225,
+        "note": "Formula uses this optimized old version as the local reference, not the organizer reference. Baseline complete-round median is recomputed and is not assumed to be 0.5. B is all local devices, not the dedicated official data device."
+      },
+      "normal": {
+        "result_sha256": "d37e1a78afe232aa46258e5609546776d54c2a58a9eacc37b215f85de9336ae4",
+        "scope": "fixed_affinity_local_diagnostic_not_official",
+        "seeds": [
+          2031,
+          2032,
+          2033
+        ],
+        "medians": {
+          "baseline": {
+            "write": {
+              "T_seconds": 0.7433771920041181,
+              "B_local_all_devices_bytes": 5201920,
+              "M_cgroup_peak_bytes": 6295552
+            },
+            "query": {
+              "T_seconds": 0.514142408996122,
+              "B_local_all_devices_bytes": 5206016,
+              "M_cgroup_peak_bytes": 7573504
+            }
+          },
+          "global-first": {
+            "write": {
+              "T_seconds": 0.7138611210102681,
+              "B_local_all_devices_bytes": 5201920,
+              "M_cgroup_peak_bytes": 6279168
+            },
+            "query": {
+              "T_seconds": 0.5078259890142363,
+              "B_local_all_devices_bytes": 5206016,
+              "M_cgroup_peak_bytes": 7409664
+            }
+          }
+        },
+        "changes_percent": {
+          "write": {
+            "T_seconds": -3.970537610156666,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": -0.2602472348731344
+          },
+          "query": {
+            "T_seconds": -1.2285351045479231,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": -2.1633315305570555
+          }
+        },
+        "complete_round_scores": {
+          "baseline": [
+            {
+              "seed": 2031,
+              "E_local_proxy": 0.49579041728257467
+            },
+            {
+              "seed": 2032,
+              "E_local_proxy": 0.5005004419229812
+            },
+            {
+              "seed": 2033,
+              "E_local_proxy": 0.49692811906695583
+            }
+          ],
+          "global-first": [
+            {
+              "seed": 2031,
+              "E_local_proxy": 0.5027454515137639
+            },
+            {
+              "seed": 2032,
+              "E_local_proxy": 0.5011021875767342
+            },
+            {
+              "seed": 2033,
+              "E_local_proxy": 0.5043270373667851
+            }
+          ]
+        },
+        "median_complete_round_scores": {
+          "baseline": 0.49692811906695583,
+          "global-first": 0.5027454515137639
+        },
+        "local_proxy_difference": 0.005817332446808099,
+        "note": "Formula uses this optimized old version as the local reference, not the organizer reference. Baseline complete-round median is recomputed and is not assumed to be 0.5. B is all local devices, not the dedicated official data device."
+      },
+      "uniform64": {
+        "result_sha256": "cd8b079aca3ffd9a2cad96e8e495dc21ed40eff58ba587347fadf514400a37d6",
+        "scope": "fixed_affinity_local_diagnostic_not_official",
+        "seeds": [
+          2031,
+          2032,
+          2033
+        ],
+        "medians": {
+          "baseline": {
+            "write": {
+              "T_seconds": 0.7252255819912534,
+              "B_local_all_devices_bytes": 4812800,
+              "M_cgroup_peak_bytes": 5922816
+            },
+            "query": {
+              "T_seconds": 0.528598698991118,
+              "B_local_all_devices_bytes": 4816896,
+              "M_cgroup_peak_bytes": 6430720
+            }
+          },
+          "global-first": {
+            "write": {
+              "T_seconds": 0.7299494449980557,
+              "B_local_all_devices_bytes": 4812800,
+              "M_cgroup_peak_bytes": 5902336
+            },
+            "query": {
+              "T_seconds": 0.49866431299597025,
+              "B_local_all_devices_bytes": 4816896,
+              "M_cgroup_peak_bytes": 6389760
+            }
+          }
+        },
+        "changes_percent": {
+          "write": {
+            "T_seconds": 0.6513646407552143,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": -0.3457814661134151
+          },
+          "query": {
+            "T_seconds": -5.662970047463311,
+            "B_local_all_devices_bytes": 0.0,
+            "M_cgroup_peak_bytes": -0.6369426751592355
+          }
+        },
+        "complete_round_scores": {
+          "baseline": [
+            {
+              "seed": 2031,
+              "E_local_proxy": 0.5002131148079201
+            },
+            {
+              "seed": 2032,
+              "E_local_proxy": 0.5000883652430044
+            },
+            {
+              "seed": 2033,
+              "E_local_proxy": 0.49363198884813375
+            }
+          ],
+          "global-first": [
+            {
+              "seed": 2031,
+              "E_local_proxy": 0.5024328071938632
+            },
+            {
+              "seed": 2032,
+              "E_local_proxy": 0.5082680197607425
+            },
+            {
+              "seed": 2033,
+              "E_local_proxy": 0.505695787557265
+            }
+          ]
+        },
+        "median_complete_round_scores": {
+          "baseline": 0.5000883652430044,
+          "global-first": 0.505695787557265
+        },
+        "local_proxy_difference": 0.005607422314260591,
+        "note": "Formula uses this optimized old version as the local reference, not the organizer reference. Baseline complete-round median is recomputed and is not assumed to be 0.5. B is all local devices, not the dedicated official data device."
+      }
+    }
+  },
+  "correctness": {
+    "official_public_cases": 20,
+    "crash_scenarios": 70,
+    "ctest_cases": 13,
+    "Q4_lifecycle_oracle_queries": 2308,
+    "Q4_lifecycle_restart_rows_bitwise_verified": 55988,
+    "lane_helper_checks_per_build": 1628702,
+    "lane_helper_builds": [
+      "O3",
+      "ASan/UBSan"
+    ],
+    "resource_128_MiB_cases": 2,
+    "resource_cases_data_exceeds_limit": true,
+    "all_nine_final_runtime_binaries_identical_to_qualified_image": true,
+    "full_gates_sha256": "4868b8d3c47244163bcfce717003ba29fd02292ff2f80a382d8f8cd1a0a45a29",
+    "final_verification_sha256": "3197af4d65ee9968d77ab97aeb72e41326c5ff8ba5f5662863d55f59aacf8c39"
+  },
+  "scoring_rules": {
+    "document": "新赛题.md",
+    "sha256": "3f52cd0739ab718425c683b9ec58a788b015956dd3a13892870ba4100533e97c",
+    "phase_weights": {
+      "time": 0.6,
+      "io": 0.2,
+      "memory": 0.2
+    },
+    "phase_combination": "(write + 2 * query) / 3",
+    "aggregation": "Compute each complete round first, then take the median; no best-metric stitching."
+  },
+  "limitations": [
+    "The native synchronous gains are not Docker end-to-end gains. Both are reported.",
+    "Fixed-affinity controls are supplementary; original unpinned controls remain recorded.",
+    "Local B includes image/system I/O. Cold image reads and memory charging vary; no data-I/O improvement is claimed.",
+    "Write and whole-round resource fluctuations are reported without attributing them to this query-only change.",
+    "The official T/B/M reference, hardware, and mapping to the displayed 5062-scale metric are unavailable. No particular official score or guaranteed increase is certified."
+  ],
+  "evidence_root_local": "../perf-20261117m",
+  "online_evaluation_triggered": false
+}

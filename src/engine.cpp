@@ -4,6 +4,7 @@
 #include "fraction_codec.hpp"
 #define Q7_FAST_UP 1
 #include "q7_screen.hpp"
+#include "q4_lane_hints.hpp"
 #include <cstdio>
 #include <new>
 #ifdef MVDB_Q7_TEST_COUNTERS
@@ -497,7 +498,7 @@ struct Engine::Impl {
  std::vector<uint8_t> q4_codes;std::vector<float> q4_radius;std::vector<ScanRow> q4_rows;std::vector<Q4Group> q4_groups;
  std::string q4_table,q4_seen,q4_failed;
  double q4_lo=0,q4_hi=0,q4_step=0,q4_slack=0;
- size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;uint64_t q4_generation=1;bool q4_prefetch_packed=false;
+ size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;bool q4_preselection_ready=false;uint64_t q4_generation=1;bool q4_prefetch_packed=false;
  static constexpr size_t q7_budget=2*1024*1024,q7_overhead=65536;
  q7::Index q7_index;std::string q7_table,q7_failed;
 #ifdef MVDB_Q7_TEST_COUNTERS
@@ -544,7 +545,7 @@ struct Engine::Impl {
   double lo=INFINITY,hi=-INFINITY;
   for(const auto& item:t.rows)for(size_t j=0;j<width;++j){float f=vector_component(item.second.vector,j,width);lo=std::min(lo,double(f));hi=std::max(hi,double(f));}
   if(!(hi>lo)){q4_failed=name;return false;}
-  q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
+  q4_preselection_ready=false;q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
   q4_group_attempted=grouping!=q4_no_column;q4_group_column=grouping;
   q4_rows.reserve(t.rows.size());
   for(const auto& item:t.rows)q4_rows.push_back({item.first,static_cast<uint32_t>(item.second.row),static_cast<uint32_t>(item.second.vector)});
@@ -832,20 +833,51 @@ struct Engine::Impl {
       first_group=low;last_group=low;if(low<q4_groups.size()&&q4_compare_value(t,q4_rows[q4_groups[low].first],predicates[0].value)==0)++last_group;
      }
      const size_t selected_rows=predicates.empty()?q4_rows.size():(first_group<last_group?q4_groups[first_group].count:0);
-     bool q4_active=q.limit<selected_rows,q4_abandon=false;size_t q4_probe_left=128,q4_probe_rejected=0;
+     bool q4_active=q.limit<selected_rows,q4_abandon=false;size_t q4_probe_left=q4_preselection_ready?0:128,q4_probe_rejected=0;size_t q4_observed=0,q4_rejected=0;
+     bool look_ready=false;std::vector<uint16_t> look_lower;std::vector<uint8_t> look_seed;Q4LaneHints lane_hints;
+
+     struct Hint {int32_t score;size_t row;};
+     auto hint_better=[](const Hint&a,const Hint&b){return a.score<b.score||(a.score==b.score&&a.row<b.row);};
+     std::vector<Hint> hints;hints.reserve(32);
+     auto offer_hint=[&](int32_t score,size_t row){
+      Hint x{score,row};
+      if(hints.size()<32){hints.push_back(x);std::push_heap(hints.begin(),hints.end(),hint_better);}
+      else if(hint_better(x,hints.front())){std::pop_heap(hints.begin(),hints.end(),hint_better);hints.back()=x;std::push_heap(hints.begin(),hints.end(),hint_better);}
+     };
+
      for(size_t gi=first_group;gi<last_group;++gi){const auto& group=q4_groups[gi];
       for(size_t base=0;base<group.count;base+=32){
+       // The original first 128 rejection probes still decide whether Q4 is weak.
+       // Afterwards cache each remaining integer bound exactly once, refine a
+       // few promising rows first, then visit every other row with the old bound.
+       if(q4_active&&!q4_probe_left&&!look_ready&&(best.size()==q.limit||(q4_preselection_ready&&best.empty()))&&q4_rows.size()<65535){
+        look_lower.resize(q4_codes.size()/pairs);look_seed.assign(q4_rows.size(),0);
+        for(size_t hgi=gi;hgi<last_group;++hgi){const auto& hg=q4_groups[hgi];
+         for(size_t hb=hgi==gi?base:0;hb<hg.count;hb+=32){
+          uint16_t* dest=look_lower.data()+hg.code/pairs+hb;
+          q4_block_lower(q4_codes.data()+hg.code+hb*pairs,lut.data(),pairs,dest);
+          lane_hints.offer(dest,hg.first+hb,std::min(size_t(32),size_t(hg.count)-hb));
+         }
+        }
+        for(size_t lane=0;lane<32;++lane)if(lane_hints.rows[lane]!=65535)offer_hint(lane_hints.scores[lane],lane_hints.rows[lane]);
+        std::sort(hints.begin(),hints.end(),hint_better);
+        for(const auto& h:hints){const auto& row=q4_rows[h.row];look_seed[h.row]=1;consider(row.id,Ref{row.row,row.vector});}
+        look_ready=true;
+       }
        alignas(32) uint16_t lower[32];
        const bool have_bounds=q4_active&&best.size()==q.limit;
        double block_threshold=0;
        if(have_bounds){
-        q4_block_lower(q4_codes.data()+group.code+base*pairs,lut.data(),pairs,lower);
+        if(look_ready)std::memcpy(lower,look_lower.data()+group.code/pairs+base,sizeof(lower));
+        else q4_block_lower(q4_codes.data()+group.code+base*pairs,lut.data(),pairs,lower);
         if(radius_threshold!=best.front().distance){radius_threshold=best.front().distance;normalized_threshold=(std::sqrt(radius_threshold)/q4_step)*(1+1e-10);}
         const double radius=normalized_threshold+double(q4_radius[group.code/(32*pairs)+base/32]);
         block_threshold=radius*radius*0.55*(1+1e-10);
        }
        if(have_bounds&&!q4_probe_left){
-        uint32_t live=q4_survivors(lower,block_threshold,std::min(size_t(32),size_t(group.count)-base));
+        const size_t observed=std::min(size_t(32),size_t(group.count)-base);
+        uint32_t live=q4_survivors(lower,block_threshold,observed);
+        q4_observed+=observed;q4_rejected+=observed-size_t(__builtin_popcount(live));
         // Only prefetch rows already admitted by the unchanged conservative
         // mask. Every address is inside even the smallest supported packed span.
         // The second pass visits precisely the same row sequence as before.
@@ -857,10 +889,11 @@ struct Engine::Impl {
          if(order.query.size()>=96)__builtin_prefetch(data+256,0,3);
          if(order.query.size()>=128)__builtin_prefetch(data+384,0,3);
         }
-        while(live){const size_t i=base+__builtin_ctz(live);live&=live-1;const auto& row=q4_rows[group.first+i];consider(row.id,Ref{row.row,row.vector});}
+        while(live){const size_t i=base+__builtin_ctz(live);live&=live-1;if(look_ready&&look_seed[group.first+i])continue;const auto& row=q4_rows[group.first+i];consider(row.id,Ref{row.row,row.vector});}
         continue;
        }
        for(size_t i=base;i<std::min(base+32,size_t(group.count));++i){
+        if(look_ready&&look_seed[group.first+i])continue;
         if(have_bounds&&q4_active){
          const bool reject=double(lower[i-base])>block_threshold;
          if(q4_probe_left){--q4_probe_left;q4_probe_rejected+=reject;
@@ -880,7 +913,16 @@ struct Engine::Impl {
       best.clear();t.q4_weak_generation=q4_generation;MVDB_Q7_COUNT(weak_triggers,1);
       // Keep only the shared offset/group layout for a bounded Q7 attempt.
       std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);
-     }else fastscan=true;
+     }else{
+      // Reuse an effective index without paying 128 fresh seed probes per query.
+      // A changed query distribution can retire it for subsequent queries; the
+      // current query has already completed its conservative exact scan.
+      if(q4_observed>=128){
+       q4_preselection_ready=q4_rejected>=q4_observed/8;
+       if(!q4_preselection_ready){t.q4_weak_generation=q4_generation;std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);}
+      }
+      fastscan=true;
+     }
     }
    }
    if(!fastscan&&!q7_attempted&&screen&&avx_screen&&t.q4_weak_generation==q4_generation){
@@ -949,7 +991,7 @@ struct Engine::Impl {
  }
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
- void invalidate_caches(){fraction_cached_offset=UINT64_MAX;if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
+ void invalidate_caches(){q4_preselection_ready=false;fraction_cached_offset=UINT64_MAX;if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
  Result execute_borrowed(const BorrowedInsert& q){
   invalidate_caches();
   const uint64_t start=end;const size_t before=undo.size();
