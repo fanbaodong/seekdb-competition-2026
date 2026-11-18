@@ -6,21 +6,14 @@ The default executable implements the official JSONL protocol published in
 `oceanbase/seekdb`, branch `2026-competition-round2`, commit
 `f4d4e26653af823a7601668802f80e374ad6643c`.
 
-**2026-11-15 performance candidate:** based on the restored 5ec7106 runtime
-(user-confirmed online E=4791.770342). New lossless residual vector coding and
-bounded grouped INSERT frames reduce local write I/O by 4.6%–20.7%; direct
-numeric JSON output reuses the original vendored float converter. AP material
-is unchanged. Exact distances, tie ordering and commit synchronization remain.
-
-Fresh three-round T/B/M confirmation improves the combined local median on
-each of three distributions; query time is slightly slower on two. Public,
-core, JSONL, numeric, compatibility and crash gates pass. These are local
-results, not a verified online 5000 score. See the
-[current validation](docs/validation-20261115f.md) and
-[new storage format](docs/storage-format-v6.md).
-
-The earlier polling candidate remains rejected. Its runtime restoration is
-recorded in [the restoration report](docs/restoration-20261115e.md).
+The November 18 candidate builds on `1e40233b12df3e1c340ae90b73adceaa3c43c121`,
+which received a reported online performance score of 5236.673840. Repeated
+vector TopK queries can score 32 or 64 rows together and use the surviving
+rows for exact ranking. The submission includes 15 learning topics with
+links to the student quotations and observed results inside the JSON material.
+See the [performance and validation results](docs/validation-20261118.md),
+[query design](docs/q7-tiled-search.md), [storage format](docs/storage-format-v6.md)
+and [learning evidence](agent/conversation.json).
 
 ## Build and run
 
@@ -29,10 +22,10 @@ vendored nlohmann/json v3.11.3 (MIT); the engine has no database/index dependenc
 No runtime network, server port, package installation or download is required.
 
 ```sh
-docker build -t minivectordb:release-20261114 .
+docker build -t minivectordb:release-20261118 .
 docker run --rm -i --network none --cpus 2 --memory 2g --memory-swap 2g \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  -v minivectordb-data:/data minivectordb:release-20261114
+  -v minivectordb-data:/data minivectordb:release-20261118
 ```
 
 The default entry point restores `/data`, proactively emits exactly
@@ -68,9 +61,9 @@ cases and driver are included unchanged from the official commit above.
 Each output path must be new.
 
 ```sh
-python3 protocol_check/run.py --image minivectordb:release-20261114 \
+python3 protocol_check/run.py --image minivectordb:release-20261118 \
   --handshake-only --output protocol-results/handshake
-python3 protocol_check/run.py --image minivectordb:release-20261114 \
+python3 protocol_check/run.py --image minivectordb:release-20261118 \
   --output protocol-results/public
 ```
 
@@ -86,7 +79,7 @@ python3 tests/stdio_cache_regression.py --binary ./build/minivectordb
 python3 tests/storage_format_regression.py --binary ./build/minivectordb \
   --legacy-binary /path/to/original-001/minivectordb
 docker run --rm --network none --cpus 2 --memory 128m --memory-swap 128m \
-  --entrypoint resource_test minivectordb:release-20261114 /data/large
+  --entrypoint resource_test minivectordb:release-20261118 /data/large
 ```
 
 `minivectordb-local --local-protocol` remains a separate developer tool accepting
@@ -111,23 +104,14 @@ observers or exploratory ordering are explicitly separate from the final checks.
 See [design and limits](docs/design.md) for record layout, durability and remaining
 index/sort/log-size limits.
 
-The sole Agent Prompt input is `agent/conversation.json`. It preserves the
-November 11 TopK learning process from commit `0538918` and the later genuine
-cache prediction, correction and retest chain. Ten additional question topics
-contain actual participant predictions, local tests and Agent feedback. There
-are 53 records, 17 participant messages and 18 embedded experiment entries.
-The original 20 records are unchanged; the eight original experiment outputs
-are preserved losslessly using JSON whitespace reduction and documented event
-columns. New test excerpts retain the observed outcomes, including mismatches
-and the unresolved duplicate-key response-id boundary. Participant answers are
-not silently corrected. Agent performance engineering and tests are not
-attributed to participant work. The historical 3.0 applies to `7054509`, not to
-this expanded material. An Agent-authored `summary` identifies the scope.
+## Agent Prompt evidence
 
-All learning evidence is embedded in this single 130,033-byte UTF-8 JSON object,
-below the 128 KiB limit. Historical file paths inside it describe original
-provenance; the grader does not need external attachments to read the evidence.
-Current runtime verification is documented separately in the validation records.
-Local JSON, exact-reference and committed-byte checks do not run the unpublished
-grader or establish which material digest the platform actually locked. A valid
-local check does not guarantee a valid Agent Prompt result.
+The official input, `agent/conversation.json`, contains 15 learning topics,
+39 original student messages and 31 observed experiment outputs. Its
+`evidence_index` links the reader directly to the quoted answers and results.
+The student predictions and subsequent corrections retain their original wording.
+Differences between model experiments, database observations and historical
+performance runs are documented alongside their evidence.
+
+The UTF-8 JSON file is 102,552 bytes. Its SHA-256 is
+`001f04f6f797d7b1f9c97ecb75bcb95ef6a6f3c9124978569b6648225ae1f4d7`.

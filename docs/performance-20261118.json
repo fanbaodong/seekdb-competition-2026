@@ -1,0 +1,1650 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-18",
+  "selected": "precision",
+  "baseline": {
+    "label": "5236",
+    "reported_official_performance": 5236.67384,
+    "submission_commit": "1e40233b12df3e1c340ae90b73adceaa3c43c121",
+    "restored_image": "sha256:10f83f3d37199e5f60b01cc039f605c0909ce62aa3b44152241be2461fd4216f",
+    "binary_sha256": "f7e5df23d1a354218d808cdc213f04e1c7df20b95736dc4c955a872dc46973e1"
+  },
+  "candidate": {
+    "image": "sha256:405addf61fad9943e95de0d7e98be0fd3e01b3d431e56325d9918e181cbb6e20",
+    "binary_sha256": "1682b3b3a42e7ba1a1f9d0cda3a176dd47dcac138aaf3e8c9ef60715821f4302",
+    "source_manifest_sha256": "5b6b79bea4bcc236c011a424c722cf93c2b42feed7735b6b119d7f6327376bd0"
+  },
+  "scope": "Local comparison only. The reference is the 5236 version measured on this machine, not the official reference; local E and delta E cannot be mapped to platform scores or guarantee an improvement.",
+  "protocol": {
+    "rows": 10000,
+    "dimensions": 128,
+    "queries_per_trial": 1000,
+    "filtered_fraction": 0.5,
+    "top_k": 10,
+    "warmup_queries": 20,
+    "transport": "Linux FIFO stdin/stdout; no network",
+    "db_guest_cpu_mask": "2,6",
+    "client_guest_cpu": 10,
+    "observer_guest_cpu": 12,
+    "memory_bytes": 536870912,
+    "swap_bytes": 0,
+    "cpu_quota": 2,
+    "B": "Cgroup io.stat read+write bytes of dedicated ext4 data device only",
+    "M": "Database cgroup memory.peak, captured before correctness checks",
+    "T": "Client wall seconds including JSONL transport; writeback syncfs barrier excluded",
+    "isolation": "Fresh data directory and DB process per phase; executable warmed consistently; separate observer cgroup; host page cache not globally cleared; no guarantee of Hyper-V physical CPU placement"
+  },
+  "normalization": {
+    "phase_score": "sum(weight_m * (reference_m + epsilon_m)/(reference_m + measurement_m + 2*epsilon_m))",
+    "reference": "baseline phase-metric median within the same three-seed batch and distribution",
+    "metrics": {
+      "T_seconds": {
+        "epsilon": 0.001,
+        "weight": 0.6
+      },
+      "B_data_device_bytes": {
+        "epsilon": 1048576,
+        "weight": 0.2
+      },
+      "M_cgroup_peak_bytes": {
+        "epsilon": 1048576,
+        "weight": 0.2
+      }
+    },
+    "E": "(write_phase_score + 2*query_phase_score)/3",
+    "delta_median_E": "median(candidate E across seeds) - median(baseline E across same seeds)",
+    "paired_delta_E": "candidate E(seed) - baseline E(seed), using the same batch reference",
+    "note": "All floating values retain Python float precision; displayed markdown values are rounded."
+  },
+  "batches": [
+    {
+      "id": "fixed",
+      "label": "第一批",
+      "datasets": [
+        {
+          "distribution": "default",
+          "seeds": [
+            941083,
+            941093,
+            941101
+          ],
+          "orders": [
+            [
+              "baseline",
+              "candidate"
+            ],
+            [
+              "candidate",
+              "baseline"
+            ],
+            [
+              "baseline",
+              "candidate"
+            ]
+          ],
+          "source": {
+            "workspace_relative_path": "validation-20261118-final-bench/fixed-precision-default/matrix.json",
+            "sha256": "da5c1bc84317ff182611ce28fea622c43f91e268a2ec54b6f653de03a0d23719"
+          },
+          "reference_baseline_phase_medians": {
+            "write": {
+              "T_seconds": 0.6204032329999336,
+              "B_data_device_bytes": 4567040,
+              "M_cgroup_peak_bytes": 5619712
+            },
+            "query": {
+              "T_seconds": 0.10966652500007967,
+              "B_data_device_bytes": 4575232,
+              "M_cgroup_peak_bytes": 6176768
+            }
+          },
+          "metric_medians": {
+            "baseline": {
+              "write": {
+                "T_seconds": 0.6204032329999336,
+                "B_data_device_bytes": 4567040,
+                "M_cgroup_peak_bytes": 5619712
+              },
+              "query": {
+                "T_seconds": 0.10966652500007967,
+                "B_data_device_bytes": 4575232,
+                "M_cgroup_peak_bytes": 6176768
+              }
+            },
+            "candidate": {
+              "write": {
+                "T_seconds": 0.6138554200000499,
+                "B_data_device_bytes": 4567040,
+                "M_cgroup_peak_bytes": 5922816
+              },
+              "query": {
+                "T_seconds": 0.09748600600005375,
+                "B_data_device_bytes": 4575232,
+                "M_cgroup_peak_bytes": 6193152
+              }
+            }
+          },
+          "median_E": {
+            "baseline": 0.49992449981124953,
+            "candidate": 0.511360905109124
+          },
+          "delta_median_E": 0.011436405297874486,
+          "median_paired_delta_E": 0.012210917170229263,
+          "all_query_oracles_passed": true,
+          "rows_verified_bitwise_each_phase": 10000,
+          "rounds": [
+            {
+              "seed": 941083,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6185162570000102,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5488640,
+                    "db_phase_cpu_seconds": 0.065232
+                  },
+                  "query": {
+                    "T_seconds": 0.09826901100007035,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6144000,
+                    "db_phase_cpu_seconds": 0.0648
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6138554200000499,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5922816,
+                    "db_phase_cpu_seconds": 0.066317
+                  },
+                  "query": {
+                    "T_seconds": 0.09748600600005375,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6193152,
+                    "db_phase_cpu_seconds": 0.062484
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.5114925381880785,
+                "candidate": 0.511360905109124
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5014487440082898,
+                  "query": 0.5165144352779728
+                },
+                "candidate": {
+                  "write": 0.4993667202658229,
+                  "query": 0.5173579975307745
+                }
+              },
+              "paired_delta_E": -0.00013163307895447396
+            },
+            {
+              "seed": 941093,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6204032329999336,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5619712,
+                    "db_phase_cpu_seconds": 0.063901
+                  },
+                  "query": {
+                    "T_seconds": 0.10966652500007967,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6193152,
+                    "db_phase_cpu_seconds": 0.073523
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.643391471999962,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5926912,
+                    "db_phase_cpu_seconds": 0.068202
+                  },
+                  "query": {
+                    "T_seconds": 0.09445602599998892,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6189056,
+                    "db_phase_cpu_seconds": 0.06107
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.49992449981124953,
+                "candidate": 0.5121354169814788
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5,
+                  "query": 0.4998867497168743
+                },
+                "candidate": {
+                  "write": 0.492300090393066,
+                  "query": 0.5220530802756851
+                }
+              },
+              "paired_delta_E": 0.012210917170229263
+            },
+            {
+              "seed": 941101,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6684851780000827,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 6135808,
+                    "db_phase_cpu_seconds": 0.08646
+                  },
+                  "query": {
+                    "T_seconds": 0.1233746660000179,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6176768,
+                    "db_phase_cpu_seconds": 0.079295
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6051036019999856,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5566464,
+                    "db_phase_cpu_seconds": 0.070933
+                  },
+                  "query": {
+                    "T_seconds": 0.09997496799996952,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6397952,
+                    "db_phase_cpu_seconds": 0.064566
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.4833689554808578,
+                "candidate": 0.5095334607668017
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.48510024170997296,
+                  "query": 0.48250331236630023
+                },
+                "candidate": {
+                  "write": 0.5041400599297187,
+                  "query": 0.5122301611853433
+                }
+              },
+              "paired_delta_E": 0.02616450528594394
+            }
+          ]
+        },
+        {
+          "distribution": "normal",
+          "seeds": [
+            947117,
+            947149,
+            947153
+          ],
+          "orders": [
+            [
+              "baseline",
+              "candidate"
+            ],
+            [
+              "candidate",
+              "baseline"
+            ],
+            [
+              "baseline",
+              "candidate"
+            ]
+          ],
+          "source": {
+            "workspace_relative_path": "validation-20261118-final-bench/fixed-precision-normal/matrix.json",
+            "sha256": "3d0b1cfeda4e59f0bdc4c00169b15a266b21f620ccdaa84cb2e75012429557fc"
+          },
+          "reference_baseline_phase_medians": {
+            "write": {
+              "T_seconds": 0.68856985299999,
+              "B_data_device_bytes": 5201920,
+              "M_cgroup_peak_bytes": 6332416
+            },
+            "query": {
+              "T_seconds": 0.12380761400004303,
+              "B_data_device_bytes": 5206016,
+              "M_cgroup_peak_bytes": 7630848
+            }
+          },
+          "metric_medians": {
+            "baseline": {
+              "write": {
+                "T_seconds": 0.68856985299999,
+                "B_data_device_bytes": 5201920,
+                "M_cgroup_peak_bytes": 6332416
+              },
+              "query": {
+                "T_seconds": 0.12380761400004303,
+                "B_data_device_bytes": 5206016,
+                "M_cgroup_peak_bytes": 7630848
+              }
+            },
+            "candidate": {
+              "write": {
+                "T_seconds": 0.6620602230000259,
+                "B_data_device_bytes": 5201920,
+                "M_cgroup_peak_bytes": 6311936
+              },
+              "query": {
+                "T_seconds": 0.09646348199999011,
+                "B_data_device_bytes": 5206016,
+                "M_cgroup_peak_bytes": 7413760
+              }
+            }
+          },
+          "median_E": {
+            "baseline": 0.4989448205653853,
+            "candidate": 0.5278014883822048
+          },
+          "delta_median_E": 0.028856667816819448,
+          "median_paired_delta_E": 0.028856667816819448,
+          "all_query_oracles_passed": true,
+          "rows_verified_bitwise_each_phase": 10000,
+          "rounds": [
+            {
+              "seed": 947117,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.7490604549999489,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6184960,
+                    "db_phase_cpu_seconds": 0.093359
+                  },
+                  "query": {
+                    "T_seconds": 0.11888706900003854,
+                    "B_data_device_bytes": 5210112,
+                    "M_cgroup_peak_bytes": 7946240,
+                    "db_phase_cpu_seconds": 0.084154
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6620602230000259,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6160384,
+                    "db_phase_cpu_seconds": 0.097913
+                  },
+                  "query": {
+                    "T_seconds": 0.09646348199999011,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7413760,
+                    "db_phase_cpu_seconds": 0.061743
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.4989448205653853,
+                "candidate": 0.5278014883822048
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.4884035236569877,
+                  "query": 0.5042154690195841
+                },
+                "candidate": {
+                  "write": 0.5070586871340895,
+                  "query": 0.5381728890062625
+                }
+              },
+              "paired_delta_E": 0.028856667816819448
+            },
+            {
+              "seed": 947149,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6039116739999599,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6332416,
+                    "db_phase_cpu_seconds": 0.092674
+                  },
+                  "query": {
+                    "T_seconds": 0.12380761400004303,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7630848,
+                    "db_phase_cpu_seconds": 0.088892
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.7290033369999946,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6680576,
+                    "db_phase_cpu_seconds": 0.100124
+                  },
+                  "query": {
+                    "T_seconds": 0.14356906300008632,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7380992,
+                    "db_phase_cpu_seconds": 0.091303
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.5065399294802013,
+                "candidate": 0.4826852696292389
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.519619788440604,
+                  "query": 0.5
+                },
+                "candidate": {
+                  "write": 0.4891509988521667,
+                  "query": 0.479452405017775
+                }
+              },
+              "paired_delta_E": -0.023854659850962412
+            },
+            {
+              "seed": 947153,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.68856985299999,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6778880,
+                    "db_phase_cpu_seconds": 0.105037
+                  },
+                  "query": {
+                    "T_seconds": 0.14714705200003664,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7405568,
+                    "db_phase_cpu_seconds": 0.097836
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6165289719999691,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6311936,
+                    "db_phase_cpu_seconds": 0.092669
+                  },
+                  "query": {
+                    "T_seconds": 0.09488825900007214,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7499776,
+                    "db_phase_cpu_seconds": 0.060309
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.48279669081450427,
+                "candidate": 0.532272458055256
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.49706436843522755,
+                  "query": 0.4756628520041426
+                },
+                "candidate": {
+                  "write": 0.5166734571471183,
+                  "query": 0.5400719585093249
+                }
+              },
+              "paired_delta_E": 0.049475767240751756
+            }
+          ]
+        },
+        {
+          "distribution": "uniform64",
+          "seeds": [
+            953179,
+            953191,
+            953203
+          ],
+          "orders": [
+            [
+              "baseline",
+              "candidate"
+            ],
+            [
+              "candidate",
+              "baseline"
+            ],
+            [
+              "baseline",
+              "candidate"
+            ]
+          ],
+          "source": {
+            "workspace_relative_path": "validation-20261118-final-bench/fixed-precision-uniform64/matrix.json",
+            "sha256": "58b61e8ecbe07d741957afccb9f8c25689e4202f5003d5ceb8b590049af2501f"
+          },
+          "reference_baseline_phase_medians": {
+            "write": {
+              "T_seconds": 0.6442901759999131,
+              "B_data_device_bytes": 4812800,
+              "M_cgroup_peak_bytes": 6189056
+            },
+            "query": {
+              "T_seconds": 0.11211709899998823,
+              "B_data_device_bytes": 4816896,
+              "M_cgroup_peak_bytes": 6529024
+            }
+          },
+          "metric_medians": {
+            "baseline": {
+              "write": {
+                "T_seconds": 0.6442901759999131,
+                "B_data_device_bytes": 4812800,
+                "M_cgroup_peak_bytes": 6189056
+              },
+              "query": {
+                "T_seconds": 0.11211709899998823,
+                "B_data_device_bytes": 4816896,
+                "M_cgroup_peak_bytes": 6529024
+              }
+            },
+            "candidate": {
+              "write": {
+                "T_seconds": 0.6625520229999893,
+                "B_data_device_bytes": 4812800,
+                "M_cgroup_peak_bytes": 6443008
+              },
+              "query": {
+                "T_seconds": 0.09441946499998721,
+                "B_data_device_bytes": 4816896,
+                "M_cgroup_peak_bytes": 7077888
+              }
+            }
+          },
+          "median_E": {
+            "baseline": 0.5000283205890682,
+            "candidate": 0.5081825824881702
+          },
+          "delta_median_E": 0.008154261899101956,
+          "median_paired_delta_E": 0.014575065252382391,
+          "all_query_oracles_passed": true,
+          "rows_verified_bitwise_each_phase": 10000,
+          "rounds": [
+            {
+              "seed": 953179,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6182121769999185,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 6189056,
+                    "db_phase_cpu_seconds": 0.07608
+                  },
+                  "query": {
+                    "T_seconds": 0.1516461920000438,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 6684672,
+                    "db_phase_cpu_seconds": 0.102295
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.657637359999967,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 6189056,
+                    "db_phase_cpu_seconds": 0.076877
+                  },
+                  "query": {
+                    "T_seconds": 0.11253483999996661,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 7077888,
+                    "db_phase_cpu_seconds": 0.068125
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.47163699448283314,
+                "candidate": 0.4962777375509155
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5061869396141799,
+                  "query": 0.4543620219171598
+                },
+                "candidate": {
+                  "write": 0.496929158185968,
+                  "query": 0.4959520272333892
+                }
+              },
+              "paired_delta_E": 0.024640743068082338
+            },
+            {
+              "seed": 953191,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6670150399999102,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 7147520,
+                    "db_phase_cpu_seconds": 0.070139
+                  },
+                  "query": {
+                    "T_seconds": 0.09793877200002044,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 6434816,
+                    "db_phase_cpu_seconds": 0.065226
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6747557539999889,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 8183808,
+                    "db_phase_cpu_seconds": 0.093975
+                  },
+                  "query": {
+                    "T_seconds": 0.09441946499998721,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 7106560,
+                    "db_phase_cpu_seconds": 0.058267
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.509988842315589,
+                "candidate": 0.5081825824881702
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.4885987389991442,
+                  "query": 0.5206838939738114
+                },
+                "candidate": {
+                  "write": 0.48097007195961206,
+                  "query": 0.5217888377524492
+                }
+              },
+              "paired_delta_E": -0.001806259827418888
+            },
+            {
+              "seed": 953203,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6442901759999131,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 6176768,
+                    "db_phase_cpu_seconds": 0.070919
+                  },
+                  "query": {
+                    "T_seconds": 0.11211709899998823,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 6529024,
+                    "db_phase_cpu_seconds": 0.07125
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6625520229999893,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 6443008,
+                    "db_phase_cpu_seconds": 0.078106
+                  },
+                  "query": {
+                    "T_seconds": 0.09273963800001184,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 7036928,
+                    "db_phase_cpu_seconds": 0.056452
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.5000283205890682,
+                "candidate": 0.5146033858414506
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5000849617672047,
+                  "query": 0.5
+                },
+                "candidate": {
+                  "write": 0.49409006021736795,
+                  "query": 0.524860048653492
+                }
+              },
+              "paired_delta_E": 0.014575065252382391
+            }
+          ]
+        }
+      ],
+      "preregistration": {
+        "workspace_relative_path": "validation-20261118-final-bench/fixed-preregister.json",
+        "sha256": "5ea220aed840ae835f595f0c801df8d4dc277d6afd88a96abaa7b942e60e7e95"
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "第二批保留种子",
+      "datasets": [
+        {
+          "distribution": "default",
+          "seeds": [
+            399079186,
+            505468471,
+            721254846
+          ],
+          "orders": [
+            [
+              "candidate",
+              "baseline"
+            ],
+            [
+              "baseline",
+              "candidate"
+            ],
+            [
+              "candidate",
+              "baseline"
+            ]
+          ],
+          "source": {
+            "workspace_relative_path": "validation-20261118-final-bench/confirmed-precision-default/matrix.json",
+            "sha256": "e0b9b7b743d6397884b720c60fd26ef15f121d73c7086da0539f722a7594dbe5"
+          },
+          "reference_baseline_phase_medians": {
+            "write": {
+              "T_seconds": 0.6483959360000426,
+              "B_data_device_bytes": 4567040,
+              "M_cgroup_peak_bytes": 5853184
+            },
+            "query": {
+              "T_seconds": 0.09856217599985939,
+              "B_data_device_bytes": 4575232,
+              "M_cgroup_peak_bytes": 6234112
+            }
+          },
+          "metric_medians": {
+            "baseline": {
+              "write": {
+                "T_seconds": 0.6483959360000426,
+                "B_data_device_bytes": 4567040,
+                "M_cgroup_peak_bytes": 5853184
+              },
+              "query": {
+                "T_seconds": 0.09856217599985939,
+                "B_data_device_bytes": 4575232,
+                "M_cgroup_peak_bytes": 6234112
+              }
+            },
+            "candidate": {
+              "write": {
+                "T_seconds": 0.700913435999837,
+                "B_data_device_bytes": 4567040,
+                "M_cgroup_peak_bytes": 5910528
+              },
+              "query": {
+                "T_seconds": 0.09660311500010721,
+                "B_data_device_bytes": 4575232,
+                "M_cgroup_peak_bytes": 6438912
+              }
+            }
+          },
+          "median_E": {
+            "baseline": 0.5007168021239118,
+            "candidate": 0.4792375149245827
+          },
+          "delta_median_E": -0.021479287199329067,
+          "median_paired_delta_E": -0.02267933471442879,
+          "all_query_oracles_passed": true,
+          "rows_verified_bitwise_each_phase": 10000,
+          "rounds": [
+            {
+              "seed": 399079186,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6483959360000426,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5713920,
+                    "db_phase_cpu_seconds": 0.07053
+                  },
+                  "query": {
+                    "T_seconds": 0.09856217599985939,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6152192,
+                    "db_phase_cpu_seconds": 0.062719
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.700913435999837,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5672960,
+                    "db_phase_cpu_seconds": 0.064149
+                  },
+                  "query": {
+                    "T_seconds": 0.1400947750000796,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6291456,
+                    "db_phase_cpu_seconds": 0.091259
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.5007168021239118,
+                "candidate": 0.4617770978824706
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5010191846522781,
+                  "query": 0.5005656108597285
+                },
+                "candidate": {
+                  "write": 0.48966366321168153,
+                  "query": 0.44783381521786514
+                }
+              },
+              "paired_delta_E": -0.038939704241441164
+            },
+            {
+              "seed": 505468471,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6092902709999635,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 6172672,
+                    "db_phase_cpu_seconds": 0.0677
+                  },
+                  "query": {
+                    "T_seconds": 0.20681229999991046,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6381568,
+                    "db_phase_cpu_seconds": 0.137361
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6269330390000505,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5910528,
+                    "db_phase_cpu_seconds": 0.066527
+                  },
+                  "query": {
+                    "T_seconds": 0.09353838099991663,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6496256,
+                    "db_phase_cpu_seconds": 0.058887
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.4312468485666469,
+                "candidate": 0.5055402410507334
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5070510110211407,
+                  "query": 0.3933447673394
+                },
+                "candidate": {
+                  "write": 0.5046271739091782,
+                  "query": 0.5059967746215108
+                }
+              },
+              "paired_delta_E": 0.07429339248408645
+            },
+            {
+              "seed": 721254846,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6668577580001056,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 5853184,
+                    "db_phase_cpu_seconds": 0.077089
+                  },
+                  "query": {
+                    "T_seconds": 0.09531223900012264,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6234112,
+                    "db_phase_cpu_seconds": 0.06175
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.9826566900001126,
+                    "B_data_device_bytes": 4567040,
+                    "M_cgroup_peak_bytes": 6438912,
+                    "db_phase_cpu_seconds": 0.074214
+                  },
+                  "query": {
+                    "T_seconds": 0.09660311500010721,
+                    "B_data_device_bytes": 4575232,
+                    "M_cgroup_peak_bytes": 6438912,
+                    "db_phase_cpu_seconds": 0.058698
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.5019168496390115,
+                "candidate": 0.4792375149245827
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.49579538351249575,
+                  "query": 0.5049775827022693
+                },
+                "candidate": {
+                  "write": 0.43452401946971797,
+                  "query": 0.5015942626520151
+                }
+              },
+              "paired_delta_E": -0.02267933471442879
+            }
+          ]
+        },
+        {
+          "distribution": "normal",
+          "seeds": [
+            260593263,
+            42980009,
+            109414433
+          ],
+          "orders": [
+            [
+              "candidate",
+              "baseline"
+            ],
+            [
+              "baseline",
+              "candidate"
+            ],
+            [
+              "candidate",
+              "baseline"
+            ]
+          ],
+          "source": {
+            "workspace_relative_path": "validation-20261118-final-bench/confirmed-precision-normal/matrix.json",
+            "sha256": "78365dc6d3f87dbe3922ff6f8c4a31a1cc0fd522b1f1c498fd27bc88e82b903f"
+          },
+          "reference_baseline_phase_medians": {
+            "write": {
+              "T_seconds": 0.7169113729999026,
+              "B_data_device_bytes": 5201920,
+              "M_cgroup_peak_bytes": 6156288
+            },
+            "query": {
+              "T_seconds": 0.1133347509999112,
+              "B_data_device_bytes": 5206016,
+              "M_cgroup_peak_bytes": 7499776
+            }
+          },
+          "metric_medians": {
+            "baseline": {
+              "write": {
+                "T_seconds": 0.7169113729999026,
+                "B_data_device_bytes": 5201920,
+                "M_cgroup_peak_bytes": 6156288
+              },
+              "query": {
+                "T_seconds": 0.1133347509999112,
+                "B_data_device_bytes": 5206016,
+                "M_cgroup_peak_bytes": 7499776
+              }
+            },
+            "candidate": {
+              "write": {
+                "T_seconds": 0.6971093779998228,
+                "B_data_device_bytes": 5201920,
+                "M_cgroup_peak_bytes": 6438912
+              },
+              "query": {
+                "T_seconds": 0.09480549999989307,
+                "B_data_device_bytes": 5206016,
+                "M_cgroup_peak_bytes": 7581696
+              }
+            }
+          },
+          "median_E": {
+            "baseline": 0.49988505759831975,
+            "candidate": 0.5213144742136803
+          },
+          "delta_median_E": 0.02142941661536052,
+          "median_paired_delta_E": 0.01881956123778228,
+          "all_query_oracles_passed": true,
+          "rows_verified_bitwise_each_phase": 10000,
+          "rounds": [
+            {
+              "seed": 260593263,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.7169113729999026,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 6316032,
+                    "db_phase_cpu_seconds": 0.092721
+                  },
+                  "query": {
+                    "T_seconds": 0.1133347509999112,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7499776,
+                    "db_phase_cpu_seconds": 0.080093
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.7429369950000364,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6438912,
+                    "db_phase_cpu_seconds": 0.080618
+                  },
+                  "query": {
+                    "T_seconds": 0.09627265199992507,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7598080,
+                    "db_phase_cpu_seconds": 0.060172
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.499623605252325,
+                "candidate": 0.513323522276237
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.4988708157569749,
+                  "query": 0.5
+                },
+                "candidate": {
+                  "write": 0.4927354181007449,
+                  "query": 0.5236175743639832
+                }
+              },
+              "paired_delta_E": 0.01369991702391199
+            },
+            {
+              "seed": 42980009,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.660613574999843,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6156288,
+                    "db_phase_cpu_seconds": 0.090933
+                  },
+                  "query": {
+                    "T_seconds": 0.11452043000008416,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7643136,
+                    "db_phase_cpu_seconds": 0.080011
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6971093779998228,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6447104,
+                    "db_phase_cpu_seconds": 0.095093
+                  },
+                  "query": {
+                    "T_seconds": 0.0917058550001002,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7581696,
+                    "db_phase_cpu_seconds": 0.05658
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.502494912975898,
+                "candidate": 0.5213144742136803
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5122428662305142,
+                  "query": 0.49762093634858995
+                },
+                "candidate": {
+                  "write": 0.5022170095166718,
+                  "query": 0.5308632065621846
+                }
+              },
+              "paired_delta_E": 0.01881956123778228
+            },
+            {
+              "seed": 109414433,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.7495813880000242,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6131712,
+                    "db_phase_cpu_seconds": 0.084145
+                  },
+                  "query": {
+                    "T_seconds": 0.11108314699981747,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7483392,
+                    "db_phase_cpu_seconds": 0.078364
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6601517900000999,
+                    "B_data_device_bytes": 5201920,
+                    "M_cgroup_peak_bytes": 6246400,
+                    "db_phase_cpu_seconds": 0.089418
+                  },
+                  "query": {
+                    "T_seconds": 0.09480549999989307,
+                    "B_data_device_bytes": 5206016,
+                    "M_cgroup_peak_bytes": 7385088,
+                    "db_phase_cpu_seconds": 0.057291
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.49988505759831975,
+                "candidate": 0.5219940120800776
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.49349664955628536,
+                  "query": 0.5030792616193369
+                },
+                "candidate": {
+                  "write": 0.5117259531182049,
+                  "query": 0.5271280415610139
+                }
+              },
+              "paired_delta_E": 0.022108954481757814
+            }
+          ]
+        },
+        {
+          "distribution": "uniform64",
+          "seeds": [
+            131233903,
+            886015005,
+            408204967
+          ],
+          "orders": [
+            [
+              "candidate",
+              "baseline"
+            ],
+            [
+              "baseline",
+              "candidate"
+            ],
+            [
+              "candidate",
+              "baseline"
+            ]
+          ],
+          "source": {
+            "workspace_relative_path": "validation-20261118-final-bench/confirmed-precision-uniform64/matrix.json",
+            "sha256": "045e776dce10951e6c0d962f8c0ed6db30d52db54785ede458c360280bbb9e72"
+          },
+          "reference_baseline_phase_medians": {
+            "write": {
+              "T_seconds": 0.6782056019999345,
+              "B_data_device_bytes": 4812800,
+              "M_cgroup_peak_bytes": 5902336
+            },
+            "query": {
+              "T_seconds": 0.09872219199996835,
+              "B_data_device_bytes": 4816896,
+              "M_cgroup_peak_bytes": 6430720
+            }
+          },
+          "metric_medians": {
+            "baseline": {
+              "write": {
+                "T_seconds": 0.6782056019999345,
+                "B_data_device_bytes": 4812800,
+                "M_cgroup_peak_bytes": 5902336
+              },
+              "query": {
+                "T_seconds": 0.09872219199996835,
+                "B_data_device_bytes": 4816896,
+                "M_cgroup_peak_bytes": 6430720
+              }
+            },
+            "candidate": {
+              "write": {
+                "T_seconds": 0.643937152000035,
+                "B_data_device_bytes": 4812800,
+                "M_cgroup_peak_bytes": 5943296
+              },
+              "query": {
+                "T_seconds": 0.0892827769998803,
+                "B_data_device_bytes": 4816896,
+                "M_cgroup_peak_bytes": 7049216
+              }
+            }
+          },
+          "median_E": {
+            "baseline": 0.4990032445583832,
+            "candidate": 0.5092275708912193
+          },
+          "delta_median_E": 0.010224326332836098,
+          "median_paired_delta_E": 0.010224326332836098,
+          "all_query_oracles_passed": true,
+          "rows_verified_bitwise_each_phase": 10000,
+          "rounds": [
+            {
+              "seed": 131233903,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6881129529999725,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 5902336,
+                    "db_phase_cpu_seconds": 0.073706
+                  },
+                  "query": {
+                    "T_seconds": 0.09872219199996835,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 6492160,
+                    "db_phase_cpu_seconds": 0.064896
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.643937152000035,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 6193152,
+                    "db_phase_cpu_seconds": 0.069586
+                  },
+                  "query": {
+                    "T_seconds": 0.0892827769998803,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 7041024,
+                    "db_phase_cpu_seconds": 0.054752
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.4990032445583832,
+                "candidate": 0.5092275708912193
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.49782784111992723,
+                  "query": 0.49959094627761114
+                },
+                "candidate": {
+                  "write": 0.5057148553751842,
+                  "query": 0.5109839286492368
+                }
+              },
+              "paired_delta_E": 0.010224326332836098
+            },
+            {
+              "seed": 886015005,
+              "execution_order": [
+                "baseline",
+                "candidate"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6782056019999345,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 5943296,
+                    "db_phase_cpu_seconds": 0.092649
+                  },
+                  "query": {
+                    "T_seconds": 0.19357129800005168,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 6430720,
+                    "db_phase_cpu_seconds": 0.124025
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6310947919998853,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 5914624,
+                    "db_phase_cpu_seconds": 0.074114
+                  },
+                  "query": {
+                    "T_seconds": 0.08411956400004783,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 7049216,
+                    "db_phase_cpu_seconds": 0.05132
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.43544322166637867,
+                "candidate": 0.5167163477980786
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.4997062279670975,
+                  "query": 0.40331171851601927
+                },
+                "candidate": {
+                  "write": 0.5106897228943063,
+                  "query": 0.5197296602499648
+                }
+              },
+              "paired_delta_E": 0.08127312613169996
+            },
+            {
+              "seed": 408204967,
+              "execution_order": [
+                "candidate",
+                "baseline"
+              ],
+              "measurements": {
+                "baseline": {
+                  "write": {
+                    "T_seconds": 0.6446381380001185,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 5750784,
+                    "db_phase_cpu_seconds": 0.079908
+                  },
+                  "query": {
+                    "T_seconds": 0.09624897200001215,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 6418432,
+                    "db_phase_cpu_seconds": 0.063573
+                  }
+                },
+                "candidate": {
+                  "write": {
+                    "T_seconds": 0.6475781809999717,
+                    "B_data_device_bytes": 4812800,
+                    "M_cgroup_peak_bytes": 5943296,
+                    "db_phase_cpu_seconds": 0.082373
+                  },
+                  "query": {
+                    "T_seconds": 0.09299739300013243,
+                    "B_data_device_bytes": 4816896,
+                    "M_cgroup_peak_bytes": 7090176,
+                    "db_phase_cpu_seconds": 0.052551
+                  }
+                }
+              },
+              "E": {
+                "baseline": 0.5054671442047001,
+                "candidate": 0.5053041996251895
+              },
+              "phase_score": {
+                "baseline": {
+                  "write": 0.5087032514996588,
+                  "query": 0.5038490905572207
+                },
+                "candidate": {
+                  "write": 0.5066261997408373,
+                  "query": 0.5046431995673655
+                }
+              },
+              "paired_delta_E": -0.00016294457951060437
+            }
+          ]
+        }
+      ],
+      "preregistration": {
+        "workspace_relative_path": "validation-20261118-final-bench/confirmation-preregister.json",
+        "sha256": "1c97beda86062b92c3b885a045623092b558aeb04c90192854aeebffd4db1a25"
+      }
+    }
+  ],
+  "validation": {
+    "official_public_cases": 20,
+    "ctest_cases": 14,
+    "cache_queries": 56,
+    "q4_oracle_queries": 2308,
+    "q4_disk_rows_verified": 55988,
+    "q7_cases": 15,
+    "q7_oracle_queries": 389,
+    "crash_cases_by_vector_family": {
+      "default": 35,
+      "fraction": 35
+    },
+    "shape_oracle": {
+      "normal": {
+        "queries_old_plus_new": 1080,
+        "additional_candidate_cross_table_queries": 26,
+        "strict_same_isa_responses_equal": true
+      },
+      "ssse3": {
+        "queries_old_plus_new": 1080,
+        "additional_candidate_cross_table_queries": 26,
+        "strict_same_isa_responses_equal": true
+      },
+      "sse2": {
+        "queries_old_plus_new": 1080,
+        "additional_candidate_cross_table_queries": 26,
+        "strict_same_isa_responses_equal": true
+      }
+    },
+    "integer_kernel_scores": 14336,
+    "fallback_probation_build_counts": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "resource_limit_bytes": 134217728,
+    "resource_rows": 15000,
+    "resource_dimensions": 4096,
+    "resource_peak_bytes": [
+      134217728,
+      134217728
+    ],
+    "resource_oom_kills": [
+      0,
+      0
+    ],
+    "sources": [
+      {
+        "workspace_relative_path": "validation-20261118-final-bench/final-precision-gates/result.json",
+        "sha256": "1ab550fccbe26667a2bc0d730fc55347b97a7d0587419a4f205cb1d7caef3c99"
+      },
+      {
+        "workspace_relative_path": "final-20261118-ssse3/precision-review.json",
+        "sha256": "eb260fe1c1203674c9069ae975f388452707ce5824144ee034fcbd22265d755a"
+      },
+      {
+        "workspace_relative_path": "final-20261118/resource128-precision/result.json",
+        "sha256": "2bb6e27e03c1705c112b91ed37fe6b4009c1bf6e65c2942260365767ce287332"
+      },
+      {
+        "workspace_relative_path": "final-20261118/ctest-precision.log",
+        "sha256": "70c55643973de7b912ab258609bb16b5b9bcb2a18c24a5ec0915750174a755d9"
+      },
+      {
+        "workspace_relative_path": "final-20261118/blind-spots/results/result.json",
+        "sha256": "4ac8ac831da13ce01e4ec6e8f97ecb26c0e8ca3ecdca221dda86e4cc7c406a72"
+      }
+    ]
+  },
+  "known_boundary": {
+    "description": "Clustered near-duplicate vectors, 90% VARCHAR filter, fixed query wire replay, seed 890107: slower in all 8 pairs. CPU-only replay, not scored T/B/M.",
+    "source": {
+      "workspace_relative_path": "final-20261118/blind-spots/cluster-replay/result.json",
+      "sha256": "5d580f9c8ee89dac387b0667b1809a6065b7c51dda7ed4e66b7a89506e634d88"
+    },
+    "paired_summary": [
+      {
+        "seed": 890107,
+        "pairs": [
+          {
+            "round": 0,
+            "cpu_ratio": 1.1708154691836672,
+            "wall_ratio": 1.1693693683266881
+          },
+          {
+            "round": 1,
+            "cpu_ratio": 1.08953496511655,
+            "wall_ratio": 1.0893220175632534
+          },
+          {
+            "round": 2,
+            "cpu_ratio": 1.087667279971408,
+            "wall_ratio": 1.0877387981324413
+          },
+          {
+            "round": 3,
+            "cpu_ratio": 1.1699654565223643,
+            "wall_ratio": 1.1692471867821437
+          },
+          {
+            "round": 4,
+            "cpu_ratio": 1.2249739434173106,
+            "wall_ratio": 1.2249536865404944
+          },
+          {
+            "round": 5,
+            "cpu_ratio": 1.1330490075147581,
+            "wall_ratio": 1.1328964033198126
+          },
+          {
+            "round": 6,
+            "cpu_ratio": 1.1179817458106531,
+            "wall_ratio": 1.1184832796855646
+          },
+          {
+            "round": 7,
+            "cpu_ratio": 1.1220757679287685,
+            "wall_ratio": 1.1220609162758794
+          }
+        ],
+        "median_cpu_ratio": 1.1275623877217633,
+        "median_wall_ratio": 1.1274786597978461,
+        "regressions": 8
+      },
+      {
+        "seed": 890101,
+        "pairs": [
+          {
+            "round": 0,
+            "cpu_ratio": 0.859754154718182,
+            "wall_ratio": 0.8594815970307155
+          },
+          {
+            "round": 1,
+            "cpu_ratio": 1.0615306279688344,
+            "wall_ratio": 1.0606795510752796
+          },
+          {
+            "round": 2,
+            "cpu_ratio": 1.0818208794545499,
+            "wall_ratio": 1.0817819296878544
+          },
+          {
+            "round": 3,
+            "cpu_ratio": 0.8966794100599722,
+            "wall_ratio": 0.8963239608154053
+          },
+          {
+            "round": 4,
+            "cpu_ratio": 1.10090033746368,
+            "wall_ratio": 1.1006062354419106
+          },
+          {
+            "round": 5,
+            "cpu_ratio": 0.9329424010086071,
+            "wall_ratio": 0.9267535932610176
+          },
+          {
+            "round": 6,
+            "cpu_ratio": 0.9467910905251599,
+            "wall_ratio": 0.9474302255063998
+          },
+          {
+            "round": 7,
+            "cpu_ratio": 1.2520142881820238,
+            "wall_ratio": 1.2524614002630254
+          }
+        ],
+        "median_cpu_ratio": 1.004160859246997,
+        "median_wall_ratio": 1.0040548882908396,
+        "regressions": 4
+      }
+    ]
+  },
+  "ap_material": {
+    "bytes": 102552,
+    "byte_limit": 131072,
+    "sha256": "001f04f6f797d7b1f9c97ecb75bcb95ef6a6f3c9124978569b6648225ae1f4d7",
+    "selected_problem_groups": 15,
+    "conversations": 86,
+    "student_records": 39,
+    "experiments": 31,
+    "evidence": {
+      "workspace_relative_path": "ap-20261118-final/material-validation.json",
+      "sha256": "83c4ed1209048e9001318e45232e7dc9b2d49a8ed980a2708dd43229bcb72dfb"
+    },
+    "scope": "39 captured student originals and 31 actual experiment records retained; local material validity does not guarantee platform acceptance or AP > 15."
+  }
+}

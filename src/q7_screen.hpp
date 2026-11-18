@@ -61,6 +61,7 @@ inline void integer_distance4_raw(const uint8_t* const* source,size_t stride,con
 }
 struct Index {
  size_t rows=0,dimensions=0,stride=0;
+ bool nibbles=false;
  double lo=0,hi=0,step=0,alpha=0,residual_denominator=0,kernel_denominator=0;
  std::vector<uint8_t> codes;
  std::vector<int32_t> source_stat;
@@ -70,11 +71,11 @@ struct Index {
  // A complete forward bound, covering normalization and residual arithmetic.
  // The supported float32 domain keeps all nonzero intermediate double
  // differences/squares normal; gamma assumes RN with no fast-math/FMA change.
- double normalized_code(const std::vector<float>& value,uint8_t* code,int32_t* stat)const{
+ double normalized_code(const std::vector<float>& value,uint8_t* code,int32_t* stat,bool coarse=false)const{
   double residual=0,max_abs_normalized=0;int32_t statistic=0;
   for(size_t j=0;j<dimensions;++j){
    const double z=(double(value[j])-lo)/step;
-   const uint8_t c=static_cast<uint8_t>(std::min(127.0,std::max(0.0,std::floor(z+0.5))));
+   const uint8_t c=coarse ? 8*uint8_t(std::clamp(std::floor(z/8+0.5),0.0,15.0)) : uint8_t(std::clamp(std::floor(z+0.5),0.0,127.0));
    code[j]=c;const double d=z-double(c);residual+=d*d;
    max_abs_normalized=std::max(max_abs_normalized,std::abs(z));
    statistic+=int32_t(c)*int32_t(c)-128*int32_t(c);

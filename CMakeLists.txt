@@ -67,3 +67,7 @@ add_executable(q4_lane_hints_regression tests/q4_lane_hints_regression.cpp)
 target_include_directories(q4_lane_hints_regression PRIVATE src)
 add_test(NAME q4_lane_hints_regression COMMAND q4_lane_hints_regression)
 set_tests_properties(q4_lane_hints_regression PROPERTIES SKIP_RETURN_CODE 77)
+
+add_executable(q7_tiles_regression tests/q7_tiles_regression.cpp)
+target_include_directories(q7_tiles_regression PRIVATE src)
+add_test(NAME q7_tiles_regression COMMAND q7_tiles_regression)
