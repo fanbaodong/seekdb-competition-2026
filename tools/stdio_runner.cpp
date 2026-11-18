@@ -2,7 +2,6 @@
 // Storage and SQL execution remain in the independent Engine implementation.
 #include "db.hpp"
 #include "request_fastpath.hpp"
-#include "common_request.hpp"
 #include "input_buffer_reclaim.hpp"
 #include "nlohmann/json.hpp"
 
@@ -188,13 +187,8 @@ int main(int argc, char** argv) {
       Json id = nullptr;
       bool response_started = false;
       try {
-        Json request;std::string_view sql;
-        common_request::Decoded direct;
-        if(common_request::decode(line,direct)){
-          id=std::move(direct.id);sql=direct.sql;
-        }else{
         std::string_view borrowed_sql;bool borrowed=false;
-          request = strict_request_borrowed(line,borrowed_sql,borrowed);
+        const Json request = strict_request_borrowed(line,borrowed_sql,borrowed);
         if (!request.is_object()) throw mvdb::Error("INVALID_REQUEST", "request must be an object");
         if (!request.contains("id")) throw mvdb::Error("INVALID_REQUEST", "request is missing id");
         id = request.at("id");
@@ -206,12 +200,11 @@ int main(int argc, char** argv) {
         }
         if (operation != "execute") throw mvdb::Error("UNSUPPORTED_OP", "unsupported operation");
         const std::string& owned_sql = string_field(request, "sql");
-          sql = borrowed ? borrowed_sql : std::string_view(owned_sql);
+        const std::string_view sql = borrowed ? borrowed_sql : std::string_view(owned_sql);
         if (request.contains("search_mode")) {
           const std::string& mode = string_field(request, "search_mode");
           if (mode != "exact" && mode != "ann")
             throw mvdb::Error("INVALID_REQUEST", "search_mode must be exact or ann");
-        }
         }
         // Exact search is also valid in ann mode: all returned rows and distances
         // are exact, and index/data/transaction visibility use the same engine.

@@ -1,4 +1,3 @@
-#include "../third_party/fast_float/fast_float.h"
 #include "db.hpp"
 
 #include <algorithm>
@@ -204,7 +203,7 @@ class Parser {
     for(;;){
       ws();if(p==end)return false;
       if(*p=='+'){++p;if(p==end||(*p!='.'&&!ascii_digit(*p)))return false;}
-      double number=0;auto parsed=fast_float::from_chars(p,end,number,fast_float::chars_format::general);
+      double number=0;auto parsed=std::from_chars(p,end,number,std::chars_format::general);
       if(parsed.ec!=std::errc{}||parsed.ptr==p||!std::isfinite(number))return false;
       float value=static_cast<float>(number);if(!std::isfinite(value))return false;
       values.push_back(value);p=parsed.ptr;ws();if(p==end)return false;

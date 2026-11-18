@@ -15,9 +15,3 @@ ordering, duplicate-key checks, number handling and strict trailing-input checks
 are unchanged. The token is no longer needed after insertion into the DOM.
 Patched file SHA-256:
 `a781346602939d8c1baddb3b3c5f19cd52151dc56b8115e9679ac0d486d8129b`.
-
-fast_float v8.3.3 is vendored under `fast_float/`, pinned to upstream commit
-`dbeabeeb3e6791cb96994c2a7a084c36e62ccfb2`. It is used under the MIT license
-included in `fast_float/LICENSE-MIT`. Only the existing normal decimal-to-double
-vector parsing path uses it; fallback parsing and float32 storage are unchanged.
-Upstream: https://github.com/fastfloat/fast_float

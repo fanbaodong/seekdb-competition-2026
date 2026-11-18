@@ -93,21 +93,6 @@ inline float screen_avx2(const char* p,const std::vector<float>& query){
  alignas(32)float a[8];_mm256_store_ps(a,_mm256_add_ps(acc0,acc1));float s=((a[0]+a[1])+(a[2]+a[3]))+((a[4]+a[5])+(a[6]+a[7]));
  for(;i<query.size();++i){float d=scalar(p,i)-query[i];s+=d*d;}return s;
 }
-
-__attribute__((target("avx2,fma"),noinline,optimize("fp-contract=off")))
-inline float screen_fma_kernel(const char* p,const std::vector<float>& query){
- unsigned kind=static_cast<unsigned char>(p[0]);
- if(!kind){p+=4;__m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
-  for(;i+16<=query.size();i+=16){__m256 x=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(p+4*i)),_mm256_loadu_ps(query.data()+i));__m256 y=_mm256_sub_ps(_mm256_loadu_ps(reinterpret_cast<const float*>(p+4*i+32)),_mm256_loadu_ps(query.data()+i+8));acc0=_mm256_fmadd_ps(x,x,acc0);acc1=_mm256_fmadd_ps(y,y,acc1);}
-  alignas(32)float a[8];_mm256_store_ps(a,_mm256_add_ps(acc0,acc1));float s=((a[0]+a[1])+(a[2]+a[3]))+((a[4]+a[5])+(a[6]+a[7]));for(;i<query.size();++i){float f;std::memcpy(&f,p+4*i,4);float d=f-query[i];s+=d*d;}return s;
- }
- const int exponent=static_cast<int8_t>(p[1]);const __m256 scale=_mm256_set1_ps(std::ldexp(1.0f,exponent));
- __m256 acc0=_mm256_setzero_ps(),acc1=_mm256_setzero_ps();size_t i=0;
- for(;i+16<=query.size();i+=16){__m256 x=_mm256_sub_ps(load8(p+4+3*i,kind,scale),_mm256_loadu_ps(query.data()+i));__m256 y=_mm256_sub_ps(load8(p+4+3*i+24,kind,scale,i+18>query.size()),_mm256_loadu_ps(query.data()+i+8));acc0=_mm256_fmadd_ps(x,x,acc0);acc1=_mm256_fmadd_ps(y,y,acc1);}
- alignas(32)float a[8];_mm256_store_ps(a,_mm256_add_ps(acc0,acc1));float s=((a[0]+a[1])+(a[2]+a[3]))+((a[4]+a[5])+(a[6]+a[7]));
- for(;i<query.size();++i){float d=scalar(p,i)-query[i];s+=d*d;}return s;
-}
-
 __attribute__((target("avx2")))
 inline double exact_avx2(const char* p,const std::vector<float>& query){
  const unsigned kind=static_cast<unsigned char>(p[0]);

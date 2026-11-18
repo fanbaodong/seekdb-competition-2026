@@ -1,4 +1,3 @@
-#include "../third_party/fast_float/fast_float.h"
 #include "db.hpp"
 #include "dense_index.hpp"
 #include "packed_vector.hpp"
@@ -95,7 +94,7 @@ std::vector<float> parse_vector_text(std::string_view text,size_t dimension=0){
  for(;;){
   ws();if(p==end)return fallback();const char* first=p;
   if(*first=='+'){++first;if(first==end||*first=='-'||*first=='+')return fallback();}
-  double number=0;auto parsed=fast_float::from_chars(first,end,number,fast_float::chars_format::general);
+  double number=0;auto parsed=std::from_chars(first,end,number,std::chars_format::general);
   if(parsed.ec!=std::errc{}||parsed.ptr==first||!std::isfinite(number))return fallback();
   float value=static_cast<float>(number);if(!std::isfinite(value))return fallback();p=parsed.ptr;out.push_back(value);ws();
   if(p==end)return fallback();
@@ -286,7 +285,7 @@ struct Engine::Impl {
  struct Table {std::vector<Column> columns;size_t primary=0;int vector=-1;DenseIndex<Ref> rows;std::map<std::string,std::string> indexes;uint64_t q4_weak_generation=0;};
  struct Undo {enum Kind{RowChange,TableCreate,IndexCreate} kind;std::string table,name;int64_t id=0;std::optional<Ref> old;};
  struct CP {size_t column;std::string op;Value value;};
- struct CE {size_t column;bool distance;std::vector<float> query;bool same_as_order=false;};
+ struct CE {size_t column;bool distance;std::vector<float> query;};
  struct ScanRow {int64_t id;uint32_t row,vector;};
  struct ScanCache {std::string table;std::vector<CP> predicates;std::vector<ScanRow> rows;bool ready=false;uint64_t touched=0;};
  int fd=-1;char* mapped=nullptr;size_t mapped_size=0;uint64_t end=0,committed=8,tx_start=8;bool transaction=false;bool packed_storage=false;bool fraction_storage=false;
@@ -366,11 +365,11 @@ struct Engine::Impl {
   auto decoded=packed_vector::decode(p,query.size());return squared_distance(reinterpret_cast<const char*>(decoded.data()),query);
  }
 #ifdef __SSE2__
- float stored_screen(uint64_t offset,const std::vector<float>& query,bool fma_allowed=false)const{
+ float stored_screen(uint64_t offset,const std::vector<float>& query)const{
   const char* p=mapped+offset;
   if(packed_storage&&uint8_t(p[0])>=4){
 #if defined(__GNUC__) && defined(__x86_64__)
-   if(__builtin_cpu_supports("avx2")&&uint8_t(p[1])>=24&&uint8_t(p[1])<=230)return fma_allowed?fraction_codec::coarse_fma_kernel(p,query):fraction_codec::coarse_screen(p,query);
+   if(__builtin_cpu_supports("avx2")&&uint8_t(p[1])>=24&&uint8_t(p[1])<=230)return fraction_codec::coarse_screen(p,query);
 #endif
    const char* values=fraction_data(offset,query.size());
 #if defined(__GNUC__) && defined(__x86_64__)
@@ -381,7 +380,7 @@ struct Engine::Impl {
 
 #if defined(__GNUC__) && defined(__x86_64__)
   const bool avx=__builtin_cpu_supports("avx2");
-  if(packed_storage&&p[0]&&avx)return fma_allowed?packed_vector::screen_fma_kernel(p,query):packed_vector::screen_avx2(p,query);
+  if(packed_storage&&p[0]&&avx)return packed_vector::screen_avx2(p,query);
 #endif
   std::vector<float> decoded;
   if(packed_storage){if(p[0]){decoded=packed_vector::decode(p,query.size());p=reinterpret_cast<const char*>(decoded.data());}else p+=4;}
@@ -698,8 +697,7 @@ struct Engine::Impl {
   else{if(q.projection.empty())fail("SYNTAX","empty projection");for(auto& e:q.projection){projection.push_back(expression(t,e));names.push_back(e.alias.empty()?(e.distance?"L2_DISTANCE("+e.column+")":e.column):e.alias);}}
   CE order{};if(q.ordered){order=expression(t,q.order);if(!order.distance&&t.columns[order.column].type==Type::Vector)fail("TYPE","cannot ORDER BY vector");}
   on_columns(names);if(q.limit==0)return;
-  if(order.distance)for(auto& e:projection)e.same_as_order=e.distance&&e.column==order.column&&e.query.size()==order.query.size()&&std::memcmp(e.query.data(),order.query.data(),order.query.size()*sizeof(float))==0;
-  auto project=[&](const Ref& ref,const double* distance=nullptr){Row r;r.reserve(projection.size());for(auto& e:projection)r.push_back(distance&&e.same_as_order?Value(std::sqrt(*distance)):eval(t,ref,e));on_row(r);};
+  auto project=[&](const Ref& ref){Row r;r.reserve(projection.size());for(auto& e:projection)r.push_back(eval(t,ref,e));on_row(r);};
   // Primary-key equality narrows both scans and filtered TopK without altering visibility.
   auto first=t.rows.begin(),last=t.rows.end();for(auto& p:predicates)if(p.column==t.primary&&p.op=="="){first=t.rows.find(std::get<int64_t>(p.value));last=first;if(last!=t.rows.end())++last;break;}
   if(!q.ordered||(!order.distance&&order.column==t.primary)){
@@ -728,19 +726,13 @@ struct Engine::Impl {
    const double screen_floor=16.0*order.query.size()*std::numeric_limits<float>::min();
    double fraction_threshold=-1,fraction_root=0;
    const double fraction_dimension=q7::sqrt_up(double(order.query.size()));
-   // Query-local decision: no application callback runs inside this scan.
-#if defined(__GNUC__) && defined(__x86_64__)
-   const bool fma_allowed=__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")&&((_mm_getcsr()&0xe040u)==0);
-#else
-   const bool fma_allowed=false;
-#endif
    auto consider=[&](int64_t id,const Ref& ref){
 #ifdef __SSE2__
     if(screen&&best.size()==q.limit){
 #if defined(__GNUC__) && defined(__x86_64__)
-     const float rough=stored_screen(ref.vector,order.query,fma_allowed);
+     const float rough=stored_screen(ref.vector,order.query);
 #else
-     const float rough=stored_screen(ref.vector,order.query,fma_allowed);
+     const float rough=stored_screen(ref.vector,order.query);
 #endif
      double exact_threshold=best.front().distance;
      if(packed_storage&&uint8_t(mapped[ref.vector])>=4){
@@ -945,7 +937,7 @@ struct Engine::Impl {
 #if defined(__GNUC__) && defined(__x86_64__)
    }
 #endif
-   std::sort(best.begin(),best.end(),better);for(const auto& c:best)project(c.ref,&c.distance);return;
+   std::sort(best.begin(),best.end(),better);for(const auto& c:best)project(c.ref);return;
   }
   struct Candidate{int64_t id;Ref ref;Value key;};std::vector<Candidate> best;
   auto better=[&](const Candidate& a,const Candidate& b){int c=compare(a.key,b.key);if(c==0)return a.id<b.id;return q.descending?c>0:c<0;};
