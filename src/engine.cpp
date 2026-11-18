@@ -499,7 +499,7 @@ struct Engine::Impl {
  std::vector<uint8_t> q4_codes;std::vector<float> q4_radius;std::vector<ScanRow> q4_rows;std::vector<Q4Group> q4_groups;
  std::string q4_table,q4_seen,q4_failed;
  double q4_lo=0,q4_hi=0,q4_step=0,q4_slack=0;
- size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;bool q4_preselection_ready=false;uint64_t q4_generation=1;bool q4_prefetch_packed=false;
+ size_t q4_group_column=q4_no_column;bool q4_group_attempted=false;bool q4_preselection_ready=false;bool q4_cost_guard=false,q4_fractional_majority=false;uint64_t q4_generation=1;bool q4_prefetch_packed=false;
  static constexpr size_t q7_budget=2*1024*1024,q7_overhead=65536;
  std::vector<float> q7_tile_radii;
  q7::Index q7_index;std::string q7_table,q7_failed;
@@ -547,7 +547,7 @@ struct Engine::Impl {
   double lo=INFINITY,hi=-INFINITY;
   for(const auto& item:t.rows)for(size_t j=0;j<width;++j){float f=vector_component(item.second.vector,j,width);lo=std::min(lo,double(f));hi=std::max(hi,double(f));}
   if(!(hi>lo)){q4_failed=name;return false;}
-  q4_preselection_ready=false;q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
+  q4_preselection_ready=false;q4_cost_guard=false;q4_fractional_majority=false;q4_table.clear();std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);std::vector<ScanRow>().swap(q4_rows);std::vector<Q4Group>().swap(q4_groups);
   q4_group_attempted=grouping!=q4_no_column;q4_group_column=grouping;
   q4_rows.reserve(t.rows.size());
   for(const auto& item:t.rows)q4_rows.push_back({item.first,static_cast<uint32_t>(item.second.row),static_cast<uint32_t>(item.second.vector)});
@@ -583,6 +583,13 @@ struct Engine::Impl {
   // Packed-only survivor hints avoid imposing extra work on RAW storage.
   q4_prefetch_packed=packed_storage;
   if(q4_prefetch_packed)for(const auto& row:q4_rows)if(!mapped[row.vector]){q4_prefetch_packed=false;break;}
+  // Cache the same bounded format sample used by the precision selector.
+  q4_fractional_majority=false;
+  if(packed_storage&&!q4_rows.empty()){
+   const size_t samples=std::min<size_t>(64,q4_rows.size());size_t fractional=0;
+   for(size_t i=0;i<samples;++i)fractional+=static_cast<uint8_t>(mapped[q4_rows[i*q4_rows.size()/samples].vector])>=4;
+   q4_fractional_majority=fractional*2>=samples;
+  }
   q4_table=name;return predicates.empty()||(equality&&q4_group_column==predicates[0].column);
  }
 
@@ -827,7 +834,10 @@ struct Engine::Impl {
    if(!fastscan && screen && avx_screen && q4_preselection_ready && q4_table==q.table
       && !q4_codes.empty() && q7_failed!=q.table && predicates.empty()
       && q7_tiles::round_rows(t.rows.size())*((order.query.size()+31)/32*32+2*sizeof(int32_t)) + q4_rows.capacity()*sizeof(ScanRow) + (q7_tiles::round_rows(t.rows.size())/32)*sizeof(float) + q4_groups.size()*sizeof(Q4Group) + q7_overhead <= q7_budget){
-      t.q4_weak_generation=q4_generation;
+      if(!(q4_cost_guard&&q4_fractional_majority))t.q4_weak_generation=q4_generation;
+#ifdef MVDB_Q7_TEST_COUNTERS
+      else std::fprintf(stderr,"Q4_PROMOTION_GUARD retained=true fractional=true\n");
+#endif
     }
     if(!fastscan&&screen&&avx_screen&&prepare_q4(q.table,t,order.query.size(),predicates)){
     bool inside=true;for(float f:order.query)if(double(f)<q4_lo||double(f)>q4_hi){inside=false;break;}
@@ -928,6 +938,12 @@ struct Engine::Impl {
       // current query has already completed its conservative exact scan.
       if(q4_observed>=128){
        q4_preselection_ready=q4_rejected>=q4_observed/8;
+       // Preserve an effective Q4 screen when the Kth result is already within
+       // the finer byte quantizer's scale: widening codes is unlikely to
+       // eliminate these remaining local neighbors. This is scale invariant.
+       const double prospective_step=q4_step*15.0/127.0;
+       q4_cost_guard=best.size()==q.limit&&q4_rejected>=q4_observed-q4_observed/8
+           &&best.front().distance<=double(order.query.size())*prospective_step*prospective_step;
        if(!q4_preselection_ready){t.q4_weak_generation=q4_generation;std::vector<uint8_t>().swap(q4_codes);std::vector<float>().swap(q4_radius);}
       }
       fastscan=true;
@@ -1000,7 +1016,7 @@ struct Engine::Impl {
  }
  Result remove(const Delete& q){auto& t=table(q.table);auto predicates=conditions(t,q.where);std::vector<int64_t> removed;for(auto& item:t.rows)if(matches(t,item.second,predicates)){std::vector<char> b{3};str(b,q.table);u64(b,static_cast<uint64_t>(item.first));append(b);removed.push_back(item.first);}flush();undo.reserve(undo.size()+removed.size());for(int64_t id:removed){row_undo(q.table,id);t.rows.erase(id);}Result r;r.affected=removed.size();return r;}
  Result create_index(const CreateIndex& q){auto& t=table(q.table);size_t col=column(t,q.column);if(t.columns[col].type!=Type::Vector)fail("TYPE","vector index requires vector column");if(q.name.empty()||t.indexes.count(q.name))fail("EXISTS","index exists or empty name");std::vector<char> b{5};str(b,q.table);str(b,q.name);str(b,q.column);append(b);flush();undo.push_back({Undo::IndexCreate,q.table,q.name,0,std::nullopt});t.indexes.emplace(q.name,q.column);return {};}
- void invalidate_caches(){q4_preselection_ready=false;fraction_cached_offset=UINT64_MAX;if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);std::vector<float>().swap(q7_tile_radii);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
+ void invalidate_caches(){q4_preselection_ready=false;q4_cost_guard=false;q4_fractional_majority=false;fraction_cached_offset=UINT64_MAX;if(!q7_index.codes.empty())MVDB_Q7_COUNT(invalidations,1);std::vector<float>().swap(q7_tile_radii);q7_index=q7::Index{};q7_table.clear();q7_failed.clear();if(++q4_generation==0){q4_generation=1;for(auto& item:tables)item.second.q4_weak_generation=0;}scan_cache.clear();scan_cache_bytes=0;scan_cache_clock=0;q4_codes.clear();q4_radius.clear();q4_rows.clear();q4_table.clear();q4_seen.clear();q4_failed.clear();q4_groups.clear();q4_group_column=q4_no_column;q4_group_attempted=false;}
  Result execute_borrowed(const BorrowedInsert& q){
   invalidate_caches();
   const uint64_t start=end;const size_t before=undo.size();

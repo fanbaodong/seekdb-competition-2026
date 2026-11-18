@@ -13,6 +13,13 @@ times the nibble. The encoder computes each row's residual from that actual
 integer, including the effect of clipping. Each tile retains an upper bound
 on its largest residual. The byte representation is used on CPUs without AVX2.
 
+When Q4 already rejects at least seven eighths of sampled rows, the engine
+can keep it for a narrow neighborhood. It checks whether the observed Kth
+squared distance fits within the dimensional error scale of a byte grid
+and whether most sampled source rows require fractional reconstruction.
+The guard is cleared when the table's query state is invalidated. Subsequent
+queries still execute exact ranking and can retire an ineffective Q4 index.
+
 The first pass computes integer distances and picks at most one seed per
 lane inside the selected filter range. Their ordinary database distances
 establish a heap threshold. The second pass visits the remaining eligible

@@ -11,7 +11,7 @@ which received a reported online performance score of 5236.673840. Repeated
 vector TopK queries can score 32 or 64 rows together and use the surviving
 rows for exact ranking. The submission includes 15 learning topics with
 links to the student quotations and observed results inside the JSON material.
-See the [performance and validation results](docs/validation-20261118.md),
+See the [performance and validation results](docs/validation-20261118-guard.md),
 [query design](docs/q7-tiled-search.md), [storage format](docs/storage-format-v6.md)
 and [learning evidence](agent/conversation.json).
 
