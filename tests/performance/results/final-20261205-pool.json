@@ -1,6 +1,7 @@
 {
   "recorded_at": "2026-12-05T11:52:18.482105+08:00",
   "local_only": true,
+  "formal_applicability": "Excluded: the organizer confirmed that remote evaluation replaces database_adapter.py with a fixed adapter. The 16.4 percent gain recorded here is a local adapter experiment and is not an eligible kernel gain.",
   "online_submissions_used": 0,
   "agent_prompt_modified": false,
   "reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
