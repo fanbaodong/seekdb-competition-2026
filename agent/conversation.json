@@ -1,13 +1,13 @@
 {
   "format_version": "1.0",
   "synthetic": false,
-  "status": "baseline_a_selected_for_authorized_delivery",
-  "material_summary": "决赛 AP 四轮真实协作：用户提出瓶颈测量与可证伪方案，补充平台依赖促使 Agent 纠正环境；预设交替 A/B 的收益、区间和 P99 门槛；面对中位数改善但区间重叠及尾延迟退化，坚持不提测，并提出顺序偏置假设、换序方案与冻结条件。Agent 执行真实对照，保留原话和全部结果，纠正指标口径及因果推断边界。运行状态和结果按实际完成情况记录，不代写用户复盘或承诺 AP 分数。 换序六轮完成后，B 的中位数收益为 -2.80%，触发用户预定冻结条件；用户随后授权提交当前性能版本并合并推送 AP。Agent 选择恢复实测 A 基线，逐文件验证生产源码一致，保留此前有效优化及全部对照证据。这个选版判断属于 Agent，不冒充用户逐版本亲自验证。",
+  "status": "ap_evidence_ready_with_unchanged_scored_kernel",
+  "material_summary": "前五个实验记录环境校正、连接模型、交替与换序测试，以及用户拒绝提交不稳定优化的依据。本轮继续保留线上性能原始分 66.2 对应的内核。用户提出规模与冷热实验并决定停止该方向，又预先定义并发竞争应有的表现。两项实测均保存完整输出校验与对应证据。公开官方脚本中新版综合吞吐下降 5.35%，并发专项未观察到预测的服务端退化，二者测量口径不同。",
   "scope": {
     "competition_phase": "2026-competition-final",
     "branch": "2026-competition-final",
     "baseline_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
-    "conversation_source": "Actual user and assistant messages in this chat; message IDs retained.",
+    "conversation_source": "本聊天中与实验直接相关的真实对话。异步回答取自用户提交的 answer 字段，保留原文和可核对的消息 ID。",
     "coverage": "从用户要求开展 AP 决策讨论开始；不冒充此前全部开发过程的完整记录。",
     "redaction": "不包含 PAT、密码或其他访问凭据；不包含隐藏推理、内部指令或工具调用草稿。"
   },
@@ -696,6 +696,90 @@
       "role": "assistant",
       "phase": "commentary",
       "content": "明白，平台测评由你操作。我完成 push 后给你完整 commit ID 和分支；这次提交会包含选定的 A 内核版本及整理好的 AP 材料。\n"
+    },
+    {
+      "id": "call_85f51e5698364a8b884f24badaf8671c",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "AP 第一条验证链有一个需要你判断的问题。新版让优化器正确识别每路最多 100 行，三对 SQL 测试均变快，但目前只测了公开的 2,000 行。如果换成更大的库或更大的 LIMIT，按主键逐条取数可能反而比全表扫描慢。你会选哪一个对照来验证这个风险？请给出你认为足以保留或撤回改动的观测条件。我会继续跑官方吞吐，不占用提测机会。"
+    },
+    {
+      "id": "01a2458b-a4f5-7863-b631-719e5266bbff",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "user",
+      "phase": "user_input",
+      "content": "我会选规模阶梯加冷热分离这一组，原因是那个风险本质上是代价模型的分界点问题，不是某个 SQL 快慢的问题。做法是同一份数据、同一个查询，把表从两千行按十倍台阶放到两万、二十万，每个规模上都跑「改前 vs 改后」两版内核，同时在每个规模里各跑一轮冷缓存和一轮热缓存。之所以要冷热分开，是因为逐条按主键取数在热缓存下几乎免费，一旦冷下来就是随机 I/O，两者的结论会相反，而平台的缓存状态我控制不了，只能看最差那种情况能不能接受。\n另外三对 SQL 变快这件事只能证明计划变好了，不能证明代价模型算对了，所以不能拿它当这个风险的证据，得看新规模下是不是还选同一条路径。"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13da14268487d0830c1717d45b72de",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "按你选的规模阶梯做。我会固定查询和数据生成规则，在 2 千、2 万、20 万行上分别记录旧版和新版实际选的计划，并把冷读、热读分开。如果只能清空数据库缓存、不能证明文件页已经逐出，我会明确标出。官方吞吐对照也会继续。"
+    },
+    {
+      "id": "01a245a3-73b7-7e31-b258-0bd3b5305c23",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "user",
+      "phase": "user_input",
+      "content": "主办方现在给每个选手都增加了提交次数，我们还有十次提交机会，现在同时进行AP内容，我来进行回答"
+    },
+    {
+      "id": "call_00d7b4e697ea455bba6e072a269fc19b",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "AP 第二问。同一改动在单会话下让 SQL 平均耗时下降 4.24%，但用官方驱动跑 A－新版－新版－A，两版的综合 QPS 分别是 59.95、56.80、57.20、60.50。新版静态 P99 上升 20.19%，更新场景 P99 却基本持平，质量检查全过。如果只能加做一个本地对照，你会怎样区分「按主键取数在并发时产生额外竞争」和「损失发生在 SQL 之外」？请你选一个要改变的变量，以及什么结果会让你放弃首选解释。"
+    },
+    {
+      "id": "01a245a8-ab0f-7d22-9945-2c129f4fd921",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "user",
+      "phase": "user_input",
+      "content": "只能加一个对照的话，我改并发度这一个变量，同一份数据同一组查询，分别在并发 1 和并发 32 下各跑「旧版 vs 新版」，其余都不动。理由是这两个解释在并发轴上给出相反的曲线：如果真是按主键取数在并发时互相抢，那并发 1 时根本不存在竞争，新版应该老老实实快那 4.24%，只有并发上去才开始吃亏，而且服务端单次 SQL 耗时会随并发上升得比旧版更快；如果损失在 SQL 之外，比如客户端或协议层的固定开销，那这个差在并发 1 时就已经在了，跟并发没多大关系。\n放弃首选解释的条件我定两条。一条是并发 1 下新版就已经比旧版慢，那竞争这说法直接出局，因为那时候没有竞争可言，问题一定在别处。另一条是并发 1 和并发 32 下的差距差不多大，不随并发变化，那也说明它不是抢资源抢出来的，而是一个与并发无关的固定损失。只有出现“低并发更快、高并发更慢、且服务端 SQL 随并发恶化更快”这个形状，我才认为竞争是主因。"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13e17ac7e487d0b922e1a60ebe1f84",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "第二组按你定的并发 1 和 32 做。两版都走同一个官方 adapter，查询内容和数量不变，同时记录整个请求和服务端 SQL 的耗时。这样即使出现吞吐反转，也能检查反转是否发生在数据库内。客户端排队也可能随并发变化，所以不会只凭 QPS 判断主因。"
+    },
+    {
+      "id": "call_71d78ac6505043c5a507020bc56e1a47",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "请你给第一条 AP 验证链作结。固定 LIMIT 100，从 2 千、2 万到 20 万行，新版首查耗时分别变化 +10.05%、−4.56%、−0.96%，热查分别变化 +4.33%、+0.10%、−0.45%（正数更慢）。各档计划和输出都已核对，每版每档只有两次重启。你认为这组数据能排除什么、仍不能证明什么？如果要寻找主键取数和全表扫描的分界点，你会优先改变哪个变量，还是先停止这条线？"
+    },
+    {
+      "id": "01a245af-9ded-78c0-8ef0-7dc9e30e1371",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "user",
+      "phase": "user_input",
+      "content": "这组能排除的是“大表上按主键取数会明显变差”这个具体担忧，二十万行那一档首查只差 −0.96%、热查 −0.45%，没有出现越大数据越吃亏的单调退化，超线性恶化也没看到，所以之前担心的那个形状在测试范围里不成立。它不能证明代价模型是对的，也不能给分界点定位，因为这条实验轴本身走不到分界点的另一侧，LIMIT 固定一百，要取的行走数就固定，表越大全表扫越亏、索引越划算，所以行数只会把结果往“索引更好”那边推，永远碰不到“扫描更优”的区域，真正的分界点是靠每次命中多少行和选择率决定的，不是靠表行数。\n所以我不去改 LIMIT 找分界点了，直接停这条线。更硬的理由是，两千行那一档首查变慢 10.05%、热查变慢 4.33%，而两千行正是唯一和官方固定测试集对齐的档位，也就是说在真正算分的那一档上它是退步，别的档位不亏并不救它。而且每版每档只有两次重启，这个 10% 是真是假我都说不准，但既然符号在唯一重要的档位上是负的，就没有理由再花时间把它坐实。"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13e340fd9487d0b97580de9181a628",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "规模这条线到此停止，不再改 LIMIT。结论我会限定在这一条查询、固定 LIMIT 100 和实测的三个规模。2 千行与公开自测的行数相同，但重建表的存储状态和正式平台未必相同。保留旧版还有一条独立证据：原样官方驱动的两次配对里，新版的综合 QPS 都更低。接下来只做你选的并发对照。"
+    },
+    {
+      "id": "01a245b5-5e64-7932-be02-06d962689e18",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "user",
+      "phase": "user_input",
+      "content": "后续的性能测试与AP部分均缩减测试，我们所剩时间不多，如果有进展就push提交，之后给出commit id 与branch"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13e4be4d0c87d08359a828094b56ca",
+      "turn_id": "01a2457b-63fb-7f40-b06a-f15c0cd77623",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "并发对照已经完成，结果没有出现你预设的竞争特征。现在停止追加测试，按你的要求推送：保留线上 66.2 分对应的内核，把两条真实 AP 验证链及其证据放进同一提交。推完我会核对远端分支和完整 SHA。"
     }
   ],
   "experiments": [
@@ -894,6 +978,42 @@
         "The original non-overlap and quality gates remain in force for the new block; clearing the three freeze checks alone does not authorize an online submission."
       ],
       "decision_status": "user_predeclared_freeze_applied"
+    },
+    {
+      "id": "E06",
+      "status": "completed_user_stopped_this_direction",
+      "student_plan_message_id": "01a2458b-a4f5-7863-b631-719e5266bbff",
+      "reference_commit": "79bfdd57ff18561dc1e563fc6851d897d08624d6",
+      "candidate": "G2",
+      "question": "已下推的单机 ANN TopN 最多返回 100 行。改正输出行数估计后，上层改为用主键取数，规模和缓存状态改变时还划算吗？",
+      "method": "用户选择 2,000、20,000、200,000 行规模阶梯。同一规模使用同一停止快照、同一条查询，记录两版的重启后首查、热查询和自然执行计划。",
+      "previous_observation": "在原公开快照上对 128 条查询作六轮对照。平均 SQL 耗时下降 4.24%。只说明这个小样本上的 SQL 响应更快，尚不能证明不同规模上的代价判断正确。",
+      "evidence": [
+        "tests/performance/results/final-20261205-ann-topn-sql.json",
+        "tests/performance/results/final-20261205-ann-scale.json"
+      ],
+      "decision_status": "用户决定停止这个方向，不改变 LIMIT 寻找分界点。用户认为在实测范围内没有看到大表退化随规模加剧，同时不能据此证明代价模型正确。",
+      "observed": "三个规模均是旧版全表扫描、新版按主键取数，版本间完整输出相同。首查耗时变化依次为 +10.05%、−4.56%、−0.96%，热查为 +4.33%、+0.10%、−0.45%，正数表示新版慢。",
+      "scope": "每档每版两次独立进程。启动前核实副本的 Linux 文件页驻留数为零。服务启动、官方快照单行读取会预热数据，宿主存储缓存未清空。扩展表使用确定性数据及已物化向量，未将其视作正式数据或新召回率真值。",
+      "user_interpretation_message_id": "01a245af-9ded-78c0-8ef0-7dc9e30e1371",
+      "agent_boundary": "2,000 行与公开样例行数相同，重建表的存储状态及正式平台的输入仍有差异；原样公开官方驱动亦显示新版吞吐退化。"
+    },
+    {
+      "id": "E07",
+      "status": "completed_local_measurement",
+      "student_plan_message_id": "01a245a8-ab0f-7d22-9945-2c129f4fd921",
+      "question": "为什么单会话 SQL 变快，官方驱动的综合吞吐却下降？",
+      "measured_prerequisite": "官方脚本的四轮综合 QPS 依次为 59.95、56.80、57.20、60.50。新版相对旧版中位数下降 5.35%，静态 P99 上升 20.19%，24 个质量检查点均通过。",
+      "method": "用户选择只改变查询并发度，在 1 和 32 下分别测旧版与新版。查询组和请求路径固定，同时对照请求延迟和服务端 SQL 耗时。",
+      "falsification": "用户提出两个反例。一是新版单并发已经慢，二是两种并发下差距相近。用户仅在低并发更快、高并发更慢并且服务端 SQL 恶化更快时支持竞争解释，未指定“相近”的数值界线。",
+      "evidence": [
+        "tests/performance/results/final-20261205-ann-topn-official.json",
+        "tests/performance/results/final-20261205-ann-concurrency.json"
+      ],
+      "decision_status": "保留已有提测成绩的旧版内核。用户要求缩短后续实验并在已有进展时推送。关于竞争假设的判断是 Agent 对实测与用户预设条件的比较，没有代写用户复盘。",
+      "observed": "八组共完成 2,048 次计时请求，全部对上服务端搜索 SQL 计数，输出摘要一致，Recall 和 NDCG 都为 1.0。并发 1、32 时，新版相对旧版的整请求吞吐分别下降 0.54%、0.76%，每次服务端搜索 SQL 耗时分别下降 1.98%、4.65%。",
+      "agent_interpretation": "用户预先指定的“低并发变快、高并发变慢，且服务端 SQL 恶化更快”的组合没有出现。本地数据不足以将额外的主键访问竞争认定为主因，也不能据此定位客户端、协议、其他 SQL 或某项等待。",
+      "limits": "只测最终更新快照下的静态搜索，每种条件两次，暖机不计时。沿用官方请求和 SQL 处理，以只读方式接入已存在的快照。整请求与服务端计数分别报告，不把相减的余量当作明确归因。"
     }
   ],
   "limitations": [
@@ -905,7 +1025,7 @@
     "本轮没有线上提测、没有凭据、隐藏推理、内部指令或伪造结果。",
     "五项本地实验执行期间未修改生产内核或官方 adapter。提交整理阶段按预设规则恢复 A 内核，生产源码和构建输入与实测 A 基线一致；此次材料提交不宣称完成一次新的二进制构建。"
   ],
-  "updated_at": "2026-12-05T07:56:33.308083+00:00",
+  "updated_at": "2026-12-05T10:18:03.547603+00:00",
   "retrospective": {
     "author": "assistant",
     "status": "agent_notes_with_user_source_links",
@@ -951,6 +1071,11 @@
       "author": "user",
       "source_message_id": "01a24533-b44c-7a73-8282-d30929afdb49",
       "decision": "Agent 完成 push 后提供完整 commit ID 和分支；正式平台测评由用户操作。"
+    },
+    {
+      "author": "user",
+      "source_message_id": "01a245af-9ded-78c0-8ef0-7dc9e30e1371",
+      "decision": "停止 G2 的规模与 LIMIT 分界点探索，继续独立的并发归因对照。"
     }
   ],
   "delivery": {
@@ -968,6 +1093,21 @@
     "formal_platform_submission_status": "user_will_submit_on_platform",
     "evaluation_scope_message_id": "01a24533-b44c-7a73-8282-d30929afdb49",
     "conversation_last_included_message_id": "msg_0c51c40e7afafd2e016b13c392356487d08c2ccad306a95208",
-    "limitation": "本地小样本结果不证明全局最优；本提交采用通过既定选择规则的已验证基线。Git push 与正式平台提测是两个独立状态。"
+    "limitation": "本地小样本结果不证明全局最优；本提交采用通过既定选择规则的已验证基线。Git push 与正式平台提测是两个独立状态。",
+    "historical_note": "本段记录上一次交付。本轮后续本地实验和对话不代表一次新的推送或提测。"
+  },
+  "reported_platform_baseline": {
+    "commit": "79bfdd57ff18561dc1e563fc6851d897d08624d6",
+    "performance_raw": 66.2,
+    "prompt_score": 4.5,
+    "source": "用户反馈",
+    "remaining_submissions_last_reported": 10
+  },
+  "current_delivery": {
+    "branch": "2026-competition-final",
+    "kernel_identical_to_commit": "79bfdd57ff18561dc1e563fc6851d897d08624d6",
+    "contents": "真实 AP 对话节选、实测结果和复现实验，不包含候选内核的生效改动。",
+    "observed_submission_count_this_round": 0,
+    "authorization_message_id": "01a245b5-5e64-7932-be02-06d962689e18"
   }
 }

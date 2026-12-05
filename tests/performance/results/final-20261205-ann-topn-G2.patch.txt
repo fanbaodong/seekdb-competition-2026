@@ -1,0 +1,31 @@
+diff --git a/src/sql/optimizer/ob_log_plan.cpp b/src/sql/optimizer/ob_log_plan.cpp
+index b9dbf1d1..6fd24a29 100644
+--- a/src/sql/optimizer/ob_log_plan.cpp
++++ b/src/sql/optimizer/ob_log_plan.cpp
+@@ -12733,6 +12733,26 @@ int ObLogPlan::try_push_topn_into_vector_index_scan(ObLogicalOperator *&top,
+           && table_scan->get_pushdown_filter_exprs().count() == 0) {
+         vc_info.selectivity_ = 1;
+       }
++      // A complete local ANN TopN replaces both SORT TOP-N and (without an
++      // OFFSET) LOG_LIMIT. Propagate its output bound to the parent query,
++      // while preserving the scan cost and the number of rows it may examine.
++      if (!need_further_sort && !need_exchange && !has_multi_sort_keys &&
++          !is_fetch_with_ties && top->is_single() && 1 == top->get_parallel() &&
++          !table_scan->get_is_index_global() &&
++          1 == table_scan->get_table_partition_info()->get_access_targets().get_tablets().count() &&
++          OB_NOT_NULL(limit_expr) && limit_expr == topn_expr &&
++          limit_expr == vc_info.topk_limit_expr_ &&
++          OB_ISNULL(offset_expr) && OB_ISNULL(vc_info.topk_offset_expr_) &&
++          limit_expr->is_static_scalar_const_expr()) {
++        double limit_percent = -1.0;
++        int64_t limit_count = -1;
++        int64_t offset_count = 0;
++        const int estimate_ret = table_scan->get_limit_offset_value(
++            NULL, limit_expr, NULL, limit_percent, limit_count, offset_count);
++        if (OB_SUCCESS == estimate_ret && 0 <= limit_count) {
++          table_scan->set_card(std::min(table_scan->get_card(), static_cast<double>(limit_count)));
++        }
++      }
+     }
+   }
+   return ret;

@@ -1,0 +1,4807 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-05",
+  "experiment": "ANN Top-N parent cardinality propagation, existing AGGAAG SQL probes",
+  "baseline_commit": "79bfdd57ff18561dc1e563fc6851d897d08624d6",
+  "order": [
+    "0A",
+    "1G",
+    "2G",
+    "3A",
+    "4A",
+    "5G"
+  ],
+  "measurement": {
+    "timed_expression": "adapter.sql(connection, statement, params)",
+    "includes": [
+      "server execution",
+      "local TCP/protocol",
+      "fetchall",
+      "Python row decoding"
+    ],
+    "excludes": [
+      "connection and five SETs",
+      "query construction",
+      "EXPLAIN",
+      "adapter.snapshot including SELECT one row",
+      "rollback",
+      "result hashing and legal checks",
+      "HTTP request and response"
+    ],
+    "session_model": "one persistent connection, serial queries, RR snapshot then rollback per query",
+    "sweeps_per_run": 5,
+    "queries_per_sweep": 128,
+    "query_executions_total": 3840,
+    "warmup": "No predeclared discarded warmup. Both all-five and descriptive post-first-four statistics are reported.",
+    "first_sweep": "EXPLAIN before the first query of each bucket is outside the timer; SELECT COUNT(*) precedes the loop.",
+    "cache_control": "Fresh storage copy per run; no OS/host cache eviction or residency validation.",
+    "limits": [
+      "Not official end-to-end QPS, P99, or performance score.",
+      "No independent Recall or NDCG calculation in this probe.",
+      "Only a small public 4-dimensional fixture; not evidence of large-data or memory-pressure gains."
+    ]
+  },
+  "fixture": {
+    "profile": "development-only",
+    "base_documents": 2000,
+    "dimension": 4,
+    "buckets": {
+      "text_image/all": 8,
+      "text_image/1pct": 8,
+      "text_image/0.1pct": 8,
+      "text_image/0.01pct": 8,
+      "image_image/all": 8,
+      "image_image/1pct": 8,
+      "image_image/0.1pct": 8,
+      "image_image/0.01pct": 8,
+      "joint/all": 8,
+      "joint/1pct": 8,
+      "joint/0.1pct": 8,
+      "joint/0.01pct": 8,
+      "text_text/all": 8,
+      "text_text/1pct": 8,
+      "text_text/0.1pct": 8,
+      "text_text/0.01pct": 8
+    },
+    "snapshot_source": "/home/fbd2451702/seekdb-final-results/vector-official102-20261205/A2/instance",
+    "snapshot_row_count_note": "Original runner prints count, but result.json does not persist it. base_documents describes the public fixture, not a verified current snapshot count.",
+    "hashes": {
+      "searches.jsonl": "7626bb51c9459b8f789f927d3868de33b3449101604c4a59e311a94e45ce9730",
+      "manifest.json": "2a698c81a7520a95072c2b018db6eb80948710f0e3985c3fe301d382546f79e8",
+      "quality.json": "0f8172780739b7112f6209a598fdf50382c9077ea8db74f01f47560427dac5b5",
+      "base/documents.jsonl": "10cddcc72b724dece49000963b6aa607781364920c2b12a10ae87fd345a8d8bd"
+    },
+    "queries_in_order": [
+      "text_image/all/0",
+      "text_image/all/1",
+      "text_image/all/2",
+      "text_image/all/3",
+      "text_image/all/4",
+      "text_image/all/5",
+      "text_image/all/6",
+      "text_image/all/7",
+      "text_image/1pct/0",
+      "text_image/1pct/1",
+      "text_image/1pct/2",
+      "text_image/1pct/3",
+      "text_image/1pct/4",
+      "text_image/1pct/5",
+      "text_image/1pct/6",
+      "text_image/1pct/7",
+      "text_image/0.1pct/0",
+      "text_image/0.1pct/1",
+      "text_image/0.1pct/2",
+      "text_image/0.1pct/3",
+      "text_image/0.1pct/4",
+      "text_image/0.1pct/5",
+      "text_image/0.1pct/6",
+      "text_image/0.1pct/7",
+      "text_image/0.01pct/0",
+      "text_image/0.01pct/1",
+      "text_image/0.01pct/2",
+      "text_image/0.01pct/3",
+      "text_image/0.01pct/4",
+      "text_image/0.01pct/5",
+      "text_image/0.01pct/6",
+      "text_image/0.01pct/7",
+      "image_image/all/0",
+      "image_image/all/1",
+      "image_image/all/2",
+      "image_image/all/3",
+      "image_image/all/4",
+      "image_image/all/5",
+      "image_image/all/6",
+      "image_image/all/7",
+      "image_image/1pct/0",
+      "image_image/1pct/1",
+      "image_image/1pct/2",
+      "image_image/1pct/3",
+      "image_image/1pct/4",
+      "image_image/1pct/5",
+      "image_image/1pct/6",
+      "image_image/1pct/7",
+      "image_image/0.1pct/0",
+      "image_image/0.1pct/1",
+      "image_image/0.1pct/2",
+      "image_image/0.1pct/3",
+      "image_image/0.1pct/4",
+      "image_image/0.1pct/5",
+      "image_image/0.1pct/6",
+      "image_image/0.1pct/7",
+      "image_image/0.01pct/0",
+      "image_image/0.01pct/1",
+      "image_image/0.01pct/2",
+      "image_image/0.01pct/3",
+      "image_image/0.01pct/4",
+      "image_image/0.01pct/5",
+      "image_image/0.01pct/6",
+      "image_image/0.01pct/7",
+      "joint/all/0",
+      "joint/all/1",
+      "joint/all/2",
+      "joint/all/3",
+      "joint/all/4",
+      "joint/all/5",
+      "joint/all/6",
+      "joint/all/7",
+      "joint/1pct/0",
+      "joint/1pct/1",
+      "joint/1pct/2",
+      "joint/1pct/3",
+      "joint/1pct/4",
+      "joint/1pct/5",
+      "joint/1pct/6",
+      "joint/1pct/7",
+      "joint/0.1pct/0",
+      "joint/0.1pct/1",
+      "joint/0.1pct/2",
+      "joint/0.1pct/3",
+      "joint/0.1pct/4",
+      "joint/0.1pct/5",
+      "joint/0.1pct/6",
+      "joint/0.1pct/7",
+      "joint/0.01pct/0",
+      "joint/0.01pct/1",
+      "joint/0.01pct/2",
+      "joint/0.01pct/3",
+      "joint/0.01pct/4",
+      "joint/0.01pct/5",
+      "joint/0.01pct/6",
+      "joint/0.01pct/7",
+      "text_text/all/0",
+      "text_text/all/1",
+      "text_text/all/2",
+      "text_text/all/3",
+      "text_text/all/4",
+      "text_text/all/5",
+      "text_text/all/6",
+      "text_text/all/7",
+      "text_text/1pct/0",
+      "text_text/1pct/1",
+      "text_text/1pct/2",
+      "text_text/1pct/3",
+      "text_text/1pct/4",
+      "text_text/1pct/5",
+      "text_text/1pct/6",
+      "text_text/1pct/7",
+      "text_text/0.1pct/0",
+      "text_text/0.1pct/1",
+      "text_text/0.1pct/2",
+      "text_text/0.1pct/3",
+      "text_text/0.1pct/4",
+      "text_text/0.1pct/5",
+      "text_text/0.1pct/6",
+      "text_text/0.1pct/7",
+      "text_text/0.01pct/0",
+      "text_text/0.01pct/1",
+      "text_text/0.01pct/2",
+      "text_text/0.01pct/3",
+      "text_text/0.01pct/4",
+      "text_text/0.01pct/5",
+      "text_text/0.01pct/6",
+      "text_text/0.01pct/7"
+    ]
+  },
+  "build_receipts": {
+    "A_binary_sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+    "G2_binary_sha256": "d433a764b18d4f965f24b44058be87ce8bf986ca99d168026799c898056dfc32",
+    "G2_optimizer_source_sha256": "c4693bc2b7b8394e0e1590e06ee6d19eab795d317a91598cfc8644ac4a13fc97",
+    "G2_build_sources_sha256": "7b2162b7f3f44b07b33a16fd9de0a7d697532752b37aedbd462bbcf84cd5bd92",
+    "patch": "final-20261205-ann-topn-G2.patch.txt",
+    "patch_sha256": "c55f6cd321b72fcfe201acd5fdaace2c26ca4bc09bf0f469dfb52493a0cdb692",
+    "provenance_limit": "Build-directory receipts and run labels are available; original per-run results do not embed binary hash or runtime version attestation."
+  },
+  "runs": [
+    {
+      "label": "0A",
+      "variant": "A",
+      "original_directory": "/home/fbd2451702/seekdb-final-results/plan-path-66-G2sql0A",
+      "result_sha256": "7ff8fc837ecee40ec13036b3eddacc8a54167a43e3e69eb8f9904660d4893326",
+      "plans_sha256": "327967698f6dd88577a7ef18f7f8e44afd138bd96551b24e1c89d3ec1747e315",
+      "sweep_mean_ms": [
+        4.2743787109374995,
+        3.880895,
+        3.730686453125,
+        3.7552603984375,
+        3.7544317265625
+      ],
+      "all_sweeps_mean_ms": 3.8791304578125,
+      "post_first_sweep_mean_ms": 3.78031839453125,
+      "bucket_sweep_mean_ms": {
+        "text_image/all": [
+          5.3779715,
+          3.30915175,
+          2.791846625,
+          2.600726125,
+          2.728697
+        ],
+        "text_image/1pct": [
+          2.3324525,
+          2.282794625,
+          2.022598625,
+          1.993538625,
+          1.9377024999999999
+        ],
+        "text_image/0.1pct": [
+          1.8521235,
+          1.880747125,
+          1.894020375,
+          1.795076,
+          1.842431375
+        ],
+        "text_image/0.01pct": [
+          1.782801875,
+          1.8088545,
+          1.809758875,
+          1.782942,
+          1.73829275
+        ],
+        "image_image/all": [
+          2.793149875,
+          2.748573625,
+          2.66864575,
+          2.56698575,
+          2.693666625
+        ],
+        "image_image/1pct": [
+          1.954103125,
+          1.917816375,
+          1.9236285,
+          2.020432875,
+          2.00756025
+        ],
+        "image_image/0.1pct": [
+          1.79836275,
+          1.865633625,
+          1.807947375,
+          1.7880635,
+          1.785890625
+        ],
+        "image_image/0.01pct": [
+          1.852960625,
+          1.804661125,
+          1.754416875,
+          1.854441375,
+          1.801228
+        ],
+        "joint/all": [
+          18.071244625,
+          15.8090055,
+          15.18979875,
+          15.771393,
+          15.408357875
+        ],
+        "joint/1pct": [
+          7.958224625,
+          6.99091775,
+          6.758884375,
+          6.708198375,
+          6.774221875
+        ],
+        "joint/0.1pct": [
+          6.456682,
+          6.572133625,
+          6.443675,
+          6.321876,
+          6.594374625
+        ],
+        "joint/0.01pct": [
+          6.447028875,
+          6.71823225,
+          6.48490675,
+          6.691316875,
+          6.50870075
+        ],
+        "text_text/all": [
+          3.070162875,
+          2.763000375,
+          2.633972875,
+          2.656920125,
+          2.58802875
+        ],
+        "text_text/1pct": [
+          2.531683375,
+          1.979548375,
+          1.8523503749999999,
+          1.937388625,
+          2.023401625
+        ],
+        "text_text/0.1pct": [
+          2.106503875,
+          1.79981225,
+          1.887886875,
+          1.84457575,
+          1.79309725
+        ],
+        "text_text/0.01pct": [
+          2.004603375,
+          1.8434371250000001,
+          1.76664525,
+          1.750291375,
+          1.84525575
+        ]
+      }
+    },
+    {
+      "label": "1G",
+      "variant": "G2",
+      "original_directory": "/home/fbd2451702/seekdb-final-results/plan-path-66-G2sql1G",
+      "result_sha256": "ccd4c37332b95172446c3268e17ce72fc47ebd76e676f1285c4643529acea992",
+      "plans_sha256": "aece162fe99a1ab76559b90cf8f48120c4351366f740bb9881d4dae50087cbeb",
+      "sweep_mean_ms": [
+        3.9638218359375,
+        3.7326228671875,
+        3.693869609375,
+        3.5264232109374998,
+        3.531504828125
+      ],
+      "all_sweeps_mean_ms": 3.6896484703125,
+      "post_first_sweep_mean_ms": 3.62110512890625,
+      "bucket_sweep_mean_ms": {
+        "text_image/all": [
+          5.4515,
+          2.844077375,
+          2.653872125,
+          2.734786125,
+          2.652139125
+        ],
+        "text_image/1pct": [
+          2.496785625,
+          1.883013,
+          2.028234125,
+          1.9460545,
+          1.948587875
+        ],
+        "text_image/0.1pct": [
+          1.9410028750000001,
+          1.86480325,
+          1.9202457499999999,
+          1.77563825,
+          1.824475375
+        ],
+        "text_image/0.01pct": [
+          1.904270625,
+          1.805375375,
+          2.008933375,
+          1.89418175,
+          1.797647
+        ],
+        "image_image/all": [
+          2.773205,
+          3.0833615,
+          2.730648625,
+          2.57190575,
+          2.572106625
+        ],
+        "image_image/1pct": [
+          2.0122486250000002,
+          2.04513275,
+          2.104083375,
+          1.9100964999999999,
+          1.941039375
+        ],
+        "image_image/0.1pct": [
+          1.77980475,
+          2.0830155,
+          1.878498375,
+          1.7932065000000001,
+          1.8795757499999999
+        ],
+        "image_image/0.01pct": [
+          1.842226625,
+          1.99799225,
+          2.0754425,
+          1.7512035,
+          1.9839095
+        ],
+        "joint/all": [
+          16.7669395,
+          15.470097375,
+          15.43122875,
+          14.4727385,
+          14.6331965
+        ],
+        "joint/1pct": [
+          6.61024125,
+          6.20151825,
+          6.06171425,
+          5.9020605,
+          5.9477655
+        ],
+        "joint/0.1pct": [
+          5.617330125,
+          5.739448125,
+          5.685642375,
+          5.681919375,
+          5.5721335
+        ],
+        "joint/0.01pct": [
+          5.4419059999999995,
+          6.04895225,
+          5.661043125,
+          5.768752,
+          5.57353975
+        ],
+        "text_text/all": [
+          2.866699625,
+          2.809956875,
+          3.173264,
+          2.718750125,
+          2.686415875
+        ],
+        "text_text/1pct": [
+          2.294601125,
+          2.112007375,
+          2.058506875,
+          1.916934125,
+          1.924396375
+        ],
+        "text_text/0.1pct": [
+          1.838325125,
+          1.92047575,
+          1.84622625,
+          1.83723075,
+          1.7766855
+        ],
+        "text_text/0.01pct": [
+          1.7840624999999999,
+          1.812738875,
+          1.784329875,
+          1.747313125,
+          1.7904636250000001
+        ]
+      }
+    },
+    {
+      "label": "2G",
+      "variant": "G2",
+      "original_directory": "/home/fbd2451702/seekdb-final-results/plan-path-66-G2sql2G",
+      "result_sha256": "420a236ef29d6d57ec9822381f8ec7089d316990e290c93f4c5f8f1328d6af4b",
+      "plans_sha256": "5a423beb429892118db9b58747aef0a4025c608f749a34ba8597bc86781f6689",
+      "sweep_mean_ms": [
+        4.1089208359375,
+        3.6735230859375,
+        3.65546571875,
+        3.5980781328124998,
+        3.5630787421875
+      ],
+      "all_sweeps_mean_ms": 3.719813303125,
+      "post_first_sweep_mean_ms": 3.622536419921875,
+      "bucket_sweep_mean_ms": {
+        "text_image/all": [
+          5.613266875,
+          2.701320625,
+          2.661745125,
+          2.69488825,
+          2.63006925
+        ],
+        "text_image/1pct": [
+          2.49891275,
+          2.05735775,
+          2.045561375,
+          1.97280225,
+          1.979315125
+        ],
+        "text_image/0.1pct": [
+          1.896035625,
+          1.900600625,
+          1.9211755,
+          1.83809425,
+          1.8223707500000002
+        ],
+        "text_image/0.01pct": [
+          1.9171285,
+          1.82846475,
+          1.975243125,
+          1.84322825,
+          1.819874875
+        ],
+        "image_image/all": [
+          2.8066545,
+          2.659811875,
+          2.748204875,
+          2.6443475,
+          2.72099775
+        ],
+        "image_image/1pct": [
+          2.068596,
+          1.99545425,
+          1.9814812499999999,
+          1.925705,
+          1.918644
+        ],
+        "image_image/0.1pct": [
+          1.94809275,
+          1.871688625,
+          1.931049625,
+          1.85685125,
+          1.8388935
+        ],
+        "image_image/0.01pct": [
+          1.868660625,
+          1.836545375,
+          1.836482,
+          1.7533008749999999,
+          1.786744
+        ],
+        "joint/all": [
+          17.325349375000002,
+          14.94917175,
+          15.098711999999999,
+          14.968593375,
+          14.8118395
+        ],
+        "joint/1pct": [
+          6.93672975,
+          6.388957625,
+          6.426482,
+          6.184911,
+          6.15282725
+        ],
+        "joint/0.1pct": [
+          5.77803625,
+          5.92216975,
+          5.915506625,
+          5.76208275,
+          5.67941725
+        ],
+        "joint/0.01pct": [
+          5.864448875,
+          5.908887625,
+          5.81623225,
+          5.713726,
+          5.540846875
+        ],
+        "text_text/all": [
+          3.0847985,
+          2.855878625,
+          2.5703325,
+          2.702394375,
+          2.618742375
+        ],
+        "text_text/1pct": [
+          2.39970325,
+          2.1644048750000002,
+          1.95574725,
+          2.0429201249999998,
+          2.016847125
+        ],
+        "text_text/0.1pct": [
+          1.861417125,
+          1.86615625,
+          1.797756625,
+          1.836641625,
+          1.769508125
+        ],
+        "text_text/0.01pct": [
+          1.874902625,
+          1.869499,
+          1.805739375,
+          1.82876325,
+          1.902322125
+        ]
+      }
+    },
+    {
+      "label": "3A",
+      "variant": "A",
+      "original_directory": "/home/fbd2451702/seekdb-final-results/plan-path-66-G2sql3A",
+      "result_sha256": "c1ad303dced99c7f5f0d78a3588138d72df819566abb1642bf38390e3421dc32",
+      "plans_sha256": "d9b9aad65d2c0a621806f283e15373b809f4aceec65befc88e8836355b0d8495",
+      "sweep_mean_ms": [
+        4.1821074453125,
+        3.7851296328125,
+        3.8757926796875,
+        3.8814108828125,
+        3.8521098203125
+      ],
+      "all_sweeps_mean_ms": 3.9153100921875,
+      "post_first_sweep_mean_ms": 3.84861075390625,
+      "bucket_sweep_mean_ms": {
+        "text_image/all": [
+          5.36058725,
+          2.641372125,
+          2.705630125,
+          3.02037425,
+          2.704103625
+        ],
+        "text_image/1pct": [
+          2.257036625,
+          2.039234,
+          1.963737375,
+          2.093753875,
+          2.04078375
+        ],
+        "text_image/0.1pct": [
+          1.871630625,
+          1.80556975,
+          2.14533,
+          1.930901375,
+          1.843056625
+        ],
+        "text_image/0.01pct": [
+          2.015269125,
+          1.8542278749999999,
+          1.829042,
+          1.884101125,
+          1.882758875
+        ],
+        "image_image/all": [
+          2.729959,
+          2.55244025,
+          2.703429875,
+          2.679112,
+          2.78461225
+        ],
+        "image_image/1pct": [
+          2.0396066250000002,
+          1.970207375,
+          1.987830875,
+          2.045543375,
+          2.07176825
+        ],
+        "image_image/0.1pct": [
+          1.855152875,
+          1.90779325,
+          1.944614875,
+          1.88999075,
+          1.84665375
+        ],
+        "image_image/0.01pct": [
+          1.821639625,
+          1.86212725,
+          1.878019125,
+          1.886962875,
+          1.9035055
+        ],
+        "joint/all": [
+          17.663021,
+          15.114586625,
+          15.907780875,
+          15.569851875,
+          15.809810624999999
+        ],
+        "joint/1pct": [
+          7.384474625,
+          6.828783875,
+          6.978929875,
+          7.2947175,
+          7.00056725
+        ],
+        "joint/0.1pct": [
+          6.504253875,
+          6.5057128749999995,
+          6.732372625,
+          6.78415075,
+          6.70467325
+        ],
+        "joint/0.01pct": [
+          6.520583875,
+          6.846688875,
+          6.6923705,
+          6.555315,
+          6.5899635
+        ],
+        "text_text/all": [
+          2.87796325,
+          2.6653205,
+          2.722336625,
+          2.798946625,
+          2.711578375
+        ],
+        "text_text/1pct": [
+          2.331503625,
+          2.19904425,
+          2.074423125,
+          1.963555875,
+          1.989472
+        ],
+        "text_text/0.1pct": [
+          1.867873125,
+          1.93314575,
+          1.8965505,
+          1.86108225,
+          1.79521125
+        ],
+        "text_text/0.01pct": [
+          1.813164,
+          1.8358195,
+          1.8502845,
+          1.844214625,
+          1.95523825
+        ]
+      }
+    },
+    {
+      "label": "4A",
+      "variant": "A",
+      "original_directory": "/home/fbd2451702/seekdb-final-results/plan-path-66-G2sql4A",
+      "result_sha256": "192e6bb4d4526b0e09d8a3cfa819556a5a8931b1c1800be7e028d77ad66cf031",
+      "plans_sha256": "665c3749f318595e38f49696c87175993e2f903849aa44f01b74f080fec0431f",
+      "sweep_mean_ms": [
+        4.2611360078125,
+        3.791645734375,
+        3.799297328125,
+        3.7981767109375,
+        3.7684926328125
+      ],
+      "all_sweeps_mean_ms": 3.8837496828124998,
+      "post_first_sweep_mean_ms": 3.7894031015625,
+      "bucket_sweep_mean_ms": {
+        "text_image/all": [
+          5.7959024999999995,
+          2.604629875,
+          2.6698735,
+          2.851008125,
+          2.583027875
+        ],
+        "text_image/1pct": [
+          2.4854275,
+          2.0630402500000002,
+          1.9802525,
+          1.998960625,
+          1.98779525
+        ],
+        "text_image/0.1pct": [
+          2.019501875,
+          1.953800375,
+          1.79405125,
+          1.910531,
+          1.834463875
+        ],
+        "text_image/0.01pct": [
+          1.957881625,
+          1.95573775,
+          1.827910375,
+          1.87006125,
+          1.845274625
+        ],
+        "image_image/all": [
+          2.7507135,
+          2.6158945,
+          2.652198125,
+          2.676141125,
+          2.643619625
+        ],
+        "image_image/1pct": [
+          2.066684,
+          2.0102565,
+          2.012093875,
+          1.9832011250000001,
+          1.98344675
+        ],
+        "image_image/0.1pct": [
+          1.993842625,
+          1.861875375,
+          1.846872875,
+          1.790434625,
+          1.858750125
+        ],
+        "image_image/0.01pct": [
+          1.974983,
+          1.9547094999999999,
+          1.848174625,
+          1.883939125,
+          1.77891025
+        ],
+        "joint/all": [
+          17.896628375,
+          15.323597249999999,
+          15.57006475,
+          15.641418875,
+          15.434683625
+        ],
+        "joint/1pct": [
+          7.37494675,
+          6.71039975,
+          6.8186535,
+          6.877690125,
+          6.736644125
+        ],
+        "joint/0.1pct": [
+          6.4446315,
+          6.752829,
+          6.4879753749999995,
+          6.415782375,
+          6.591873625
+        ],
+        "joint/0.01pct": [
+          6.32790725,
+          6.50096875,
+          6.61418875,
+          6.579741875,
+          6.50371575
+        ],
+        "text_text/all": [
+          2.940118,
+          2.637855375,
+          2.894635875,
+          2.625502125,
+          2.74696575
+        ],
+        "text_text/1pct": [
+          2.277718,
+          1.99792325,
+          2.069372,
+          1.980715375,
+          2.00188475
+        ],
+        "text_text/0.1pct": [
+          1.845138875,
+          1.879790875,
+          1.854057625,
+          1.851039375,
+          1.888635125
+        ],
+        "text_text/0.01pct": [
+          2.0261507500000002,
+          1.843023375,
+          1.84838225,
+          1.83466025,
+          1.876191
+        ]
+      }
+    },
+    {
+      "label": "5G",
+      "variant": "G2",
+      "original_directory": "/home/fbd2451702/seekdb-final-results/plan-path-66-G2sql5G",
+      "result_sha256": "5ba55ec07945a50485fc3e1dc74b9191675f9c58519be788a0f7e3c803a50d41",
+      "plans_sha256": "11b175991deb49efa1c1deb51bebdfc617f7ce443246d6c75c5efb6b721fc15b",
+      "sweep_mean_ms": [
+        3.9855073203125,
+        3.67920221875,
+        3.6077897265625,
+        3.89697878125,
+        3.6982179140625
+      ],
+      "all_sweeps_mean_ms": 3.7735391921875,
+      "post_first_sweep_mean_ms": 3.72054716015625,
+      "bucket_sweep_mean_ms": {
+        "text_image/all": [
+          5.197830125,
+          2.690235375,
+          2.713244,
+          4.983927875,
+          2.775782125
+        ],
+        "text_image/1pct": [
+          2.2938315,
+          2.03867225,
+          2.1440675,
+          4.201596625,
+          2.5073805
+        ],
+        "text_image/0.1pct": [
+          1.789447375,
+          1.82982825,
+          1.823437,
+          2.88409875,
+          1.855358875
+        ],
+        "text_image/0.01pct": [
+          1.776553875,
+          1.971247625,
+          1.867712625,
+          1.814328375,
+          2.2005158750000002
+        ],
+        "image_image/all": [
+          2.55907375,
+          2.6264425,
+          2.6806635,
+          2.745264875,
+          2.824752125
+        ],
+        "image_image/1pct": [
+          1.953237125,
+          2.044761375,
+          2.026785,
+          1.954064375,
+          2.0132116250000003
+        ],
+        "image_image/0.1pct": [
+          1.737257875,
+          2.060130375,
+          2.006704,
+          1.74917625,
+          2.07720075
+        ],
+        "image_image/0.01pct": [
+          1.8363589999999999,
+          1.930277375,
+          1.86976825,
+          1.858621625,
+          1.974997375
+        ],
+        "joint/all": [
+          16.869063125,
+          14.62655,
+          14.647177125,
+          14.784513875,
+          14.715220375000001
+        ],
+        "joint/1pct": [
+          6.52178025,
+          6.021699,
+          6.084325,
+          5.931567875,
+          6.309135375
+        ],
+        "joint/0.1pct": [
+          5.966365,
+          6.71111225,
+          5.69784725,
+          5.689329625,
+          5.680730875
+        ],
+        "joint/0.01pct": [
+          6.183082125,
+          5.7246538750000004,
+          5.750313375,
+          5.4681352500000004,
+          5.69922375
+        ],
+        "text_text/all": [
+          2.928730625,
+          2.968459,
+          2.717992375,
+          2.6993155,
+          2.5215066250000002
+        ],
+        "text_text/1pct": [
+          2.2475315,
+          1.9256739999999999,
+          1.993479,
+          1.939578625,
+          2.22566775
+        ],
+        "text_text/0.1pct": [
+          2.075749,
+          1.87655975,
+          1.817397625,
+          1.80126925,
+          1.90469125
+        ],
+        "text_text/0.01pct": [
+          1.832224875,
+          1.8209325,
+          1.8837220000000001,
+          1.84687175,
+          1.886111375
+        ]
+      }
+    }
+  ],
+  "paired_comparison": [
+    {
+      "pair": 1,
+      "A": "0A",
+      "G2": "1G",
+      "order": "AG",
+      "all_five_sweeps": {
+        "A_mean_ms": 3.8791304578125,
+        "G2_mean_ms": 3.6896484703125,
+        "latency_reduction_pct": 4.884651072210955
+      },
+      "post_first_four_sweeps": {
+        "A_mean_ms": 3.78031839453125,
+        "G2_mean_ms": 3.62110512890625,
+        "latency_reduction_pct": 4.2116364022491855
+      },
+      "buckets": {
+        "text_image/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 3.3616786,
+            "G2_mean_ms": 3.26727495,
+            "latency_reduction_pct": 2.8082294958238996
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.857605375,
+            "G2_mean_ms": 2.7212186875,
+            "latency_reduction_pct": 4.7727614419118325
+          }
+        },
+        "text_image/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.113817375,
+            "G2_mean_ms": 2.060535025,
+            "latency_reduction_pct": 2.5206695067496065
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.05915859375,
+            "G2_mean_ms": 1.951472375,
+            "latency_reduction_pct": 5.229622384446309
+          }
+        },
+        "text_image/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.852879675,
+            "G2_mean_ms": 1.8652331,
+            "latency_reduction_pct": -0.666714906892163
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.85306871875,
+            "G2_mean_ms": 1.8462906562499999,
+            "latency_reduction_pct": 0.3657750212616051
+          }
+        },
+        "text_image/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.78453,
+            "G2_mean_ms": 1.8820816249999999,
+            "latency_reduction_pct": -5.466516393672283
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.78496203125,
+            "G2_mean_ms": 1.8765343749999999,
+            "latency_reduction_pct": -5.130212416107938
+          }
+        },
+        "image_image/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.6942043250000003,
+            "G2_mean_ms": 2.7462455,
+            "latency_reduction_pct": -1.9315971887172934
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.6694679375000003,
+            "G2_mean_ms": 2.739505625,
+            "latency_reduction_pct": -2.623657190862949
+          }
+        },
+        "image_image/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.964708225,
+            "G2_mean_ms": 2.002520125,
+            "latency_reduction_pct": -1.9245554896580197
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.9673595,
+            "G2_mean_ms": 2.000088,
+            "latency_reduction_pct": -1.6635749592283533
+          }
+        },
+        "image_image/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.809179575,
+            "G2_mean_ms": 1.882820175,
+            "latency_reduction_pct": -4.070386434690998
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.81188378125,
+            "G2_mean_ms": 1.9085740312500001,
+            "latency_reduction_pct": -5.336448783337233
+          }
+        },
+        "image_image/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.8135416,
+            "G2_mean_ms": 1.930154875,
+            "latency_reduction_pct": -6.430140615467539
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.80368684375,
+            "G2_mean_ms": 1.9521369375,
+            "latency_reduction_pct": -8.230369604590626
+          }
+        },
+        "joint/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 16.049959949999998,
+            "G2_mean_ms": 15.354840125,
+            "latency_reduction_pct": 4.330975448944951
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 15.54463878125,
+            "G2_mean_ms": 15.00181528125,
+            "latency_reduction_pct": 3.4920303240159933
+          }
+        },
+        "joint/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 7.0380894000000005,
+            "G2_mean_ms": 6.14465995,
+            "latency_reduction_pct": 12.694204339035531
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.80805559375,
+            "G2_mean_ms": 6.028264625,
+            "latency_reduction_pct": 11.45394537415163
+          }
+        },
+        "joint/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.47774825,
+            "G2_mean_ms": 5.659294699999999,
+            "latency_reduction_pct": 12.634846530196675
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.4830148125000004,
+            "G2_mean_ms": 5.66978584375,
+            "latency_reduction_pct": 12.54399368611655
+          }
+        },
+        "joint/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.5700371,
+            "G2_mean_ms": 5.698838625,
+            "latency_reduction_pct": 13.26017588241626
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.60078915625,
+            "G2_mean_ms": 5.76307178125,
+            "latency_reduction_pct": 12.69117002785648
+          }
+        },
+        "text_text/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.742417,
+            "G2_mean_ms": 2.8510173,
+            "latency_reduction_pct": -3.9600213971835885
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.66048053125,
+            "G2_mean_ms": 2.84709671875,
+            "latency_reduction_pct": -7.014378993118209
+          }
+        },
+        "text_text/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.064874475,
+            "G2_mean_ms": 2.0612891749999998,
+            "latency_reduction_pct": 0.17363283063490664
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.94817225,
+            "G2_mean_ms": 2.0029611875,
+            "latency_reduction_pct": -2.812325116529091
+          }
+        },
+        "text_text/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.8863752,
+            "G2_mean_ms": 1.8437886749999999,
+            "latency_reduction_pct": 2.257585076394142
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.8313430312499999,
+            "G2_mean_ms": 1.8451545624999999,
+            "latency_reduction_pct": -0.7541749969459666
+          }
+        },
+        "text_text/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.842046575,
+            "G2_mean_ms": 1.7837816,
+            "latency_reduction_pct": 3.1630565584369053
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.8014073750000001,
+            "G2_mean_ms": 1.783711375,
+            "latency_reduction_pct": 0.9823430416454282
+          }
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "A": "3A",
+      "G2": "2G",
+      "order": "GA",
+      "all_five_sweeps": {
+        "A_mean_ms": 3.9153100921875,
+        "G2_mean_ms": 3.719813303125,
+        "latency_reduction_pct": 4.993136800392617
+      },
+      "post_first_four_sweeps": {
+        "A_mean_ms": 3.84861075390625,
+        "G2_mean_ms": 3.622536419921875,
+        "latency_reduction_pct": 5.8741802806354215
+      },
+      "buckets": {
+        "text_image/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 3.2864134750000003,
+            "G2_mean_ms": 3.260258025,
+            "latency_reduction_pct": 0.7958660770766235
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.76787003125,
+            "G2_mean_ms": 2.6720058125,
+            "latency_reduction_pct": 3.4634653241542135
+          }
+        },
+        "text_image/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.078909125,
+            "G2_mean_ms": 2.11078985,
+            "latency_reduction_pct": -1.5335314380324316
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.03437725,
+            "G2_mean_ms": 2.013759125,
+            "latency_reduction_pct": 1.0134858222583754
+          }
+        },
+        "text_image/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.919297675,
+            "G2_mean_ms": 1.87565535,
+            "latency_reduction_pct": 2.2738695288629485
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.9312144375,
+            "G2_mean_ms": 1.87056028125,
+            "latency_reduction_pct": 3.14072611887255
+          }
+        },
+        "text_image/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.8930798,
+            "G2_mean_ms": 1.8767879,
+            "latency_reduction_pct": 0.8606029180597607
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.86253246875,
+            "G2_mean_ms": 1.86670275,
+            "latency_reduction_pct": -0.22390381483115007
+          }
+        },
+        "image_image/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.689910675,
+            "G2_mean_ms": 2.7160033,
+            "latency_reduction_pct": -0.970018270216344
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.67989859375,
+            "G2_mean_ms": 2.6933404999999997,
+            "latency_reduction_pct": -0.501582645005616
+          }
+        },
+        "image_image/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.0229913,
+            "G2_mean_ms": 1.9779761,
+            "latency_reduction_pct": 2.2251801082881606
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.01883746875,
+            "G2_mean_ms": 1.955321125,
+            "latency_reduction_pct": 3.146184115025741
+          }
+        },
+        "image_image/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.8888411,
+            "G2_mean_ms": 1.88931515,
+            "latency_reduction_pct": -0.025097399670093168
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.89726315625,
+            "G2_mean_ms": 1.87462075,
+            "latency_reduction_pct": 1.1934246535811766
+          }
+        },
+        "image_image/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.870450875,
+            "G2_mean_ms": 1.816346575,
+            "latency_reduction_pct": 2.8925806458295678
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.8826536875,
+            "G2_mean_ms": 1.8032680625,
+            "latency_reduction_pct": 4.2166876216845335
+          }
+        },
+        "joint/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 16.0130102,
+            "G2_mean_ms": 15.4307332,
+            "latency_reduction_pct": 3.6362744588771867
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 15.600507499999999,
+            "G2_mean_ms": 14.95707915625,
+            "latency_reduction_pct": 4.12440648966067
+          }
+        },
+        "joint/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 7.097494625,
+            "G2_mean_ms": 6.417981525,
+            "latency_reduction_pct": 9.573985411788888
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 7.0257496249999996,
+            "G2_mean_ms": 6.288294468749999,
+            "latency_reduction_pct": 10.496462236938886
+          }
+        },
+        "joint/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.646232675,
+            "G2_mean_ms": 5.811442525,
+            "latency_reduction_pct": 12.560350966045586
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.6817273749999995,
+            "G2_mean_ms": 5.81979409375,
+            "latency_reduction_pct": 12.899857071016763
+          }
+        },
+        "joint/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.64098435,
+            "G2_mean_ms": 5.768828325,
+            "latency_reduction_pct": 13.132932996597102
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.67108446875,
+            "G2_mean_ms": 5.7449231874999995,
+            "latency_reduction_pct": 13.883219221529973
+          }
+        },
+        "text_text/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.755229075,
+            "G2_mean_ms": 2.766429275,
+            "latency_reduction_pct": -0.4065070342653909
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.72454553125,
+            "G2_mean_ms": 2.6868369687499998,
+            "latency_reduction_pct": 1.3840312840248226
+          }
+        },
+        "text_text/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.111599775,
+            "G2_mean_ms": 2.115924525,
+            "latency_reduction_pct": -0.20480917128340437
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.0566238125,
+            "G2_mean_ms": 2.04497984375,
+            "latency_reduction_pct": 0.5661691107157529
+          }
+        },
+        "text_text/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.870772575,
+            "G2_mean_ms": 1.82629595,
+            "latency_reduction_pct": 2.3774469218953542
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.8714974375,
+            "G2_mean_ms": 1.81751565625,
+            "latency_reduction_pct": 2.884416519539057
+          }
+        },
+        "text_text/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.859744175,
+            "G2_mean_ms": 1.856245275,
+            "latency_reduction_pct": 0.18813877989428685
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.87138921875,
+            "G2_mean_ms": 1.8515809375,
+            "latency_reduction_pct": 1.0584800345932899
+          }
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "A": "4A",
+      "G2": "5G",
+      "order": "AG",
+      "all_five_sweeps": {
+        "A_mean_ms": 3.8837496828124998,
+        "G2_mean_ms": 3.7735391921875,
+        "latency_reduction_pct": 2.837734139065018
+      },
+      "post_first_four_sweeps": {
+        "A_mean_ms": 3.7894031015625,
+        "G2_mean_ms": 3.72054716015625,
+        "latency_reduction_pct": 1.8170656317312406
+      },
+      "buckets": {
+        "text_image/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 3.300888375,
+            "G2_mean_ms": 3.6722039,
+            "latency_reduction_pct": -11.24895733561424
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.67713484375,
+            "G2_mean_ms": 3.29079734375,
+            "latency_reduction_pct": -22.92236050166272
+          }
+        },
+        "text_image/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.103095225,
+            "G2_mean_ms": 2.637109675,
+            "latency_reduction_pct": -25.391834076367136
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.0075121562500002,
+            "G2_mean_ms": 2.72292921875,
+            "latency_reduction_pct": -35.63699777720834
+          }
+        },
+        "text_image/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.902469675,
+            "G2_mean_ms": 2.03643405,
+            "latency_reduction_pct": -7.041603698623988
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.873211625,
+            "G2_mean_ms": 2.09818071875,
+            "latency_reduction_pct": -12.009806620221042
+          }
+        },
+        "text_image/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.891373125,
+            "G2_mean_ms": 1.926071675,
+            "latency_reduction_pct": -1.8345692630056698
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.874746,
+            "G2_mean_ms": 1.9634511250000002,
+            "latency_reduction_pct": -4.7315809715022805
+          }
+        },
+        "image_image/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.667713375,
+            "G2_mean_ms": 2.68723935,
+            "latency_reduction_pct": -0.731936765882879
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.64696334375,
+            "G2_mean_ms": 2.7192807500000002,
+            "latency_reduction_pct": -2.732089449623687
+          }
+        },
+        "image_image/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.01113645,
+            "G2_mean_ms": 1.9984119,
+            "latency_reduction_pct": 0.6327044592125963
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.9972495625,
+            "G2_mean_ms": 2.00970559375,
+            "latency_reduction_pct": -0.6236592303672239
+          }
+        },
+        "image_image/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.8703551250000001,
+            "G2_mean_ms": 1.92609385,
+            "latency_reduction_pct": -2.980114538408851
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.83948325,
+            "G2_mean_ms": 1.97330284375,
+            "latency_reduction_pct": -7.274847093606307
+          }
+        },
+        "image_image/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.8881432999999999,
+            "G2_mean_ms": 1.894004725,
+            "latency_reduction_pct": -0.3104332706103552
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.866433375,
+            "G2_mean_ms": 1.90841615625,
+            "latency_reduction_pct": -2.2493586865912185
+          }
+        },
+        "joint/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 15.973278575,
+            "G2_mean_ms": 15.128504900000001,
+            "latency_reduction_pct": 5.288668015357634
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 15.492441125,
+            "G2_mean_ms": 14.693365343750001,
+            "latency_reduction_pct": 5.157842942908053
+          }
+        },
+        "joint/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.90366685,
+            "G2_mean_ms": 6.1737015,
+            "latency_reduction_pct": 10.573588874729667
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.785846875,
+            "G2_mean_ms": 6.0866818125,
+            "latency_reduction_pct": 10.303283810836062
+          }
+        },
+        "joint/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.5386183749999995,
+            "G2_mean_ms": 5.949077,
+            "latency_reduction_pct": 9.016298875219174
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.56211509375,
+            "G2_mean_ms": 5.944755,
+            "latency_reduction_pct": 9.407943703059962
+          }
+        },
+        "joint/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 6.505304475,
+            "G2_mean_ms": 5.765081675,
+            "latency_reduction_pct": 11.378757179539999
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 6.54965378125,
+            "G2_mean_ms": 5.6605815625,
+            "latency_reduction_pct": 13.574339170341931
+          }
+        },
+        "text_text/all": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.769015425,
+            "G2_mean_ms": 2.767200825,
+            "latency_reduction_pct": 0.06553231822462591
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.7262397812500003,
+            "G2_mean_ms": 2.726818375,
+            "latency_reduction_pct": -0.021223142365500713
+          }
+        },
+        "text_text/1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 2.065522675,
+            "G2_mean_ms": 2.066386175,
+            "latency_reduction_pct": -0.0418053992072398
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 2.01247384375,
+            "G2_mean_ms": 2.02109984375,
+            "latency_reduction_pct": -0.4286266888282375
+          }
+        },
+        "text_text/0.1pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.863732375,
+            "G2_mean_ms": 1.895133375,
+            "latency_reduction_pct": -1.6848449069840177
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.86838075,
+            "G2_mean_ms": 1.84997946875,
+            "latency_reduction_pct": 0.9848785505845115
+          }
+        },
+        "text_text/0.01pct": {
+          "all_five_sweeps": {
+            "A_mean_ms": 1.885681525,
+            "G2_mean_ms": 1.8539725,
+            "latency_reduction_pct": 1.681568418611945
+          },
+          "post_first_four_sweeps": {
+            "A_mean_ms": 1.85056421875,
+            "G2_mean_ms": 1.8594094062500002,
+            "latency_reduction_pct": -0.4779724697138388
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "all_five_sweeps": {
+      "A_mean_ms": 3.8927300776041664,
+      "G2_mean_ms": 3.727666988541667,
+      "latency_reduction_pct": 4.240291152272491,
+      "A_run_range_ms": [
+        3.8791304578125,
+        3.9153100921875
+      ],
+      "G2_run_range_ms": [
+        3.6896484703125,
+        3.7735391921875
+      ],
+      "A_run_median_ms": 3.8837496828124998,
+      "G2_run_median_ms": 3.719813303125,
+      "buckets": {
+        "text_image/all": {
+          "A_mean_ms": 3.316326816666667,
+          "G2_mean_ms": 3.399912291666667,
+          "latency_reduction_pct": -2.520423336443489
+        },
+        "text_image/1pct": {
+          "A_mean_ms": 2.0986072416666666,
+          "G2_mean_ms": 2.2694781833333333,
+          "latency_reduction_pct": -8.14211150491242
+        },
+        "text_image/0.1pct": {
+          "A_mean_ms": 1.8915490083333333,
+          "G2_mean_ms": 1.9257741666666668,
+          "latency_reduction_pct": -1.8093720111164169
+        },
+        "text_image/0.01pct": {
+          "A_mean_ms": 1.8563276416666668,
+          "G2_mean_ms": 1.8949804,
+          "latency_reduction_pct": -2.0822163860378495
+        },
+        "image_image/all": {
+          "A_mean_ms": 2.6839427916666665,
+          "G2_mean_ms": 2.71649605,
+          "latency_reduction_pct": -1.2128894264962664
+        },
+        "image_image/1pct": {
+          "A_mean_ms": 1.9996119916666666,
+          "G2_mean_ms": 1.992969375,
+          "latency_reduction_pct": 0.3321952806019213
+        },
+        "image_image/0.1pct": {
+          "A_mean_ms": 1.8561252666666668,
+          "G2_mean_ms": 1.899409725,
+          "latency_reduction_pct": -2.331979371794546
+        },
+        "image_image/0.01pct": {
+          "A_mean_ms": 1.8573785916666667,
+          "G2_mean_ms": 1.8801687249999999,
+          "latency_reduction_pct": -1.2270052769846496
+        },
+        "joint/all": {
+          "A_mean_ms": 16.012082908333333,
+          "G2_mean_ms": 15.304692741666667,
+          "latency_reduction_pct": 4.417852260173549
+        },
+        "joint/1pct": {
+          "A_mean_ms": 7.013083625,
+          "G2_mean_ms": 6.245447658333333,
+          "latency_reduction_pct": 10.945769474788868
+        },
+        "joint/0.1pct": {
+          "A_mean_ms": 6.554199766666667,
+          "G2_mean_ms": 5.806604741666667,
+          "latency_reduction_pct": 11.406350914143893
+        },
+        "joint/0.01pct": {
+          "A_mean_ms": 6.5721086416666665,
+          "G2_mean_ms": 5.744249541666667,
+          "latency_reduction_pct": 12.596552265606753
+        },
+        "text_text/all": {
+          "A_mean_ms": 2.7555538333333334,
+          "G2_mean_ms": 2.7948824666666665,
+          "latency_reduction_pct": -1.4272496823536152
+        },
+        "text_text/1pct": {
+          "A_mean_ms": 2.0806656416666667,
+          "G2_mean_ms": 2.0811999583333334,
+          "latency_reduction_pct": -0.025680083141033094
+        },
+        "text_text/0.1pct": {
+          "A_mean_ms": 1.8736267166666667,
+          "G2_mean_ms": 1.8550726666666666,
+          "latency_reduction_pct": 0.9902746280758268
+        },
+        "text_text/0.01pct": {
+          "A_mean_ms": 1.8624907583333334,
+          "G2_mean_ms": 1.831333125,
+          "latency_reduction_pct": 1.672901365761148
+        }
+      }
+    },
+    "post_first_four_sweeps": {
+      "A_mean_ms": 3.80611075,
+      "G2_mean_ms": 3.654729569661458,
+      "latency_reduction_pct": 3.977319376177957,
+      "A_run_range_ms": [
+        3.78031839453125,
+        3.84861075390625
+      ],
+      "G2_run_range_ms": [
+        3.62110512890625,
+        3.72054716015625
+      ],
+      "A_run_median_ms": 3.7894031015625,
+      "G2_run_median_ms": 3.622536419921875,
+      "buckets": {
+        "text_image/all": {
+          "A_mean_ms": 2.76753675,
+          "G2_mean_ms": 2.8946739479166665,
+          "latency_reduction_pct": -4.593875688070503
+        },
+        "text_image/1pct": {
+          "A_mean_ms": 2.0336826666666665,
+          "G2_mean_ms": 2.22938690625,
+          "latency_reduction_pct": -9.62314538010518
+        },
+        "text_image/0.1pct": {
+          "A_mean_ms": 1.88583159375,
+          "G2_mean_ms": 1.9383438854166668,
+          "latency_reduction_pct": -2.784569515151958
+        },
+        "text_image/0.01pct": {
+          "A_mean_ms": 1.8407468333333332,
+          "G2_mean_ms": 1.9022294166666667,
+          "latency_reduction_pct": -3.340089045379324
+        },
+        "image_image/all": {
+          "A_mean_ms": 2.6654432916666666,
+          "G2_mean_ms": 2.717375625,
+          "latency_reduction_pct": -1.9483563389135483
+        },
+        "image_image/1pct": {
+          "A_mean_ms": 1.9944821770833334,
+          "G2_mean_ms": 1.9883715729166667,
+          "latency_reduction_pct": 0.3063754711311928
+        },
+        "image_image/0.1pct": {
+          "A_mean_ms": 1.8495433958333334,
+          "G2_mean_ms": 1.9188325416666667,
+          "latency_reduction_pct": -3.746283866030309
+        },
+        "image_image/0.01pct": {
+          "A_mean_ms": 1.8509246354166666,
+          "G2_mean_ms": 1.8879403854166665,
+          "latency_reduction_pct": -1.9998518195565085
+        },
+        "joint/all": {
+          "A_mean_ms": 15.54586246875,
+          "G2_mean_ms": 14.88408659375,
+          "latency_reduction_pct": 4.256926087763158
+        },
+        "joint/1pct": {
+          "A_mean_ms": 6.873217364583334,
+          "G2_mean_ms": 6.134413635416666,
+          "latency_reduction_pct": 10.749023200890061
+        },
+        "joint/0.1pct": {
+          "A_mean_ms": 6.57561909375,
+          "G2_mean_ms": 5.811444979166667,
+          "latency_reduction_pct": 11.621325744212685
+        },
+        "joint/0.01pct": {
+          "A_mean_ms": 6.607175802083333,
+          "G2_mean_ms": 5.72285884375,
+          "latency_reduction_pct": 13.3841899295989
+        },
+        "text_text/all": {
+          "A_mean_ms": 2.70375528125,
+          "G2_mean_ms": 2.7535840208333333,
+          "latency_reduction_pct": -1.8429456219239082
+        },
+        "text_text/1pct": {
+          "A_mean_ms": 2.0057566354166667,
+          "G2_mean_ms": 2.023013625,
+          "latency_reduction_pct": -0.8603730521748121
+        },
+        "text_text/0.1pct": {
+          "A_mean_ms": 1.8570737395833334,
+          "G2_mean_ms": 1.8375498958333334,
+          "latency_reduction_pct": 1.0513230214746594
+        },
+        "text_text/0.01pct": {
+          "A_mean_ms": 1.8411202708333334,
+          "G2_mean_ms": 1.8315672395833333,
+          "latency_reduction_pct": 0.518870570344443
+        }
+      }
+    }
+  },
+  "correctness": {
+    "all_six_query_digest_maps_equal": true,
+    "unique_query_ids": 128,
+    "query_digest_algorithm": "sha256(json.dumps(rows, sort_keys=True, default=str).encode()); row sequence is preserved",
+    "map_digest_algorithm": "sha256(json.dumps(query_hashes, sort_keys=True, separators=(comma, colon)).encode())",
+    "shared_query_map_sha256": "713778d4e755f74024303723af3c77c541362290f005d2b4833d2e8e5124288a",
+    "shared_query_output_hashes": {
+      "text_image/all/0": "15b4cbee89a86337e496d5b06ec352bcfa848eb2f0a968532df722bb3d2cdab5",
+      "text_image/all/1": "9991d73327d34fec7cd25cafbe8d959ce93a96b00cdc3d8de2d2f390f5ef6d75",
+      "text_image/all/2": "4c2f89750099a842b0838f713116d1a7b7309c1d23f6eb5aa13f12cdf9b7952c",
+      "text_image/all/3": "657d7f1cb3c223bbcb3012fc51dd208f276d31c387e69c66a956a8fc0c60934c",
+      "text_image/all/4": "d6eef9f07f66cf839617e0e704463365bdba733b4904c985ac4d3edd9016d138",
+      "text_image/all/5": "a5aaf46b36a89c0a00662d034c44f19ac0eb8945efcb8d0ad47c54faaf18c307",
+      "text_image/all/6": "29516c09c0fbaca8754c3e498b35387f2054af39b0ed4477d6d9421d763bbe7d",
+      "text_image/all/7": "15b4cbee89a86337e496d5b06ec352bcfa848eb2f0a968532df722bb3d2cdab5",
+      "text_image/1pct/0": "375a162d7db7f997cb45fd90e46170c273a001d394e4e2dc07be643d127e0a58",
+      "text_image/1pct/1": "b2295cd7359560ec4afe1b7273fdf57c458d3d50572888b9d4db8537e0d4ccfa",
+      "text_image/1pct/2": "520295222a656f235ef49a70a4784aa251a789ca1d2e6b3d8aec38d346519d9f",
+      "text_image/1pct/3": "c09ad386841324c641bb1916ef2bb0468450a439bd0620395e65d55c78625695",
+      "text_image/1pct/4": "51aa5f0e4ea78f503d0eec8191a504a3bcb068a8cf043550f3584454bc9574fc",
+      "text_image/1pct/5": "6580434b6adcb1566b1248364611f5e4a5fd75f9de4127eb486632620c55b5eb",
+      "text_image/1pct/6": "25d385f09a3c3372364717a0f4495d7ac1c09f6fbae3c986806e98d2fa5d66bb",
+      "text_image/1pct/7": "375a162d7db7f997cb45fd90e46170c273a001d394e4e2dc07be643d127e0a58",
+      "text_image/0.1pct/0": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/1": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/2": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/3": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/4": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/5": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/6": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.1pct/7": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/0": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/1": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/2": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/3": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/4": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/5": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/6": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_image/0.01pct/7": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/all/0": "15b4cbee89a86337e496d5b06ec352bcfa848eb2f0a968532df722bb3d2cdab5",
+      "image_image/all/1": "9991d73327d34fec7cd25cafbe8d959ce93a96b00cdc3d8de2d2f390f5ef6d75",
+      "image_image/all/2": "4c2f89750099a842b0838f713116d1a7b7309c1d23f6eb5aa13f12cdf9b7952c",
+      "image_image/all/3": "657d7f1cb3c223bbcb3012fc51dd208f276d31c387e69c66a956a8fc0c60934c",
+      "image_image/all/4": "d6eef9f07f66cf839617e0e704463365bdba733b4904c985ac4d3edd9016d138",
+      "image_image/all/5": "a5aaf46b36a89c0a00662d034c44f19ac0eb8945efcb8d0ad47c54faaf18c307",
+      "image_image/all/6": "29516c09c0fbaca8754c3e498b35387f2054af39b0ed4477d6d9421d763bbe7d",
+      "image_image/all/7": "15b4cbee89a86337e496d5b06ec352bcfa848eb2f0a968532df722bb3d2cdab5",
+      "image_image/1pct/0": "375a162d7db7f997cb45fd90e46170c273a001d394e4e2dc07be643d127e0a58",
+      "image_image/1pct/1": "b2295cd7359560ec4afe1b7273fdf57c458d3d50572888b9d4db8537e0d4ccfa",
+      "image_image/1pct/2": "520295222a656f235ef49a70a4784aa251a789ca1d2e6b3d8aec38d346519d9f",
+      "image_image/1pct/3": "c09ad386841324c641bb1916ef2bb0468450a439bd0620395e65d55c78625695",
+      "image_image/1pct/4": "51aa5f0e4ea78f503d0eec8191a504a3bcb068a8cf043550f3584454bc9574fc",
+      "image_image/1pct/5": "6580434b6adcb1566b1248364611f5e4a5fd75f9de4127eb486632620c55b5eb",
+      "image_image/1pct/6": "25d385f09a3c3372364717a0f4495d7ac1c09f6fbae3c986806e98d2fa5d66bb",
+      "image_image/1pct/7": "375a162d7db7f997cb45fd90e46170c273a001d394e4e2dc07be643d127e0a58",
+      "image_image/0.1pct/0": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/1": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/2": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/3": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/4": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/5": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/6": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.1pct/7": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/0": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/1": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/2": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/3": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/4": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/5": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/6": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "image_image/0.01pct/7": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "joint/all/0": "ba0a95d811cc062900840ace505561c470ce9d0f462a9e386177147aea9b6d30",
+      "joint/all/1": "af2355a1dd3f8f60336ba6798ddb5833407c87eeb9d6e310a89cff3d97c75ca2",
+      "joint/all/2": "bc6e666574821777f0a19a67b91ac79dbd1ac58346335c307d26180b49ee8899",
+      "joint/all/3": "bd0698fde880703a1077203dad3b0821b6f0032b28f24f317e8513b70ff48aec",
+      "joint/all/4": "a51a437203f3bd5cedfc53c9b899fef193a188392db4934c046aa49df51b6f1d",
+      "joint/all/5": "37a90ad30ac9001d2d4fa42a6360ed9cd5ff14078c19dd595aa44b9c46e9f926",
+      "joint/all/6": "e24a66b0f7357ef8a45f8879b2d70270773331cfd595e66595686592f3835ff5",
+      "joint/all/7": "ba0a95d811cc062900840ace505561c470ce9d0f462a9e386177147aea9b6d30",
+      "joint/1pct/0": "8d4e7dfa476c53b0a7d3e8eca5d54a9c32633cdc2c8a277fbc30fe68e5adfac0",
+      "joint/1pct/1": "124e99203f7dc40c73d54fe7d01e92c9052e427819a9540cc8bac97095fe88f0",
+      "joint/1pct/2": "fd43e0a3fdbbf465f837fe5b160ab4e06db0fc736014ceae12fb5392d29e2862",
+      "joint/1pct/3": "4b5c63d1773ade6ffc346dd4b73c18532723892b46f5c60cd3344bcf70b274c4",
+      "joint/1pct/4": "6f85a2059e647ae7fb28ab779e5bf512d1f6ed7a3c97ef1d9640c334e45fa6f7",
+      "joint/1pct/5": "2d43f2f303b000c7747472ff03fc69043953e7fa622c5c9834f2518d57653213",
+      "joint/1pct/6": "e811120408f368df053701f4ee1ea310fa546bc220b51aa12df8cac0a83dca4e",
+      "joint/1pct/7": "8d4e7dfa476c53b0a7d3e8eca5d54a9c32633cdc2c8a277fbc30fe68e5adfac0",
+      "joint/0.1pct/0": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/1": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/2": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/3": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/4": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/5": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/6": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.1pct/7": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/0": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/1": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/2": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/3": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/4": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/5": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/6": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "joint/0.01pct/7": "b274fb4c84b290a5852aa3a253e516399c77893a85ee78440cf375973f689ca0",
+      "text_text/all/0": "8619498cb778375e8051ccd412fa1c6e5fea8e4e440ded0c5be3b8e8bdfa702c",
+      "text_text/all/1": "95520a2c4cb47fc79d2a75b1abebb0407228095ed537dc8c0a487cd6feb1418b",
+      "text_text/all/2": "b2fc345e442a19f8b730ecaa402af79f36f330b4a05748154d5ab8247a6ef13c",
+      "text_text/all/3": "e309ff312cfacfb338ac6a41d0cbe9cad68b3a4ad9faa6ec18c7f3fd940f8e4a",
+      "text_text/all/4": "73ae75b0120da7f56b7b68b397f013873dc9627fd370ab312fead3b078128030",
+      "text_text/all/5": "8085ae17abbf1543f44deb6b3ada53da315e9f58548200d9a75d94f53416c2d3",
+      "text_text/all/6": "a4c82d784d8048af5e4bb394543dd0c6a0a645fd872f3e89eadd6e11424e994a",
+      "text_text/all/7": "8619498cb778375e8051ccd412fa1c6e5fea8e4e440ded0c5be3b8e8bdfa702c",
+      "text_text/1pct/0": "5d8eb961f60de80e9b1e9625b890cdcd99a95a4101e276cbdedf4c52f7ce4342",
+      "text_text/1pct/1": "f4e2c4bd2321d7279e24cac4e10e9441d388405627d53c1e02f6ef2f1dfe6383",
+      "text_text/1pct/2": "d61878e120d38520f68e5027dafb6f2309c8d529b0907733680a2341a3f878e0",
+      "text_text/1pct/3": "ef7b03b811f8921a98221e2ceb3cccb490da3c88c35d84194daeb01613125733",
+      "text_text/1pct/4": "43335b697ece042fbae726428b466aa0b9e15abbff6f3761aa35ba0d6758ceff",
+      "text_text/1pct/5": "25383488243445ae616f51ebdcc65a2cbc608be44fd83f8c3e97bb18494b7593",
+      "text_text/1pct/6": "dcac68f29d224f7ea94d45b637e9018bcfa03f0d2f8c389829dc7ddc020bdb4f",
+      "text_text/1pct/7": "5d8eb961f60de80e9b1e9625b890cdcd99a95a4101e276cbdedf4c52f7ce4342",
+      "text_text/0.1pct/0": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/1": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/2": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/3": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/4": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/5": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/6": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.1pct/7": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/0": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/1": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/2": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/3": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/4": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/5": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/6": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08",
+      "text_text/0.01pct/7": "e31bac750209b73fb46224ab58aeb3f3d1c874b29b7a87690194625152f99c08"
+    },
+    "original_runner_checks": [
+      "every result row has legal == 1",
+      "query digest stable across all five sweeps"
+    ],
+    "limitation": "Materialized output equality on these queries is a differential check, not independent semantic certification."
+  },
+  "plans": {
+    "meaning": "EXPLAIN estimates, not observed row counts or elapsed execution time.",
+    "joint_all_nodes_by_run": {
+      "0A": [
+        {
+          "id": 0,
+          "operator": "TEMP TABLE TRANSFORMATION",
+          "name": "",
+          "estimated_rows": 3036,
+          "estimated_time_us": 110000
+        },
+        {
+          "id": 1,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_0",
+          "estimated_rows": 0,
+          "estimated_time_us": 25896
+        },
+        {
+          "id": 2,
+          "operator": "TOP-N SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 25889
+        },
+        {
+          "id": 3,
+          "operator": "TABLE RANGE SCAN",
+          "name": "d",
+          "estimated_rows": 779,
+          "estimated_time_us": 25780
+        },
+        {
+          "id": 4,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_1",
+          "estimated_rows": 0,
+          "estimated_time_us": 18308
+        },
+        {
+          "id": 5,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 777,
+          "estimated_time_us": 18055
+        },
+        {
+          "id": 6,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_2",
+          "estimated_rows": 0,
+          "estimated_time_us": 18308
+        },
+        {
+          "id": 7,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 777,
+          "estimated_time_us": 18055
+        },
+        {
+          "id": 8,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_3",
+          "estimated_rows": 0,
+          "estimated_time_us": 18308
+        },
+        {
+          "id": 9,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 777,
+          "estimated_time_us": 18055
+        },
+        {
+          "id": 10,
+          "operator": "TEMP TABLE INSERT",
+          "name": "ranks",
+          "estimated_rows": 0,
+          "estimated_time_us": 2761
+        },
+        {
+          "id": 11,
+          "operator": "UNION ALL",
+          "name": "",
+          "estimated_rows": 2346,
+          "estimated_time_us": 2462
+        },
+        {
+          "id": 12,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 17
+        },
+        {
+          "id": 13,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 4
+        },
+        {
+          "id": 14,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_0",
+          "estimated_rows": 17,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 15,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 777,
+          "estimated_time_us": 813
+        },
+        {
+          "id": 16,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 777,
+          "estimated_time_us": 200
+        },
+        {
+          "id": 17,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_1",
+          "estimated_rows": 777,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 18,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 777,
+          "estimated_time_us": 813
+        },
+        {
+          "id": 19,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 777,
+          "estimated_time_us": 200
+        },
+        {
+          "id": 20,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_2",
+          "estimated_rows": 777,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 21,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 777,
+          "estimated_time_us": 813
+        },
+        {
+          "id": 22,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 777,
+          "estimated_time_us": 200
+        },
+        {
+          "id": 23,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_3",
+          "estimated_rows": 777,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 24,
+          "operator": "TEMP TABLE INSERT",
+          "name": "fused",
+          "estimated_rows": 0,
+          "estimated_time_us": 1201
+        },
+        {
+          "id": 25,
+          "operator": "HASH GROUP BY",
+          "name": "",
+          "estimated_rows": 2342,
+          "estimated_time_us": 884
+        },
+        {
+          "id": 26,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "ranks",
+          "estimated_rows": 2346,
+          "estimated_time_us": 7
+        },
+        {
+          "id": 27,
+          "operator": "TEMP TABLE INSERT",
+          "name": "checked",
+          "estimated_rows": 0,
+          "estimated_time_us": 21774
+        },
+        {
+          "id": 28,
+          "operator": "HASH OUTER JOIN",
+          "name": "",
+          "estimated_rows": 3036,
+          "estimated_time_us": 20491
+        },
+        {
+          "id": 29,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "f(fused)",
+          "estimated_rows": 2342,
+          "estimated_time_us": 7
+        },
+        {
+          "id": 30,
+          "operator": "TABLE FULL SCAN",
+          "name": "d",
+          "estimated_rows": 2000,
+          "estimated_time_us": 19556
+        },
+        {
+          "id": 31,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 3036,
+          "estimated_time_us": 3445
+        },
+        {
+          "id": 32,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 3036,
+          "estimated_time_us": 951
+        },
+        {
+          "id": 33,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "checked",
+          "estimated_rows": 3036,
+          "estimated_time_us": 9
+        }
+      ],
+      "1G": [
+        {
+          "id": 0,
+          "operator": "TEMP TABLE TRANSFORMATION",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 87657
+        },
+        {
+          "id": 1,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_0",
+          "estimated_rows": 0,
+          "estimated_time_us": 26080
+        },
+        {
+          "id": 2,
+          "operator": "TOP-N SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 26073
+        },
+        {
+          "id": 3,
+          "operator": "TABLE RANGE SCAN",
+          "name": "d",
+          "estimated_rows": 784,
+          "estimated_time_us": 25963
+        },
+        {
+          "id": 4,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_1",
+          "estimated_rows": 0,
+          "estimated_time_us": 18440
+        },
+        {
+          "id": 5,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 782,
+          "estimated_time_us": 18185
+        },
+        {
+          "id": 6,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_2",
+          "estimated_rows": 0,
+          "estimated_time_us": 18440
+        },
+        {
+          "id": 7,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 782,
+          "estimated_time_us": 18185
+        },
+        {
+          "id": 8,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_3",
+          "estimated_rows": 0,
+          "estimated_time_us": 18440
+        },
+        {
+          "id": 9,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 782,
+          "estimated_time_us": 18185
+        },
+        {
+          "id": 10,
+          "operator": "TEMP TABLE INSERT",
+          "name": "ranks",
+          "estimated_rows": 0,
+          "estimated_time_us": 362
+        },
+        {
+          "id": 11,
+          "operator": "UNION ALL",
+          "name": "",
+          "estimated_rows": 317,
+          "estimated_time_us": 321
+        },
+        {
+          "id": 12,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 17
+        },
+        {
+          "id": 13,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 4
+        },
+        {
+          "id": 14,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_0",
+          "estimated_rows": 17,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 15,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 16,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 17,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_1",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 18,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 19,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 20,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_2",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 21,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 22,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 23,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_3",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 24,
+          "operator": "TEMP TABLE INSERT",
+          "name": "fused",
+          "estimated_rows": 0,
+          "estimated_time_us": 163
+        },
+        {
+          "id": 25,
+          "operator": "HASH GROUP BY",
+          "name": "",
+          "estimated_rows": 317,
+          "estimated_time_us": 120
+        },
+        {
+          "id": 26,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "ranks",
+          "estimated_rows": 317,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 27,
+          "operator": "TEMP TABLE INSERT",
+          "name": "checked",
+          "estimated_rows": 0,
+          "estimated_time_us": 5282
+        },
+        {
+          "id": 28,
+          "operator": "NESTED-LOOP OUTER JOIN",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 5108
+        },
+        {
+          "id": 29,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "f(fused)",
+          "estimated_rows": 317,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 30,
+          "operator": "TABLE GET",
+          "name": "d",
+          "estimated_rows": 1,
+          "estimated_time_us": 16
+        },
+        {
+          "id": 31,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 453
+        },
+        {
+          "id": 32,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 115
+        },
+        {
+          "id": 33,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "checked",
+          "estimated_rows": 411,
+          "estimated_time_us": 2
+        }
+      ],
+      "2G": [
+        {
+          "id": 0,
+          "operator": "TEMP TABLE TRANSFORMATION",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 91382
+        },
+        {
+          "id": 1,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_0",
+          "estimated_rows": 0,
+          "estimated_time_us": 27263
+        },
+        {
+          "id": 2,
+          "operator": "TOP-N SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 27256
+        },
+        {
+          "id": 3,
+          "operator": "TABLE RANGE SCAN",
+          "name": "d",
+          "estimated_rows": 820,
+          "estimated_time_us": 27144
+        },
+        {
+          "id": 4,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_1",
+          "estimated_rows": 0,
+          "estimated_time_us": 19288
+        },
+        {
+          "id": 5,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 817,
+          "estimated_time_us": 19020
+        },
+        {
+          "id": 6,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_2",
+          "estimated_rows": 0,
+          "estimated_time_us": 19288
+        },
+        {
+          "id": 7,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 817,
+          "estimated_time_us": 19020
+        },
+        {
+          "id": 8,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_3",
+          "estimated_rows": 0,
+          "estimated_time_us": 19288
+        },
+        {
+          "id": 9,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 817,
+          "estimated_time_us": 19020
+        },
+        {
+          "id": 10,
+          "operator": "TEMP TABLE INSERT",
+          "name": "ranks",
+          "estimated_rows": 0,
+          "estimated_time_us": 362
+        },
+        {
+          "id": 11,
+          "operator": "UNION ALL",
+          "name": "",
+          "estimated_rows": 317,
+          "estimated_time_us": 321
+        },
+        {
+          "id": 12,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 17
+        },
+        {
+          "id": 13,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 4
+        },
+        {
+          "id": 14,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_0",
+          "estimated_rows": 17,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 15,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 16,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 17,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_1",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 18,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 19,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 20,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_2",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 21,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 22,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 23,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_3",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 24,
+          "operator": "TEMP TABLE INSERT",
+          "name": "fused",
+          "estimated_rows": 0,
+          "estimated_time_us": 163
+        },
+        {
+          "id": 25,
+          "operator": "HASH GROUP BY",
+          "name": "",
+          "estimated_rows": 317,
+          "estimated_time_us": 120
+        },
+        {
+          "id": 26,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "ranks",
+          "estimated_rows": 317,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 27,
+          "operator": "TEMP TABLE INSERT",
+          "name": "checked",
+          "estimated_rows": 0,
+          "estimated_time_us": 5282
+        },
+        {
+          "id": 28,
+          "operator": "NESTED-LOOP OUTER JOIN",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 5108
+        },
+        {
+          "id": 29,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "f(fused)",
+          "estimated_rows": 317,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 30,
+          "operator": "TABLE GET",
+          "name": "d",
+          "estimated_rows": 1,
+          "estimated_time_us": 16
+        },
+        {
+          "id": 31,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 453
+        },
+        {
+          "id": 32,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 115
+        },
+        {
+          "id": 33,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "checked",
+          "estimated_rows": 411,
+          "estimated_time_us": 2
+        }
+      ],
+      "3A": [
+        {
+          "id": 0,
+          "operator": "TEMP TABLE TRANSFORMATION",
+          "name": "",
+          "estimated_rows": 3005,
+          "estimated_time_us": 109074
+        },
+        {
+          "id": 1,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_0",
+          "estimated_rows": 0,
+          "estimated_time_us": 25633
+        },
+        {
+          "id": 2,
+          "operator": "TOP-N SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 25626
+        },
+        {
+          "id": 3,
+          "operator": "TABLE RANGE SCAN",
+          "name": "d",
+          "estimated_rows": 770,
+          "estimated_time_us": 25518
+        },
+        {
+          "id": 4,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_1",
+          "estimated_rows": 0,
+          "estimated_time_us": 18120
+        },
+        {
+          "id": 5,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 769,
+          "estimated_time_us": 17869
+        },
+        {
+          "id": 6,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_2",
+          "estimated_rows": 0,
+          "estimated_time_us": 18120
+        },
+        {
+          "id": 7,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 769,
+          "estimated_time_us": 17869
+        },
+        {
+          "id": 8,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_3",
+          "estimated_rows": 0,
+          "estimated_time_us": 18120
+        },
+        {
+          "id": 9,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 769,
+          "estimated_time_us": 17869
+        },
+        {
+          "id": 10,
+          "operator": "TEMP TABLE INSERT",
+          "name": "ranks",
+          "estimated_rows": 0,
+          "estimated_time_us": 2732
+        },
+        {
+          "id": 11,
+          "operator": "UNION ALL",
+          "name": "",
+          "estimated_rows": 2322,
+          "estimated_time_us": 2436
+        },
+        {
+          "id": 12,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 17
+        },
+        {
+          "id": 13,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 4
+        },
+        {
+          "id": 14,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_0",
+          "estimated_rows": 17,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 15,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 769,
+          "estimated_time_us": 805
+        },
+        {
+          "id": 16,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 769,
+          "estimated_time_us": 198
+        },
+        {
+          "id": 17,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_1",
+          "estimated_rows": 769,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 18,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 769,
+          "estimated_time_us": 805
+        },
+        {
+          "id": 19,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 769,
+          "estimated_time_us": 198
+        },
+        {
+          "id": 20,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_2",
+          "estimated_rows": 769,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 21,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 769,
+          "estimated_time_us": 805
+        },
+        {
+          "id": 22,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 769,
+          "estimated_time_us": 198
+        },
+        {
+          "id": 23,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_3",
+          "estimated_rows": 769,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 24,
+          "operator": "TEMP TABLE INSERT",
+          "name": "fused",
+          "estimated_rows": 0,
+          "estimated_time_us": 1189
+        },
+        {
+          "id": 25,
+          "operator": "HASH GROUP BY",
+          "name": "",
+          "estimated_rows": 2318,
+          "estimated_time_us": 875
+        },
+        {
+          "id": 26,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "ranks",
+          "estimated_rows": 2322,
+          "estimated_time_us": 7
+        },
+        {
+          "id": 27,
+          "operator": "TEMP TABLE INSERT",
+          "name": "checked",
+          "estimated_rows": 0,
+          "estimated_time_us": 21753
+        },
+        {
+          "id": 28,
+          "operator": "HASH OUTER JOIN",
+          "name": "",
+          "estimated_rows": 3005,
+          "estimated_time_us": 20483
+        },
+        {
+          "id": 29,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "f(fused)",
+          "estimated_rows": 2318,
+          "estimated_time_us": 7
+        },
+        {
+          "id": 30,
+          "operator": "TABLE FULL SCAN",
+          "name": "d",
+          "estimated_rows": 2000,
+          "estimated_time_us": 19556
+        },
+        {
+          "id": 31,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 3005,
+          "estimated_time_us": 3410
+        },
+        {
+          "id": 32,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 3005,
+          "estimated_time_us": 941
+        },
+        {
+          "id": 33,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "checked",
+          "estimated_rows": 3005,
+          "estimated_time_us": 9
+        }
+      ],
+      "4A": [
+        {
+          "id": 0,
+          "operator": "TEMP TABLE TRANSFORMATION",
+          "name": "",
+          "estimated_rows": 3235,
+          "estimated_time_us": 116006
+        },
+        {
+          "id": 1,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_0",
+          "estimated_rows": 0,
+          "estimated_time_us": 27605
+        },
+        {
+          "id": 2,
+          "operator": "TOP-N SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 27598
+        },
+        {
+          "id": 3,
+          "operator": "TABLE RANGE SCAN",
+          "name": "d",
+          "estimated_rows": 830,
+          "estimated_time_us": 27485
+        },
+        {
+          "id": 4,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_1",
+          "estimated_rows": 0,
+          "estimated_time_us": 19532
+        },
+        {
+          "id": 5,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 828,
+          "estimated_time_us": 19262
+        },
+        {
+          "id": 6,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_2",
+          "estimated_rows": 0,
+          "estimated_time_us": 19532
+        },
+        {
+          "id": 7,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 828,
+          "estimated_time_us": 19262
+        },
+        {
+          "id": 8,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_3",
+          "estimated_rows": 0,
+          "estimated_time_us": 19532
+        },
+        {
+          "id": 9,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 828,
+          "estimated_time_us": 19262
+        },
+        {
+          "id": 10,
+          "operator": "TEMP TABLE INSERT",
+          "name": "ranks",
+          "estimated_rows": 0,
+          "estimated_time_us": 2945
+        },
+        {
+          "id": 11,
+          "operator": "UNION ALL",
+          "name": "",
+          "estimated_rows": 2500,
+          "estimated_time_us": 2626
+        },
+        {
+          "id": 12,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 17
+        },
+        {
+          "id": 13,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 4
+        },
+        {
+          "id": 14,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_0",
+          "estimated_rows": 17,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 15,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 828,
+          "estimated_time_us": 868
+        },
+        {
+          "id": 16,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 828,
+          "estimated_time_us": 214
+        },
+        {
+          "id": 17,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_1",
+          "estimated_rows": 828,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 18,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 828,
+          "estimated_time_us": 868
+        },
+        {
+          "id": 19,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 828,
+          "estimated_time_us": 214
+        },
+        {
+          "id": 20,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_2",
+          "estimated_rows": 828,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 21,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 828,
+          "estimated_time_us": 868
+        },
+        {
+          "id": 22,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 828,
+          "estimated_time_us": 214
+        },
+        {
+          "id": 23,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_3",
+          "estimated_rows": 828,
+          "estimated_time_us": 3
+        },
+        {
+          "id": 24,
+          "operator": "TEMP TABLE INSERT",
+          "name": "fused",
+          "estimated_rows": 0,
+          "estimated_time_us": 1280
+        },
+        {
+          "id": 25,
+          "operator": "HASH GROUP BY",
+          "name": "",
+          "estimated_rows": 2495,
+          "estimated_time_us": 942
+        },
+        {
+          "id": 26,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "ranks",
+          "estimated_rows": 2500,
+          "estimated_time_us": 7
+        },
+        {
+          "id": 27,
+          "operator": "TEMP TABLE INSERT",
+          "name": "checked",
+          "estimated_rows": 0,
+          "estimated_time_us": 21908
+        },
+        {
+          "id": 28,
+          "operator": "HASH OUTER JOIN",
+          "name": "",
+          "estimated_rows": 3235,
+          "estimated_time_us": 20540
+        },
+        {
+          "id": 29,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "f(fused)",
+          "estimated_rows": 2495,
+          "estimated_time_us": 7
+        },
+        {
+          "id": 30,
+          "operator": "TABLE FULL SCAN",
+          "name": "d",
+          "estimated_rows": 2000,
+          "estimated_time_us": 19556
+        },
+        {
+          "id": 31,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 3235,
+          "estimated_time_us": 3675
+        },
+        {
+          "id": 32,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 3235,
+          "estimated_time_us": 1017
+        },
+        {
+          "id": 33,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "checked",
+          "estimated_rows": 3235,
+          "estimated_time_us": 10
+        }
+      ],
+      "5G": [
+        {
+          "id": 0,
+          "operator": "TEMP TABLE TRANSFORMATION",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 86995
+        },
+        {
+          "id": 1,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_0",
+          "estimated_rows": 0,
+          "estimated_time_us": 25870
+        },
+        {
+          "id": 2,
+          "operator": "TOP-N SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 25863
+        },
+        {
+          "id": 3,
+          "operator": "TABLE RANGE SCAN",
+          "name": "d",
+          "estimated_rows": 778,
+          "estimated_time_us": 25754
+        },
+        {
+          "id": 4,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_1",
+          "estimated_rows": 0,
+          "estimated_time_us": 18290
+        },
+        {
+          "id": 5,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 776,
+          "estimated_time_us": 18036
+        },
+        {
+          "id": 6,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_2",
+          "estimated_rows": 0,
+          "estimated_time_us": 18290
+        },
+        {
+          "id": 7,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 776,
+          "estimated_time_us": 18036
+        },
+        {
+          "id": 8,
+          "operator": "TEMP TABLE INSERT",
+          "name": "route_3",
+          "estimated_rows": 0,
+          "estimated_time_us": 18290
+        },
+        {
+          "id": 9,
+          "operator": "VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)",
+          "name": "d",
+          "estimated_rows": 776,
+          "estimated_time_us": 18036
+        },
+        {
+          "id": 10,
+          "operator": "TEMP TABLE INSERT",
+          "name": "ranks",
+          "estimated_rows": 0,
+          "estimated_time_us": 362
+        },
+        {
+          "id": 11,
+          "operator": "UNION ALL",
+          "name": "",
+          "estimated_rows": 317,
+          "estimated_time_us": 321
+        },
+        {
+          "id": 12,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 17
+        },
+        {
+          "id": 13,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 17,
+          "estimated_time_us": 4
+        },
+        {
+          "id": 14,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_0",
+          "estimated_rows": 17,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 15,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 16,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 17,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_1",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 18,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 19,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 20,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_2",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 21,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 102
+        },
+        {
+          "id": 22,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 100,
+          "estimated_time_us": 23
+        },
+        {
+          "id": 23,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "route_3",
+          "estimated_rows": 100,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 24,
+          "operator": "TEMP TABLE INSERT",
+          "name": "fused",
+          "estimated_rows": 0,
+          "estimated_time_us": 163
+        },
+        {
+          "id": 25,
+          "operator": "HASH GROUP BY",
+          "name": "",
+          "estimated_rows": 317,
+          "estimated_time_us": 120
+        },
+        {
+          "id": 26,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "ranks",
+          "estimated_rows": 317,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 27,
+          "operator": "TEMP TABLE INSERT",
+          "name": "checked",
+          "estimated_rows": 0,
+          "estimated_time_us": 5282
+        },
+        {
+          "id": 28,
+          "operator": "NESTED-LOOP OUTER JOIN",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 5108
+        },
+        {
+          "id": 29,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "f(fused)",
+          "estimated_rows": 317,
+          "estimated_time_us": 1
+        },
+        {
+          "id": 30,
+          "operator": "TABLE GET",
+          "name": "d",
+          "estimated_rows": 1,
+          "estimated_time_us": 16
+        },
+        {
+          "id": 31,
+          "operator": "WINDOW FUNCTION",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 453
+        },
+        {
+          "id": 32,
+          "operator": "SORT",
+          "name": "",
+          "estimated_rows": 411,
+          "estimated_time_us": 115
+        },
+        {
+          "id": 33,
+          "operator": "TEMP TABLE ACCESS",
+          "name": "checked",
+          "estimated_rows": 411,
+          "estimated_time_us": 2
+        }
+      ]
+    },
+    "vector_route_access_estimates_by_run": {
+      "0A": {
+        "text_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 777,
+            "estimated_time_us": 3
+          }
+        ],
+        "text_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 777,
+            "estimated_time_us": 3
+          }
+        ],
+        "image_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/all": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 17,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 777,
+            "estimated_time_us": 3
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 777,
+            "estimated_time_us": 3
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 777,
+            "estimated_time_us": 3
+          }
+        ],
+        "joint/1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/0.1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/0.01pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 777,
+            "estimated_time_us": 3
+          }
+        ],
+        "text_text/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 613,
+            "estimated_time_us": 2
+          }
+        ]
+      },
+      "1G": {
+        "text_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/all": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 17,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/0.1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/0.01pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ]
+      },
+      "2G": {
+        "text_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/all": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 17,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/0.1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/0.01pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ]
+      },
+      "3A": {
+        "text_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 769,
+            "estimated_time_us": 3
+          }
+        ],
+        "text_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 769,
+            "estimated_time_us": 3
+          }
+        ],
+        "image_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/all": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 17,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 769,
+            "estimated_time_us": 3
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 769,
+            "estimated_time_us": 3
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 769,
+            "estimated_time_us": 3
+          }
+        ],
+        "joint/1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/0.1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/0.01pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 769,
+            "estimated_time_us": 3
+          }
+        ],
+        "text_text/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 607,
+            "estimated_time_us": 2
+          }
+        ]
+      },
+      "4A": {
+        "text_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 828,
+            "estimated_time_us": 3
+          }
+        ],
+        "text_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 828,
+            "estimated_time_us": 3
+          }
+        ],
+        "image_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "image_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/all": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 17,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 828,
+            "estimated_time_us": 3
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 828,
+            "estimated_time_us": 3
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 828,
+            "estimated_time_us": 3
+          }
+        ],
+        "joint/1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/0.1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "joint/0.01pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 828,
+            "estimated_time_us": 3
+          }
+        ],
+        "text_text/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ],
+        "text_text/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 654,
+            "estimated_time_us": 2
+          }
+        ]
+      },
+      "5G": {
+        "text_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "image_image/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/all": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 17,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/0.1pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "joint/0.01pct": [
+          {
+            "id": 14,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 14,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 17,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_1",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 20,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_2",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          },
+          {
+            "id": 23,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_3",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/all": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/0.1pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ],
+        "text_text/0.01pct": [
+          {
+            "id": 6,
+            "operator": "TEMP TABLE ACCESS",
+            "name": "route_0",
+            "estimated_rows": 100,
+            "estimated_time_us": 1
+          }
+        ]
+      }
+    },
+    "interpretation": "Vector route CTE access estimates become capped at 100. The inner adaptive scan EXPLAIN estimate can remain above 100; do not mistake it for a reduced number of scanned rows. In joint/all the smaller fused-side estimate changes the legality join from hash/full scan to nested-loop/table get."
+  },
+  "reproduction": {
+    "script": "tests/performance/ann_topn_probe.py",
+    "script_sha256": "e0de1449cbf0062a6ae4a44e90cb1e255e3b783e6d604294c543a04220983886",
+    "original_script_sha256": "61f27d221e890532a53bd73cb2ff99f9609a7c4fdd9fdefbc8c9e1430def9e0a",
+    "command": "PYTHONPATH=/path/to/pymysql-1.0.2 python3 tests/performance/ann_topn_probe.py --binary /absolute/path/seekdb --repo /absolute/path/repo --snapshot /absolute/path/stopped-instance --output /absolute/path/new-output --port 2881 --sweeps 5",
+    "validation": [
+      "AST parse passed",
+      "summarize_timings matches independent arithmetic for all 3840 saved timings and every bucket/sweep",
+      "all six saved query hash maps identical",
+      "optimizer source hash matches G2 build receipt"
+    ],
+    "execution_note": "Report generation is read-only on raw artifacts. The new probe was not run against a server in this task."
+  }
+}
