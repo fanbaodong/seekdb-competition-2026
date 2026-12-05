@@ -67,6 +67,79 @@ def required_env(name):
     return value
 
 
+class ConnectionPool:
+    """Bounded leases; invalidation also retires connections still in use."""
+
+    def __init__(self, factory, capacity=64, timeout=5):
+        if capacity < 1 or timeout <= 0:
+            raise ValueError('positive connection pool capacity/timeout required')
+        self.factory, self.capacity, self.timeout = factory, capacity, timeout
+        self.condition = threading.Condition()
+        self.idle = []
+        self.total = self.generation = 0
+        self.closed = False
+
+    def acquire(self):
+        deadline = time.monotonic() + self.timeout
+        while True:
+            with self.condition:
+                while not self.closed and not self.idle and self.total >= self.capacity:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise AdapterError('database connection capacity exhausted', 503)
+                    self.condition.wait(remaining)
+                if self.closed:
+                    raise AdapterError('database connection pool closed', 503)
+                generation = self.generation
+                if self.idle:
+                    conn = self.idle.pop()
+                else:
+                    conn = None
+                    self.total += 1
+            if conn is None:
+                try:
+                    return self.factory(), generation
+                except BaseException:
+                    self.release(None, generation, reusable=False)
+                    raise
+            try:
+                # A replacement is safe before a lease starts. Never reconnect
+                # or retry in the middle of a caller's transaction/snapshot.
+                conn.ping(reconnect=False)
+                return conn, generation
+            except (pymysql.Error, OSError):
+                self.release(conn, generation, reusable=False)
+                if time.monotonic() >= deadline:
+                    raise
+
+    def release(self, conn, generation, *, reusable):
+        with self.condition:
+            keep = reusable and not self.closed and generation == self.generation
+            if keep:
+                self.idle.append(conn)
+            else:
+                self.total -= 1
+            self.condition.notify()
+        if not keep and conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+    def clear(self, *, close=False):
+        with self.condition:
+            old, self.idle = self.idle, []
+            self.total -= len(old)
+            self.generation += 1
+            self.closed = self.closed or close
+            self.condition.notify_all()
+        for conn in old:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+
 class DatabaseAdapter:
     def __init__(self, config, *, diagnostics_only=False):
         self.config = config
@@ -103,6 +176,7 @@ class DatabaseAdapter:
         self.dsn.update(database=self.database, autocommit=True, charset='utf8mb4',
                         connect_timeout=5, read_timeout=30, write_timeout=30,
                         cursorclass=pymysql.cursors.DictCursor)
+        self.connections = ConnectionPool(self.new_connection)
         self.db_pid = self.db_start = None
         if not diagnostics_only:
             self.db_pid = int(required_env(config['database_pid_env']))
@@ -142,8 +216,7 @@ class DatabaseAdapter:
             raise AdapterError('registered file changed', 400)
         return path
 
-    @contextlib.contextmanager
-    def connection(self, database=True):
+    def new_connection(self, database=True):
         options = dict(self.dsn)
         if not database:
             options.pop('database')
@@ -154,9 +227,30 @@ class DatabaseAdapter:
             self.sql(conn, 'SET SESSION ob_query_timeout=30000000')
             self.sql(conn, 'SET SESSION ob_trx_timeout=1800000000')
             self.sql(conn, 'SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ')
-            yield conn
-        finally:
+            return conn
+        except BaseException:
             conn.close()
+            raise
+
+    @contextlib.contextmanager
+    def connection(self, database=True, *, reuse=True):
+        # Administrative and File SQL sessions may alter session state; those
+        # remain private. Workload leases share only fully initialized sessions.
+        if not database or not reuse:
+            conn = self.new_connection(database)
+            try:
+                yield conn
+            finally:
+                conn.close()
+            return
+        conn, generation = self.connections.acquire()
+        reusable = False
+        try:
+            yield conn
+            conn.rollback()
+            reusable = True
+        finally:
+            self.connections.release(conn, generation, reusable=reusable)
 
     @staticmethod
     def sql(conn, statement, args=()):
@@ -519,7 +613,7 @@ class DatabaseAdapter:
                 self.sql(conn, f'CREATE DATABASE {self.database}')
                 self.sql(conn, f'CREATE TABLE {self.database}.adapter_owner(owner VARCHAR(64) PRIMARY KEY)')
                 self.sql(conn, f"INSERT INTO {self.database}.adapter_owner VALUES('multimodal-throughput-v1')")
-        with self.connection() as conn:
+        with self.connection(reuse=False) as conn:
             self.sql(conn, 'DROP TABLE IF EXISTS docs')
             self.sql(conn, 'DROP TABLE IF EXISTS events')
             self.sql(conn, 'DROP TABLE IF EXISTS generations')
@@ -559,7 +653,7 @@ class DatabaseAdapter:
 
     def load_base(self, count=None):
         path = self.checked_file('base/documents.jsonl', self.checksum)
-        with self.connection() as conn:
+        with self.connection(reuse=False) as conn:
             self.sql(conn, 'SET SESSION enable_file_sql=ON')
             self.sql(conn, 'START TRANSACTION')
             try:
@@ -611,6 +705,7 @@ class DatabaseAdapter:
         began = time.monotonic()
         self.usable = False
         self.close_snapshots()
+        self.connections.clear()
         self.epoch = uuid.uuid4().hex
         self.scenario, self.round = body['scenario'], body['round']
         self.schema()
@@ -657,7 +752,7 @@ class DatabaseAdapter:
             raise AdapterError('batch_id too long', 400)
         if operation == 'import_batch':
             digest = fingerprint([operation, {k:v for k,v in body.items() if k != 'request_id'}])
-        with self.write_lock, self.connection() as conn:
+        with self.write_lock, self.connection(reuse=operation != 'import_batch') as conn:
             self.sql(conn, 'START TRANSACTION')
             try:
                 old = self.sql(conn, 'SELECT token,digest FROM events WHERE identity_name=%s AND request_id=%s', (identity,event_id))
@@ -1031,8 +1126,13 @@ def main():
     print('Database adapter preflight PASSED',flush=True)
     if args.check:
         adapter.close_snapshots()
+        adapter.connections.clear(close=True)
         return
     class Server(ThreadingHTTPServer):
+        # Accept bursts without resetting connections while worker threads are
+        # scheduled. The bounded SQL pool supplies database backpressure.
+        request_queue_size = 128
+
         def service_actions(self):
             adapter.reap_snapshots()
 
@@ -1043,6 +1143,7 @@ def main():
     finally:
         server.server_close()
         adapter.close_snapshots()
+        adapter.connections.clear(close=True)
 
 
 if __name__=='__main__':
