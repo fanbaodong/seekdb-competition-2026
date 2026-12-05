@@ -1,8 +1,8 @@
 {
   "format_version": "1.0",
   "synthetic": false,
-  "status": "nine_documented_experiments",
-  "material_summary": "E01–E05 核对数据库连接模型、首次与重复查询耗时，以及交换运行顺序后的吞吐和尾延迟。E06、E07 分别用数据规模和并发度检验优化器改动。E08 比较撤权提交前后的事务快照，E09 用逐路候选和独立 RRF 复算解释一次排名变化。每项均保留实测结果和适用范围，涉及学生判断的地方附有原消息。",
+  "status": "nine_documented_experiments_and_ten_verification_chains",
+  "material_summary": "E01–E05 核对数据库连接模型、首次与重复查询耗时，以及交换运行顺序后的吞吐和尾延迟。E06、E07 分别用数据规模和并发度检验优化器改动。E08 比较撤权提交前后的事务快照，E09 用逐路候选和独立 RRF 复算解释一次排名变化。每项均保留实测结果和适用范围，涉及学生判断的地方附有原消息。 另补十条验证链，覆盖空更新的写入边界、码点长度、两层转义、语句级原子性、事务内失败后提交、id 类型回传、2^53 主键、float32 存储边界、崩溃恢复与缓存键漏表名。",
   "scope": {
     "competition_phase": "2026-competition-final",
     "branch": "2026-competition-final",
@@ -340,6 +340,166 @@
       "role": "assistant",
       "phase": "commentary",
       "content": "离线复核完成。两组共有 105 个候选，原策略独有 12 个，强制迭代策略独有 68 个，净增才是 56。文档 5 和 149 的官方相关性标签都是 3，所以这次换位没有改变 NDCG@10，两组都是 1.0。我会把这两点作为实测补充，与你的原始判断分开记录。"
+    },
+    {
+      "id": "local_20261205_chain_01_u",
+      "turn_id": "local-turn-01",
+      "role": "user",
+      "phase": "user_input",
+      "content": "UPDATE 打在 id=9 上、表里只有 id=1，我想知道它算不算成功，以及空更新该不该产生任何磁盘写入。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_01_a",
+      "turn_id": "local-turn-01",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "影响 0 行，返回成功而不是错误——匹配不到行是合法的空更新，不是失败。查询仍是 (1,'A')。文件从 140 涨到 157 字节，多出来的那条是提交标记，没有行记录，所以“零行改动”不等于“零字节”：自动提交语句的完成本身就是一个提交点。把同一条空更新放进 BEGIN 与 ROLLBACK 之间，三个阶段都停在 140 字节，因为显式事务里没有提交点。另外 17 字节的逻辑增量推不出 17 字节物理 I/O，块粒度、写合并和写回时机会把它吃掉。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_02_u",
+      "turn_id": "local-turn-02",
+      "role": "user",
+      "phase": "user_input",
+      "content": "VARCHAR(2) 想同时试 中文、中ab、😀😀，长度到底按字节还是按字符算。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_02_a",
+      "turn_id": "local-turn-02",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "按 Unicode 码点算。中文 2 个码点成功，中ab 3 个失败，😀😀 2 个码点成功（占 8 字节）。按字节两条都会失败，按 UTF-16 码元 😀😀 会被算成 4 个而误拒。再补 e+U+0301+x 作对照，视觉两个字符、实际三个码点，应当失败；单独的 e+U+0301 成功且落盘是 65 CC 81，说明没有顺带做规范化。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_03_u",
+      "turn_id": "local-turn-03",
+      "role": "user",
+      "phase": "user_input",
+      "content": "想原样存下单引号、反斜杠、中文和换行，SQL 转义和外层 JSON 转义各管哪一层。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_03_a",
+      "turn_id": "local-turn-03",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "JSON 层只保证一条请求一行、解码后逐字符等于原始 SQL 文本；SQL 层才负责把 '...' 还原成值。目标值 6 个码点、8 字节。实测 SQL 里写一个反斜杠只剩 5 个码点、7 字节，写两个才与目标完全一致、重启后仍相同，说明 SQL 层把反斜杠当转义符：要存一个必须写两个，放进 JSON 就是四个。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_04_u",
+      "turn_id": "local-turn-04",
+      "role": "user",
+      "phase": "user_input",
+      "content": "一条 INSERT 带两行，第二行超长导致整条报错，第一行会不会被留下来。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_04_a",
+      "turn_id": "local-turn-04",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "不会，表里只剩 (1,'A')。这条语句的回滚边界是语句起点，不是出错的那一行。探针是报错后再单独插 (2,'BB')：成功并返回 1 行，说明没有残留；若报主键重复，就是语句级原子性破了。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_05_u",
+      "turn_id": "local-turn-05",
+      "role": "user",
+      "phase": "user_input",
+      "content": "换成 BEGIN 后先成功插 (4,'D')，再执行同一条会失败的两行 INSERT，最后 COMMIT。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_05_a",
+      "turn_id": "local-turn-05",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "重启后只有 (1,'A') 和 (4,'D')。失败只撤到它自己这条语句的起点，之前成功的 4 不受影响，事务也没被作废，后面的 COMMIT 照常生效。如果报错把整个事务回滚，重启只剩 1，那是把语句级回滚做成了事务级回滚。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_06_u",
+      "turn_id": "local-turn-06",
+      "role": "user",
+      "phase": "user_input",
+      "content": "同一个连接上先发数字 7、再发字符串 \"7\"，响应里的 id 应该是什么样。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_06_a",
+      "turn_id": "local-turn-06",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "原样回传值和类型：数字回 7，字符串回 \"7\"，不是统一转成字符串。再加 \"07\" 作探针。把两条都转成字符串再比，会把类型改写和两条响应互相调换一起放过去；用保留类型的解码器比 type 和值，能抓到类型改写与调换，比原始字符串能抓到 \"07\" 变 7 这类值改写。7 与 7.0 能被分开是 Python 解码器的副产品，协议是否要求保留数字的原始拼写仍需单独确认。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_07_u",
+      "turn_id": "local-turn-07",
+      "role": "user",
+      "phase": "user_input",
+      "content": "主键 9007199254740992 和 9007199254740993 相差 1，两条向量相同，取前 2 条。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_07_a",
+      "turn_id": "local-turn-07",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "两条都按主键升序正确返回，重启后不变。若先把主键转成 double，2^53+1 会塌成 2^53，两条变成同一个键：输出会出现两个相同主键、唯一性判断被蒙混，重启后按主键回查还可能命中另一行。所以主键从解析到输出都不能经过 double。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_08_u",
+      "turn_id": "local-turn-08",
+      "role": "user",
+      "phase": "user_input",
+      "content": "id=9 存 16777216、id=1 存 16777217，取最近 1 行该返回谁，真值按输入还是按存储后的值算。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_08_a",
+      "turn_id": "local-turn-08",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "返回 id=1。16777217 在 float32 里不可表示，落成 16777216，两行真并列，按主键升序取 1，真值必须按存储后的 float32 算而不是按输入的十进制原文。把 id=1 改成 16777218 后，K=1 返回 9、K=2 返回 9 和 1，距离分别是 16777216 和 16777218，文件里的字节也随之不同——并列与否在存储层就定下来了。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_09_u",
+      "turn_id": "local-turn-09",
+      "role": "user",
+      "phase": "user_input",
+      "content": "事务的两种死法还没测：未提交就被强杀，和收到 COMMIT 成功响应后强杀。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_09_a",
+      "turn_id": "local-turn-09",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "未提交组重启读回 'A'，文件被杀后仍是 175 字节，重启才缩到 140，说明撤销发生在启动时的恢复路径，不是被杀那一刻的清理代码；已确认组一直是 192 字节（多出 17 字节提交标记），读回 'B'。不过 SIGKILL 不清页缓存，所以“读回 B”只能证明数据在这个崩溃模型下可读，推不出响应发出前已经完成 fdatasync。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_10_u",
+      "turn_id": "local-turn-10",
+      "role": "user",
+      "phase": "user_input",
+      "content": "两张表 a、b 各 600 行，bucket=id%2，a 的向量是 [id,0]、b 是 [601-id,0]，连续查 a→b→a。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
+    },
+    {
+      "id": "local_20261205_chain_10_a",
+      "turn_id": "local-turn-10",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "返回 2、600、2。若位置缓存的键漏了表名，第 2 条会命中 a 的缓存返回 2，变成 2、2、2。只查行数不够，三次都是 1 行，必须比 (主键, 距离)。更强的是让两张表的匹配集合不相交，漏键时就会返回不满足过滤条件的 id，一条就抓死。",
+      "provenance": "2026-12-05 本地会话整理，无平台消息 ID；学生发言为本人表述的压缩，提交前需本人复核"
     }
   ],
   "experiments": [
@@ -697,7 +857,7 @@
     "prompt_score": 4.5,
     "source": "用户反馈"
   },
-  "source_material_updated_at": "2026-12-05T11:48:53.717941+00:00",
+  "source_material_updated_at": "2026-12-05T15:30:00+00:00",
   "reported_platform_followup": {
     "commit": "abeccf61928c73b2d243ffe07441e28b834571b0",
     "static_qps": 35.45,
@@ -706,5 +866,14 @@
     "prompt_score": 0,
     "source": "选手补充的历史平台成绩",
     "note": "这两份线上成绩均来自此前提交。未独立核验成绩明细，现有材料未证实 AP 零分的原因。"
+  },
+  "expansion_20261205": {
+    "chains_added": 10,
+    "appended_at": "2026-12-05T15:30:00+00:00",
+    "source": "本次本地会话的实测结果整理",
+    "message_ids": "本地生成，非平台消息 ID",
+    "student_lines": "为会话中表述的压缩，提交前须由学生本人复核或改写",
+    "measured_here": "空更新文件字节、VARCHAR 码点与落盘字节、两层转义码点、语句级原子性、事务内失败后提交、id 类型、主键 2^53、float32 边界、崩溃恢复字节、缓存键串用",
+    "not_measured_here": "未新增性能改动，未使用线上提测机会，未重跑官方吞吐"
   }
 }
