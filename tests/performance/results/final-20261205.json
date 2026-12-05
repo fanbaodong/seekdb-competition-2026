@@ -1,0 +1,3680 @@
+{
+  "local_only": true,
+  "online_submissions_used": 0,
+  "agent_prompt_modified": false,
+  "recorded_at": "2026-12-05T10:22:41.245811+08:00",
+  "branch": "2026-competition-final",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 28,
+  "python_version": "3.12.3",
+  "build_command": "python3 build.py build -j4 --local_resources=memory=4600 --host_jvm_args=-Xmx1024m --config=line_tables_only seekdb",
+  "upstream_commit": "c41d1c5005ab8df538765e1a5e477191ddf089e2",
+  "correctness_reference_commit": "de8a9098c30fc042b125349e7ecab7c49be5d2cc",
+  "implementation_commit": "dbfe27e5fec16e6bdd69af1a46289dd13c100821",
+  "fixture_byte_preservation_commit": "a0ef2f45af608179907971097feaba2025e32739",
+  "benchmark_profile": "development-only, 2000 rows, 4 dimensions, unchanged official driver/adapter/oracle/thresholds",
+  "repetitions": {
+    "correctness": {
+      "rounds": [
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 114.5,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 57.65,
+              "p99_ms": 1012.1458529999927,
+              "ready_p99_ms": null,
+              "score": 57.65,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05258833196384552,
+              "resource_peaks": {
+                "rss_bytes": 359235584,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 56.85,
+              "p99_ms": 1029.875938000032,
+              "ready_p99_ms": 760.1623330000393,
+              "score": 56.85,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05328892589508743,
+              "resource_peaks": {
+                "rss_bytes": 404271104,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "raw_results": null,
+          "runner_log": "/home/fbd2451702/seekdb-final-ab-correctness-1-stack.log",
+          "runner_log_sha256": "3e8ab5cc704e0d8157aa4336b308ed999cc6658ef1ea4d8e7c8d6fa46162d590",
+          "quality_checks": {
+            "all_passed": true,
+            "evidence": "Official runner summary and both scenario pass flags; individual checkpoint files were cleared with WSL /tmp"
+          },
+          "run": 1
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 116.85,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 60.0,
+              "p99_ms": 1002.696732000004,
+              "ready_p99_ms": null,
+              "score": 60.0,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05063291139240506,
+              "resource_peaks": {
+                "rss_bytes": 368402432,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 56.85,
+              "p99_ms": 1055.5982920000133,
+              "ready_p99_ms": 902.696643000013,
+              "score": 56.85,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05328892589508743,
+              "resource_peaks": {
+                "rss_bytes": 403152896,
+                "backlog": 2,
+                "oldest_task_age_seconds": 0.0604
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "raw_results": null,
+          "runner_log": "/home/fbd2451702/seekdb-final-ab-correctness-2-stack.log",
+          "runner_log_sha256": "b423d1ca60cd5967ad7ab3dd5c692e4d61ab1647f2cbcb6240af3d028bc298ff",
+          "quality_checks": {
+            "all_passed": true,
+            "evidence": "Official runner summary and both scenario pass flags; individual checkpoint files were cleared with WSL /tmp"
+          },
+          "run": 2
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 120.94999999999999,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.8,
+              "p99_ms": 943.4348810000301,
+              "ready_p99_ms": null,
+              "score": 59.8,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.050793650793650794,
+              "resource_peaks": {
+                "rss_bytes": 360132608,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 61.15,
+              "p99_ms": 915.1273679999576,
+              "ready_p99_ms": 701.8016300000909,
+              "score": 61.15,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.04972804972804973,
+              "resource_peaks": {
+                "rss_bytes": 407465984,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "raw_results": null,
+          "runner_log": "/home/fbd2451702/seekdb-final-ab-correctness-3-stack.log",
+          "runner_log_sha256": "58321c40a7aaa04b4ef241e11f86b0d746fc35ac5cd5565fac2fce306df0d359",
+          "quality_checks": {
+            "all_passed": true,
+            "evidence": "Official runner summary and both scenario pass flags; individual checkpoint files were cleared with WSL /tmp"
+          },
+          "run": 3
+        }
+      ],
+      "median_qps_sum": 116.85,
+      "minimum_qps_sum": 114.5,
+      "maximum_qps_sum": 120.94999999999999,
+      "all_passed": true
+    },
+    "final": {
+      "rounds": [
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 118.35,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 60.3,
+              "p99_ms": 951.1012969999797,
+              "ready_p99_ms": null,
+              "score": 60.3,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.050393700787401574,
+              "resource_peaks": {
+                "rss_bytes": 357666816,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.05,
+              "p99_ms": 994.4699769999943,
+              "ready_p99_ms": 852.5819609999985,
+              "score": 58.05,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.052244897959183675,
+              "resource_peaks": {
+                "rss_bytes": 392851456,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "raw_results": null,
+          "runner_log": "/home/fbd2451702/seekdb-final-ab-final-1-stack.log",
+          "runner_log_sha256": "4d0aa36bb722fb8abc7a42c553917e4e8e0f68968546a7a15e8db3b74c075da7",
+          "quality_checks": {
+            "all_passed": true,
+            "evidence": "Official runner summary and both scenario pass flags; individual checkpoint files were cleared with WSL /tmp"
+          },
+          "run": 1
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 125.35,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 62.9,
+              "p99_ms": 940.1717870000539,
+              "ready_p99_ms": null,
+              "score": 62.9,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.048411497730711045,
+              "resource_peaks": {
+                "rss_bytes": 361111552,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 62.45,
+              "p99_ms": 924.9052469999697,
+              "ready_p99_ms": 821.4068039999347,
+              "score": 62.45,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.048743335872048744,
+              "resource_peaks": {
+                "rss_bytes": 401805312,
+                "backlog": 2,
+                "oldest_task_age_seconds": 0.0315
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "raw_results": null,
+          "runner_log": "/home/fbd2451702/seekdb-final-ab-final-2-stack.log",
+          "runner_log_sha256": "846e37fe0595a2c3f0b113f4aa58031b008a78076a4727df624ed90126fa7936",
+          "quality_checks": {
+            "all_passed": true,
+            "evidence": "Official runner summary and both scenario pass flags; individual checkpoint files were cleared with WSL /tmp"
+          },
+          "run": 2
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 118.25,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.45,
+              "p99_ms": 996.8633139999383,
+              "ready_p99_ms": null,
+              "score": 59.45,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05107741420590583,
+              "resource_peaks": {
+                "rss_bytes": 362868736,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.8,
+              "p99_ms": 991.3424480000685,
+              "ready_p99_ms": 759.9405770001795,
+              "score": 58.8,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05161290322580645,
+              "resource_peaks": {
+                "rss_bytes": 390193152,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "raw_results": null,
+          "runner_log": "/home/fbd2451702/seekdb-final-ab-final-3-stack.log",
+          "runner_log_sha256": "400a42110f9d9b295c0fc3fae817fe7f63bc339be87317c167590dff314d1dc5",
+          "quality_checks": {
+            "all_passed": true,
+            "evidence": "Official runner summary and both scenario pass flags; individual checkpoint files were cleared with WSL /tmp"
+          },
+          "run": 3
+        }
+      ],
+      "median_qps_sum": 118.35,
+      "minimum_qps_sum": 118.25,
+      "maximum_qps_sum": 125.35,
+      "all_passed": true
+    }
+  },
+  "diagnostics": {
+    "correctness": {
+      "binary.sha256": "486ca9815a1306f3a4b395fbbe36ffd7017c4d66a0335489e9625c78a44a5fc8",
+      "semantics.json": {
+        "passed": true,
+        "checks": [
+          "native_mixed_jsonl_types",
+          "missing_input_skips_model_lookup",
+          "null_dimension",
+          "indexed_lob_noop_preserves_vectors",
+          "batch_noop_preserves_distinct_vectors",
+          "equal_lob_literal_preserves_vector",
+          "case_change_invalidates_lob",
+          "mixed_rows_invalidate_independently",
+          "noop_retains_pending_request_identity",
+          "batch_changes_keep_distinct_request_ids",
+          "indexed_rollback_restores_vector"
+        ]
+      },
+      "json-probe.json": {
+        "passed": true,
+        "rows": 20000,
+        "checks": [
+          "scalar_constant",
+          "array_constant",
+          "object_constant",
+          "constant_path",
+          "changing_path",
+          "changing_candidate",
+          "unicode",
+          "empty_array",
+          "correlated_parameter",
+          "sql_null_candidate",
+          "sql_null_target",
+          "json_null",
+          "nested_array",
+          "null_then_value",
+          "prepared_reexecute_0",
+          "prepared_reexecute_1",
+          "prepared_reexecute_2",
+          "prepared_reexecute_3",
+          "prepared_reexecute_4",
+          "prepared_reexecute_5",
+          "malformed_candidate",
+          "malformed_path",
+          "wildcard_path",
+          "after_error"
+        ],
+        "expected_error_codes": {
+          "malformed_candidate": 3141,
+          "malformed_path": 3143,
+          "wildcard_path": 3149
+        },
+        "diagnostic_sql_scans": {
+          "scalar_constant": {
+            "milliseconds": [
+              14.546031000008952,
+              14.046848000020873,
+              14.027363000082005,
+              15.085529000089082,
+              14.349448000075427,
+              13.966387000095892,
+              13.905453999996098
+            ],
+            "median_ms": 14.046848000020873,
+            "rows_per_second": 1423806.9636668868
+          },
+          "array_constant": {
+            "milliseconds": [
+              23.298189999991337,
+              23.062142999947355,
+              23.016308000023855,
+              22.88429400005043,
+              23.224877999950877,
+              22.981585999900744,
+              22.914807000006476
+            ],
+            "median_ms": 23.016308000023855,
+            "rows_per_second": 868949.094701864
+          },
+          "object_constant": {
+            "milliseconds": [
+              24.87310600008641,
+              24.902087999976175,
+              25.030098999991424,
+              24.537822000070264,
+              24.90546399997129,
+              24.815233999902375,
+              24.89744900003643
+            ],
+            "median_ms": 24.89744900003643,
+            "rows_per_second": 803295.1488311407
+          },
+          "constant_path": {
+            "milliseconds": [
+              16.645999999923333,
+              16.648710000026767,
+              16.572308000036173,
+              16.56592000006185,
+              16.60547900007714,
+              16.69592600001124,
+              16.832461000035437
+            ],
+            "median_ms": 16.645999999923333,
+            "rows_per_second": 1201489.8474163231
+          },
+          "changing_path": {
+            "milliseconds": [
+              15.818055999943681,
+              15.097827999966285,
+              14.985230999968735,
+              14.8875270000417,
+              15.559324000037122,
+              15.265740000018013,
+              15.04127900000185
+            ],
+            "median_ms": 15.097827999966285,
+            "rows_per_second": 1324693.8566292226
+          },
+          "changing_candidate": {
+            "milliseconds": [
+              13.136854999970637,
+              12.93137499999375,
+              13.190382000061618,
+              13.422815000012633,
+              13.119826999968609,
+              13.308627000014894,
+              12.958821999973225
+            ],
+            "median_ms": 13.136854999970637,
+            "rows_per_second": 1522434.4030625825
+          },
+          "unicode": {
+            "milliseconds": [
+              14.313792000052672,
+              14.414752999982738,
+              14.88793999999416,
+              14.465739000002031,
+              14.339668000047823,
+              14.80206599990197,
+              15.197913000065455
+            ],
+            "median_ms": 14.465739000002031,
+            "rows_per_second": 1382577.1362249237
+          },
+          "empty_array": {
+            "milliseconds": [
+              9.492228999988583,
+              10.130457000059323,
+              9.999153000080696,
+              9.831502999986697,
+              9.834971999907793,
+              9.672637000107898,
+              9.977429000059601
+            ],
+            "median_ms": 9.834971999907793,
+            "rows_per_second": 2033559.4244892113
+          }
+        }
+      },
+      "vector-probe.json": {
+        "rows": 20000,
+        "dimensions": 384,
+        "queries": 32,
+        "repetitions": 3,
+        "seed": 20261205,
+        "measurements": {
+          "selectivity_1_in_1": {
+            "count": 20000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 0.5405404999123675,
+            "p99_ms": 0.8145484000522174,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "========================================================"
+              ],
+              [
+                "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "--------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+              ],
+              [
+                "========================================================"
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+              ],
+              [
+                "      access([docs.id]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, "
+              ],
+              [
+                "      range_key([docs.__vid_1796433896276919], [docs.__type_18_1796433896772715]), range(MIN,MIN ; MAX,MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              0.8066010000220558,
+              0.612602000046536,
+              0.4809909999039519,
+              0.6310510000275826,
+              0.42511700007707987,
+              0.4163299998936054,
+              0.758205000011003,
+              0.5946380000523277,
+              0.4948940000986113,
+              0.6194139999706749,
+              0.4682149999553076,
+              0.4194419999521415,
+              0.6014739999500307,
+              0.46954399999776797,
+              0.5645459999641389,
+              0.7667679999485699,
+              0.45142199996917043,
+              0.41292100002010557,
+              0.6858719999627283,
+              0.5274409999174168,
+              0.46318499994413287,
+              0.6535549999853174,
+              0.5804290000241963,
+              0.5403419999083781,
+              0.6301560000565587,
+              0.5015489999777856,
+              0.5167850000589169,
+              0.5391170000166312,
+              0.4225989999895319,
+              0.388963999967018,
+              0.703046000012364,
+              0.4793310000650308,
+              0.4254469999978028,
+              0.6057509999664035,
+              0.42624599996088364,
+              0.40321300002688076,
+              0.6812589999753982,
+              0.5220470000040223,
+              0.43285399999604124,
+              0.631810000072619,
+              0.4507740000008198,
+              0.441700999999739,
+              0.6700420000242957,
+              0.5367549999846233,
+              0.41964100000768667,
+              0.6079799999270108,
+              0.46822800004520104,
+              0.41351899994879204,
+              0.6028059999607649,
+              0.3996069999629981,
+              0.4479259999925489,
+              0.7560550000107469,
+              0.611560999914218,
+              0.6638570000632171,
+              0.6302510000750772,
+              0.829375999956028,
+              0.5445709999776227,
+              0.7817629999635756,
+              0.559379000037552,
+              0.592434000054709,
+              0.6000030000450352,
+              0.568389000022762,
+              0.566767999998774,
+              0.721405000035702,
+              0.6012620000319657,
+              0.5241249999698994,
+              0.8031190000110655,
+              0.5281370000602692,
+              0.4795340000782744,
+              0.81376800005728,
+              0.5442770000172459,
+              0.532989000021189,
+              0.796594999997069,
+              0.6064340000193624,
+              0.4574499999989712,
+              0.6152780000547864,
+              0.5137699999977485,
+              0.4269009999688933,
+              0.7137339999871983,
+              0.4497999999557578,
+              0.4690110000638015,
+              0.5368280000084269,
+              0.3971090000050026,
+              0.3907469999830937,
+              0.659035000012409,
+              0.545368999951279,
+              0.41159399995649437,
+              0.7737490000181424,
+              0.540738999916357,
+              0.7351120000294031,
+              0.6294790000538342,
+              0.4810259999885602,
+              0.5382190000773335,
+              0.7581600000321487,
+              0.4629410000234202,
+              0.4066799999691284
+            ]
+          },
+          "selectivity_1_in_10": {
+            "count": 2000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 14.512225999965267,
+            "p99_ms": 16.71133794990851,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              16.12357899989547,
+              15.14360199996645,
+              14.834555999982513,
+              15.975176999972973,
+              16.219833999912225,
+              15.702424999972209,
+              16.770920999988448,
+              16.708201999904304,
+              15.974000999904092,
+              15.522426999950767,
+              15.677869999990435,
+              15.636293999932604,
+              15.682334999951308,
+              14.914748000023792,
+              14.342246999945019,
+              14.035002000014174,
+              13.82602199998928,
+              13.831962999915959,
+              14.746600999956172,
+              15.380272000015793,
+              15.694112999995014,
+              15.347493999911421,
+              14.331905999938499,
+              15.431911999939985,
+              14.606556999979148,
+              15.101321999964057,
+              14.542825999910747,
+              14.655858999958582,
+              14.034299000059036,
+              14.232292999963647,
+              13.731355999993866,
+              13.97781399998621,
+              14.150397999969755,
+              14.785733999929107,
+              14.932878999957211,
+              15.947911000012027,
+              15.626027999928738,
+              16.265267999983735,
+              15.777456000023449,
+              16.234055999916563,
+              14.076703000000634,
+              15.42501800008722,
+              15.782024000031925,
+              15.40290200000527,
+              15.922902999932376,
+              15.316434000055779,
+              15.35848100002113,
+              14.374218000057226,
+              14.127809000001434,
+              14.066780999996809,
+              14.005237999981546,
+              15.870446000008087,
+              15.158432000021094,
+              15.627298000026713,
+              14.379694000012933,
+              15.638939000041319,
+              14.935037999975975,
+              14.112345000057758,
+              14.119653999955517,
+              13.902913999913835,
+              14.765929000077449,
+              14.195985000014844,
+              14.954942999906962,
+              13.765996999950403,
+              14.755544999957237,
+              13.645881999991616,
+              13.783861999968394,
+              13.5332910000443,
+              13.718054000037228,
+              14.481626000019787,
+              14.282704999914131,
+              13.902480000069772,
+              14.444593000007444,
+              13.432083999987299,
+              13.89024699994934,
+              13.2970419999765,
+              13.220418000059908,
+              14.587729000027139,
+              14.36786099998244,
+              13.671790999978839,
+              14.634462000003623,
+              13.245042000107787,
+              14.01320099989789,
+              14.167422000014085,
+              15.419549999933224,
+              14.56279599995014,
+              13.48099300003014,
+              14.31233699997847,
+              13.710201999970195,
+              13.48795000001246,
+              14.375904999951672,
+              13.483465000035721,
+              13.461467999945853,
+              13.429660000042531,
+              13.271361000079196,
+              13.941134999981841
+            ]
+          },
+          "selectivity_1_in_100": {
+            "count": 200,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 12.549662000026274,
+            "p99_ms": 13.596927649967938,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              12.595787000009295,
+              12.718540000037137,
+              12.088018999975247,
+              13.035417000082816,
+              12.440082000011898,
+              12.10080900000321,
+              12.117845000034322,
+              12.128176999908646,
+              12.17153600009624,
+              12.954691999993884,
+              12.55650300004163,
+              13.278692999961095,
+              12.076415000024099,
+              12.486676999969859,
+              13.012598000045728,
+              13.274127000045155,
+              13.119086999950014,
+              12.847605000047224,
+              13.127855999982785,
+              12.706531000048926,
+              12.833675000024414,
+              13.560643999994682,
+              12.231232999965869,
+              13.479420999942704,
+              13.027788000044893,
+              12.238410000009026,
+              11.944395999989865,
+              12.636802999963948,
+              12.716362000105619,
+              12.23895700002231,
+              12.08513500000663,
+              13.393265000104293,
+              12.720170999955371,
+              12.312639000015224,
+              12.236141999892425,
+              12.852307000002838,
+              12.177255999972658,
+              12.269896000020708,
+              12.268164000033721,
+              12.466915999993944,
+              12.117933000013181,
+              12.260521999905905,
+              13.163481999981741,
+              12.47585800001616,
+              12.236152000014044,
+              13.591434000090885,
+              13.138244999936433,
+              12.67053600008694,
+              12.592067999889878,
+              13.594541999964349,
+              13.524240999913673,
+              12.643634000028214,
+              12.513944000033916,
+              12.538891999952284,
+              12.435814000014034,
+              12.256793999995352,
+              12.470122999957312,
+              11.890869000012572,
+              11.783928999989257,
+              12.313542000015332,
+              12.480987999992976,
+              12.904138999942916,
+              12.542821000010917,
+              12.684831000001395,
+              12.416897999969478,
+              11.992340000006152,
+              11.884882999993351,
+              13.176143999999113,
+              13.10384700002487,
+              13.432595000040237,
+              13.054134999947564,
+              12.25067300003957,
+              12.663848000102007,
+              12.07810400001108,
+              12.953834999962055,
+              12.8560660000403,
+              12.72658000004867,
+              12.513513999920178,
+              12.043435000009595,
+              12.056599999937134,
+              11.93266500001755,
+              11.910575999991124,
+              12.32592899998508,
+              12.906061000080626,
+              12.49705999998696,
+              12.630781000098068,
+              12.91626800002632,
+              12.233612999921206,
+              12.13475899999139,
+              11.969615999987582,
+              13.64225500003613,
+              13.344665000090572,
+              13.190422999969087,
+              13.13842799993381,
+              13.137164999989182,
+              12.86265999999614
+            ]
+          },
+          "selectivity_1_in_1000": {
+            "count": 20,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 12.14193450005041,
+            "p99_ms": 13.30429330005245,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              13.024971999925583,
+              12.471467000068515,
+              12.844421000067996,
+              11.958346000028541,
+              11.755796999977974,
+              11.747984999942673,
+              13.22478300005514,
+              12.544348000005812,
+              12.020864999954028,
+              12.416336999990563,
+              12.010847000055946,
+              11.893890000010288,
+              12.043081999991045,
+              12.245225000015125,
+              11.818144000017128,
+              11.94392600007177,
+              11.78620600001068,
+              12.057720000029803,
+              12.264283000035903,
+              12.043550000043979,
+              11.709444000075564,
+              11.962368000013157,
+              12.00470799994946,
+              12.65160500008733,
+              12.176247000070362,
+              11.823395000078563,
+              11.789522000071884,
+              12.395507999940492,
+              12.470113000063066,
+              11.97022000008019,
+              13.171768999995948,
+              12.30444999998781,
+              12.514012999986335,
+              12.70653599999605,
+              12.83042700003989,
+              11.978639000062685,
+              12.667620000001989,
+              12.84531600003902,
+              13.072932999989462,
+              12.51122700000451,
+              12.780007000060323,
+              12.681747999977233,
+              12.53567200001271,
+              12.526636999950824,
+              13.304119000054015,
+              12.325611999926878,
+              11.79450100005397,
+              12.137011000049824,
+              12.06650099993567,
+              11.960712000018248,
+              11.965447000079621,
+              12.630006999984289,
+              12.511689999996634,
+              12.02327199996489,
+              12.146858000050997,
+              12.629489000005378,
+              12.31119800002034,
+              11.84790900003918,
+              11.788649000095575,
+              12.086740999961876,
+              12.002639000002091,
+              12.605622000023686,
+              12.161778999939088,
+              12.043616000028123,
+              12.110202000030768,
+              11.916487999997116,
+              12.100669999995262,
+              12.288839999996526,
+              12.803101000031347,
+              11.905805000083092,
+              13.307605000022704,
+              11.99922900002548,
+              11.998290999940764,
+              11.875452000026598,
+              11.950768000019707,
+              11.813975999984905,
+              11.856063000095673,
+              11.886717000038516,
+              12.22794199998134,
+              11.940239999944424,
+              11.789502000056018,
+              12.567505000106394,
+              12.577373999988595,
+              12.640881000038462,
+              12.030384000013328,
+              12.929975000020022,
+              12.405327999999827,
+              12.147372999947947,
+              12.530495999953928,
+              12.979083999994145,
+              12.094115999957467,
+              11.804668999957357,
+              12.714189000007536,
+              12.618049000025167,
+              12.01990200002001,
+              11.90782699995907
+            ]
+          }
+        },
+        "insert_seconds": 6.14399977000005,
+        "index_seconds": 6.946357261000003,
+        "correctness_passed": true
+      }
+    },
+    "optimized": {
+      "binary.sha256": "423b993c836dabf74290fca1a812a03a122d23472482a4451dfec83e6d6717d9",
+      "semantics.json": {
+        "passed": true,
+        "checks": [
+          "native_mixed_jsonl_types",
+          "missing_input_skips_model_lookup",
+          "null_dimension",
+          "indexed_lob_noop_preserves_vectors",
+          "batch_noop_preserves_distinct_vectors",
+          "equal_lob_literal_preserves_vector",
+          "case_change_invalidates_lob",
+          "mixed_rows_invalidate_independently",
+          "noop_retains_pending_request_identity",
+          "batch_changes_keep_distinct_request_ids",
+          "indexed_rollback_restores_vector"
+        ]
+      },
+      "json-probe.json": {
+        "passed": true,
+        "rows": 20000,
+        "checks": [
+          "scalar_constant",
+          "array_constant",
+          "object_constant",
+          "constant_path",
+          "changing_path",
+          "changing_candidate",
+          "unicode",
+          "empty_array",
+          "correlated_parameter",
+          "sql_null_candidate",
+          "sql_null_target",
+          "json_null",
+          "nested_array",
+          "null_then_value",
+          "prepared_reexecute_0",
+          "prepared_reexecute_1",
+          "prepared_reexecute_2",
+          "prepared_reexecute_3",
+          "prepared_reexecute_4",
+          "prepared_reexecute_5",
+          "malformed_candidate",
+          "malformed_path",
+          "wildcard_path",
+          "after_error"
+        ],
+        "expected_error_codes": {
+          "malformed_candidate": 3141,
+          "malformed_path": 3143,
+          "wildcard_path": 3149
+        },
+        "diagnostic_sql_scans": {
+          "scalar_constant": {
+            "milliseconds": [
+              11.126519000015378,
+              11.44491200000175,
+              11.429991999989397,
+              11.348054999984925,
+              11.586260999990827,
+              11.58824399999503,
+              11.618932000033055
+            ],
+            "median_ms": 11.44491200000175,
+            "rows_per_second": 1747501.4224658906
+          },
+          "array_constant": {
+            "milliseconds": [
+              16.837161000012202,
+              17.39382599998862,
+              17.340606000004755,
+              17.11870200000476,
+              17.476022999971974,
+              17.25423700003148,
+              17.09722199996122
+            ],
+            "median_ms": 17.25423700003148,
+            "rows_per_second": 1159135.5792761806
+          },
+          "object_constant": {
+            "milliseconds": [
+              18.520643000044856,
+              17.85528299996031,
+              18.077160999951047,
+              18.290112999977737,
+              18.169573999955446,
+              18.48702099999855,
+              18.563537999966684
+            ],
+            "median_ms": 18.290112999977737,
+            "rows_per_second": 1093486.956588204
+          },
+          "constant_path": {
+            "milliseconds": [
+              15.525066999998671,
+              14.706341000021439,
+              14.471469999989495,
+              14.563310000028196,
+              14.58636000000979,
+              14.435930999979973,
+              14.738702999977704
+            ],
+            "median_ms": 14.58636000000979,
+            "rows_per_second": 1371144.0002842776
+          },
+          "changing_path": {
+            "milliseconds": [
+              12.52674800002751,
+              12.681410999960008,
+              12.943218000032175,
+              12.419985000008182,
+              12.645405000000665,
+              12.823161000028449,
+              12.790413000004719
+            ],
+            "median_ms": 12.681410999960008,
+            "rows_per_second": 1577111.569056714
+          },
+          "changing_candidate": {
+            "milliseconds": [
+              13.678583000000799,
+              13.159383000015623,
+              12.857753999981014,
+              13.094050000006519,
+              13.456084000040391,
+              13.296163999996224,
+              13.08016600000883
+            ],
+            "median_ms": 13.159383000015623,
+            "rows_per_second": 1519828.0952819942
+          },
+          "unicode": {
+            "milliseconds": [
+              12.22156400001495,
+              11.922503999983292,
+              12.648537999950804,
+              12.349761999985276,
+              12.487274999955389,
+              12.465730000030817,
+              12.097099000015987
+            ],
+            "median_ms": 12.349761999985276,
+            "rows_per_second": 1619464.4074941562
+          },
+          "empty_array": {
+            "milliseconds": [
+              7.393495000030725,
+              7.232041999998273,
+              7.2681569999986095,
+              8.615335000001778,
+              7.451543000001948,
+              7.115297999973791,
+              7.338334999985818
+            ],
+            "median_ms": 7.338334999985818,
+            "rows_per_second": 2725413.8711354346
+          }
+        }
+      },
+      "vector-probe.json": {
+        "rows": 20000,
+        "dimensions": 384,
+        "queries": 32,
+        "repetitions": 3,
+        "seed": 20261205,
+        "measurements": {
+          "selectivity_1_in_1": {
+            "count": 20000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 0.5552034999709576,
+            "p99_ms": 0.8008396999969135,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "========================================================"
+              ],
+              [
+                "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "--------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+              ],
+              [
+                "========================================================"
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+              ],
+              [
+                "      access([docs.id]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, "
+              ],
+              [
+                "      range_key([docs.__vid_1796434522308694], [docs.__type_18_1796434522804772]), range(MIN,MIN ; MAX,MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              0.752223000063168,
+              0.564795999935086,
+              0.5571829999553302,
+              0.5896569999777057,
+              0.4342439999618364,
+              0.6829630000311226,
+              0.7332839999207863,
+              0.7742519999283104,
+              0.6779679999908694,
+              0.63661100000445,
+              0.5108579999841822,
+              0.6342620000623356,
+              0.66951499991319,
+              0.43819999996230763,
+              0.4315410000117481,
+              0.7108209999842074,
+              0.5812819999846397,
+              0.5737879999969664,
+              0.7069089999731659,
+              0.5170750000615953,
+              0.5834419999928286,
+              0.5912829999488167,
+              0.4448699999102246,
+              0.5069530000127997,
+              0.6962129999692479,
+              0.5286599999863029,
+              0.44836600000053295,
+              0.5972949999204502,
+              0.41538400000717957,
+              0.4031989999475627,
+              0.7334830000900183,
+              0.47818500001994835,
+              0.5102220000026136,
+              0.6707239999741432,
+              0.532231000079264,
+              0.4984309999827019,
+              0.5790359999764405,
+              0.45922800006792386,
+              0.40837999995346763,
+              0.6394219999492634,
+              0.5177020000246557,
+              0.6123119999301707,
+              0.6172109999624809,
+              0.4750320000539432,
+              0.47738299997490685,
+              0.7752779999918857,
+              0.4659290000290639,
+              0.6423869999707676,
+              0.6572480000386349,
+              0.5832550000377523,
+              0.4686869999659393,
+              0.5408580000221264,
+              0.5946940000285394,
+              0.4070549999823925,
+              0.7085549999601426,
+              0.5634860000327535,
+              0.5012079999460184,
+              0.5701699999463017,
+              0.42262900001333037,
+              0.41396200003873673,
+              0.6440590000238444,
+              0.4074989999480749,
+              0.4025140000294414,
+              0.6752230000302006,
+              0.4949450000140132,
+              0.4358870000942261,
+              0.7901070000571053,
+              0.5266919999940001,
+              0.4273270000112461,
+              0.6594100000256731,
+              0.4217980000476018,
+              0.6101070000568143,
+              0.8445150000397916,
+              0.6076310000935337,
+              0.5044770000495191,
+              0.7681810000121914,
+              0.653111000019635,
+              0.52749799999674,
+              0.7287700000233599,
+              0.5955640000365747,
+              0.5304449999812277,
+              0.7483240000283331,
+              0.41033800005152443,
+              0.40560899992669874,
+              0.5532239999865851,
+              0.3951339999730408,
+              0.42184300002645614,
+              0.627593999979581,
+              0.40349899995817395,
+              0.388466000003973,
+              0.7985409999946569,
+              0.46088900000995636,
+              0.4289290000087931,
+              0.6790149999460482,
+              0.4398359999413515,
+              0.4386409999597163
+            ]
+          },
+          "selectivity_1_in_10": {
+            "count": 2000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 11.500364000028185,
+            "p99_ms": 12.724288000077875,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              12.48764799993296,
+              12.316030000079081,
+              12.473929999941902,
+              12.263055999937933,
+              11.817903999940427,
+              12.302441000088038,
+              12.48772500002815,
+              11.508005999985471,
+              11.681124999995518,
+              11.668918000054873,
+              11.3692520000086,
+              11.91545100004987,
+              12.089173999925151,
+              11.653286000068874,
+              11.289795000038794,
+              11.723292000056063,
+              11.032860000000255,
+              11.625755000068239,
+              11.554509000006874,
+              11.370919000000868,
+              11.728672000003826,
+              11.356470000009722,
+              11.164004999955068,
+              10.9902010000269,
+              11.25082500004737,
+              11.36551000001873,
+              11.25310999998419,
+              12.051870999925995,
+              11.025141999994048,
+              12.149203999911151,
+              11.615011000003506,
+              11.75373099999888,
+              11.563499000089905,
+              10.886423999977524,
+              11.055702000021483,
+              10.782724000023336,
+              11.779214000057436,
+              12.077914999963468,
+              11.881388000006154,
+              12.487559999954101,
+              11.822989000052075,
+              11.207322000018394,
+              11.802057000068089,
+              10.931816000038452,
+              10.929378000014367,
+              12.258046999932048,
+              12.313662999986263,
+              11.448592999954599,
+              10.99045900002693,
+              10.810506999973768,
+              12.436677999971835,
+              11.534789000052115,
+              11.04972699999962,
+              10.947149000003265,
+              10.801039999932982,
+              10.67998999997144,
+              10.826168999983565,
+              11.125012000093193,
+              11.295034999989184,
+              12.413809000008769,
+              12.60836599999493,
+              13.23350699999537,
+              11.673459000007824,
+              12.057296000079987,
+              10.987651000050391,
+              11.492722000070899,
+              11.226451999959863,
+              10.929404999956205,
+              10.822501999996348,
+              11.51541299998371,
+              11.07591599998159,
+              11.430211999936546,
+              11.429967000026409,
+              11.051527999939026,
+              11.96109600005002,
+              11.022198000091521,
+              11.387244999923496,
+              10.961124999994354,
+              11.236151000048267,
+              10.83113599997887,
+              10.86049399998501,
+              11.274576000005254,
+              11.64113900006214,
+              11.422433999996429,
+              11.636925999937375,
+              11.979741000004651,
+              12.440545000004022,
+              12.69748700008222,
+              12.15056600005937,
+              11.269690000062837,
+              12.203505999991648,
+              11.406135000015638,
+              11.727189999987786,
+              11.812025999915932,
+              11.217457000043396,
+              10.751290000030167
+            ]
+          },
+          "selectivity_1_in_100": {
+            "count": 200,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 9.70694900001945,
+            "p99_ms": 11.058224099980407,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              9.51767200001541,
+              10.050362000015411,
+              9.666828999911559,
+              9.346623000055843,
+              9.479843000008259,
+              9.6089529999972,
+              9.909920999916721,
+              9.591330000034759,
+              9.610574000021188,
+              9.63866600000074,
+              9.657007000100748,
+              9.988657999997486,
+              9.35684000000947,
+              9.384821000026022,
+              9.348824999960925,
+              9.444618000088667,
+              9.804671999972925,
+              9.500221000052989,
+              10.412873000063883,
+              10.525500999960968,
+              10.12088799996036,
+              10.300904000018818,
+              10.138017000031141,
+              10.184980000076393,
+              10.11025000002519,
+              10.023993999993763,
+              9.969424999894727,
+              10.103064000077211,
+              9.637836999900173,
+              9.630087000005005,
+              9.393759999966278,
+              9.758121000004394,
+              9.529032000045845,
+              9.493676000033702,
+              10.696242999983951,
+              11.056189999976596,
+              9.68007899996337,
+              10.18392200001017,
+              11.096872000052826,
+              10.395913000024848,
+              9.87231999999949,
+              10.198265999974865,
+              9.668381999972553,
+              10.11261700000432,
+              10.487829999988207,
+              9.671238999999332,
+              9.559993000038958,
+              10.287617000017235,
+              9.524826999950164,
+              10.188833000029263,
+              10.02020500004619,
+              9.786662000010438,
+              9.780031999980565,
+              9.405358999970304,
+              9.550810000064303,
+              9.71082099999876,
+              9.941136999941591,
+              10.251949000007698,
+              9.644428000001426,
+              9.739631000002191,
+              9.703077000040139,
+              10.147042999960831,
+              9.52228500000274,
+              9.735578000004352,
+              9.932385999945836,
+              9.381867000001876,
+              9.788004000029105,
+              10.53248400000939,
+              10.161541000002217,
+              9.724865999942267,
+              9.473729999967873,
+              10.06298799995875,
+              10.158374999946318,
+              10.176727000043684,
+              10.285113000009005,
+              9.307686000056492,
+              10.377193999943302,
+              9.484599000074923,
+              9.777357000075426,
+              9.873436000020774,
+              9.48832599999605,
+              9.612433000029341,
+              9.641235999993114,
+              9.380132000046615,
+              9.439536000058979,
+              9.262537000040538,
+              9.268238999993628,
+              9.24859799999922,
+              9.661093999966397,
+              9.47200400003112,
+              9.53543200000695,
+              9.506999999985055,
+              9.423206000064965,
+              9.435945999939577,
+              10.252079999986563,
+              9.468730999969921
+            ]
+          },
+          "selectivity_1_in_1000": {
+            "count": 20,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 9.745523999981742,
+            "p99_ms": 11.290375050003831,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              10.284151000064412,
+              9.306782999942698,
+              10.336871000049541,
+              9.629132999975809,
+              9.676730000023781,
+              9.415275000037582,
+              10.776243000009345,
+              9.399602000030427,
+              9.314551999977994,
+              10.12449999996079,
+              9.257464000029358,
+              9.862294000072325,
+              9.172173000024486,
+              9.220530999982657,
+              9.68261100001655,
+              9.495243999936065,
+              10.049116999994112,
+              9.824073000004319,
+              9.202383000001646,
+              10.44589499997528,
+              9.510144999921977,
+              9.74849199997152,
+              10.010237999949823,
+              9.255185000029087,
+              9.12788800008002,
+              9.165617000007842,
+              9.470552000038879,
+              9.651643999973203,
+              9.721166999952402,
+              9.702426000103515,
+              9.399414000085926,
+              9.958173999962128,
+              9.702309999966019,
+              9.185755999965295,
+              9.447528000009697,
+              9.37657899999067,
+              9.528219000003446,
+              9.742555999991964,
+              9.203092999996443,
+              9.410712999965654,
+              9.493188999954327,
+              9.688378999953784,
+              9.230155000068407,
+              9.102538999968601,
+              9.043217999987974,
+              10.246126000083677,
+              10.12062799998148,
+              9.941897999965477,
+              10.510395999972388,
+              9.585843000081695,
+              9.779731999969954,
+              9.345393999979024,
+              9.9739720000116,
+              10.09670099995219,
+              9.172990000024583,
+              9.488796000027833,
+              9.767230999955245,
+              10.169517999997879,
+              9.95712199994614,
+              10.188619000018662,
+              10.427856999967844,
+              9.931516000051488,
+              11.571157999924253,
+              9.88716699998804,
+              10.546599000008428,
+              10.5536870000833,
+              9.968257999958041,
+              9.693713000046955,
+              9.618671999987782,
+              9.690469999895868,
+              9.91570300004696,
+              10.014887000011186,
+              10.52042700007405,
+              10.684381000032772,
+              9.932793999951173,
+              9.78686700000253,
+              9.73443199995927,
+              9.397764000027564,
+              10.071505000041725,
+              9.778219999930116,
+              9.920636000060767,
+              9.447627999975339,
+              10.198991000038404,
+              10.96695900002942,
+              10.37700299991684,
+              11.27559700000802,
+              10.464685999977519,
+              9.98746300001585,
+              10.021709999932682,
+              10.027128999922752,
+              10.29551299996001,
+              9.820263000051455,
+              9.710955999935322,
+              9.436037999989821,
+              9.695999999962623,
+              9.466202999988127
+            ]
+          }
+        },
+        "insert_seconds": 6.468330006999963,
+        "index_seconds": 7.248540914000046,
+        "correctness_passed": true
+      }
+    },
+    "json-worklist": {
+      "binary.sha256": "565d13f2a24755e5f7dcea1a97f9675205334a6864735a7ba30ae22422afea53",
+      "semantics.json": {
+        "passed": true,
+        "checks": [
+          "native_mixed_jsonl_types",
+          "wide_generated_column_dependencies",
+          "wide_generated_index_update",
+          "wide_generated_index_rollback",
+          "copied_generated_column_dependencies",
+          "missing_input_skips_model_lookup",
+          "null_dimension",
+          "indexed_lob_noop_preserves_vectors",
+          "batch_noop_preserves_distinct_vectors",
+          "equal_lob_literal_preserves_vector",
+          "case_change_invalidates_lob",
+          "mixed_rows_invalidate_independently",
+          "noop_retains_pending_request_identity",
+          "batch_changes_keep_distinct_request_ids",
+          "indexed_rollback_restores_vector"
+        ]
+      },
+      "json-probe.json": {
+        "passed": true,
+        "rows": 20000,
+        "checks": [
+          "scalar_constant",
+          "array_constant",
+          "object_constant",
+          "constant_path",
+          "changing_path",
+          "changing_candidate",
+          "unicode",
+          "empty_array",
+          "correlated_parameter",
+          "sql_null_candidate",
+          "sql_null_target",
+          "json_null",
+          "nested_array",
+          "null_then_value",
+          "prepared_reexecute_0",
+          "prepared_reexecute_1",
+          "prepared_reexecute_2",
+          "prepared_reexecute_3",
+          "prepared_reexecute_4",
+          "prepared_reexecute_5",
+          "malformed_candidate",
+          "malformed_path",
+          "wildcard_path",
+          "after_error"
+        ],
+        "expected_error_codes": {
+          "malformed_candidate": 3141,
+          "malformed_path": 3143,
+          "wildcard_path": 3149
+        },
+        "diagnostic_sql_scans": {
+          "scalar_constant": {
+            "milliseconds": [
+              10.673683000050005,
+              10.168118000024151,
+              9.954024000080608,
+              10.06954100000712,
+              10.010544000010668,
+              10.027134999972986,
+              10.012633999963327
+            ],
+            "median_ms": 10.027134999972986,
+            "rows_per_second": 1994587.6863185626
+          },
+          "array_constant": {
+            "milliseconds": [
+              15.695333000053324,
+              15.76697999996668,
+              15.465491999975711,
+              15.987217999963832,
+              15.618060999941008,
+              15.546951000033005,
+              15.409599000008711
+            ],
+            "median_ms": 15.618060999941008,
+            "rows_per_second": 1280568.695440205
+          },
+          "object_constant": {
+            "milliseconds": [
+              15.994430999967335,
+              16.10022400006983,
+              16.126693000046544,
+              15.730557999972916,
+              15.807018000032258,
+              15.64470000005258,
+              15.729991000057453
+            ],
+            "median_ms": 15.807018000032258,
+            "rows_per_second": 1265260.7847956638
+          },
+          "constant_path": {
+            "milliseconds": [
+              12.993413000003784,
+              13.287717000025623,
+              13.405286999955024,
+              13.109037000049284,
+              13.229989000024034,
+              13.048391999973319,
+              13.735735999944154
+            ],
+            "median_ms": 13.229989000024034,
+            "rows_per_second": 1511717.0543349406
+          },
+          "changing_path": {
+            "milliseconds": [
+              12.011072000063905,
+              12.342636999960632,
+              11.896655999976247,
+              12.272840000036922,
+              11.67785300003743,
+              12.066220000065186,
+              12.030510999920807
+            ],
+            "median_ms": 12.030510999920807,
+            "rows_per_second": 1662439.7750130193
+          },
+          "changing_candidate": {
+            "milliseconds": [
+              11.50024100002156,
+              11.656854999955613,
+              11.661692999950901,
+              11.570085000016661,
+              11.788485000010951,
+              11.644517000036103,
+              11.706701000093744
+            ],
+            "median_ms": 11.656854999955613,
+            "rows_per_second": 1715728.6420802316
+          },
+          "unicode": {
+            "milliseconds": [
+              10.593185000061567,
+              10.71054399994864,
+              10.959879000097317,
+              10.954338999908941,
+              10.731963000012001,
+              10.567717000071752,
+              10.582686000020658
+            ],
+            "median_ms": 10.71054399994864,
+            "rows_per_second": 1867318.7841902245
+          },
+          "empty_array": {
+            "milliseconds": [
+              5.827474000057009,
+              6.422831000008955,
+              6.497232000015174,
+              5.839805999926284,
+              5.7620630000201345,
+              5.976013999998031,
+              5.748826000058216
+            ],
+            "median_ms": 5.839805999926284,
+            "rows_per_second": 3424771.302377589
+          }
+        }
+      },
+      "vector-probe.json": {
+        "rows": 20000,
+        "dimensions": 384,
+        "queries": 32,
+        "repetitions": 3,
+        "seed": 20261205,
+        "measurements": {
+          "selectivity_1_in_1": {
+            "count": 20000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 0.5402064999771028,
+            "p99_ms": 0.8161140999163763,
+            "plan_median_ms": 1.2482979999504096,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "========================================================"
+              ],
+              [
+                "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "--------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+              ],
+              [
+                "========================================================"
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+              ],
+              [
+                "      access([docs.id]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, "
+              ],
+              [
+                "      range_key([docs.__vid_1796434911138402], [docs.__type_18_1796434911617569]), range(MIN,MIN ; MAX,MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              0.6503109999584922,
+              0.40531500008000876,
+              0.3886060000013458,
+              0.6517770000300516,
+              0.5013740000094913,
+              0.4014240000742575,
+              0.7195729999693867,
+              0.4747699999825272,
+              0.5168559999901845,
+              0.7150799999635638,
+              0.4274540000324123,
+              0.4124459999275132,
+              0.6776710000622188,
+              0.4839829999809808,
+              0.48162699999920733,
+              0.6006700000398268,
+              0.45340399992710445,
+              0.4432770000448727,
+              0.6989600000224527,
+              0.4679669999632097,
+              0.4331689999617083,
+              0.8117690000517541,
+              0.5243599999857906,
+              0.5579639999950814,
+              0.8160069999121333,
+              0.4641059999812569,
+              0.440705000073649,
+              0.7091160000527452,
+              0.5487359999278851,
+              0.5059689999598049,
+              0.714189000063925,
+              0.4640570000447042,
+              0.4320000000461732,
+              0.6426120000924129,
+              0.5693040000096516,
+              0.48072300000967516,
+              0.685490000023492,
+              0.4367020000017874,
+              0.4161040000099092,
+              0.6573699999989913,
+              0.539257000014004,
+              0.4994139999325853,
+              0.7801220000374087,
+              0.5962649998991765,
+              0.5841760000748764,
+              0.6508299999268274,
+              0.4984709999007464,
+              0.5362050000030649,
+              0.6150290000732639,
+              0.4007600000477396,
+              0.5330099999127924,
+              0.6055970000033994,
+              0.4053260000773662,
+              0.44455800002651813,
+              0.7871100000329534,
+              0.6795330000386457,
+              0.4830650000258174,
+              0.7083169999759775,
+              0.5163710000033461,
+              0.5071749999387976,
+              0.7348770000135119,
+              0.5411559999402016,
+              0.7278860000496934,
+              0.8181489999969926,
+              0.5809609999687382,
+              0.47306199996910436,
+              0.6451299999525872,
+              0.5905980000306954,
+              0.4224609999710083,
+              0.6337089999988166,
+              0.4760749999377367,
+              0.46240599999691767,
+              0.6492979999848103,
+              0.48366900000473834,
+              0.5083150000473324,
+              0.6215290000000095,
+              0.43562000007568713,
+              0.5682030000571103,
+              0.7461550000016359,
+              0.45451200003299164,
+              0.4354090000333599,
+              0.7352840000294236,
+              0.5694789999779459,
+              0.5113239999445796,
+              0.612332999935461,
+              0.6377359999305554,
+              0.5911910000122589,
+              0.812698000004275,
+              0.5154110000376022,
+              0.43823400005749136,
+              0.6615370000417897,
+              0.6729279999717619,
+              0.6050829999821872,
+              0.6101180000541717,
+              0.4273890000376923,
+              0.44362400001318747
+            ]
+          },
+          "selectivity_1_in_10": {
+            "count": 2000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 9.378552000043783,
+            "p99_ms": 10.9976123500644,
+            "plan_median_ms": 1.268892999974014,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              10.40647499996794,
+              10.84717800006274,
+              9.984903999907146,
+              9.677762000023904,
+              9.741344000076424,
+              9.695512000007511,
+              10.391159999926458,
+              10.574326999972072,
+              9.924790000013672,
+              9.390922999955365,
+              9.127940999974271,
+              9.266677000027812,
+              9.271254999930534,
+              9.786869999970804,
+              9.21932200003539,
+              9.216189999960989,
+              9.123300000055679,
+              8.85413299999982,
+              9.405483000023196,
+              8.823215000006712,
+              8.835967999971217,
+              9.260107999921274,
+              9.038241999974161,
+              8.86508300004607,
+              9.367042000008041,
+              9.191105000013522,
+              9.74466900004245,
+              9.92168400000537,
+              8.838412000045537,
+              10.13401700004124,
+              10.445892000007007,
+              10.422588999972504,
+              10.254107000037038,
+              9.534220999967147,
+              10.8436680000068,
+              9.298652999973456,
+              9.890358000006927,
+              9.92725099990821,
+              9.239102000037747,
+              9.166111000013188,
+              8.708057999911034,
+              9.19205000002421,
+              9.521684999981517,
+              8.913058999951318,
+              9.63843799991082,
+              9.569962000000487,
+              9.833193999952528,
+              9.604914999954417,
+              10.293223000076068,
+              9.939604999999574,
+              9.288251000043601,
+              10.380091999991237,
+              9.134335999988252,
+              8.900703999984216,
+              9.618606000003638,
+              9.57188799998221,
+              9.152115000006233,
+              8.868906000088828,
+              8.770980999997846,
+              8.906256999921425,
+              8.991175999994994,
+              9.040086000027259,
+              8.99517800007743,
+              9.07990999996855,
+              8.882269999958226,
+              9.242486999937682,
+              10.982812000065678,
+              9.743184000058136,
+              10.454716000026565,
+              9.069881999948848,
+              8.776372999932391,
+              8.912270999985594,
+              9.570599999960905,
+              10.437262999971608,
+              9.466934999977639,
+              9.530214999927011,
+              9.390062000079524,
+              9.415977000003295,
+              9.354488000099082,
+              9.312085000033221,
+              9.485684999958721,
+              9.396192999929553,
+              9.354763000033017,
+              9.285999999974592,
+              8.900104999952418,
+              9.201906999919629,
+              9.83468099991569,
+              10.188629000026594,
+              11.27881900004013,
+              10.283199000014065,
+              9.457801000053223,
+              8.740977999991628,
+              8.729576000064299,
+              8.771591000027001,
+              8.96565699997609,
+              8.961017000046922
+            ]
+          },
+          "selectivity_1_in_100": {
+            "count": 200,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 7.999776499957534,
+            "p99_ms": 10.39467595000474,
+            "plan_median_ms": 1.2283130000696474,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              7.468654000035713,
+              7.472006000057263,
+              7.4427069999956075,
+              7.486544000016693,
+              8.652108999967822,
+              7.7263749999474385,
+              8.003280999901108,
+              8.245102000046245,
+              7.522015999938958,
+              7.857129999933932,
+              8.22546599999896,
+              7.895431999941138,
+              8.191436000061003,
+              7.563953999920159,
+              8.348253999997723,
+              8.949808000011217,
+              8.858347000000322,
+              9.034497000016017,
+              7.9531180000458335,
+              7.899768000015683,
+              8.510871999988012,
+              8.040166999990106,
+              7.480740000005426,
+              7.928580999987389,
+              7.843890999993164,
+              7.897804999970504,
+              7.604661999948803,
+              7.449668000049314,
+              7.4425579999797264,
+              7.441461999974308,
+              7.3714590000690805,
+              7.973205999974198,
+              8.109139999987747,
+              7.687554999961321,
+              8.570925999947576,
+              7.7736420000746875,
+              7.415237000031993,
+              8.181117999924936,
+              7.814938000024085,
+              7.457905000023857,
+              7.6738879999993515,
+              7.584597000004578,
+              8.787761000007777,
+              10.383767000007538,
+              9.616217000029792,
+              9.633385000029193,
+              9.685498999942865,
+              8.181441000033374,
+              10.601945999951568,
+              8.901160999926105,
+              8.101899000052981,
+              8.557049999922128,
+              8.402574999990975,
+              7.948158999965926,
+              8.54773399998976,
+              7.887981000067157,
+              7.624018999990767,
+              8.529133000024558,
+              7.929066999963652,
+              7.789999999999964,
+              8.054377999997087,
+              8.567797000068822,
+              7.986306000020704,
+              8.412222000060865,
+              8.348807000061242,
+              8.111236999980065,
+              8.046003999993445,
+              7.895267999970201,
+              8.0748450000101,
+              8.277233000058004,
+              8.538644000054774,
+              7.812906000026487,
+              8.280538000008164,
+              7.93272699991121,
+              7.823112999972182,
+              8.037267999952746,
+              7.838709999987259,
+              8.153865000053884,
+              8.104137000032097,
+              7.99627200001396,
+              7.91319300003579,
+              8.417215000008582,
+              8.246645999975044,
+              7.92093699999441,
+              7.977297000024919,
+              8.127514999955565,
+              8.351879000088047,
+              7.693489999951453,
+              7.983778999914648,
+              7.848015000035957,
+              8.247703000051843,
+              7.897019000097316,
+              8.286679999969238,
+              7.706846000019141,
+              9.322955000016009,
+              8.473730999980944
+            ]
+          },
+          "selectivity_1_in_1000": {
+            "count": 20,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 7.656142999962867,
+            "p99_ms": 9.33735579999961,
+            "plan_median_ms": 1.2757519999695432,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              8.422078999956284,
+              7.7572569999802,
+              8.576777000030233,
+              7.81957800006694,
+              7.815673999971295,
+              7.680730000060976,
+              8.716035000020383,
+              8.703960999923765,
+              10.228395000012824,
+              9.135919000073045,
+              9.290458999998918,
+              8.693744999959563,
+              7.656290999989324,
+              7.8778849999707745,
+              7.353022999950554,
+              8.491369000012128,
+              7.655994999936411,
+              7.47774500007381,
+              7.708077999950547,
+              7.324830000015936,
+              7.7682760000925555,
+              7.599161000030108,
+              7.718380000028446,
+              7.775160000051073,
+              7.516613000007055,
+              7.310254000003624,
+              7.389676999991934,
+              7.928144000061366,
+              8.143498999970689,
+              7.451315000025716,
+              7.323388000031628,
+              7.708196999942629,
+              8.144748999939111,
+              7.8285849999701895,
+              7.421561999990445,
+              7.338475999972616,
+              7.9383040000493565,
+              7.47268999998596,
+              7.291360999943208,
+              7.640127999934521,
+              7.517993999954342,
+              7.378860999892822,
+              7.980597000027956,
+              7.53931700000976,
+              7.35038599998461,
+              7.67800599999191,
+              7.353128000090692,
+              7.279778999986775,
+              7.244165000088287,
+              7.4812819999579006,
+              7.530211000016607,
+              7.410926000034124,
+              8.85067700005493,
+              8.336715000041295,
+              7.316453999919759,
+              7.510002000003624,
+              8.153588000027412,
+              7.659653000018807,
+              7.274765000033767,
+              7.987530999912451,
+              7.256235999989258,
+              7.541846999970403,
+              7.80535699993834,
+              7.814811000002919,
+              7.373331999929178,
+              7.583841000041502,
+              7.677030999957424,
+              7.44630499991672,
+              7.358895000038501,
+              7.876046999967912,
+              7.597328999963793,
+              7.7639370000497365,
+              7.462303000011161,
+              7.273671999996623,
+              7.554099000003589,
+              8.140493000041715,
+              7.596551999995427,
+              7.523762999994688,
+              7.681743999910395,
+              8.300557999973535,
+              7.5940030000083425,
+              8.135561000017333,
+              8.272716999954355,
+              8.114367999951355,
+              7.535699000072782,
+              7.394384999997783,
+              7.224457999996048,
+              7.423759000062091,
+              7.787579999899208,
+              7.504674999950112,
+              7.641149999926711,
+              7.7104279999957726,
+              7.7771659999825715,
+              7.393413000045257,
+              8.838199999900098,
+              8.074571999941327
+            ]
+          }
+        },
+        "insert_seconds": 6.176664684000002,
+        "index_seconds": 7.048233805999985,
+        "correctness_passed": true
+      }
+    },
+    "final": {
+      "binary.sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+      "semantics.json": {
+        "passed": true,
+        "checks": [
+          "native_mixed_jsonl_types",
+          "wide_generated_column_dependencies",
+          "wide_generated_index_update",
+          "wide_generated_index_rollback",
+          "copied_generated_column_dependencies",
+          "missing_input_skips_model_lookup",
+          "null_dimension",
+          "indexed_lob_noop_preserves_vectors",
+          "batch_noop_preserves_distinct_vectors",
+          "equal_lob_literal_preserves_vector",
+          "case_change_invalidates_lob",
+          "mixed_rows_invalidate_independently",
+          "noop_retains_pending_request_identity",
+          "batch_changes_keep_distinct_request_ids",
+          "indexed_rollback_restores_vector"
+        ]
+      },
+      "json-probe.json": {
+        "passed": true,
+        "rows": 20000,
+        "checks": [
+          "scalar_constant",
+          "array_constant",
+          "object_constant",
+          "constant_path",
+          "changing_path",
+          "changing_candidate",
+          "unicode",
+          "empty_array",
+          "correlated_parameter",
+          "sql_null_candidate",
+          "sql_null_target",
+          "json_null",
+          "nested_array",
+          "null_then_value",
+          "prepared_reexecute_0",
+          "prepared_reexecute_1",
+          "prepared_reexecute_2",
+          "prepared_reexecute_3",
+          "prepared_reexecute_4",
+          "prepared_reexecute_5",
+          "malformed_candidate",
+          "malformed_path",
+          "wildcard_path",
+          "after_error"
+        ],
+        "expected_error_codes": {
+          "malformed_candidate": 3141,
+          "malformed_path": 3143,
+          "wildcard_path": 3149
+        },
+        "diagnostic_sql_scans": {
+          "scalar_constant": {
+            "milliseconds": [
+              10.587739000015972,
+              10.587386999986848,
+              10.41969200002768,
+              10.459120000064104,
+              10.698512999965715,
+              10.586409000097774,
+              10.576635999996142
+            ],
+            "median_ms": 10.586409000097774,
+            "rows_per_second": 1889214.7469283761
+          },
+          "array_constant": {
+            "milliseconds": [
+              16.086357999938627,
+              16.569588000038493,
+              16.150659999993877,
+              15.812265000022308,
+              16.518982999969012,
+              15.893559999994977,
+              15.848235000021305
+            ],
+            "median_ms": 16.086357999938627,
+            "rows_per_second": 1243289.500337883
+          },
+          "object_constant": {
+            "milliseconds": [
+              16.533503000005112,
+              16.63170800009084,
+              16.83798999999908,
+              16.466408000042065,
+              16.335984999955144,
+              16.62756600001103,
+              16.809753000075034
+            ],
+            "median_ms": 16.62756600001103,
+            "rows_per_second": 1202821.8682149108
+          },
+          "constant_path": {
+            "milliseconds": [
+              13.853027000095608,
+              13.500230999966334,
+              13.473877000024004,
+              13.971378999940498,
+              13.463297000043895,
+              13.503063000030124,
+              14.075369000011051
+            ],
+            "median_ms": 13.503063000030124,
+            "rows_per_second": 1481145.4260381798
+          },
+          "changing_path": {
+            "milliseconds": [
+              12.973488000056932,
+              12.343984999915847,
+              12.190812999961054,
+              12.260920000016995,
+              12.312014000031013,
+              12.509538000017528,
+              12.224464000041735
+            ],
+            "median_ms": 12.312014000031013,
+            "rows_per_second": 1624429.6018465883
+          },
+          "changing_candidate": {
+            "milliseconds": [
+              12.089306999996552,
+              11.797000999990814,
+              12.219879999975092,
+              11.996361000001343,
+              11.803318999909607,
+              11.94668499999807,
+              11.977865000062593
+            ],
+            "median_ms": 11.977865000062593,
+            "rows_per_second": 1669746.6535059032
+          },
+          "unicode": {
+            "milliseconds": [
+              11.122311000008267,
+              11.272667000071124,
+              10.776671999906284,
+              11.222666999969988,
+              11.150820000011663,
+              10.933463000014854,
+              11.146972999995342
+            ],
+            "median_ms": 11.146972999995342,
+            "rows_per_second": 1794209.06464996
+          },
+          "empty_array": {
+            "milliseconds": [
+              5.9787019999930635,
+              5.788958000039202,
+              5.860439000002771,
+              5.919658999914645,
+              5.871859999956541,
+              5.774103000021569,
+              6.113176999974712
+            ],
+            "median_ms": 5.871859999956541,
+            "rows_per_second": 3406075.757962217
+          }
+        }
+      },
+      "vector-probe.json": {
+        "rows": 20000,
+        "dimensions": 384,
+        "queries": 32,
+        "repetitions": 3,
+        "seed": 20261205,
+        "measurements": {
+          "selectivity_1_in_1": {
+            "count": 20000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 0.5330230001163727,
+            "p99_ms": 0.8436779000476233,
+            "plan_median_ms": 1.1983080000845803,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "========================================================"
+              ],
+              [
+                "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "--------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+              ],
+              [
+                "========================================================"
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+              ],
+              [
+                "      access([docs.id]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, "
+              ],
+              [
+                "      range_key([docs.__vid_1796435030182364], [docs.__type_18_1796435030649297]), range(MIN,MIN ; MAX,MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              0.6305249999059015,
+              0.5176700001356949,
+              0.4803639999408915,
+              0.6021149999924091,
+              0.5490069997904357,
+              0.4391390000364481,
+              0.6874059999972815,
+              0.4515880000326433,
+              0.4964639999798237,
+              0.6934069999715575,
+              0.6062080001356662,
+              0.4867400000421185,
+              0.701937000030739,
+              0.5129279998072889,
+              0.44184400007907243,
+              0.7021359999725973,
+              0.48339799991481414,
+              0.3937869998935639,
+              0.6217410000317614,
+              0.43911000011576107,
+              0.3672489999644313,
+              0.6180119999044109,
+              0.533393000068827,
+              0.5291620000207331,
+              0.6501789998765162,
+              0.4933699999583041,
+              0.4231590000927099,
+              0.6411290000869485,
+              0.4508100000748527,
+              0.456255000017336,
+              0.7068360000630491,
+              0.4796089999672404,
+              0.43930799984082114,
+              0.7225150000067515,
+              0.5886039998586057,
+              0.46393099978558894,
+              0.7251099998484278,
+              0.49085299997386755,
+              0.51591900000858,
+              0.6908230000135518,
+              0.5317179998201027,
+              0.5423089999112563,
+              0.839730000052441,
+              0.5876029999853927,
+              0.5419659999006399,
+              0.5819660000270233,
+              0.4073559998687415,
+              0.47086400013540697,
+              0.6961950000459183,
+              0.6077870000353869,
+              0.5947470001501642,
+              0.606867999977112,
+              0.5438169998797093,
+              0.5326530001639185,
+              0.7336609999128996,
+              0.4974619998847629,
+              0.4705690000719187,
+              0.677726000049006,
+              0.45268700000633544,
+              0.4955100000643142,
+              0.7554069998150226,
+              0.6121439998878486,
+              0.4955360000167275,
+              0.7893130000411475,
+              0.5565110000134155,
+              0.4461749999791209,
+              0.7093960000474908,
+              0.46204399995986023,
+              0.4957439998634072,
+              0.7487059999675694,
+              0.611322000168002,
+              0.5398769999374053,
+              0.9186879999560915,
+              0.5788109999684821,
+              0.5255440000837552,
+              0.6698839999899064,
+              0.5549810000502475,
+              0.42386599989185925,
+              0.5823419999160251,
+              0.43276400015201943,
+              0.3965660000631033,
+              0.5740479998621595,
+              0.46417700013989815,
+              0.3997259998413938,
+              0.6145290001313697,
+              0.42977799989785126,
+              0.41041000008590345,
+              0.6063169998924423,
+              0.4478330001802533,
+              0.3834910000932723,
+              0.5936620000284165,
+              0.40727199984758045,
+              0.40697200006434286,
+              0.6417239999336743,
+              0.46497699986502994,
+              0.40758099999038677
+            ]
+          },
+          "selectivity_1_in_10": {
+            "count": 2000,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 9.490883000012218,
+            "p99_ms": 10.827074649967015,
+            "plan_median_ms": 1.2162500001977605,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              9.788021999838747,
+              9.562661000018124,
+              9.376253000027646,
+              9.427384999980859,
+              9.680084000137867,
+              9.320283000079144,
+              10.169538000127432,
+              9.406815000147617,
+              9.601268999858803,
+              9.57758799995645,
+              8.942047000118691,
+              9.21883799992429,
+              9.171469999955661,
+              9.001497999861385,
+              9.585492000041995,
+              9.682429000122283,
+              9.243541999921945,
+              9.386059000007663,
+              9.573592999913672,
+              8.809755999891422,
+              9.039186999871163,
+              8.814372999950137,
+              9.597380999821326,
+              10.61159799996858,
+              10.399506999874575,
+              9.664184000030218,
+              10.076108000021122,
+              9.15892799980611,
+              9.185169000147653,
+              9.494549999999435,
+              9.078677999923457,
+              9.42564100000709,
+              9.475379000150497,
+              9.019492000106766,
+              9.440009999934773,
+              8.874963999915053,
+              9.541659999968033,
+              9.428872999933446,
+              9.7642180001003,
+              9.714695999946343,
+              9.04691300002014,
+              9.226672999830043,
+              9.46853799996461,
+              8.800262000022485,
+              9.243766000054165,
+              9.696664000102828,
+              10.032311000031768,
+              11.2895090001075,
+              10.552311000083137,
+              10.207084000057876,
+              9.452111999962653,
+              10.100490000013451,
+              9.502146000158973,
+              8.705772999974215,
+              9.216488999982175,
+              8.60385100008898,
+              8.882295999910639,
+              9.185771999909775,
+              8.729858999913631,
+              9.586516000126721,
+              9.312173000125767,
+              9.809448999931192,
+              9.411634000116464,
+              9.498061000158486,
+              9.744298999976309,
+              9.462786999847594,
+              9.912723999832451,
+              9.805779000089387,
+              9.270609000168406,
+              10.240135999993072,
+              9.422542000038447,
+              9.172202999934598,
+              10.110804999840184,
+              9.466465999821594,
+              10.802735999959623,
+              9.487216000025,
+              9.25508299997091,
+              9.966381999902296,
+              9.667609000189259,
+              9.694580999848768,
+              10.358726999811552,
+              9.607533999997031,
+              9.849327000210906,
+              9.318798999856881,
+              9.2526700000235,
+              10.763422000081846,
+              9.928792000209796,
+              9.503134000169666,
+              9.866716000033193,
+              9.36005399989881,
+              9.444609999945897,
+              9.872129999848767,
+              9.28109400001631,
+              10.038315999963743,
+              9.597747000043455,
+              9.745283000029303
+            ]
+          },
+          "selectivity_1_in_100": {
+            "count": 200,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 8.186812000076316,
+            "p99_ms": 10.089893550048144,
+            "plan_median_ms": 1.2520420000328158,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              8.311002000027656,
+              7.787648999965313,
+              7.746935000113808,
+              8.376461999887397,
+              7.804004000036002,
+              7.978041000114899,
+              8.468881999988298,
+              8.009446999949432,
+              8.087671000112095,
+              8.204718000115463,
+              7.971477999944909,
+              9.08511600005113,
+              9.17097499996089,
+              10.42172000006758,
+              10.072429000047123,
+              9.754911000072752,
+              8.640364000029876,
+              8.086962999868774,
+              8.675291999907131,
+              7.971262999944884,
+              9.737626000060118,
+              8.12434099998427,
+              8.189655000023777,
+              8.17579499994281,
+              9.318108000115899,
+              8.501308000177232,
+              8.742508000068483,
+              7.718731000068146,
+              8.127047000016319,
+              7.815856999968673,
+              8.201963000146861,
+              8.183969000128855,
+              7.844940000040879,
+              8.699167000031593,
+              7.88867799997206,
+              7.887969000194062,
+              8.291906000067684,
+              8.3116659998268,
+              7.997330000080183,
+              8.651597000152833,
+              7.849069000030795,
+              7.797334000088085,
+              7.85919300005844,
+              7.808985999872675,
+              8.047690000012153,
+              7.817481000074622,
+              7.757160999972257,
+              8.178961999874446,
+              8.510311999998521,
+              7.952111000122386,
+              8.8869229998636,
+              8.051456999965012,
+              7.871437000176229,
+              8.108871000104045,
+              9.17922600001475,
+              9.069685999975263,
+              8.830751000004966,
+              8.999721000009231,
+              8.30116299994188,
+              7.68759599986879,
+              7.833929000071294,
+              7.764563000137059,
+              7.722279999825332,
+              9.495290000131718,
+              7.943313000168928,
+              8.48699400012265,
+              8.542375999923024,
+              7.97271900000851,
+              8.820937999871603,
+              8.808769000097527,
+              8.959722999861697,
+              8.351827000069534,
+              9.021261000043523,
+              8.318370000097275,
+              8.100546999912694,
+              8.402298999953928,
+              9.642220999921847,
+              8.349815999963539,
+              8.34320899980412,
+              8.24852000005194,
+              7.985216999941258,
+              8.031709999841041,
+              7.8474879999248515,
+              7.7270219999263645,
+              7.9037600000901875,
+              8.260151000058613,
+              7.819429999926797,
+              8.478675000105795,
+              7.806274000131452,
+              8.210200000121404,
+              8.67907700012438,
+              8.039328999984718,
+              8.355962999985422,
+              8.005706999938411,
+              8.599928999956319,
+              8.061903999987408
+            ]
+          },
+          "selectivity_1_in_1000": {
+            "count": 20,
+            "mean_recall": 1.0,
+            "minimum_recall": 1.0,
+            "median_ms": 7.978266999998596,
+            "p99_ms": 9.531560049993004,
+            "plan_median_ms": 1.2524809999376885,
+            "exact_reference_checks": 3,
+            "plan": [
+              [
+                "======================================================================="
+              ],
+              [
+                "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+              ],
+              [
+                "-----------------------------------------------------------------------"
+              ],
+              [
+                "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+              ],
+              [
+                "======================================================================="
+              ],
+              [
+                "Outputs & filters:"
+              ],
+              [
+                "-------------------------------------"
+              ],
+              [
+                "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+              ],
+              [
+                "      access([docs.id], [docs.tags]), partitions(p0)"
+              ],
+              [
+                "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+              ],
+              [
+                "      range_key([docs.id]), range(MIN ; MAX)always true"
+              ]
+            ],
+            "milliseconds": [
+              8.585889999949359,
+              8.379181999998764,
+              7.732665000048655,
+              7.864274999974441,
+              7.58710000013707,
+              8.160863000057361,
+              7.961427000054755,
+              7.635308999851986,
+              8.200262999935148,
+              8.264748999863514,
+              8.13366399984261,
+              8.14187000014499,
+              7.6402170000164915,
+              7.742899000049874,
+              8.182926000017687,
+              8.330698999998276,
+              8.611928999926022,
+              8.735260000094058,
+              9.426814000107697,
+              8.225901000059821,
+              9.241652999889993,
+              8.86234999984481,
+              8.488179999858403,
+              8.126609999862922,
+              8.692926999856354,
+              7.809378999809269,
+              8.070067000062409,
+              7.6708189999408205,
+              9.175185000003694,
+              7.965172000012899,
+              9.530241999982536,
+              8.264190999852872,
+              7.977028999903268,
+              7.741338999949221,
+              8.73796299993046,
+              8.071507000067868,
+              7.414255999947272,
+              9.249473999943802,
+              9.46439500012275,
+              8.906092000188437,
+              7.965965000039432,
+              7.877649000192832,
+              7.759135000014794,
+              7.725256999947305,
+              7.7700759998151625,
+              7.992908000005627,
+              8.522710999841365,
+              8.32479600012448,
+              7.865263000212508,
+              7.768059999989418,
+              7.641540999884455,
+              7.620625000072323,
+              7.81902399990031,
+              7.962700000007317,
+              7.749511999918468,
+              7.678521999878285,
+              7.736912999916967,
+              7.682373000079679,
+              7.880129999875862,
+              8.217093999974168,
+              7.685425999852669,
+              7.575849999966522,
+              7.743960999960109,
+              7.93269800010421,
+              7.698374000028707,
+              8.116598000015074,
+              7.725878999963243,
+              7.715800999903877,
+              8.478929999910179,
+              7.983183000078498,
+              8.214606999899843,
+              7.947545999968497,
+              7.6164570000401,
+              7.6806419999684294,
+              7.979505000093923,
+              7.655061000150454,
+              7.6765720000366855,
+              7.672643999967477,
+              8.022473999972135,
+              8.105462999992596,
+              7.649363999917114,
+              7.618179000019154,
+              7.488719999855675,
+              7.4736690000918315,
+              8.036093000100664,
+              8.085049000101208,
+              8.022588000130781,
+              9.556603000191899,
+              8.508965999908469,
+              7.79218699994999,
+              8.122131999925841,
+              7.650943000044208,
+              8.209974999999758,
+              8.429134999914822,
+              8.23015200012378,
+              9.267732000125761
+            ]
+          }
+        },
+        "insert_seconds": 6.216685592999966,
+        "index_seconds": 6.843474085000139,
+        "correctness_passed": true
+      }
+    }
+  },
+  "verification": {
+    "official": {
+      "case_count": 8,
+      "cases": [
+        "multimodal_search.ai_dependency_rollback",
+        "multimodal_search.file_import_formats",
+        "multimodal_search.filter_boundaries",
+        "multimodal_search.rrf_reference",
+        "multimodal_search.typed_embedding_input",
+        "multimodal_search.vector_ann",
+        "multimodal_search.vector_routes",
+        "multimodal_search.vector_transaction"
+      ],
+      "error": null,
+      "failed_cases": [],
+      "slice_count": 1,
+      "slice_index": 0,
+      "success": true
+    },
+    "regression": {
+      "case_count": 7,
+      "cases": [
+        "ai_function.ai_column_retry_strict",
+        "ai_function.ai_column_t1_dml",
+        "ai_function.ai_column_vector_index",
+        "ai_function.ai_column_worker",
+        "vector_index.vector_index_basic",
+        "vector_index.vector_index_rebuild",
+        "vector_index.vector_index_rr_snapshot"
+      ],
+      "error": null,
+      "failed_cases": [],
+      "slice_count": 1,
+      "slice_index": 0,
+      "success": true
+    },
+    "rust_native_log": "/home/fbd2451702/seekdb-final-perf/build/testlogs/rust/json/test/test.log",
+    "rust_native_passed": true,
+    "compiled_source": {
+      "normalization": "CRLF to LF only",
+      "files": {
+        "rust/json/src/compare.rs": "2f509871ce8ddd0fabb1fea97c51cc3f0defce7d0edc7f32f452d1b62f5f2a1f",
+        "src/share/schema/ob_column_schema.cpp": "08e6bf9f3cd83c8e168115bde63c4a30b7a1a88d225d3d52f334d5c8ae8f6043",
+        "src/sql/engine/basic/ob_file_scan_op.cpp": "88d3f0282a83151a9c5ca754268d2586e5571496e881c6de30540051423137fb",
+        "src/sql/engine/basic/ob_file_scan_utils.cpp": "a9ca8daf6c3ccc745b26c25f21970d152424547e9c5d2c7c05b955a378dfc93d",
+        "src/sql/engine/dml/ob_dml_service.cpp": "10b0eebdb20ee1212125b69c0c34cdbcbc6e7c699d95b69b2294042228d3351f",
+        "src/sql/engine/expr/ob_expr_ai/ob_ai_func_utils.cpp": "8415fe29ddc2f4e4b1a9a06af541c110a1cfb5fd5668410f2c0a97fb1e2f2ea2",
+        "src/sql/engine/expr/ob_expr_ai/ob_ai_func_utils.h": "657f0ad35daf1b478c52da011dddb01b950cd698c8fdb2dda42e419a9c115a53",
+        "src/sql/engine/expr/ob_expr_ai/ob_expr_ai_embed.cpp": "8c8248a6f0596d66248ff6f15f63ffdca8c5d23e10690cbec6be143dca7df372",
+        "src/sql/engine/expr/ob_expr_json_contains.cpp": "067b4ee3858e3b8d888f8c1c9d6c7374e44e48c44aeaa0b8c70f165878816eec",
+        "src/sql/ob_file_scan_common.h": "590d7868ac1683548529e8b723b3801c1c78bab7d910472ecd40bb72af92b390",
+        "src/sql/resolver/ddl/ob_ai_column_resolver.cpp": "8c50e04bf540469339024c2e6ee229ada97a2bd9e17dffe4a6f2e75ff3a3a269",
+        "src/sql/resolver/dml/ob_dml_resolver.cpp": "d4503966d7777cf5837631bdaecd82b38a44459cefd646af25716d4189e461fc",
+        "src/sql/resolver/dml/ob_select_resolver.cpp": "4f3e27cc7e89c07e11709797106f193c3850800fe5b8e4ab952c061ace20894e"
+      },
+      "all_match": true
+    }
+  },
+  "cpu_model": "Intel(R) Core(TM) i7-14700HX",
+  "memory_kib": 7978120,
+  "limitations": [
+    "The official public fixture is a development-only profile; its QPS sum is not the 40-point ranking score.",
+    "The published throughput.py sets contest_passed=False unconditionally; performance_passed reports the local gates.",
+    "Reference and optimized binaries include the same correctness fixes. The unpatched upstream did not pass all required correctness cases.",
+    "Three repetitions per binary show overlapping throughput ranges; the median difference alone does not establish a statistically significant end-to-end gain.",
+    "Synthetic 20000-row, 384-dimensional ANN/filter measurements isolate database latency and do not predict hidden-dataset ranking.",
+    "The 4-CPU restriction is a separate scheduling diagnostic, not a change to the submitted server configuration."
+  ],
+  "cpu4_comparison": {
+    "description": "One additional diagnostic round per binary, with the entire stack restricted to CPUs 0-3 equally. Separate from the three-round unrestricted comparison.",
+    "rounds": {
+      "correctness": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": null,
+        "scenarios": {
+          "static": {
+            "passed": false,
+            "rounds_completed": 1,
+            "query_qps": 74.8,
+            "p99_ms": 2395.0206589999966,
+            "ready_p99_ms": null,
+            "score": null,
+            "query_error_rate": 0.0025575447570332483,
+            "unfinished_query_rate": 0.04092071611253197,
+            "resource_peaks": {
+              "rss_bytes": 350576640,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": [
+              "query_error_rate"
+            ]
+          },
+          "update": {
+            "passed": false,
+            "rounds_completed": 1,
+            "query_qps": 74.5,
+            "p99_ms": 2294.2100090000113,
+            "ready_p99_ms": 2484.3915440000046,
+            "score": null,
+            "query_error_rate": 0.0025673940949935813,
+            "unfinished_query_rate": 0.0410783055198973,
+            "resource_peaks": {
+              "rss_bytes": 392712192,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": [
+              "query_error_rate"
+            ]
+          }
+        },
+        "performance_passed": false,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "raw_results": "/home/fbd2451702/seekdb-final-results/cpu4-correctness",
+        "runner_log": "/home/fbd2451702/seekdb-final-cpu4-correctness-stack.log",
+        "runner_log_sha256": "36a94881dc7f7c87620a04cf79bdeda9a274156d1a8feec1cc78a97040a04670",
+        "quality_checks": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_bucket_recall": 1.0,
+          "minimum_bucket_ndcg": 1.0
+        }
+      },
+      "final": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": null,
+        "scenarios": {
+          "static": {
+            "passed": false,
+            "rounds_completed": 1,
+            "query_qps": 76.8,
+            "p99_ms": 2259.5944139999915,
+            "ready_p99_ms": null,
+            "score": null,
+            "query_error_rate": 0.0018714909544603868,
+            "unfinished_query_rate": 0.039925140361821584,
+            "resource_peaks": {
+              "rss_bytes": 356954112,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": [
+              "query_error_rate"
+            ]
+          },
+          "update": {
+            "passed": false,
+            "rounds_completed": 1,
+            "query_qps": 72.85,
+            "p99_ms": 2273.9977100000033,
+            "ready_p99_ms": 1375.9950520000075,
+            "score": null,
+            "query_error_rate": 0.00327653997378768,
+            "unfinished_query_rate": 0.04193971166448231,
+            "resource_peaks": {
+              "rss_bytes": 386220032,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.0402
+            },
+            "reasons": [
+              "query_error_rate"
+            ]
+          }
+        },
+        "performance_passed": false,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "raw_results": "/home/fbd2451702/seekdb-final-results/cpu4-final",
+        "runner_log": "/home/fbd2451702/seekdb-final-cpu4-final-stack.log",
+        "runner_log_sha256": "fbc87675bca8753bbbc25c6363b6386ba83b7f22807e3bc88a1c9a3e40872b32",
+        "quality_checks": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_bucket_recall": 1.0,
+          "minimum_bucket_ndcg": 1.0
+        }
+      }
+    },
+    "all_passed": false,
+    "request_failures": {
+      "correctness": [
+        {
+          "scenario": "update-1",
+          "window": "window-1",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.1pct"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/all"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/all"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        }
+      ],
+      "final": [
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/all"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/all"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/1pct"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/1pct"
+        },
+        {
+          "scenario": "update-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-1",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/1pct"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-1",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/0.01pct"
+        },
+        {
+          "scenario": "static-1",
+          "window": "window-0",
+          "status": "ConnectionResetError",
+          "bucket": "text_image/all"
+        }
+      ]
+    },
+    "adopted": false
+  },
+  "fixture_integrity": {
+    "files": 30,
+    "all_published_sha256_match": true,
+    "clean_git_archive_verified": true,
+    "manifest_modified": false,
+    "change": "Restore CSV record CRLF bytes to published SHA-256; preserve embedded LF and disable Git text conversion for these CSVs"
+  },
+  "reproduce": [
+    "python3 -m venv .venv && .venv/bin/pip install PyMySQL==1.2.4 PyYAML==6.0.4 psutil==7.2.2 numpy==2.5.5",
+    "python3 build.py init",
+    "python3 build.py build -j4 --local_resources=memory=4600 --host_jvm_args=-Xmx1024m --config=line_tables_only seekdb",
+    "export LD_LIBRARY_PATH=\"$PWD/deps/3rd/usr/local/oceanbase/deps/devel/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"",
+    ".venv/bin/python tests/performance/restore_csv_fixture.py",
+    ".venv/bin/python tools/deploy/mysqltest.py run --suite multimodal_search --base-dir \"$PWD/build/mm-mysqltest-instance\" --work-dir \"$PWD/build/mm-mysqltest-results\" --port 2881",
+    ".venv/bin/python tools/deploy/mysqltest.py run --test-set ai_function.ai_column_t1_dml,ai_function.ai_column_worker,ai_function.ai_column_vector_index,ai_function.ai_column_retry_strict,vector_index.vector_index_basic,vector_index.vector_index_rr_snapshot,vector_index.vector_index_rebuild --base-dir \"$PWD/build/mm-regression-instance\" --work-dir \"$PWD/build/mm-regression-results\" --port 2881",
+    ".venv/bin/python tests/performance/multimodal_search/run_throughput_stack.py",
+    "python3 build.py test --config=line_tables_only //rust/json:test",
+    "With a local seekdb already running: .venv/bin/python tests/performance/final_semantics_probe.py --directory /tmp --output semantics.json",
+    "With a local seekdb already running: .venv/bin/python tests/performance/json_contains_probe.py --output json-probe.json",
+    "With a local seekdb already running: .venv/bin/python tests/performance/vector_filter_probe.py --output vector-probe.json"
+  ],
+  "comparison_complete": true,
+  "qps_sum_change_percent": 1.2836970474968012,
+  "micro_comparison": {
+    "json-probe.json": {
+      "scalar_constant": {
+        "reference_median_ms": 14.046848000020873,
+        "optimized_median_ms": 10.586409000097774,
+        "latency_reduction_percent": 24.63498572717493
+      },
+      "array_constant": {
+        "reference_median_ms": 23.016308000023855,
+        "optimized_median_ms": 16.086357999938627,
+        "latency_reduction_percent": 30.108868894516206
+      },
+      "object_constant": {
+        "reference_median_ms": 24.89744900003643,
+        "optimized_median_ms": 16.62756600001103,
+        "latency_reduction_percent": 33.215784476607624
+      },
+      "constant_path": {
+        "reference_median_ms": 16.645999999923333,
+        "optimized_median_ms": 13.503063000030124,
+        "latency_reduction_percent": 18.88103448220404
+      },
+      "changing_path": {
+        "reference_median_ms": 15.097827999966285,
+        "optimized_median_ms": 12.312014000031013,
+        "latency_reduction_percent": 18.451753457129684
+      },
+      "changing_candidate": {
+        "reference_median_ms": 13.136854999970637,
+        "optimized_median_ms": 11.977865000062593,
+        "latency_reduction_percent": 8.822431243327532
+      },
+      "unicode": {
+        "reference_median_ms": 14.465739000002031,
+        "optimized_median_ms": 11.146972999995342,
+        "latency_reduction_percent": 22.942249960449466
+      },
+      "empty_array": {
+        "reference_median_ms": 9.834971999907793,
+        "optimized_median_ms": 5.871859999956541,
+        "latency_reduction_percent": 40.29611878903577
+      }
+    },
+    "vector-probe.json": {
+      "selectivity_1_in_1": {
+        "reference_median_ms": 0.5405404999123675,
+        "optimized_median_ms": 0.5330230001163727,
+        "latency_reduction_percent": 1.3907375667898236
+      },
+      "selectivity_1_in_10": {
+        "reference_median_ms": 14.512225999965267,
+        "optimized_median_ms": 9.490883000012218,
+        "latency_reduction_percent": 34.600777302979346
+      },
+      "selectivity_1_in_100": {
+        "reference_median_ms": 12.549662000026274,
+        "optimized_median_ms": 8.186812000076316,
+        "latency_reduction_percent": 34.76468131126419
+      },
+      "selectivity_1_in_1000": {
+        "reference_median_ms": 12.14193450005041,
+        "optimized_median_ms": 7.978266999998596,
+        "latency_reduction_percent": 34.2916320297604
+      }
+    }
+  }
+}
