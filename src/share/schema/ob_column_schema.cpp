@@ -498,10 +498,14 @@ int ObColumnSchemaV2::get_cascaded_column_ids(ObIArray<uint64_t> &column_ids) co
 {
   int ret = OB_SUCCESS;
   if (column_ref_idxs_ != NULL) {
-    for (int64_t i = 0; OB_SUCC(ret) && i < column_ref_idxs_->bit_count(); ++i) {
-      if (column_ref_idxs_->has_member(i)) {
-        if (OB_FAIL(column_ids.push_back(i + OB_APP_MIN_COLUMN_ID))) {
-        }
+    // Generated columns normally depend on very few columns. Skip empty bitmap
+    // words instead of probing every possible user column during plan building.
+    int64_t index = -1;
+    while (OB_SUCC(ret)) {
+      if (OB_FAIL(column_ref_idxs_->find_next(index, index))) {
+      } else if (index < 0) {
+        break;
+      } else if (OB_FAIL(column_ids.push_back(index + OB_APP_MIN_COLUMN_ID))) {
       }
     }
   }

@@ -186,30 +186,35 @@ fn contains_with_state<C: ScalarComparator>(
     }
     let mut active = std::collections::HashSet::new();
     let depth_bound = target.traversal_limit();
-    let mut tasks = vec![Task::Value(target, candidate, 0)];
-    while let Some(task) = tasks.pop() {
+    let root_position = target.storage_offset();
+    // Keep the immediate step inline. Only nested traversal needs saved
+    // continuations or an active-container set; flat tag/ACL arrays allocate
+    // neither. The root remains active for the entire operation.
+    let mut tasks = Vec::new();
+    let mut pending = Some(Task::Value(target, candidate, 0));
+    while let Some(task) = pending.take().or_else(|| tasks.pop()) {
         match task {
             Task::Value(target, candidate, depth) => {
                 if depth > depth_bound {
                     return Err(BinaryError::new(BinaryErrorKind::InvalidDepth, target.storage_offset()).into());
                 }
                 let kind = target.json_type()?;
-                if kind.is_container() {
+                if kind.is_container() && depth != 0 {
                     let position = target.storage_offset();
-                    if !active.insert(position) {
+                    if position == root_position || !active.insert(position) {
                         return Err(BinaryError::new(BinaryErrorKind::InvalidDepth, position).into());
                     }
                     tasks.push(Task::Leave(position));
                 }
                 match kind {
-                    JsonType::Array => tasks.push(Task::ArrayCandidate(target, candidate, 0, depth)),
+                    JsonType::Array => pending = Some(Task::ArrayCandidate(target, candidate, 0, depth)),
                     JsonType::Object => {
                         if candidate.json_type()? != JsonType::Object {
                             *result = false;
                         } else if target.len()? == 0 && candidate.len()? == 0 {
                             *result = true;
                         } else if target.len()? != 0 && candidate.len()? != 0 {
-                            tasks.push(Task::Object(target, candidate, 0, depth));
+                            pending = Some(Task::Object(target, candidate, 0, depth));
                         }
                     }
                     _ => *result = equal_with(target, candidate, scalar)?,
@@ -221,7 +226,7 @@ fn contains_with_state<C: ScalarComparator>(
                 }
                 if let Some(child) = target.member(candidate.key(index)?)? {
                     tasks.push(Task::Object(target, candidate, index + 1, depth));
-                    tasks.push(Task::Value(child, candidate.value(index)?, depth + 1));
+                    pending = Some(Task::Value(child, candidate.value(index)?, depth + 1));
                 } else {
                     *result = false;
                 }
@@ -247,9 +252,9 @@ fn contains_with_state<C: ScalarComparator>(
                     }
                 }
                 if empty_object {
-                    tasks.push(Task::ArrayCandidate(target, candidate, index + 1, depth));
+                    pending = Some(Task::ArrayCandidate(target, candidate, index + 1, depth));
                 } else {
-                    tasks.push(Task::ArraySearch(target, candidate, index, 0, true, depth));
+                    pending = Some(Task::ArraySearch(target, candidate, index, 0, true, depth));
                 }
             }
             Task::ArraySearch(target, candidate, candidate_index, mut index, state, depth) => {
@@ -268,12 +273,12 @@ fn contains_with_state<C: ScalarComparator>(
                     if kind.is_container() {
                         *result = state;
                         tasks.push(Task::ArrayChild(target, candidate, candidate_index, index, depth));
-                        tasks.push(Task::Value(child, value, depth + 1));
+                        pending = Some(Task::Value(child, value, depth + 1));
                         scheduled = true;
                         break;
                     }
                     if equal_with(child, value, scalar)? {
-                        tasks.push(Task::ArrayCandidate(target, candidate, candidate_index + 1, depth));
+                        pending = Some(Task::ArrayCandidate(target, candidate, candidate_index + 1, depth));
                         scheduled = true;
                         break;
                     }
@@ -282,9 +287,9 @@ fn contains_with_state<C: ScalarComparator>(
             }
             Task::ArrayChild(target, candidate, candidate_index, index, depth) => {
                 if *result {
-                    tasks.push(Task::ArrayCandidate(target, candidate, candidate_index + 1, depth));
+                    pending = Some(Task::ArrayCandidate(target, candidate, candidate_index + 1, depth));
                 } else {
-                    tasks.push(Task::ArraySearch(target, candidate, candidate_index, index, false, depth));
+                    pending = Some(Task::ArraySearch(target, candidate, candidate_index, index, false, depth));
                 }
             }
             Task::Leave(position) => { active.remove(&position); }
@@ -360,8 +365,12 @@ pub fn order<C: ScalarComparator>(
         Entries(BinaryValue<'a>, BinaryValue<'b>, u64, u64, u64, usize),
     }
     let depth_bound = left.traversal_limit().min(right.traversal_limit());
-    let mut tasks = vec![Task::Pair(left, right, 0)];
-    while let Some(task) = tasks.pop() {
+    // This path is also used for every scalar element of a JSON array. Keep
+    // its first comparison on the stack; nested containers still use the
+    // iterative worklist and the same depth/error checks.
+    let mut tasks = Vec::new();
+    let mut first = Some(Task::Pair(left, right, 0));
+    while let Some(task) = first.take().or_else(|| tasks.pop()) {
         let (left, right, depth) = match task {
             Task::Pair(left, right, depth) => (left, right, depth),
             Task::Entries(left, right, index, count_a, count_b, depth) => {

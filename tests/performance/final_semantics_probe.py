@@ -77,6 +77,21 @@ def run(directory, mock_port):
                 assert [None if row[2] is None else json.loads(row[2]) for row in rows] == values, rows
                 assert [row[1] for row in rows] == ["STRING", "ARRAY", "OBJECT", "BOOLEAN", "UNSIGNED INTEGER", None], rows
                 checks.append("native_mixed_jsonl_types")
+                # References span several bitmap words, including the first
+                # and last source columns of a wider generated-column schema.
+                columns = ",".join(f"c{i} INT DEFAULT {i}" for i in range(129))
+                sql("CREATE TABLE wide(id INT PRIMARY KEY," + columns +
+                    ",g INT GENERATED ALWAYS AS(c0+c31+c32+c63+c64+c127+c128) STORED,KEY g_idx(g))")
+                sql("INSERT INTO wide(id) VALUES(1)")
+                check("wide_generated_column_dependencies", "SELECT g FROM wide", ((445,),))
+                sql("START TRANSACTION")
+                sql("UPDATE wide SET c32=c32+100,c128=c128+100 WHERE id=1")
+                check("wide_generated_index_update", "SELECT /*+ INDEX(wide g_idx) */ id FROM wide WHERE g=645", ((1,),))
+                sql("ROLLBACK")
+                check("wide_generated_index_rollback", "SELECT /*+ INDEX(wide g_idx) */ id FROM wide WHERE g=445", ((1,),))
+                sql("CREATE TABLE wide_copy LIKE wide")
+                sql("INSERT INTO wide_copy(id) VALUES(2)")
+                check("copied_generated_column_dependencies", "SELECT id,g FROM wide_copy", ((2, 445),))
                 sql("CALL DBMS_AI_SERVICE.CREATE_AI_MODEL(%s,%s)",
                     (name, json.dumps(dict(type="dense_embedding", model_name="mock-embed"))))
                 created_model = True
