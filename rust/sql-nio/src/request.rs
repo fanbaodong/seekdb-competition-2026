@@ -624,9 +624,9 @@ pub unsafe fn nio_prepare_commit(
 /// clone keeps Conn alive even when this commit clears REQUEST_BUSY and a
 /// concurrent close subsequently releases the connection-scoped owner before
 /// this function returns. The delivery callback may still be returning on the
-/// io thread; Rust retains the body for it. Empty responses complete inline;
-/// non-empty output is handed to the owning reactor so socket writes stay
-/// concentrated on the SQL-NIO threads.
+/// io thread; Rust retains the body for it. Empty responses and small plain
+/// TCP command responses can complete inline; other output is handed to the
+/// owning reactor.
 pub unsafe fn nio_commit_request(connection_handle: *mut NioConnectionHandle, generation: u64) {
     let conn = match unsafe { connection_handle.as_ref() } {
         Some(handle) if !handle.conn.close_notified.load(Ordering::Acquire) => {
@@ -649,6 +649,30 @@ pub unsafe fn nio_commit_request(connection_handle: *mut NioConnectionHandle, ge
                     take_mid_request_body_for_generation_locked(&mut g, continuation.generation);
                 let released_login = g.login.take();
                 g.final_response = FinalResponseState::Committed(continuation);
+
+                // Avoid an I/O-thread handoff for small command replies when
+                // the socket accepts them immediately. Keep handshakes, TLS,
+                // compression and an already-armed writer on the reactor path.
+                // A partial write or WouldBlock leaves its tail in outbuf and
+                // falls through to the existing commit queue below.
+                #[cfg(feature = "native-network")]
+                if matches!(&g.sock, ConnStream::Tcp(_))
+                    && g.read_state == ReadState::Command
+                    && continuation.auth_outcome == AuthOutcome::NoChange
+                    && g.tls.is_none()
+                    && !g.req_compressed
+                    && !g.want_write
+                    && g.write_waiters == 0
+                    && g.out_pos == 0
+                    && !g.outbuf.is_empty()
+                    && g.outbuf.len() <= 4096
+                    && !conn.err.load(Ordering::Acquire)
+                    && !conn.peer_closed.load(Ordering::Acquire)
+                    && !conn.need_shutdown.load(Ordering::Acquire)
+                    && !conn.close_requested.load(Ordering::Acquire)
+                {
+                    flush_plain_locked(&conn, &mut g);
+                }
 
                 let completed = take_final_completion_locked(&mut g);
                 let finished = completed

@@ -2004,6 +2004,37 @@ int ObDASHNSWScanIter::get_vid_from_idx_filter(
     int64_t batch_row_count)
 {
   int ret = OB_SUCCESS;
+  int64_t vid_capacity = 0;
+  ObArenaAllocator &allocator = mem_context_->get_arena_allocator();
+  // Only keep VIDs while brute force is possible. The arena outlives the
+  // subsequent distance queries, including a second snapshot query.
+  auto reserve_vids = [&](int64_t required_count) -> int {
+    int alloc_ret = OB_SUCCESS;
+    if (OB_UNLIKELY(required_count < 0 || required_count > MAX_HNSW_BRUTE_FORCE_SIZE)) {
+      alloc_ret = OB_ERR_UNEXPECTED;
+    } else if (required_count > vid_capacity) {
+      int64_t new_capacity = vid_capacity > 0 ? vid_capacity : 64;
+      while (new_capacity < required_count && new_capacity < 1024) {
+        new_capacity *= 2;
+      }
+      // Arena allocations cannot be freed individually. Keep the sum of
+      // retired small buffers bounded, and allocate at most one large buffer.
+      if (new_capacity < required_count) {
+        new_capacity = MAX_HNSW_BRUTE_FORCE_SIZE;
+      }
+      int64_t *new_vids = static_cast<int64_t *>(allocator.alloc(sizeof(int64_t) * new_capacity));
+      if (OB_ISNULL(new_vids)) {
+        alloc_ret = OB_ALLOCATE_MEMORY_FAILED;
+      } else {
+        if (brute_cnt > 0) {
+          MEMCPY(new_vids, vids, sizeof(int64_t) * brute_cnt);
+        }
+        vids = new_vids;
+        vid_capacity = new_capacity;
+      }
+    }
+    return alloc_ret;
+  };
   go_brute_force_ = true;
   if (is_ipivf()) {
     go_brute_force_ = false;
@@ -2072,8 +2103,11 @@ int ObDASHNSWScanIter::get_vid_from_idx_filter(
           if (OB_UNLIKELY(OB_ITER_END != ret)) {
           }
         } else if (go_brute_force_ && brute_cnt + batch_row_count < MAX_HNSW_BRUTE_FORCE_SIZE) {
-          vids[brute_cnt] = vid;
-          brute_cnt++;
+          if (OB_FAIL(reserve_vids(brute_cnt + 1))) {
+          } else {
+            vids[brute_cnt] = vid;
+            brute_cnt++;
+          }
         } else {
           // brute_cnt + batch_row_count already > MAX_HNSW_BRUTE_FORCE_SIZE
           // do not choose brue force, just add vids to bitmap
@@ -2114,6 +2148,8 @@ int ObDASHNSWScanIter::get_vid_from_idx_filter(
         ObDatum *vid_datum = vid_expr->locate_batch_datums(*vec_aux_rtdef_->eval_ctx_);
 
         if (go_brute_force_ && brute_cnt + scan_row_cnt < MAX_HNSW_BRUTE_FORCE_SIZE) {
+          if (OB_FAIL(reserve_vids(brute_cnt + scan_row_cnt))) {
+          }
           for (int64_t i = 0; OB_SUCC(ret) && i < scan_row_cnt; ++i) {
             int64_t vid = vid_datum[i].get_int();
             vids[brute_cnt] = vid;
@@ -2331,10 +2367,10 @@ int ObDASHNSWScanIter::process_adaptor_state_pre_filter_with_idx_filter(
     ObVidBound bound;
     if (OB_FAIL(adaptor->get_vid_bound(bound))) {
     } else if (!ada_ctx->is_prefilter_valid() && OB_FAIL(ada_ctx->init_prefilter(bound.min_vid_, bound.max_vid_))) {
-    } else if (OB_ISNULL(vids = static_cast<int64_t *>(allocator.alloc(sizeof(int64_t) * MAX_HNSW_BRUTE_FORCE_SIZE)))) {
-      ret = OB_ALLOCATE_MEMORY_FAILED;
     } else if (use_vid_) {
       ret = get_vid_from_idx_filter(ada_ctx, adaptor, vids, brute_cnt, is_vectorized, batch_row_count);
+    } else if (OB_ISNULL(vids = static_cast<int64_t *>(allocator.alloc(sizeof(int64_t) * MAX_HNSW_BRUTE_FORCE_SIZE)))) {
+      ret = OB_ALLOCATE_MEMORY_FAILED;
     } else {
       ret = get_pk_increment_from_idx_filter(ada_ctx, adaptor, vids, brute_cnt, is_vectorized, batch_row_count);
     }
