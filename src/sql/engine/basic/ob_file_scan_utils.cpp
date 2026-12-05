@@ -18,6 +18,7 @@
 
 #include "sql/engine/basic/ob_file_scan_utils.h"
 #include "sql/engine/basic/ob_parquet_reader.h"
+#include "share/ob_lob_access_utils.h"
 
 #include <algorithm>
 #include <cctype>
@@ -141,6 +142,7 @@ struct ParsedValue
 {
   ParsedValue() : type_(ObFileColumnType::NULL_TYPE), text_(), int_value_(0), double_value_(0), bool_value_(false) {}
   ObFileColumnType type_;
+  std::string json_binary_;
   std::string text_;
   int64_t int_value_;
   double double_value_;
@@ -491,6 +493,10 @@ ObFileColumnType merge_type(const ObFileColumnType old_type, const ObFileColumnT
     result = new_type;
   } else if (ObFileColumnType::NULL_TYPE == new_type || old_type == new_type) {
     // keep old type
+  } else if (ObFileColumnType::JSON == old_type || ObFileColumnType::JSON == new_type) {
+    // A heterogeneous JSONL column keeps each value's JSON type, including
+    // scalar rows appearing before or after an object/array row.
+    result = ObFileColumnType::JSON;
   } else if ((ObFileColumnType::BIGINT == old_type && ObFileColumnType::DOUBLE == new_type)
           || (ObFileColumnType::DOUBLE == old_type && ObFileColumnType::BIGINT == new_type)) {
     result = ObFileColumnType::DOUBLE;
@@ -523,7 +529,7 @@ std::string make_unique_column_name(const std::string &source_name,
   return candidate;
 }
 
-int json_node_to_value(const ObIJsonBase &node, ParsedValue &value)
+int json_node_to_value(ObIJsonBase &node, ObIAllocator &allocator, ParsedValue &value)
 {
   int ret = OB_SUCCESS;
   value = ParsedValue();
@@ -587,11 +593,20 @@ int json_node_to_value(const ObIJsonBase &node, ParsedValue &value)
     }
     case ObJsonNodeType::J_ARRAY:
     case ObJsonNodeType::J_OBJECT:
-      ret = OB_NOT_SUPPORTED;
+      value.type_ = ObFileColumnType::JSON;
       break;
     default:
       ret = OB_NOT_SUPPORTED;
       break;
+  }
+  if (OB_SUCC(ret)) {
+    ObString binary;
+    if (OB_FAIL(node.get_raw_binary(binary, &allocator))) {
+    } else {
+      // Own the bytes beyond the per-line parsing arena, also for scalar rows
+      // that may later be promoted to JSON during whole-file inference.
+      value.json_binary_.assign(binary.ptr(), binary.length());
+    }
   }
   return ret;
 }
@@ -624,7 +639,7 @@ int parse_json_object(const std::string &line, std::vector<ParsedJsonField> &fie
         ret = OB_ERR_UNEXPECTED;
       } else {
         field.name_.assign(key.ptr(), key.length());
-        if (OB_FAIL(json_node_to_value(*child, field.value_))) {
+        if (OB_FAIL(json_node_to_value(*child, allocator, field.value_))) {
           LOG_WARN("unsupported jsonl field value", K(ret), K(key));
         } else {
           fields.push_back(field);
@@ -673,6 +688,23 @@ int convert_value(const ParsedValue &value, const ObFileColumnType target_type, 
       case ObFileColumnType::VARCHAR:
         cell.string_value_ = value.text_;
         break;
+      case ObFileColumnType::JSON: {
+        // Runtime JSON expressions always carry a temporary LOB header. Store
+        // the complete datum in the cell so each batch row owns its buffer.
+        ObTextStringResult result(ObJsonType, true, nullptr);
+        if (OB_FAIL(result.calc_buffer_len(value.json_binary_.length()))) {
+        } else {
+          cell.string_value_.resize(result.get_buff_len());
+          ObString buffer(cell.string_value_.length(), cell.string_value_.data());
+          if (OB_FAIL(result.init(value.json_binary_.length(), buffer))) {
+          } else if (OB_FAIL(result.append(value.json_binary_.data(), value.json_binary_.length()))) {
+          } else {
+            result.get_result_buffer(buffer);
+            cell.string_value_.resize(buffer.length());
+          }
+        }
+        break;
+      }
       case ObFileColumnType::NULL_TYPE:
         cell.is_null_ = true;
         break;
@@ -1113,6 +1145,7 @@ const char *ObFileScanUtils::column_type_name(const ObFileColumnType type)
     case ObFileColumnType::VARCHAR: name = "VARCHAR"; break;
     case ObFileColumnType::DATE: name = "DATE"; break;
     case ObFileColumnType::DATETIME: name = "DATETIME"; break;
+    case ObFileColumnType::JSON: name = "JSON"; break;
     default: break;
   }
   return name;

@@ -7935,6 +7935,7 @@ int ObDMLResolver::resolve_file_scan_column_items(const TableItem &table_item,
         case ObFileColumnType::DOUBLE: obj_type = ObDoubleType; break;
         case ObFileColumnType::DATE: obj_type = ObDateType; break;
         case ObFileColumnType::DATETIME: obj_type = ObDateTimeType; break;
+        case ObFileColumnType::JSON: obj_type = ObJsonType; break;
         case ObFileColumnType::NULL_TYPE:
         case ObFileColumnType::VARCHAR: obj_type = ObVarcharType; break;
         default:
@@ -7945,7 +7946,9 @@ int ObDMLResolver::resolve_file_scan_column_items(const TableItem &table_item,
       if (OB_SUCC(ret)) {
         meta.set_type(obj_type);
         accuracy = ObAccuracy::DDL_DEFAULT_ACCURACY[obj_type];
-        if (ObVarcharType == obj_type) {
+        if (ObJsonType == obj_type) {
+          meta.set_json();
+        } else if (ObVarcharType == obj_type) {
           meta.set_collation_type(session_info_->get_local_collation_connection());
           meta.set_collation_level(CS_LEVEL_IMPLICIT);
           accuracy.set_length(static_cast<ObLength>(std::max<int64_t>(1, column.max_length_)));

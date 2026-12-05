@@ -1048,6 +1048,19 @@ int ObSelectResolver::resolve(const ParseNode &parse_tree)
       }
     }
   }
+  // Set queries (including UNION-to-values) resolve INTO before their output
+  // columns. Capture COPY names only after the complete target list exists.
+  if (OB_SUCC(ret) && OB_NOT_NULL(select_stmt->get_select_into())
+      && select_stmt->get_select_into()->is_copy_) {
+    ObSelectIntoItem &into_item = *select_stmt->get_select_into();
+    into_item.copy_header_names_.reuse();
+    for (int64_t i = 0; OB_SUCC(ret) && i < select_stmt->get_select_item_size(); ++i) {
+      ObString header_name;
+      if (OB_FAIL(ob_write_string(*allocator_, select_stmt->get_select_item(i).alias_name_, header_name))) {
+      } else if (OB_FAIL(into_item.copy_header_names_.push_back(header_name))) {
+      }
+    }
+  }
   if (OB_SUCC(ret) && !cte_ctx_.has_cte_param_list_) {
     cte_ctx_.cte_col_names_.reuse();
     for (int64_t i = 0; OB_SUCC(ret) && i < select_stmt->get_select_item_size(); i++) {
@@ -3208,15 +3221,6 @@ int ObSelectResolver::resolve_copy_outfile(const ParseNode *node,
     const ObString null_value(static_cast<int32_t>(nullstr.length()), nullstr.data());
     if (OB_SUCC(ret) && OB_FAIL(ob_write_string(*allocator_, null_value, into_item.copy_nullstr_))) {
       LOG_WARN("failed to copy COPY null string", K(ret));
-    }
-  }
-  for (int64_t i = 0; OB_SUCC(ret) && i < select_stmt->get_select_item_size(); ++i) {
-    const SelectItem &select_item = select_stmt->get_select_item(i);
-    ObString header_name;
-    if (OB_FAIL(ob_write_string(*allocator_, select_item.alias_name_, header_name))) {
-      LOG_WARN("failed to copy COPY header name", K(ret), K(i));
-    } else if (OB_FAIL(into_item.copy_header_names_.push_back(header_name))) {
-      LOG_WARN("failed to append COPY header name", K(ret), K(i));
     }
   }
   return ret;
