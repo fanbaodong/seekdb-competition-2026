@@ -396,17 +396,13 @@ int ObRowReader::read_memtable_row(
     ret = OB_INVALID_ARGUMENT;
   } else if (OB_FAIL(setup_row(row_buf, row_len))) {
   } else {
-    const int64_t request_count = read_info.get_request_count();
-    datum_row.count_ = request_count;
+    datum_row.count_ = read_info.get_request_count();
+    int64_t store_idx = 0;
     const ObColumnIndexArray &cols_index = read_info.get_memtable_columns_index();
-    // Regular projections already contain all physical column offsets. Rowkey-only
-    // projections compute them on demand, including the hidden MVCC columns.
-    const int32_t *projection = !cols_index.rowkey_mode_ && cols_index.array_.count() >= request_count
-        ? cols_index.array_.get_data() : nullptr;
-    for (int i = 0; OB_SUCC(ret) && i < request_count; ++i) {
+    for (int i = 0; OB_SUCC(ret) && i < read_info.get_request_count(); ++i) {
       if (!nop_bitmap.test(i)) { // is_nop, read current cell
       } else  {
-        const int64_t store_idx = projection != nullptr ? projection[i] : cols_index.at(i);
+        store_idx = cols_index.at(i);
         if (store_idx < 0 || store_idx >= row_header_->get_column_count()) { // not exists
         } else if (OB_FAIL(read_specific_column_in_cluster(store_idx, datum_row.storage_datums_[i]))) {
         } else if (!datum_row.storage_datums_[i].is_nop()) {
