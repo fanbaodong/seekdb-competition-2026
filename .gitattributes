@@ -6,6 +6,11 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 
+# Preserve the fixture bytes published in manifest.json: CSV record CRLFs
+# coexist with LF characters inside quoted fields.
+/tests/performance/multimodal_search/data/*.csv -text whitespace=cr-at-eol
+/tests/performance/multimodal_search/data/base/*.csv -text whitespace=cr-at-eol
+
 # All OceanBase code is auto-formatted using clang-format.
 *.c filter=codeformat
 *.cc filter=codeformat
