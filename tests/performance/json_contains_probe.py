@@ -97,6 +97,30 @@ def run(rows, repetitions):
                     raise AssertionError(f"{name}: invalid input was accepted")
             check("after_error", cases[0][1], even, cases[0][2])
 
+            cursor.execute("CREATE TABLE large_docs (id INT PRIMARY KEY, doc JSON)")
+            large = {"pad": "x" * 70000, "tags": ["商品😀", "even"], "n": 1}
+            cursor.executemany("INSERT INTO large_docs VALUES (%s,%s)",
+                               [(i, json.dumps(large, ensure_ascii=False)) for i in range(4)])
+            check("large_lob_target", "SELECT SUM(JSON_CONTAINS(doc,'{\"n\":1}')) FROM large_docs", 4)
+            check("large_lob_missing", "SELECT SUM(JSON_CONTAINS(doc,'{\"n\":2}')) FROM large_docs", 0)
+            check("json_set_target", "SELECT SUM(JSON_CONTAINS(JSON_SET(doc,'$.n',2),'{\"n\":2}')) FROM large_docs", 4)
+            check("json_remove_target", "SELECT SUM(JSON_CONTAINS(JSON_REMOVE(doc,'$.n'),'{\"n\":1}')) FROM large_docs", 0)
+            connection.begin()
+            cursor.execute("UPDATE large_docs SET doc=JSON_SET(doc,'$.n',2) WHERE id<2")
+            check("partial_update_visible", "SELECT SUM(JSON_CONTAINS(doc,'{\"n\":2}')) FROM large_docs", 2)
+            connection.rollback()
+            check("partial_update_rollback", "SELECT SUM(JSON_CONTAINS(doc,'{\"n\":1}')) FROM large_docs", 4)
+
+            cursor.execute("CREATE TABLE text_docs (id INT PRIMARY KEY, doc LONGTEXT)")
+            cursor.executemany("INSERT INTO text_docs VALUES (%s,%s)", [(0, '[\"even\"]'), (1, '[')])
+            try:
+                cursor.execute("SELECT SUM(JSON_CONTAINS(doc,'\"even\"')) FROM text_docs")
+            except pymysql.MySQLError as error:
+                error_codes["malformed_later_target"] = error.args[0]
+                checks.append("malformed_later_target")
+            else:
+                raise AssertionError("later malformed target was accepted")
+
             for name, sql, parameters, expected in cases:
                 for _ in range(2):
                     cursor.execute(sql, parameters)

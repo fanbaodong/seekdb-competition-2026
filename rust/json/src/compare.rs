@@ -104,6 +104,11 @@ pub fn equal_with<C: ScalarComparator>(
     right: BinaryValue<'_>,
     scalar: &mut C,
 ) -> Result<bool, OrderError<C::Error>> {
+    // Text tag/ACL comparisons need only byte equality. Keep extended database
+    // types on the ordering path, which owns their compatibility rules.
+    if left.json_type()? == JsonType::String && right.json_type()? == JsonType::String {
+        return Ok(left.string_bytes()? == right.string_bytes()?);
+    }
     order(left, right, scalar).map(|order| order.is_eq())
 }
 
@@ -124,6 +129,26 @@ pub fn contains_with<C: ScalarComparator>(
     candidate: BinaryValue<'_>,
     scalar: &mut C,
 ) -> Result<bool, OrderError<C::Error>> {
+    if target.json_type()? == JsonType::Array && candidate.json_type()? == JsonType::String {
+        // Flat tag/ACL arrays, including empty arrays, need neither a traversal
+        // worklist nor continuation state. Fall back before visiting a nested
+        // container so the general path retains cycle and depth validation.
+        // String comparisons cannot invoke a stateful temporal comparator.
+        let mut nested = false;
+        for entry in target.entries()? {
+            let (_, child) = entry?;
+            if child.json_type()?.is_container() {
+                nested = true;
+                break;
+            }
+            if equal_with(child, candidate, scalar)? {
+                return Ok(true);
+            }
+        }
+        if !nested {
+            return Ok(false);
+        }
+    }
     let mut result = false;
     contains_with_state(target, candidate, &mut result, scalar)?;
     Ok(result)
@@ -263,8 +288,10 @@ fn contains_with_state<C: ScalarComparator>(
                 } else { candidate };
                 let candidate_array = value.json_type()? == JsonType::Array;
                 let mut scheduled = false;
-                while index < target.len()? {
-                    let child = target.value(index)?;
+                // Retain the decoded array header while scanning its elements.
+                // value(index) reparses it for every candidate and every row.
+                for entry in target.entries()?.skip(index as usize) {
+                    let (_, child) = entry?;
                     index += 1;
                     let kind = child.json_type()?;
                     if candidate_array && kind != JsonType::Array {

@@ -2184,6 +2184,66 @@ fn containment_rejects_binary_cycles() {
 }
 
 #[test]
+fn borrowed_containment_matches_owned_targets_across_calls() {
+    let inputs = [
+        r#"null"#, r#"true"#, r#"0"#, r#"1.0"#, r#"18446744073709551615"#,
+        r#""even""#, r#""雪😀\u0000""#, r#"[]"#, r#"{}"#,
+        r#"["even","odd",1,null]"#, r#"[1,[2,3],{}]"#,
+        r#"{"a":[1,2],"b":{"c":"even"}}"#,
+    ];
+    for candidate in inputs {
+        let candidate = Query::from_text(candidate.as_bytes(), ParseOptions::default()).unwrap();
+        for target in inputs {
+            let bytes = parse_binary(target.as_bytes(), ParseOptions::default()).unwrap();
+            let owned = Query::from_binary(bytes.clone()).unwrap();
+            let expected = owned.contains(&candidate, None).unwrap().unwrap();
+            assert_eq!(candidate.contained_in_binary(&bytes).unwrap(), expected, "{target}");
+            let document = BinaryDocument::new(bytes).unwrap();
+            let framed = binary::serialize_value(document.root().unwrap()).unwrap();
+            assert_eq!(candidate.contained_in_binary(&framed).unwrap(), expected);
+        }
+    }
+}
+
+#[test]
+fn borrowed_containment_validates_targets_and_preserves_scalar_errors() {
+    let candidate = Query::from_text(b"0", ParseOptions::default()).unwrap();
+    for invalid in [&[][..], &[255][..], &[7, 0, 1, 6, 0, 7][..]] {
+        assert!(matches!(candidate.contained_in_binary(invalid), Err(crate::CompareError::Binary(_))));
+    }
+    let date = [10, 1, 0, 0, 0, 0, 0, 0, 0];
+    let candidate = Query::from_binary(date.to_vec()).unwrap();
+    let mut failed = |_: crate::BinaryValue<'_>, _: crate::BinaryValue<'_>| Err(99u32);
+    assert!(matches!(candidate.contained_in_binary_with(&date, &mut failed),
+        Err(crate::compare::OrderError::Scalar(99))));
+}
+
+#[test]
+fn flat_text_containment_preserves_types_and_nested_fallback() {
+    for (target, needle, expected) in [
+        (r#"[]"#, r#""x""#, false),
+        (r#"[1,true,null]"#, r#""1""#, false),
+        (r#"["prefix","prefix-long"]"#, r#""prefix""#, true),
+        (r#"["prefix"]"#, r#""pre""#, false),
+        (r#"["雪😀","x\u0000y"]"#, r#""x\u0000y""#, true),
+        (r#"["雪😀","x\u0000y"]"#, r#""x""#, false),
+        (r#"["x",["needle"]]"#, r#""needle""#, true),
+        (r#"["x",{"key":"needle"}]"#, r#""needle""#, false),
+        (r#"["x",[],"needle"]"#, r#""needle""#, true),
+    ] {
+        let target = Query::from_text(target.as_bytes(), Default::default()).unwrap();
+        let needle = Query::from_text(needle.as_bytes(), Default::default()).unwrap();
+        assert_eq!(target.contains(&needle, None).unwrap(), Some(expected));
+    }
+    let text = format!("[{},[\"needle\"]]", vec!["[\"miss\"]"; 1024].join(","));
+    let target = Query::from_text(text.as_bytes(), Default::default()).unwrap();
+    for (needle, expected) in [(r#""needle""#, true), (r#""absent""#, false)] {
+        let needle = Query::from_text(needle.as_bytes(), Default::default()).unwrap();
+        assert_eq!(target.contains(&needle, None).unwrap(), Some(expected));
+    }
+}
+
+#[test]
 fn containment_handles_deep_binary_values_without_recursive_descent() {
     for object in [false, true] {
         let mut writer = crate::writer::BinaryWriter::default();

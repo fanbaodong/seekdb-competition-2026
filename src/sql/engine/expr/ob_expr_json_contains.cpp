@@ -84,6 +84,7 @@ int ObExprJsonContains::eval_json_contains(const ObExpr &expr, ObEvalCtx &ctx, O
   MultimodeAlloctor temp_allocator(tmp_alloc_g.get_allocator());
   std::optional<rust::Box<common::json::Query>> json_target;
   std::optional<rust::Box<common::json::Query>> json_candidate;
+  std::optional<ObString> borrowed_target;
   JsonContainsContext *cache = nullptr;
   const bool constant_candidate = expr.args_[1]->is_static_const_;
   if ((constant_candidate || expr.arg_cnt_ == 3)
@@ -99,8 +100,13 @@ int ObExprJsonContains::eval_json_contains(const ObExpr &expr, ObEvalCtx &ctx, O
   // Only static constants live for the entire execution. Correlated parameters may
   // change on a rescan and must be parsed again. Query owns its binary JSON storage.
   auto &candidate = cache != nullptr && constant_candidate ? cache->candidate_ : json_candidate;
+  // A previously parsed, non-NULL candidate cannot hide a target parse error.
+  // Keep the original evaluation order for the first row, NULL/dynamic
+  // candidates, and path expressions. Borrow only for the immediate comparison.
+  const bool can_borrow = candidate.has_value() && expr.arg_cnt_ == 2;
   if (OB_FAIL(get_native_json_query(
-          expr, ctx, temp_allocator, 0, json_target, is_null_result))) {
+          expr, ctx, temp_allocator, 0, json_target, is_null_result, nullptr,
+          can_borrow ? &borrowed_target : nullptr))) {
   } else if (!ObJsonExprHelper::is_convertible_to_json(expr.args_[1]->datum_meta_.type_)) {
     ret = OB_ERR_INVALID_TYPE_FOR_JSON;
     LOG_USER_ERROR(OB_ERR_INVALID_TYPE_FOR_JSON, 2, N_JSON_CONTAINS);
@@ -129,7 +135,13 @@ int ObExprJsonContains::eval_json_contains(const ObExpr &expr, ObEvalCtx &ctx, O
       }
     }
   } else if (!is_null_result && OB_SUCC(ret)) {
-    comparison = (*json_target)->contains(**candidate);
+    if (borrowed_target.has_value()) {
+      const ObString &input = *borrowed_target;
+      comparison = (*candidate)->contained_in_binary(rust::Slice<const uint8_t>(
+          reinterpret_cast<const uint8_t *>(input.ptr()), input.length()));
+    } else {
+      comparison = (*json_target)->contains(**candidate);
+    }
   }
 
   if (OB_FAIL(ret)) {

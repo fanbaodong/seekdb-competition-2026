@@ -57,6 +57,20 @@ def run(rows, dimensions, queries, repetitions):
                         "distance=cosine,type=hnsw,lib=vsag,m=16,"
                         "ef_construction=200,ef_search=200)")
             result["index_seconds"] = time.perf_counter() - start
+            # DDL completion can precede asynchronous index visibility. Keep
+            # readiness separate from timed queries and never treat empty ANN
+            # results as a successful correctness check.
+            ready_start = time.perf_counter()
+            ready_query = "SELECT id FROM docs ORDER BY cosine_distance(v,%s) APPROXIMATE LIMIT 10"
+            while True:
+                cur.execute(ready_query, (json.dumps(query_vectors[0].tolist()),))
+                ready_rows = cur.fetchall()
+                if len(ready_rows) == 10:
+                    break
+                if time.perf_counter() - ready_start > 30:
+                    raise AssertionError(("ANN index not ready", ready_rows))
+                time.sleep(0.2)
+            result["index_ready_seconds"] = time.perf_counter() - ready_start
             ids = np.arange(rows)
             for mod in (1, 10, 100, 1000):
                 predicate = "1=1" if mod == 1 else f"JSON_CONTAINS(tags,'\"mod{mod}\"')"
@@ -90,9 +104,12 @@ def run(rows, dimensions, queries, repetitions):
                         elapsed = (time.perf_counter() - start) * 1000
                         assert len(actual) == len(set(actual)), ("duplicate results", mod)
                         assert all(doc_id % mod == 0 for doc_id in actual), ("filter violation", mod)
+                        assert len(actual) == len(expected), ("missing ANN results", mod, actual)
+                        recall = len(set(actual) & set(expected)) / len(expected)
+                        assert recall >= 0.95, ("insufficient ANN recall", mod, index, recall)
                         if repeat:
                             milliseconds.append(elapsed)
-                            recalls.append(len(set(actual) & set(expected)) / len(expected))
+                            recalls.append(recall)
                 result["measurements"][f"selectivity_1_in_{mod}"] = dict(
                     count=len(eligible), mean_recall=float(np.mean(recalls)),
                     minimum_recall=min(recalls), median_ms=float(np.median(milliseconds)),
