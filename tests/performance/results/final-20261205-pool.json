@@ -1,0 +1,590 @@
+{
+  "recorded_at": "2026-12-05T11:52:18.482105+08:00",
+  "local_only": true,
+  "online_submissions_used": 0,
+  "agent_prompt_modified": false,
+  "reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+  "implementation_commit": "1dd25ebc3574b7cbaf019217630b1f22fbcab28d",
+  "implementation_adapter_sha256": "5591d0ba552c9c79444dade1582ea24028859db9d78cfa9f1272d7b4efe5c657",
+  "reference_adapter_sha256": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+  "identical_database_binary_sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+    "pymysql": "1.2.4",
+    "logical_cpus": 28
+  },
+  "order": [
+    "pool-1",
+    "adapter-reference-1",
+    "pool-2",
+    "adapter-reference-2",
+    "pool-3",
+    "adapter-reference-3"
+  ],
+  "comparison_complete": true,
+  "variants": {
+    "reference": {
+      "rounds": [
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 119.75,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.15,
+              "p99_ms": 964.8373059999358,
+              "ready_p99_ms": null,
+              "score": 59.15,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05132317562149158,
+              "resource_peaks": {
+                "rss_bytes": 355622912,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 60.6,
+              "p99_ms": 977.3916139999983,
+              "ready_p99_ms": 672.852947000024,
+              "score": 60.6,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.050156739811912224,
+              "resource_peaks": {
+                "rss_bytes": 393506816,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "run": 1,
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/adapter-reference-1/benchmark",
+          "summary_sha256": "a239b483895a05091081d5b9f1b0983bc8fb11f263e65ae0f0177e32a2593cd7",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 116.69999999999999,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.4,
+              "p99_ms": 935.5933540000478,
+              "ready_p99_ms": null,
+              "score": 59.4,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.051118210862619806,
+              "resource_peaks": {
+                "rss_bytes": 372641792,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 57.3,
+              "p99_ms": 1021.4367730000049,
+              "ready_p99_ms": 677.2824560000572,
+              "score": 57.3,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05289256198347107,
+              "resource_peaks": {
+                "rss_bytes": 396005376,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "run": 2,
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/adapter-reference-2/benchmark",
+          "summary_sha256": "2fa7f0853a05957160b8c6133dd9568892f551aad5e4416153b0b80b28b15af8",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 117.85,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 60.5,
+              "p99_ms": 917.2496799999408,
+              "ready_p99_ms": null,
+              "score": 60.5,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05023547880690738,
+              "resource_peaks": {
+                "rss_bytes": 356323328,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 57.35,
+              "p99_ms": 998.9069310001923,
+              "ready_p99_ms": 882.8869339999983,
+              "score": 57.35,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05284888521882741,
+              "resource_peaks": {
+                "rss_bytes": 409378816,
+                "backlog": 2,
+                "oldest_task_age_seconds": 0.0189
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "run": 3,
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/adapter-reference-3/benchmark",
+          "summary_sha256": "cf5a180ec3ce257c8a50bad1d38e97481aad23615b7ef4f7ee42e23698500a29",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        }
+      ],
+      "all_passed": true,
+      "qps_sum_values": [
+        119.75,
+        116.69999999999999,
+        117.85
+      ],
+      "median_qps_sum": 117.85,
+      "min_qps_sum": 116.69999999999999,
+      "max_qps_sum": 119.75,
+      "static_median_qps": 59.4,
+      "update_median_qps": 57.35,
+      "static_median_p99_ms": 935.5933540000478,
+      "update_median_p99_ms": 998.9069310001923,
+      "ready_median_p99_ms": 677.2824560000572,
+      "maximum_combined_database_adapter_rss_bytes": 409378816
+    },
+    "pooled": {
+      "rounds": [
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 134.9,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 67.9,
+              "p99_ms": 861.535670999956,
+              "ready_p99_ms": null,
+              "score": 67.9,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.0450070323488045,
+              "resource_peaks": {
+                "rss_bytes": 362180608,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 67.0,
+              "p99_ms": 817.9326950000245,
+              "ready_p99_ms": 666.0932629999934,
+              "score": 67.0,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.045584045584045586,
+              "resource_peaks": {
+                "rss_bytes": 427282432,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "run": 1,
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/pool-1/benchmark",
+          "summary_sha256": "52540b202ed9762d699030bd0cbf90114e8355db4de5e43265e6722c2986ce38",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 149.1,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 75.05,
+              "p99_ms": 747.6039559999208,
+              "ready_p99_ms": null,
+              "score": 75.05,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.04089456869009585,
+              "resource_peaks": {
+                "rss_bytes": 376778752,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 74.05,
+              "p99_ms": 727.546860000075,
+              "ready_p99_ms": 786.0333730000093,
+              "score": 74.05,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.041423948220064725,
+              "resource_peaks": {
+                "rss_bytes": 443162624,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "run": 2,
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/pool-2/benchmark",
+          "summary_sha256": "c20e907d84fafdc05344a923e0febe1c98440e36604c5c1fd7e7bdd274feca0e",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 137.2,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 69.25,
+              "p99_ms": 711.3211659998342,
+              "ready_p99_ms": null,
+              "score": 69.25,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.04416839199447895,
+              "resource_peaks": {
+                "rss_bytes": 389513216,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 67.95,
+              "p99_ms": 677.5143059999209,
+              "ready_p99_ms": 836.5154520001852,
+              "score": 67.95,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.044975404075895994,
+              "resource_peaks": {
+                "rss_bytes": 440836096,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "run": 3,
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/pool-3/benchmark",
+          "summary_sha256": "95c30467452c38eadd98078654017b9ed500da7b334e2fa72e577c899b8be435",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        }
+      ],
+      "all_passed": true,
+      "qps_sum_values": [
+        134.9,
+        149.1,
+        137.2
+      ],
+      "median_qps_sum": 137.2,
+      "min_qps_sum": 134.9,
+      "max_qps_sum": 149.1,
+      "static_median_qps": 69.25,
+      "update_median_qps": 67.95,
+      "static_median_p99_ms": 747.6039559999208,
+      "update_median_p99_ms": 727.546860000075,
+      "ready_median_p99_ms": 786.0333730000093,
+      "maximum_combined_database_adapter_rss_bytes": 443162624
+    }
+  },
+  "connection_pool_integration": {
+    "passed": true,
+    "checks": [
+      "reuse_rolls_back_uncommitted_changes",
+      "exception_discards_connection_and_transaction",
+      "independent_repeatable_read_and_new_snapshot",
+      "bounded_capacity_and_timeout",
+      "waiting_borrower_resumes_after_release",
+      "invalidation_retires_active_and_idle_connections",
+      "dead_idle_connection_replaced_before_lease",
+      "private_file_sql_session_does_not_leak",
+      "concurrent_leases_are_exclusive_and_commits_preserved",
+      "closed_pool_rejects_new_leases"
+    ]
+  },
+  "profile": {
+    "artifact_directory": "/home/fbd2451702/seekdb-final-results/pipeline-profile",
+    "scope": "Eight seconds of the first static load window, reference adapter and identical database binary; separate from the six comparison runs.",
+    "adapter_rwlock_cpu_sample_percent": 88.62,
+    "load_driver_rwlock_cpu_sample_percent": 92.86,
+    "call_chain": [
+      "X509_STORE_set_default_paths_ex",
+      "X509_load_cert_crl_file_ex",
+      "PEM_X509_INFO_read_bio_ex",
+      "OSSL_DECODER_CTX_add_extra",
+      "pthread_rwlock_rdlock/unlock"
+    ],
+    "finding": "Repeated default TLS-context/certificate construction, not TLS network traffic, dominates these Python processes. PyMySQL 1.2.4 constructs a default context for each new connection; urllib also creates a new HTTPS handler for each opener."
+  },
+  "behavior": [
+    "Bounded, exclusive SQL-session leases with rollback before reuse.",
+    "Each non-checkpoint query still starts a fresh RR transaction and materializes its snapshot.",
+    "Exceptions and dead connections retire the lease; no mid-transaction reconnect or automatic SQL retry.",
+    "Reset invalidates idle sessions and retires in-flight sessions on return.",
+    "File SQL and administrative sessions remain private; TLS settings and certificate verification are unchanged.",
+    "HTTP listen backlog increased to 128; database pool capacity is 64 with bounded waiting."
+  ],
+  "limitations": [
+    "The public 2000-row, 4-dimensional development fixture is not a hidden ranking dataset.",
+    "The published fixture has no RSS cap or query-P99 cap; measured memory/latency are reported but do not certify hidden resource limits.",
+    "This phase optimizes the SQL/HTTP service adapter shipped in the repository. A formal evaluator that replaces this adapter would not inherit this phase's gain.",
+    "The official load generator still spends substantial time constructing TLS contexts. Its code was not changed.",
+    "The local driver hardcodes contest_passed=False; performance_passed is the local acceptance flag."
+  ],
+  "cpu4_diagnostic": {
+    "rounds_requested": 1,
+    "aggregation": "single_round",
+    "scoring_mode": "qps_sum",
+    "score": 190.5,
+    "scenarios": {
+      "static": {
+        "passed": true,
+        "rounds_completed": 1,
+        "query_qps": 95.35,
+        "p99_ms": 562.004947000105,
+        "ready_p99_ms": null,
+        "score": 95.35,
+        "query_error_rate": 0.0,
+        "unfinished_query_rate": 0.032470826991374935,
+        "resource_peaks": {
+          "rss_bytes": 367251456,
+          "backlog": 0,
+          "oldest_task_age_seconds": 0
+        },
+        "reasons": []
+      },
+      "update": {
+        "passed": true,
+        "rounds_completed": 1,
+        "query_qps": 95.15,
+        "p99_ms": 591.6855919999762,
+        "ready_p99_ms": 506.7417090001527,
+        "score": 95.15,
+        "query_error_rate": 0.0,
+        "unfinished_query_rate": 0.03253685815963396,
+        "resource_peaks": {
+          "rss_bytes": 411475968,
+          "backlog": 0,
+          "oldest_task_age_seconds": 0
+        },
+        "reasons": []
+      }
+    },
+    "performance_passed": true,
+    "contest_passed": false,
+    "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "purpose": "Validate HTTP backlog/connection behavior under the CPU restriction that previously produced connection resets; excluded from the main comparison.",
+    "sampling": "Eight seconds of perf CPU sampling during the first static window; this diagnostic is excluded from the unprofiled main comparison.",
+    "query_failures": 0,
+    "quality_all_passed": true,
+    "minimum_bucket_recall": 1.0,
+    "minimum_bucket_ndcg": 1.0
+  },
+  "cpu4_earlier_reference": {
+    "rounds_requested": 1,
+    "aggregation": "single_round",
+    "scoring_mode": "qps_sum",
+    "score": null,
+    "scenarios": {
+      "static": {
+        "passed": false,
+        "rounds_completed": 1,
+        "query_qps": 76.8,
+        "p99_ms": 2259.5944139999915,
+        "ready_p99_ms": null,
+        "score": null,
+        "query_error_rate": 0.0018714909544603868,
+        "unfinished_query_rate": 0.039925140361821584,
+        "resource_peaks": {
+          "rss_bytes": 356954112,
+          "backlog": 0,
+          "oldest_task_age_seconds": 0
+        },
+        "reasons": [
+          "query_error_rate"
+        ]
+      },
+      "update": {
+        "passed": false,
+        "rounds_completed": 1,
+        "query_qps": 72.85,
+        "p99_ms": 2273.9977100000033,
+        "ready_p99_ms": 1375.9950520000075,
+        "score": null,
+        "query_error_rate": 0.00327653997378768,
+        "unfinished_query_rate": 0.04193971166448231,
+        "resource_peaks": {
+          "rss_bytes": 386220032,
+          "backlog": 2,
+          "oldest_task_age_seconds": 0.0402
+        },
+        "reasons": [
+          "query_error_rate"
+        ]
+      }
+    },
+    "performance_passed": false,
+    "contest_passed": false,
+    "note": "Performance rank is static QPS + update QPS after both scenarios pass."
+  },
+  "unchanged_driver_configuration_sha256": {
+    "tests/performance/multimodal_search/benchmark/mock_ai.py": "3da70f71a09f36cae9957baa6b1456ca241e6edb442f0a0db9bfcc6a97012b96",
+    "tests/performance/multimodal_search/benchmark/throughput.py": "ebd4870e90bff79f3cb22f3922cc05995ae056e4929c3a32f5efc2028cae9e72",
+    "tests/performance/multimodal_search/benchmark/lib/adapter.py": "16ed22aed7f0a73963ebe1afbe3fd4bb2e7c14c01a12534fb433155f585bd0d4",
+    "tests/performance/multimodal_search/benchmark/lib/oracle.py": "b5570117191c996753230501f937f30902470b3d1e0a6a628a5d976fdb995770",
+    "tests/performance/multimodal_search/run_throughput_stack.py": "59ac483d26133d1d7c9f38af27cf2080c3814e6130a40da8e96b8249eeb322f5",
+    "tests/performance/multimodal_search/config/adapter.local.json": "ef6ed660e0fe66770172a71e1a7934252c31508f2a9a7cbb7d9b9667dd0d3fb7",
+    "tests/performance/multimodal_search/config/database.local.json": "b1cda6f3af0f01170bfd514a9d64b70f10d8fe34ddbb35d677f599e0a903b260"
+  },
+  "published_limits": {
+    "qps_min": null,
+    "p99_max_ms": null,
+    "error_rate_max": 0,
+    "unfinished_rate_max": 0.01,
+    "rss_max_bytes": null,
+    "backlog_max": null,
+    "oldest_task_max_seconds": null,
+    "ready_p99_max_ms": 30000
+  },
+  "published_fixture_checksums_verified": 30,
+  "reproduce": [
+    "Use the same compiled database binary and Python environment for both revisions; only database_adapter.py differs.",
+    "export LD_LIBRARY_PATH=\"$PWD/deps/3rd/usr/local/oceanbase/deps/devel/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"",
+    ".venv/bin/python tests/performance/multimodal_search/run_throughput_stack.py --binary \"$PWD/build/bin/src/observer/seekdb\" --base-dir /tmp/mm-owned-unique-instance",
+    "Run three independent instances of each adapter revision in the interleaved order recorded above. Preserve the printed benchmark directories.",
+    "With an owned local database running: .venv/bin/python tests/performance/adapter_pool_probe.py --output pool-probe.json"
+  ],
+  "median_qps_sum_improvement_percent": 16.419176919813317,
+  "all_candidate_runs_exceed_all_reference_runs": true
+}
