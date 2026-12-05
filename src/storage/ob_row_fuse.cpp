@@ -218,21 +218,41 @@ int ObRowFuse::fuse_row(const blocksstable::ObDatumRow &former,
         STORAGE_LOG(WARN, "Invalid arguments", K(ret), K(former), K(result), K(nop_pos.count()));
       } else {
         STORAGE_LOG(DEBUG, "start to fuse", K(former), K(result), K(nop_pos.count()));
-        int64_t idx = -1;
         int64_t left_cnt = 0;
-        bool is_former_nop = true;
-
-        for (int64_t i = 0; OB_SUCC(ret) && i < column_cnt; i++) {
-          idx = first_val ? i : nop_pos.nops_[i];
-          is_former_nop = former.storage_datums_[idx].is_nop();
-          if (is_former_nop) {
-            nop_pos.nops_[left_cnt++] = static_cast<int16_t>(idx);
+        if (first_val && allocator == nullptr) {
+          // The first version is projected in physical order. Keep the deep-copy
+          // and missing-position paths out of this common sequential copy.
+          for (int64_t i = 0; i < column_cnt; ++i) {
+            const auto &src = former.storage_datums_[i];
+            auto &dst = result.storage_datums_[i];
+            if (OB_UNLIKELY(src.is_nop())) {
+              nop_pos.nops_[left_cnt++] = static_cast<int16_t>(i);
+            }
+            if (&dst != &src && src.is_local_buf() && src.len_ == sizeof(int64_t) && !src.is_null()) {
+              // Same assignment as ObStorageDatum::operator= for an 8-byte
+              // inline value. A constant copy size avoids a libc call per cell.
+              dst.reuse();
+              dst.pack_ = src.pack_;
+              MEMCPY(dst.buf_, src.buf_, sizeof(int64_t));
+            } else {
+              dst = src;
+            }
           }
-          if (is_former_nop && !first_val) {
-            // do nothing
-          } else if (OB_ISNULL(allocator)) {
-            result.storage_datums_[idx] = former.storage_datums_[idx];
-          } else if (OB_FAIL(result.storage_datums_[idx].deep_copy(former.storage_datums_[idx], *allocator))) {
+        } else {
+          int64_t idx = -1;
+          bool is_former_nop = true;
+          for (int64_t i = 0; OB_SUCC(ret) && i < column_cnt; i++) {
+            idx = first_val ? i : nop_pos.nops_[i];
+            is_former_nop = former.storage_datums_[idx].is_nop();
+            if (is_former_nop) {
+              nop_pos.nops_[left_cnt++] = static_cast<int16_t>(idx);
+            }
+            if (is_former_nop && !first_val) {
+              // do nothing
+            } else if (OB_ISNULL(allocator)) {
+              result.storage_datums_[idx] = former.storage_datums_[idx];
+            } else if (OB_FAIL(result.storage_datums_[idx].deep_copy(former.storage_datums_[idx], *allocator))) {
+            }
           }
         }
         final_result = (0 == left_cnt);

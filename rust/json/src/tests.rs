@@ -2184,6 +2184,40 @@ fn containment_rejects_binary_cycles() {
 }
 
 #[test]
+fn array_contains_string_matches_indexed_scalar_reference() {
+    fn cross_check(target: crate::BinaryValue<'_>, needle: crate::BinaryValue<'_>)
+        -> crate::compare::CompareResult<bool>
+    {
+        let reference = (|| -> crate::compare::CompareResult<bool> {
+            for i in 0..target.len()? {
+                if crate::compare::equal(target.value(i)?, needle)? {
+                    return Ok(true);
+                }
+            }
+            Ok(false)
+        })();
+        let got = crate::compare::contains(target, needle);
+        assert_eq!(got, reference);
+        got
+    }
+
+    let first = BinaryDocument::new(parse_binary(br#""a""#, Default::default()).unwrap()).unwrap();
+    let miss = BinaryDocument::new(parse_binary(br#""z""#, Default::default()).unwrap()).unwrap();
+    for text in [r#"[]"#, r#"["a","a"]"#, r#"[false,17,"","a","z"]"#,
+                 r#"["A","a\u0000","é","e\u0301","z"]"#] {
+        let doc = BinaryDocument::new(parse_binary(text.as_bytes(), Default::default()).unwrap()).unwrap();
+        for needle in [&first, &miss] {
+            cross_check(doc.root().unwrap(), needle.root().unwrap()).unwrap();
+        }
+    }
+    // The first array entry is valid. Only access to the second entry can
+    // observe its out-of-bounds offset.
+    let doc = BinaryDocument::new([7,0,2,11,8,5,255,5,5,1,b'a']).unwrap();
+    assert!(cross_check(doc.root().unwrap(), first.root().unwrap()).unwrap());
+    assert!(cross_check(doc.root().unwrap(), miss.root().unwrap()).is_err());
+}
+
+#[test]
 fn containment_handles_deep_binary_values_without_recursive_descent() {
     for object in [false, true] {
         let mut writer = crate::writer::BinaryWriter::default();

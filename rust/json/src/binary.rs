@@ -436,6 +436,14 @@ impl<'a> BinaryValue<'a> {
         Ok(BinaryEntries { value: self, container, indices: 0..container.count as usize })
     }
 
+    // Resume a partially traversed array without reparsing its header for
+    // each child. Keep child decoding lazy to preserve short-circuit errors.
+    pub(crate) fn entries_from(self, start: u64) -> BinaryResult<BinaryEntries<'a>> {
+        let mut entries = self.entries()?;
+        entries.indices.start = start.min(entries.container.count) as usize;
+        Ok(entries)
+    }
+
     pub fn member(&self, key: &[u8]) -> BinaryResult<Option<BinaryValue<'a>>> {
         Ok(self.member_index(key)?.map(|(_, value)| value))
     }

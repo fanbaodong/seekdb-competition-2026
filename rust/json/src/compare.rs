@@ -261,10 +261,12 @@ fn contains_with_state<C: ScalarComparator>(
                 let value = if candidate.json_type()? == JsonType::Array {
                     candidate.value(candidate_index)?
                 } else { candidate };
-                let candidate_array = value.json_type()? == JsonType::Array;
+                let needle_kind = value.json_type()?;
+                let candidate_array = needle_kind == JsonType::Array;
+                let mut needle_bytes = None;
                 let mut scheduled = false;
-                while index < target.len()? {
-                    let child = target.value(index)?;
+                for entry in target.entries_from(index)? {
+                    let (_, child) = entry?;
                     index += 1;
                     let kind = child.json_type()?;
                     if candidate_array && kind != JsonType::Array {
@@ -277,7 +279,23 @@ fn contains_with_state<C: ScalarComparator>(
                         scheduled = true;
                         break;
                     }
-                    if equal_with(child, value, scalar)? {
+                    // Native JSON strings compare by their exact bytes. Defer
+                    // reading the needle until a string child is visited.
+                    let equal = if kind == JsonType::String && needle_kind == JsonType::String {
+                        let bytes = child.string_bytes()?;
+                        let needle = match needle_bytes {
+                            Some(s) => s,
+                            None => {
+                                let s = value.string_bytes()?;
+                                needle_bytes = Some(s);
+                                s
+                            }
+                        };
+                        bytes == needle
+                    } else {
+                        equal_with(child, value, scalar)?
+                    };
+                    if equal {
                         pending = Some(Task::ArrayCandidate(target, candidate, candidate_index + 1, depth));
                         scheduled = true;
                         break;
