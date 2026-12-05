@@ -117,8 +117,7 @@ int get_native_json_query(const ObExpr &expr,
                           uint16_t index,
                           std::optional<rust::Box<common::json::Query>> &query,
                           bool &is_null,
-                          bool *is_cover_by_error,
-                          std::optional<ObString> *borrowed_binary)
+                          bool *is_cover_by_error)
 {
   INIT_SUCC(ret);
   ObDatum *json_datum = NULL;
@@ -131,9 +130,6 @@ int get_native_json_query(const ObExpr &expr,
   ObIJsonBase *partial_document = nullptr;
   DEFER(if (partial_document != nullptr) { partial_document->reset(); });
   query.reset();
-  if (borrowed_binary != nullptr) {
-    borrowed_binary->reset();
-  }
   if (OB_FAIL(allocator.eval_arg(json_arg, ctx, json_datum))) {
     if (is_cover_by_error != nullptr) {
       *is_cover_by_error = false;
@@ -160,14 +156,6 @@ int get_native_json_query(const ObExpr &expr,
     input_type = ObJsonExprHelper::get_json_internal_type(val_type);
   }
   if (OB_SUCC(ret) && !is_null) {
-    // The caller must consume and validate this view synchronously, before the
-    // evaluation allocator is reset. Partial-update documents retain the owned
-    // path because their backing storage is released on return from this helper.
-    if (borrowed_binary != nullptr && input_type == ObJsonInType::JSON_BIN
-        && !allow_partial_update) {
-      borrowed_binary->emplace(json_doc);
-      return ret;
-    }
     query.emplace(common::json::new_query(
         rust::Slice<const uint8_t>(reinterpret_cast<const uint8_t *>(json_doc.ptr()), json_doc.length()),
         input_type != ObJsonInType::JSON_BIN,

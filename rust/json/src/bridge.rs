@@ -481,7 +481,6 @@ pub mod ffi {
         fn object_keys(self: &Query) -> BinaryResult;
         fn object_keys_at_path(self: &Query, path: &Path) -> BinaryResult;
         fn contains(self: &Query, candidate: &Query) -> BoolResult;
-        fn contained_in_binary(self: &Query, target: &[u8]) -> BoolResult;
         fn contains_at_path(self: &Query, candidate: &Query, path: &Path) -> BoolResult;
         fn overlaps(self: &Query, other: &Query) -> BoolResult;
         fn member_of(self: &Query, target: &Query) -> BoolResult;
@@ -794,16 +793,6 @@ impl Query {
                 .contains_with(candidate, None, &mut compare_database_temporal)
                 .map_err(order_error),
             (Err(error), _) | (_, Err(error)) => Err((error.0, error.1, 0)),
-        })
-    }
-
-    fn contained_in_binary(&self, target: &[u8]) -> ffi::BoolResult {
-        bool_result(match &self.state {
-            Ok(candidate) => candidate
-                .contained_in_binary_with(target, &mut compare_database_temporal)
-                .map(Some)
-                .map_err(order_error),
-            Err(error) => Err((error.0, error.1, 0)),
         })
     }
 

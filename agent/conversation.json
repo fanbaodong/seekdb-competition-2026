@@ -1,0 +1,973 @@
+{
+  "format_version": "1.0",
+  "synthetic": false,
+  "status": "baseline_a_selected_for_authorized_delivery",
+  "material_summary": "决赛 AP 四轮真实协作：用户提出瓶颈测量与可证伪方案，补充平台依赖促使 Agent 纠正环境；预设交替 A/B 的收益、区间和 P99 门槛；面对中位数改善但区间重叠及尾延迟退化，坚持不提测，并提出顺序偏置假设、换序方案与冻结条件。Agent 执行真实对照，保留原话和全部结果，纠正指标口径及因果推断边界。运行状态和结果按实际完成情况记录，不代写用户复盘或承诺 AP 分数。 换序六轮完成后，B 的中位数收益为 -2.80%，触发用户预定冻结条件；用户随后授权提交当前性能版本并合并推送 AP。Agent 选择恢复实测 A 基线，逐文件验证生产源码一致，保留此前有效优化及全部对照证据。这个选版判断属于 Agent，不冒充用户逐版本亲自验证。",
+  "scope": {
+    "competition_phase": "2026-competition-final",
+    "branch": "2026-competition-final",
+    "baseline_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+    "conversation_source": "Actual user and assistant messages in this chat; message IDs retained.",
+    "coverage": "从用户要求开展 AP 决策讨论开始；不冒充此前全部开发过程的完整记录。",
+    "redaction": "不包含 PAT、密码或其他访问凭据；不包含隐藏推理、内部指令或工具调用草稿。"
+  },
+  "conversations": [
+    {
+      "id": "01a244a5-abd0-7702-84c2-1368f3322ce9",
+      "turn_id": "01a244a5-ab70-7e60-b86e-6ee473c4c240",
+      "role": "user",
+      "phase": "user_input",
+      "content": "现在我们进行AP部分，由你来提出问题或者给出决赛性能优化的修改方向，我来负责决策、回答、给出测试方案等，之后将我们的聊天整理成材料写入相应文件\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b139f29b06c87d0bf509592b46d3b1c",
+      "turn_id": "01a244a5-ab70-7e60-b86e-6ee473c4c240",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "我先重读 AP 评分规则和现有对话材料，确认记录格式，再围绕性能优化提出需要你判断的问题。后续材料会保留你的实际回答，以及每次决策对应的验证结果。"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b139fe1845c87d0953db0c36c60054a",
+      "turn_id": "01a244a5-ab70-7e60-b86e-6ee473c4c240",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "我们按“**我提出问题 → 你判断并设计测试 → 我执行验证 → 你解释结果与决定下一步**”推进。之后将真实对话、测试结果和复盘整理到仓库的 `agent/conversation.json`，明确区分已验证结论和待验证假设，并脱敏凭据。\n\n先讨论一个实际问题：**局部优化明显，为什么整体吞吐量没有明显提升？**\n\n[现有测试记录](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/results/final-20261205-kernel.json)显示：\n\n- 部分 JSON 查询耗时下降约 **33%**，带过滤的 ANN 查询下降约 **8%–11%**。\n- 使用固定官方 adapter，端到端 QPS 综合值中位数仅从 **117.10 → 118.30**，两组范围重叠，尚不能证明稳定收益。\n- 主办方会覆盖 adapter，因此正式优化需要落在内核。\n\n下一步有三个方向：\n\n1. **继续优化 JSON**：减少解析、比较和内存分配。\n2. **检查向量预过滤路径**：研究条件过滤后的行读取、行键到向量 ID 的映射开销。\n3. **先定位端到端瓶颈**：确定数据库计算、连接建立、客户端处理和等待分别占多少时间，再选择内核改动。\n\n我倾向先做第 3 项，当前证据还不足以确定整体性能受哪部分限制。\n\n**你会选择哪个方向，为什么？请提出一个本地测试方案：保持哪些条件不变、观察哪些指标、出现什么结果时应放弃原来的判断？**"
+    },
+    {
+      "id": "01a244a9-e88e-7381-b121-776b6c6b106d",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "user",
+      "phase": "user_input",
+      "content": "选第 3 项，理由两条。\n\n\n\n一是**能不能测**。前两项都是先改再祈祷，改完还得跑一遍端到端才知道有没有用；第 3 项是纯测量，半天能出结论，而且结论会否决掉另外两项里的至少一项，性价比最高。\n\n\n\n二是**adapter 会被覆盖**。这条几乎把方向 1 里“adapter 侧 JSON 优化”的收益直接归零——你改得再好，正式跑的不是你那份。所以真正要问的是：**内核里那部分到底占端到端多少**。这个数不出来，方向 1、2 都只是在猜。\n\n\n\n不过我先纠一个容易混的地方：单条查询快 33%、吞吐只动 1%，这两件事不矛盾。吞吐看的是关键路径上最慢的那一环，如果瓶颈在连接建立、adapter 处理或者客户端等待上，你把中间一段砍掉三分之一，只是让别处多点空闲，QPS 一点不动。所以“局部优化没换来吞吐”本身就是个信号——瓶颈大概率不在你改的那段。\n\n##\n\n本地测试方案：\n\n**保持不变**：同一份数据、同一组查询和顺序、同一个 seed、同一个 commit 和镜像、同样的 CPU/内存配额、明确区分冷缓存和热缓存两轮、同一个官方 adapter、同样的并发度、端口不换。每次只动一个变量。\n\n\n\n**观察**：把一条查询的时间拆成四段——客户端排队和连接、adapter 处理、server 内解析加执行、等待（锁、IO、后台任务）。做法是三条对照：直接连 server 打同一组 SQL、经 adapter 打、以及把查询数从一千条降到一条看固定开销。再配一次采样剖析看服务端热点，加一次 off-CPU 看它到底在等什么。\n\n\n\n**什么时候放弃原判断**：如果拆出来内核占了大头（比如过半）、adapter 加连接不到两成，那我这个“证据不足、先去测”的判断就错了，该直接回方向 2，因为瓶颈确实在内核里。反过来，如果内核占比很小、JSON 解析在端到端里不到 5%，那就把方向 1 彻底划掉，别再加投入。中间地带的话，就看**更新后向量就绪延迟**那一项——那是纯内核指标，QPS 挤不动的时候它是还能拿分的地方。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a0401ebc87d0a52bea8415895ead",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "我会按你的方案做第一轮测量，并把这段决策保留进 AP 材料。先校正两点：此前的 JSON 优化在内核中，仍属于正式可提交范围；向量就绪延迟还可能包含 Mock AI、任务调度和观测间隔，需要拆开测量。实验将保持官方 adapter 不变，先比较相同查询直连 server 和经过 adapter 的耗时。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a0b90b6887d097665ed6ece97c04",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "官方链路中，每次查询都会新建数据库连接、设置会话参数并建立事务快照；客户端也会重新创建 HTTP opener。接下来会用同一组 SQL 比较各路径，并读取数据库的 SQL 审计耗时，避免把“直连耗时”直接当成内核耗时。冷态先限定为重建数据和索引后的首轮查询，操作系统缓存仍可能是热的。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a1d69a9887d0956a0dbd47055a9b",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "这里需要调整一个测量方法：当前 seekdb 没有 `GV$OB_SQL_AUDIT`，但提供执行计划统计和 `SHOW TRACE`，我会用它们交叉验证服务端耗时。另外，1 条与 1,000 条查询的对照将固定为单并发；32 并发吞吐测试单独进行，避免把并发度变化误认为固定开销。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a281c81887d09bbee27ede8d61e6",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "首轮已看到明显差距：经官方 adapter 的平均请求耗时约 **533 ms**，对应检索 SQL 的服务端统计约 **9.9 ms**。直接连接数据库、但仍逐次新建连接时，平均约 **474 ms**，其中连接与会话初始化约 **460 ms**。这支持你的瓶颈假设；我会继续做重复对照，并检查等待时间的统计是否完整。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a346390c87d0b68b637703431a66",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "重复对照结果基本一致：保持同样的 SQL 和事务快照，只在诊断程序中复用数据库连接，请求耗时降到了约 **27–30 ms**。这表明逐次连接初始化的开销很大，但它不属于可提交的优化收益。另有一轮冷态计划统计只记录了 128 次查询中的 97 次，我会保留这项缺失，不用它计算服务端耗时占比。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a3f56f3087d0b3a3d74bd92c6141",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "CPU 采样进一步指向连接初始化：adapter 和客户端各自约 **88%** 的 CPU 样本落在读写锁函数上，Python 剖析则显示反复加载 SSL 证书环境的开销。等待追踪的首轮样本为空，我查到是 WSL 可见 PID 与调度事件中的 PID 不一致导致过滤失效；正在修正采样方式，空样本不能作为“没有等待”的证据。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a5a923a887d09f4d5a089caf2f99",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "测量和修正后的等待追踪都已完成。有效热态结果中，检索 SQL 约占 HTTP 请求平均耗时的 **1.7%–1.9%**；等待样本以 futex、任务队列和事件循环等待为主，不能据此把数据库锁或磁盘 I/O 判为主瓶颈。我正在将你的原话、实验结果、统计缺失和适用范围写入 AP 文件，下一步由你解释结果并决定优化方向。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a6b86ec887d08ddc45fdfab527ae",
+      "turn_id": "01a244a9-e82b-7d11-b1d4-b67967c969ee",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "**测量支持你的瓶颈假设，但结论需要限定在当前负载。**\n\n使用同样的 2000 行、4 维数据和 32 并发，各有效轮次平均耗时的中位数为：\n\n| 查询路径 | 请求耗时 | 主检索 SQL 服务端耗时 |\n|---|---:|---:|\n| 官方 adapter | 535.51 ms | 9.48 ms |\n| 直连，每次新建会话 | 475.26 ms | 9.53 ms |\n| 直连，复用会话，仅作诊断 | 27.25 ms | 5.32 ms |\n\n新建会话路径中，连接及会话初始化占约 **461.51 ms**。Python 剖析发现反复创建 SSL 上下文、加载默认信任证书；CPU 采样也指向相关读写锁开销。\n\n官方 HTTP 路径的主检索 SQL 仅占请求耗时约 **1.7%–1.9%**。这个比例只覆盖主检索 SQL，其他会话 SQL、协议处理和排队仍在剩余时间中。修正后的 off-CPU 采样包含大量空闲线程等待，不能直接当成数据库锁争用证据。\n\n本轮 Recall、NDCG 均为 **1.0**，没有消耗线上提测。官方 adapter 和内核保持原样。\n\n真实对话及实验摘要已写入 [conversation.json](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/agent/conversation.json)，详细结果在[测量记录](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/results/final-20261205-bottleneck.json)。目前尚未 commit/push，材料中明确标记“等待用户解释结果”。\n\n**现在由你复盘并决定下一步：你是否仍维持“彻底划掉 JSON 优化”的判断？接下来选择扩大数据量与向量维度，验证瓶颈是否迁移，还是拆解向量就绪延迟？请给出理由和停止投入的条件。**\n\n其中，就绪延迟也包含客户端、连接、轮询和 Mock AI 等环节，需要分段验证。"
+    },
+    {
+      "id": "01a244c4-a127-7121-9013-237e2e02d2ff",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "user",
+      "phase": "user_input",
+      "content": "这组数里最要紧的其实不是 1.8%，而是三条路径之间的落差。535 和 475 都被 461 毫秒的会话建立吃掉了，真正的 SQL 只有九毫秒出头；可一旦复用会话，整条路径掉到 27.25 毫秒，SQL 占比立刻变成两成左右。两个比例差了十倍，差别只在于连接模型，所以 1.8% 这个数我现在不敢当结论往下推，得先确认正式评测用的驱动是每请求新建会话还是复用。这件事不用改代码，看官方 adapter 怎么建连接、或者跑一次最小对照就能定，成本比扩数据低一个数量级，却决定后面两个方向选哪个。顺带那 4 毫秒的差也该扫一眼，同一句 SQL 新建会话下 9.53、复用下 5.32，差 1.8 倍，要么是每会话的元数据或计划缓存没热，要么是两处测量口径不同，如果是前者，那反而是内核真正能吃到的东西。\n\n关于 JSON，我把上次那句“彻底划掉”收窄一下。如果指 adapter 侧的编解码，那确实永久划掉，因为 adapter 会被覆盖；如果指内核解析 SQL 里的 JSON 字面量，它活在那九毫秒里，当前负载下天花板就是 1.8%，作为吞吐手段该停，但不能说它永远没用，数据量或维度上去以后 SQL 占比可能翻几倍，那时得回头看。所以我不急着扩数据，也不立刻拆就绪延迟，先花半小时把连接模型确认掉。\n\n接下来分两条路走。如果官方是每请求新建会话，那本地这套数就是评测本身的形状，瓶颈在客户端，内核天花板极低，往下该做就绪延迟的分段，而且它同样得先拆成客户端、连接、轮询、Mock AI 和内核五段，否则又会把客户端时间当成内核时间；如果官方复用会话，那 1.8% 作废，真实占比约两成，这时候扩数据量和维度才有意义，看的是 SQL 占比往上升还是被别的东西稀释。停止条件我定三条，扩数据后 SQL 占比仍低于一成，就停止内核检索优化，全部转就绪延迟；就绪延迟分段后客户端加连接占七成以上，就停止在内核里调它，转去看索引构建和批量写入；任一方向投进去两小时没有可测改善就停，今天剩五次提测、晚上 24 点截止，时间比想法贵。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a71773cc87d08209942bf7e323a5",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "我会先核实官方 adapter 的连接路径，再检查 9.53 ms 与 5.32 ms 的差异来自哪里。这里还要区分两件事：官方代码是否逐请求建连接，可以直接确认；本地 SSL 初始化的高开销是否也出现在平台环境，仍需证据。你的结论修订、分流方案和停止条件也会补入 AP 材料。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a82cd4a487d098029e1be16c566d",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "已确认：最新官方分支的主压测逐请求新建数据库连接；只有带 `checkpoint_token` 的质量检查复用快照会话，128 条压测请求均不带该字段。\n\n另一个发现会影响后续取舍：公开驱动按“静态 QPS + 更新 QPS”排名，就绪 P99 是门槛，公开上限为 30 秒。降低就绪延迟本身不会直接加分。接下来我会把连接初始化移到计时窗口外，对比同一 SQL 在新会话和已执行过查询的会话中的耗时，检查那约 4 ms 的差异。\n"
+    },
+    {
+      "id": "call_6e75b56bb395425c82b9b2a3ced0e2ba",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "主办方是否提供过正式评测的 Python、PyMySQL、OpenSSL 版本或运行镜像？公开说明只要求安装 PyMySQL，没有固定版本；这关系到本地 461 ms 连接开销能否代表平台环境。我会继续完成 SQL 首次/重复执行对照。\n- 尚未提供版本或镜像信息\n- 已提供，我补充具体信息",
+      "source_kind": "assistant_tool_question"
+    },
+    {
+      "id": "01a244cb-1617-7792-acbd-c83c2ade8b9e",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "user",
+      "phase": "user_input",
+      "content": "<send_user_message_question_reply>\n[{\"questionItemId\":\"[\\\"request_user_input_async\\\",\\\"call_6e75b56bb395425c82b9b2a3ced0e2ba\\\",0]\",\"question\":\"主办方是否提供过正式评测的 Python、PyMySQL、OpenSSL 版本或运行镜像？公开说明只要求安装 PyMySQL，没有固定版本；这关系到本地 461 ms 连接开销能否代表平台环境。我会继续完成 SQL 首次/重复执行对照。\",\"answer\":\"python 为3.12 Pymysql为 1.0.2 openssl不清楚\"}]\n</send_user_message_question_reply>\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13a8f7cdfc87d0ad4a0da01ad9b175",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "这个版本信息很关键：上一轮本地使用的是 **PyMySQL 1.2.4**，与主办方的 **1.0.2** 不同。我会在隔离目录安装 1.0.2，保持 Python 3.12、数据库二进制、官方 adapter 和数据不变，重新测量连接开销与端到端表现。之前的 461 ms 和 1.8% 暂时不能用于推断平台瓶颈。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13aabf52f887d0b9ec6f361dae180d",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "首次/重复 SQL 对照已完成：新会话 B 在会话 A 查询后执行同一句 SQL，服务端耗时约为 4.81 ms，与 A 重复执行的 4.84 ms 接近；计划编译仅约 0.04 ms。因此，之前约 4 ms 的差距不能简单归因于新会话的计划缓存未热。依赖版本对照仍在进行中。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ab45f81887d0923315efb2be673d",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "源码差异已确认：PyMySQL 1.2.4 在未指定 SSL 参数时也会创建默认 SSL 上下文，1.0.2 则没有这一步。1.0.2 的官方 adapter 启动检查已通过，正在跑同一组查询；这次对照没有改动 adapter、内核或 TLS 配置。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ab99c47c87d09280455f77edb8c3",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "版本对照的 18,000 次查询均通过正确性检查。用同一程序重复三轮后，连接及会话初始化从约 **448 ms 降至 46 ms**，但官方 HTTP 路径仍约 **462 ms**，主检索 SQL 占比约 **1.9%–2.1%**；客户端仍有反复创建 SSL 上下文的开销。\n\n这修正了“461 ms 来自平台数据库连接”的归因，但当前小负载仍未显示检索 SQL 占主要耗时。我正在用 1.0.2 跑一次完整官方自测，确认更新场景和各项门槛也能通过。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13abf750a887d09bad8320b749e036",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "完整官方自测的静态场景已通过，正在验证更新场景。材料中会保留原始测量，并单独记录依赖版本带来的结论修订；你的分流方案和三条停止条件也会保留为真实决策，后续选择仍由你作出。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ac566d8487d0a22d219d99c06e66",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "完整官方本地自测已通过：静态 **77.00 QPS**、更新 **75.65 QPS**，合计 **152.65**；更新就绪 P99 为 **916 ms**，低于公开的 30,000 ms 门槛。这是对齐依赖后的单轮结果，不能算作新增内核优化收益。线上提测使用次数仍为 **0**，现在整理并校验 AP 材料。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13aca7085087d0990e290606ad07e0",
+      "turn_id": "01a244c4-a0ae-7860-973a-c0c2eb663432",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "**已按 Python 3.12、PyMySQL 1.0.2 完成复测。官方确实逐请求新建连接，但此前约 461 ms 的连接开销不能代表平台环境。**\n\n保持内核、官方 adapter、数据和并发不变，仅切换 PyMySQL，三轮测量的均值中位数为：\n\n| 指标 | 本地原用 1.2.4 | 对齐后的 1.0.2 |\n|---|---:|---:|\n| 连接及会话初始化 | 448.11 ms | **46.17 ms** |\n| 官方 HTTP 请求耗时 | 511.06 ms | **462.31 ms** |\n| 主检索 SQL 服务端耗时 | 9.86 ms | **9.13 ms** |\n\n1.0.2 下主 SQL 占比仍约 **1.9%–2.1%**，HTTP 客户端仍存在重复创建 SSL 上下文的开销。平台 OpenSSL 尚不明确，因此这些仍是本地结果；该占比也不能直接当作全部内核占比或吞吐提升上限。\n\n关于之前约 **4 ms** 的 SQL 差距：新会话 B 首次执行为 **4.81 ms**，与会话 A 重复执行的 **4.84 ms** 接近，计划编译仅约 **0.04 ms**。这不支持“新会话计划未热造成约 4 ms 开销”的解释，其他缓存和调度影响尚未完全分离。\n\n完整官方本地自测也已通过：静态 **77.00 QPS**，更新 **75.65 QPS**，合计 **152.65**。更新就绪 P99 为 **916 ms**。公开驱动将就绪 P99 作为 **30,000 ms 门槛**，并不直接累加进性能成绩。此次依赖校正不能记作新增内核优化收益。\n\n你的原话、停止条件及本轮修订已写入 [AP 材料](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/agent/conversation.json) 和[复测记录](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/results/final-20261205-runtime-alignment.json)。尚未 commit/push，未改内核或官方 adapter，**未消耗线上提测**。\n\n**下一步我建议在 1.0.2 下对旧内核与当前内核做交叉 A/B，重新确认实际吞吐收益。你会选择这项，还是继续拆解就绪延迟？你认为达到怎样的稳定改善，才值得使用一次正式提测？**"
+    },
+    {
+      "id": "01a244dc-1b4f-7283-8410-2be3f0c272d4",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "user",
+      "phase": "user_input",
+      "content": "A/B 这项优先，就绪延迟先放一边。原因很直接，916 ms 对 30 000 ms 的门槛，三十倍余量，官方文档也说了它是门槛不直接进成绩，所以在它离门槛差这么远的时候，花时间去拆它就是拿分数无关的指标做优化。真要说什么时候该回头，是它掉到接近门槛那一段，或者更新场景的 QPS 被它拖住，现在两条都不成立。\n\n不过在看 A/B 之前得先修两个数。连接初始化从 448 掉到 46，十倍，可请求耗时只从 511 掉到 462，四十九毫秒，这两件事对不上，说明会话建立那段时间在 32 并发下被摊掉了、根本不在关键路径上，或者它压根不是这么算的。再加上之前 117 QPS、现在 77，连接变快了吞吐却降了三分之一，方向是反的，只能是两轮的并发、查询构成或统计口径不一样，所以这几轮的数不能跨轮比，只能同机同版本交替跑。那个 4 毫秒的解释被否掉我接受，新会话首次 4.81、会话 A 重复 4.84，基本一样，说明之前那个差是两处测量口径不一致造成的，不该再拿它当内核证据。\n\nA/B 我按这个做，同一台机器、同一数据、同一并发、同一个 1.0.2，旧内核和新内核交替跑 A B A B A B，至少三轮，跑之前锁频率、每轮前把缓存状态拉平，看中位数和区间而不是均值。判断标准我定得比较硬，综合 QPS 中位数要稳定提升百分之五以上、而且两组区间不重叠才算数，低于百分之五或者区间交叠就当噪声，不花提测；同时 P99 不能变差超过百分之五，就绪 P99 仍要远低于门槛，Recall 和 NDCG 保持 1.0。之所以卡在百分之五，是因为排名分每名只差 0.5 分，一两个百分点的吞吐在榜上换不来一名，却要用掉五次里的一次。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ad1a365487d0b3b525b80e3ed32c",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "我会按你的门槛做三组交替 A/B，先核对两个内核版本、计分口径，以及当前环境能否锁频和统一缓存预热。\n\n先纠正两处比较：此前约 117 是“静态＋更新”QPS 合计，现在的 77 只是静态项，同口径的新合计是 152.65；448→46 ms 来自直连诊断，511→462 ms 来自 HTTP 路径，不能直接相减归因。首次/重复 SQL 对照削弱了“会话计划未热”的解释，但旧 SQL 数据使用的是同一统计口径，差异的具体来源仍未完全确定。这些修正会一并保留进 AP 材料。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ad8a73c487d0a2f201f5200dcc12",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A/B 将使用完整官方压测，按 **A B A B A B** 执行；每轮建立独立实例，走相同的数据恢复、索引就绪、预热和质量检查流程。“区间”按三轮实测的最小值到最大值报告，不当作置信区间。\n\nWSL 未暴露硬锁频接口。我会尝试临时固定 Windows 处理器电源策略、关闭睿频并记录频率，结束后恢复；温控降频和虚拟化影响仍需作为限制保留。5% 按你的提测预算门槛执行，不过能否提升名次还取决于相邻选手的成绩差距，不能仅由每名相差 0.5 分推导。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ae2f87b087d08fbb3ada88f26574",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "临时电源策略已生效：接通交流电，处理器最小/最大状态设为 100%，睿频关闭；A1（旧内核）已启动。六轮都会保留，包括失败和退化结果。静态、更新场景的 P99 将分别报告，并列出三组配对变化。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13aea5c29487d0812f04cf75867881",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A1 已完成数据与索引恢复、初始质量检查，进入计时窗口。频率计数器目前持续报告约 **2.1 GHz**，电源策略保持一致；这只能作为观测记录，不能证明物理频率完全锁定。接下来会完成静态和更新两项，再切换到 B1。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13aef3101087d0837de69f9a99828f",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A1 的静态场景已通过，正在进入更新场景。关闭睿频后，本轮静态窗口约为 **28 QPS**，明显低于此前默认电源策略下的数值；因此，本次只比较同一电源策略下交替运行的 A 与 B，不与之前的绝对 QPS 混比。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13af83811487d09609385dc149c7fe",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A1 更新场景的首个窗口已完成 **10/10** 次写入，后续质量检查通过，正在跑第二个窗口。当前只有旧内核的数据，还不能判断优化收益。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13afd7790487d0ac10caa89106236b",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A1 已完整通过：综合 **55.85 QPS**，Recall/NDCG 均为 **1.0**，**20/20** 次写入成功，就绪 P99 约 **1.72 秒**。B1（当前内核）已启动，使用相同的电源策略和预热流程。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b045785087d0a6a10eec76a23266",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 的首个静态窗口为 **28.30 QPS**，目前与 A1 接近。单个窗口还不足以判断收益，正在继续完成 B1；最终会按六轮汇总检查你设定的门槛。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b0b4b3e887d093f7e8ad0f2107de",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 的静态场景已通过，正在恢复更新场景的数据。按 A1 的实际耗时，每次完整自测约需 6–7 分钟，六次预计约 40 分钟；当前正在执行第 2 次。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b13940bc87d08bf31019d4664b28",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 两个更新窗口均完成 **10/10** 次写入，正在做最后的质量检查。目前更新吞吐未高于 A1；第一组完整结果确认后，会继续执行剩余两组配对。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b172f1d887d095d8d85fbd55c227",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "第一组完整配对为 **55.85 → 54.50 综合 QPS（−2.42%）**；本组静态 P99 增加约 **12.4%**，未达到你的门槛。两边正确性均通过，Recall/NDCG 都是 1.0。A2 已开始，继续观察剩余两组是否呈现相同趋势。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b1c12d4087d0ad115508665eb440",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 首个静态窗口为 **30.30 QPS**，高于 A1 的对应窗口，说明旧内核自身也有轮次波动。最终会结合三轮中位数和完整区间判断，不能仅凭第一组差值认定回退。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b1ffb31c87d0b2a4716acb408200",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 的静态计时已结束，两窗口分别为 **30.30、29.20 QPS**，正在完成末次质量检查。这些数值都会保留，不只取较快窗口。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b24c971887d0a2cd7cdcf562ede9",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 静态场景已通过，更新场景正在准备。主机监测累计 101 次采样，其中 2 次计数器读取超时；有效采样中的电源策略一致，频率字段均为 **2.1 GHz**。采样缺失会保留在报告中，数据库自测目前没有报错。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b2aafc1887d0a72f41264ad37fa8",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 更新场景的首窗口为 **28.40 QPS**，**10/10** 次写入成功，窗口后的质量检查已通过。第二组旧内核运行接近结束，随后会按既定顺序切换到 B2。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b2ec34d487d0a2980050dd4b8f40",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "已完成前三次完整运行：**A1 55.85、B1 54.50、A2 58.00 综合 QPS**。三次都通过官方门槛，Recall/NDCG 均为 1.0。现在进入 B2，六轮实验已完成一半。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b33f0ae087d0823a934a156e9394",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 已完成数据、索引恢复和初始质量检查，开始静态计时。第二组配对完成后，就能进一步观察新旧内核的结果是否仍然接近。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b380f71487d0ab96412623f871ae",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 静态计时已完成，第二个窗口为 **31.20 QPS**，高于 A2 的对应窗口。这说明局部读数既有上升也有下降；仍需等待两场景合计和最后一组配对。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b3d5cdfc87d089cec00a9e22f0ae",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 静态场景已通过，更新场景正在等待索引就绪。每次运行还包含数据重建和 6 次质量检查，因此总耗时较长；QPS 只按官方四个 **10 秒计时窗口**计算。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b425c9b487d0a962c0e60901cb14",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 更新场景首窗口为 **30.10 QPS**，**10/10** 次写入成功。保留此前所有轮次后，“新内核区间整体高于旧内核”的条件已无法满足；我仍会按要求完成三组，给出完整中位数和尾延迟结果。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b48cf73887d0a49aa68386a4b2c5",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "第二组为 **58.00 → 61.20 综合 QPS（＋5.52%）**，与第一组的下降方向相反；两边正确性均通过。现有区间已经重叠，最后的 A3/B3 将补齐三轮中位数与 P99 统计。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b4fb9ec487d0a6ea40eb4036c435",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 已完成首个静态窗口和中间质量检查，进入第二窗口。剩余的是 A3 更新场景及最后一次 B3 完整运行，预计还需约 10 分钟。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b53630b087d08b413e04373676a9",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 静态场景已通过。此前四次完整运行累计 **80/80** 次写入成功，Recall/NDCG 均为 1.0；现在继续验证 A3 的更新场景。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b5c0a0ec87d0bd6e58a7e5f9ebd1",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 更新场景首窗口完成 **10/10** 次写入，吞吐为 **26.70 QPS**。最后一个更新窗口和质量检查结束后，将进入最后一次 B3。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b60135e887d082647ed99334a951",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "旧内核三轮已全部完成：**55.85、58.00、55.60 QPS**，中位数 **55.85**，区间 **55.60–58.00**。B3 已开始；它完成后会汇总三组结果并恢复原电源策略。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b67a4de087d0aabcc7bb46b6ea64",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B3 首个静态窗口为 **32.00 QPS**，但该窗口 P99 约 **2.10 秒**。这一窗口吞吐较高，尾延迟也较高；最终会分别核对两项门槛。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b6e2e0bc87d0a04047b5136aac4b",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B3 静态阶段已结束，正在准备最后的更新场景。最后两个计时窗口和质量检查完成后，就可以汇总六轮结果；记录格式、哈希和原始对话的一致性校验也已准备好。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b74958f087d09e0b05fc797123d0",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B3 更新场景首窗口为 **30.10 QPS**，**10/10** 次写入成功。六次运行累计已有 **110/110** 次压测写入成功，剩最后一个窗口和末次质量检查。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b795460487d08ae281e3e75d7a53",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "六轮已完成。新内核综合 QPS 中位数提升 **8.86%**，但两组区间重叠，静态 P99 中位数增加 **10.44%**，未通过你设定的完整门槛，因此本轮不使用线上提测。\n\n六轮正确性均通过，**120/120** 次压测写入成功；原电源策略已恢复。现在将完整结果写入 AP 材料，并核对原始记录与哈希。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b7e7a79c87d0b608843b4ecc5dc7",
+      "turn_id": "01a244dc-1acd-75a3-85e1-f130d77d8375",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "**按你预先设定的规则，本轮不使用线上提测。** 中位数提升达标，但区间和静态 P99 未达标。\n\n同机、PyMySQL 1.0.2，按 **A B A B A B** 完成：\n\n| 配对 | 旧内核 A：综合 QPS | 当前内核 B：综合 QPS | 变化 |\n|---|---:|---:|---:|\n| 1 | 55.85 | 54.50 | −2.42% |\n| 2 | 58.00 | 61.20 | ＋5.52% |\n| 3 | 55.60 | 60.80 | ＋9.35% |\n\n- **中位数：55.85 → 60.80，提升 8.86%**，通过收益门槛。\n- **区间：A 为 55.60–58.00，B 为 54.50–61.20**，存在重叠。\n- **静态 P99 中位数：1663.17 → 1836.78 ms，恶化 10.44%**，超过允许的 5%；更新 P99 改善 2.24%。\n- 六轮官方自测均通过，Recall/NDCG 均为 **1.0**，压测写入 **120/120** 成功。最大就绪 P99 为 **2475.68 ms**，仍低于 30,000 ms 门槛。\n\n采用了统一预热流程、固定电源策略并关闭睿频；WSL 环境下未能验证物理硬锁频。**原电源策略已恢复。**\n\n口径修正也已记录：117 是两场景合计 QPS，77 是静态单项；直连连接耗时不能直接从 HTTP 耗时中相减归因；原约 4 ms 差异的具体来源仍未确定。\n\n[完整 A/B 记录](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/results/final-20261205-alternating-ab.json)和 [AP 材料](C:/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/agent/conversation.json)已更新并通过校验，尚未 commit/push，线上提测使用 **0 次**。\n\n**请你复盘：如何解释吞吐中位数上升、区间重叠与静态 P99 退化并存？下一步是否冻结这条优化路线？**"
+    },
+    {
+      "id": "01a24507-6281-7f12-954c-22cba5dd3525",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "user",
+      "phase": "user_input",
+      "content": "这三个现象是同一个事实的三个面：B 变快了，也变得更不稳。A 三轮跨度 2.4，B 三轮跨度 6.7，快是真的，除了第一对，另外两对明显高，中位数多出 8.86%；但抖动也翻了两倍多，所以区间一定重叠。P99 恶化 10.44% 和抖动变大本来就同源，平均更快、尾部更慢，通常是“让步变少”的代价，少让出的 CPU 或内存带宽最后以排队的形式还到尾部去。\n\n我还要提一个更麻烦的可能，就是顺序偏置。A B A B A B 看着是交替，其实 B 永远跟在 A 后面，如果状态有累积，比如页驻留、热数据、计划缓存甚至机器温度，后面那轮天然占便宜。第一对 B 反而差 2.42%，第二第三对才好起来，这个形状更像“越跑越热”，而不是“B 天生更快”。所以下一步该做的是镜像一遍，A B B A A B，把位置换过来，看收益还剩多少。这件事半小时能做完，比现在下结论划算。\n\n至于发不发，按我上一轮自己定的规则，中位数过了、区间重叠、P99 退化超 5%，三条里只过一条，那就**不发**。这条门槛是我设的，现在被自己的数据卡住，我不能因为它难看就放宽，否则定它没意义。不过路线我不主张“冻结”，该冻结的只是“拿它去提测”这个动作。8.86% 的中位数里有真东西，两对方向一致，扔了可惜；但 P99 退化和区间扩大说明它现在不可靠，直接用一次提测去赌不值。真正要停的条件我给三条，镜像后 B 的收益缩到 3% 以内，说明是顺序偏置，冻结；镜像后收益还在 5% 以上但 P99 仍然劣化超 5%，也冻结，因为静态 P99 是榜单上看得到的量；镜像和 P99 两条都过了但六轮里 B 再出现一次跌破 A，那说明它不稳，还是冻结。这三条全不触发，才值得花一次提测。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b82e833087d0ad5d15512bce23dc",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "我会按你指定的 **A B B A A B** 再跑六次，保持同一依赖、电源策略和预热流程，并保留全部结果。\n\n先限定两点解释：三轮数据尚不能确认“B 本身更不稳”，也没有证据把 P99 变化归因于“让步变少”；如果换序后收益下降，只能说结果对顺序或状态敏感，不能单凭这一项锁定原因。另外，上一组六次实际用了约 40 分钟，本轮预计也接近这个时间。比较时按相邻的 **AB、BA、AB** 配对，避免把 BA 中的版本认反。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b8891d1887d0a336c44be6b3ab65",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "判据先固定：本轮按 **AB、BA、AB** 三组相邻配对检查“B 是否再次低于 A”；收益在 **3%–5%** 时仍未达到原来的 5% 提测门槛，区间不重叠的要求也继续保留。上一轮数据和脚本保持原样，本轮只改变运行顺序及结果保存位置。\n\n这次顺序包含一组 B→A，有助于检查顺序敏感性，但仍不是完全平衡或随机化设计。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b8fa5a9087d08b4cfadfae73e080",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "本轮 A1 已启动，临时电源策略与上一轮相同。源码核对也显示，当前补丁主要减少 JSON 复制和遍历，没有直接修改线程让步或调度逻辑；“少让步导致尾部排队”会作为待验证假设保留。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b94cb8dc87d09f554d71a4eff0b0",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "本轮 A1 首个静态窗口为 **30.90 QPS**。本轮会独立建立 A、B 的对照，再与上一轮比较相对增益；跨轮绝对 QPS 不直接用于判胜负。同时会分开报告跨轮 QPS 跨度和请求 P99，它们属于不同统计量。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13b9b0064887d0aadf8506dd701589",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "本轮 A1 静态场景已通过，正在恢复更新场景数据。你的复盘、换序方案和三条冻结条件已先写入 AP 材料；完成后再填入实测结果和对应决策。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13ba9aac2c87d0a13e2f098474f8b3",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "换序组的 A1 已完成：综合 QPS 60.80，静态 P99 1614.92 ms，Recall/NDCG 都为 1.0。B1 正在运行。这个 A1 已高于上一组全部 A 轮次，因此这次必须用同组 A/B 判断收益，不能把跨组绝对值当成版本差异。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bae6d8e887d08ef0f5aaca356e86",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 已完成两个静态负载窗口，正在做窗口后的质量检查。每次都保留同样的数据重置、预热和检查流程；综合 QPS 要等更新场景结束后计算，暂不据单个窗口判定胜负。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bb3a19ec87d09094338db8aa2e07",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 静态场景已通过，更新场景正在重置数据。电源采样仍显示约定的临时策略和外接电源；这些记录会随结果保留，但不能据此宣称物理频率完全不变。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bb7d000887d0966c1225328f601a",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 首个更新窗口已完成，10/10 次写入成功，正在检查更新后的查询结果。接下来是连续的 B2，再切回 A2；第二对会按 B2/A2 计算，避免把执行顺序误当成版本方向。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bbbd2e4487d0bf764593d6bdbf1a",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B1 两个更新窗口共完成 20/20 次写入，目前正在最后一次质量检查。即使某一轮较慢，也会完整计入；这次不删轮次、不补跑替换结果。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bbfefd4487d09e79cbf5a477b582",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "第一对已完成：A1 综合 QPS 60.80，B1 为 57.10，B 低 **6.09%**；两轮质量检查都通过。B2 已启动。这个反向结果会保留到最终判定，但仍需跑完六次，才能套用你的中位数和 P99 冻结条件。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bc46388087d08177aaf287966511",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "首对 B 低于 A 已经限制了提交资格：即使最终收益和 P99 都达标，也会触发你的第三条冻结条件。仍会完成剩余轮次，确认换序后的整体收益，并保留完整证据。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bc8fcbac87d08bff72e335076d58",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 的两个静态窗口分别为 30.40、30.20 QPS，正在最后的静态质量检查。这些窗口属于同一次自测，最终仍按三次完整运行计算各版本中位数，不把窗口拆成额外样本。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bcdc79bc87d0b031d35ece42bd5d",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 已进入更新场景的初始质量检查，尚无完整综合分。剩余顺序仍是 A2、A3、B3；旧 ABABAB 数据和本轮数据分开保存，最终不会用合并后的十二轮替换本轮判据。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bd19822887d09910a19894b251ae",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B2 首个更新窗口为 29.10 QPS，10/10 次写入成功。随后将切回旧内核 A2；那一轮完成后，才有本次唯一一对 BA 顺序的完整比较。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bd67738487d09daea0efff435537",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "已完成 3/6 次。B2 综合 QPS 为 **59.10**，Recall/NDCG 均为 1.0；对应的 A2 已启动。后面还会完成 A3、B3，不因前半程结果改变顺序。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bdae567c87d0acd1866d7681e66c",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 正在做静态初始质量检查。前三次均通过官方门槛，尚未出现查询或写入错误；当前不确定的是性能收益能否稳定保留，数据正确性暂未成为问题。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bdf8fc3487d0b0f0dd6f7b24e4c1",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 已完成首个静态窗口，正在运行第二个。采集保持原来的 10 秒窗口和 32 并发；没有为了让区间更好看而延长某一版本的窗口。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13be38c55c87d09275ff6090e328c6",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 静态场景已通过，开始更新场景的数据重置。第二对还差更新负载与后续质量检查，完成后就能给出 B2/A2 的比较。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13be7f524c87d0b85028a509f7b653",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 更新场景已进入初始质量检查。重置和索引就绪占了本轮大部分准备时间；计分仍只取后面的两个固定负载窗口。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bebe985887d0897fbef91fad88e7",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A2 首个更新检查已完成，最后一个负载窗口开始运行。随后只剩 A3、B3 两次完整自测；实验仍按预定流程推进。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bf0d9bcc87d09554efbf5e4a390d",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "第二对 BA 已完成：B2 为 **59.10**，随后 A2 为 **61.00**，B 低 **3.11%**。换到前面执行，B 仍未超过对应的 A。当前已完成 4/6 次，A3 正在运行。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bf59715887d0a97204a2293e0e18",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "已有四轮还能给出一个确定的上限：最后两轮无论取值如何，A 的三轮中位数不会低于 60.80，B 不会高于 59.10。因此本轮中位数增益至多 **−2.80%**，第一条冻结条件已会触发。最后两次继续完成，用于保留完整范围和尾延迟结果。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bf9d455087d0aabd581f44072721",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 两个静态负载窗口已结束，正在检查结果。提交决策按第一条冻结规则处理；剩余测量用于量化这次的性能回退和 P99 变化。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13bfe284b487d08626d10e5b1547e0",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 静态场景通过，更新场景正在准备。当前已完成部分的质量检查仍全部通过，接下来还需 A3 更新场景和最后一次 B3。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c0289ec087d0b5d9503da213a71f",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 更新场景的初始检查完成，已开始负载窗口。最后会同时核对六次结果、原始日志哈希和电源策略恢复情况，再将完成状态写入 AP 材料。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c071289887d0b27b924526c270e8",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A3 两个更新窗口已结束，最后一次更新检查正在进行。下一步是最后的 B3，随后就能汇总完整六轮数据。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c0b96dbc87d0a7c6fb91ab9c102e",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "已完成 5/6 次。A3 综合 QPS 为 **55.65**，使本轮 A 的范围扩大到 **55.65–61.00**；旧内核这次也有明显波动。B3 已启动，这进一步提醒我们不能把上一组的跨度差直接归因于 B 本身。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c10ece8487d0bd7570a3b287b080",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B3 首个静态窗口已完成，31.10 QPS；正在做窗口后的质量检查。它的完整结果会计入第三对和 B 的中位数，最终仍以本轮六次为主要判断依据。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c154104887d0ac4280f7301d4729",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B3 静态场景已通过，只剩最后一个更新场景。六次测试结束后，我会直接按已触发的冻结条件记录决策，线上提测消耗保持为 0 次。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c19b1bf487d09c4329b244096c23",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "最后一个更新场景的数据重置完成，进入初始检查。实验后还会核对材料中的数字与原始输出，并确认测试占用的端口和临时电源策略已清理。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c1e0a7d887d0aa03b7a5fd7a53c0",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "B3 首个更新窗口完成，10/10 次写入成功。还剩一个负载窗口及最后的质量检查；之后即可生成带配对方向和冻结判定的结果报告。\n"
+    },
+    {
+      "id": "01a2452d-bf7b-7851-86e7-b50f9a137132",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "user",
+      "content": "这轮结束后我们就提交当前的性能最优版本，同时整理AP材料一并push\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c20c10d087d0a721bc39b8aeaf22",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "收到。本轮结束后，我会按完整测试结果选择有证据支持的性能版本，整理 AP 材料，一并 commit、push，并核对正式提交所需的分支和 commit。你这条消息已授权提交，我会继续完成交付。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c24ac02c87d0a995c429e68084bc",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "六次已全部完成：A 中位数 **60.80**，B 为 **59.10**，B 回退 **2.80%**，触发第一条冻结条件。两者 Recall/NDCG 均为 1.0，电源策略已恢复。\n\n提交版本我会选用已验证的 **A 内核基线**，保留此前有效优化，并把 B 的两组真实对照结果和你的决策一并写入 AP 材料。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c2bc357087d0905100a03ff2b470",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "A 的内核源码已恢复，并核对与实测基线完全一致；官方 adapter 保持原版。B 的实验脚本和结果会保留，作为选择 A 的依据。现在正在完成材料一致性检查和推送准备。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c2c73e0487d0bcf937d690ba6678",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "::browser-complete{title=\"Failed to inspect browser\"}\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c3495ae487d08f94b09c7c90b776",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "AP 材料已通过校验：93 条真实消息、5 项实验，文件约 118 KB，包含本轮完整结果和选择 A 的依据。生产源码与 A 基线一致，远端分支也没有其他新增提交，正在准备 commit、push。\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c352989887d0bc7169c7e249e477",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "::browser-complete{title=\"Failed to inspect browser\"}\n"
+    },
+    {
+      "id": "call_b6544d77ce4c40838a56998c3082d834",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "final_answer",
+      "content": "请提供决赛题目的正式提测页面链接。工作区现有链接指向此前的加赛题，浏览器控制组件又连续初始化失败，暂时无法核对决赛入口；我会继续完成 A 基线与 AP 材料的 commit、push。"
+    },
+    {
+      "id": "01a24533-b44c-7a73-8282-d30929afdb49",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "user",
+      "content": "<send_user_message_question_reply>\n[{\"questionItemId\":\"[\\\"request_user_input_async\\\",\\\"call_b6544d77ce4c40838a56998c3082d834\\\",0]\",\"question\":\"请提供决赛题目的正式提测页面链接。工作区现有链接指向此前的加赛题，浏览器控制组件又连续初始化失败，暂时无法核对决赛入口；我会继续完成 A 基线与 AP 材料的 commit、push。\",\"answer\":\"你push完之后给出commit id和branch即可，我来进行测评\"}]\n</send_user_message_question_reply>\n"
+    },
+    {
+      "id": "msg_0c51c40e7afafd2e016b13c392356487d08c2ccad306a95208",
+      "turn_id": "01a24507-621a-7d62-9725-24f0bb1d3c8f",
+      "role": "assistant",
+      "phase": "commentary",
+      "content": "明白，平台测评由你操作。我完成 push 后给你完整 commit ID 和分支；这次提交会包含选定的 A 内核版本及整理好的 AP 材料。\n"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E01",
+      "status": "completed_local_measurement",
+      "source": "Agent-executed real SQL, unchanged official adapter, profiling tools and generated result artifacts",
+      "student_plan_message_id": "01a244a9-e88e-7381-b121-776b6c6b106d",
+      "student_plan_pointer": "/conversations/3/content",
+      "implementation_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+      "objective": "辨别公开固定 adapter 小数据负载中的瓶颈是否位于检索 SQL，并用独立观测交叉验证。",
+      "method": "保持同一内核二进制、官方 adapter 和 driver 库、2000 行/4 维数据、128 条查询的固定循环顺序、端口和资源设置。比较 HTTP、直连逐次建会话、直连复用会话；每组 32 并发/1000 次，另做同一条查询在单并发下 1 次与 1000 次的对照。重建数据索引后的首次遍历与后续热态分开记录。主计时与 CPU、SHOW TRACE、调度跟踪分开执行。所有计时和纠正后的调度剖析请求均校验权限、版本、Recall 和 NDCG。",
+      "plan_adjustments": [
+        "先前 JSON 优化属于内核，主办方覆盖 adapter 不会抹掉它；此前 adapter 连接池收益已排除，当前不重新计入。",
+        "1 条与 1000 条的对照统一为单并发；32 并发是另一独立对照，不能把并发改变误认为固定开销。",
+        "本构建不存在 GV$OB_SQL_AUDIT，改用执行计划统计增量和另跑的 SHOW TRACE。CPU_TIME 字段是估算量，实际 CPU 热点另用 perf。",
+        "没有清空共享 WSL 的 OS 页缓存，因此冷态仅表示重建后的首次查询遍历，不宣称完整冷缓存。",
+        "直连新会话保留官方会话参数和一致性快照；复用仅为诊断对照，未改变正式 adapter。",
+        "没有取得完全可相加的客户端排队/adapter/服务端/等待四段时长；各观测按定义独立报告，差额不全部归到 adapter。"
+      ],
+      "actual_results_text": "{\n  \"fixed_conditions\": {\n    \"rows\": 2000,\n    \"dimension\": 4,\n    \"unique_queries\": 128,\n    \"concurrency\": 32,\n    \"warm_requests_per_run\": 1000,\n    \"ports\": [\n      2881,\n      18080,\n      19130\n    ],\n    \"binary_sha256\": \"c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585\",\n    \"official_control_files_verified\": 8,\n    \"official_data_files_verified\": 30\n  },\n  \"warm_summary\": {\n    \"http\": {\n      \"runs\": [\n        \"http-warm-1\",\n        \"http-warm-2\",\n        \"http-warm-3\"\n      ],\n      \"mean_latency_ms_values\": [\n        533.4411004480007,\n        535.5078930419999,\n        542.7925921369995\n      ],\n      \"median_of_run_mean_ms\": {\n        \"request_ms\": 535.5078930419999\n      },\n      \"median_finite_batch_qps\": 59.24323716010927,\n      \"server_sql_elapsed_ms_values\": [\n        9.8816,\n        9.412096,\n        9.478708000000001\n      ],\n      \"median_server_sql_elapsed_ms\": 9.478708000000001,\n      \"search_sql_share_percent_values\": [\n        1.8524256926774334,\n        1.7576017314205694,\n        1.7462854389154228\n      ]\n    },\n    \"direct_fresh\": {\n      \"runs\": [\n        \"direct_fresh-warm-1\",\n        \"direct_fresh-warm-2\"\n      ],\n      \"mean_latency_ms_values\": [\n        474.45721327499973,\n        476.0579956929994\n      ],\n      \"median_of_run_mean_ms\": {\n        \"sql_build_ms\": 0.28060448499914514,\n        \"connection_and_session_ms\": 461.5052007769998,\n        \"snapshot_ms\": 0.9833514720000665,\n        \"sql_roundtrip_ms\": 10.960170592499992,\n        \"rollback_ms\": 1.2246649950003246,\n        \"close_ms\": 0.2688125685000955,\n        \"request_ms\": 475.25760448399956\n      },\n      \"median_finite_batch_qps\": 66.86219071181694,\n      \"server_sql_elapsed_ms_values\": [\n        9.584958,\n        9.470133\n      ],\n      \"median_server_sql_elapsed_ms\": 9.5275455,\n      \"search_sql_share_percent_values\": [\n        2.0201943888340614,\n        1.9892813660684963\n      ]\n    },\n    \"direct_reuse\": {\n      \"runs\": [\n        \"direct_reuse-warm-1\",\n        \"direct_reuse-warm-2\",\n        \"direct_reuse-warm-3\"\n      ],\n      \"mean_latency_ms_values\": [\n        27.253238055999986,\n        27.109158614999615,\n        30.415037390001313\n      ],\n      \"median_of_run_mean_ms\": {\n        \"sql_build_ms\": 0.047567294000884885,\n        \"snapshot_ms\": 11.205676233000247,\n        \"sql_roundtrip_ms\": 10.285965100998567,\n        \"rollback_ms\": 5.783595706999563,\n        \"request_ms\": 27.253238055999986\n      },\n      \"median_finite_batch_qps\": 1148.2451539826525,\n      \"server_sql_elapsed_ms_values\": [\n        5.323054,\n        5.298305999999999,\n        5.537102\n      ],\n      \"median_server_sql_elapsed_ms\": 5.323054,\n      \"search_sql_share_percent_values\": [\n        19.531822196915396,\n        19.544339517304028,\n        18.20514612229369\n      ]\n    }\n  },\n  \"single_concurrency_fixed_query\": [\n    {\n      \"label\": \"http-fixed-1\",\n      \"count\": 1,\n      \"mean_ms\": 31.112947999986318\n    },\n    {\n      \"label\": \"http-fixed-1000\",\n      \"count\": 1000,\n      \"mean_ms\": 30.714462565999327\n    },\n    {\n      \"label\": \"direct_fresh-fixed-1\",\n      \"count\": 1,\n      \"mean_ms\": 17.493147000095632\n    },\n    {\n      \"label\": \"direct_fresh-fixed-1000\",\n      \"count\": 1000,\n      \"mean_ms\": 17.498071417000233\n    },\n    {\n      \"label\": \"direct_reuse-fixed-1\",\n      \"count\": 1,\n      \"mean_ms\": 4.300458999978218\n    },\n    {\n      \"label\": \"direct_reuse-fixed-1000\",\n      \"count\": 1000,\n      \"mean_ms\": 3.8027596590030726\n    }\n  ],\n  \"validation\": {\n    \"timing_cases\": 20387,\n    \"unprofiled_cases\": 12387,\n    \"warm_cases\": 9000,\n    \"corrected_scheduler_queries\": 14812,\n    \"all_timing_minimum_recall\": 1.0,\n    \"all_timing_minimum_ndcg\": 1.0\n  },\n  \"cpu_read_lock_and_unlock_sample_percent\": {\n    \"adapter\": 88.35000000000001,\n    \"probe\": 88.6\n  },\n  \"corrected_offcpu\": {\n    \"http\": {\n      \"scheduler_events\": 47699,\n      \"matched_offcpu_intervals\": 47626,\n      \"categories\": {\n        \"other_futex_wait\": {\n          \"intervals\": 10120,\n          \"percent_of_matched_thread_wait\": 51.269264548455084\n        },\n        \"worker_queue_wait\": {\n          \"intervals\": 9260,\n          \"percent_of_matched_thread_wait\": 21.89782120440111\n        },\n        \"event_loop_wait\": {\n          \"intervals\": 16505,\n          \"percent_of_matched_thread_wait\": 12.82837357104462\n        },\n        \"timer_sleep\": {\n          \"intervals\": 2266,\n          \"percent_of_matched_thread_wait\": 9.503965287175351\n        },\n        \"other_sleep\": {\n          \"intervals\": 32,\n          \"percent_of_matched_thread_wait\": 3.961944767156745\n        },\n        \"runnable_or_preempted\": {\n          \"intervals\": 9439,\n          \"percent_of_matched_thread_wait\": 0.5379638064608411\n        },\n        \"io_wait_stack\": {\n          \"intervals\": 4,\n          \"percent_of_matched_thread_wait\": 0.0006668153062419929\n        }\n      }\n    },\n    \"direct_reuse\": {\n      \"scheduler_events\": 132124,\n      \"matched_offcpu_intervals\": 132026,\n      \"categories\": {\n        \"other_futex_wait\": {\n          \"intervals\": 13829,\n          \"percent_of_matched_thread_wait\": 40.10758812418299\n        },\n        \"worker_queue_wait\": {\n          \"intervals\": 40083,\n          \"percent_of_matched_thread_wait\": 38.89524754819514\n        },\n        \"event_loop_wait\": {\n          \"intervals\": 74442,\n          \"percent_of_matched_thread_wait\": 10.018109292952435\n        },\n        \"timer_sleep\": {\n          \"intervals\": 2290,\n          \"percent_of_matched_thread_wait\": 7.703816855475663\n        },\n        \"other_sleep\": {\n          \"intervals\": 184,\n          \"percent_of_matched_thread_wait\": 3.237821917708043\n        },\n        \"runnable_or_preempted\": {\n          \"intervals\": 1195,\n          \"percent_of_matched_thread_wait\": 0.023056221472846732\n        },\n        \"io_wait_stack\": {\n          \"intervals\": 3,\n          \"percent_of_matched_thread_wait\": 0.01436004001288388\n        }\n      }\n    }\n  },\n  \"online_submissions_used\": 0\n}",
+      "failed_or_incomplete_observations": [
+        "复用连接冷态的计划统计仅覆盖 97/128 次查询；该轮结果正确性通过，但不用于服务端占比归因。",
+        "复用连接的独立 CPU 剖析轮计划统计为 3968/4000，且采样包含工作线程首次建会话；不据此判断稳态每请求 SSL 开销。",
+        "逐次建会话第 3 轮热态与一次 0.5 秒 scheduler 能力探测重叠；保留原始记录，汇总只采用另 2 轮。",
+        "初始 off-CPU 过滤使用 WSL 可见 PID，调度字段使用宿主 PID，得到空样本。用真实休眠进程验证差异后，改成按进程附加并记录 SWITCH OUT/IN，重新采集到有效事件。",
+        "一次 perf 解码等待符号服务，停止该解码并禁用 DEBUGINFOD_URLS 后从已有 CPU 数据重新解码；未把解码问题视为数据库故障。"
+      ],
+      "agent_interpretation": "有效热态 HTTP 请求平均耗时约 535.51 ms，检索 SQL 服务端耗时约 9.48 ms，逐轮占比约 1.75%–1.85%。直连逐次建会话约 475.26 ms，其中连接与会话初始化约 461.51 ms；复用会话对照约 27.25 ms。单并发直连新会话的 1 次/1000 次均约 17.5 ms，支持开销逐请求重复发生。Python profile 显示重复创建 SSL context 和读取默认信任证书；HTTP 负载中 adapter 与客户端各约 88% 的 CPU 样本为 pthread 读锁/解锁。修正后的 off-CPU 主要表现为 futex、工作队列和事件循环等待；这些包含空闲线程，不能等同于数据库锁争用。该结果支持在当前公开负载下降低继续微调 JSON 的优先级，但不能外推隐藏大数据/高维负载，也不能把检索 SQL 以外的全部时间都说成 adapter。",
+      "artifact": {
+        "path": "tests/performance/results/final-20261205-bottleneck.json",
+        "sha256": "d80a525b790cd9c12a2ccf6478b39ebfaa72bde1d0e1edfb325f6a4cf5ba6941",
+        "note": "本 JSON 已内嵌关键实验结果；外部文件只用于复核原始统计和方法。"
+      },
+      "user_interpretation_status": "received",
+      "not_executed": [
+        "更大数据量/更高向量维度的端到端瓶颈迁移测试",
+        "向量就绪延迟的进一步分段测量",
+        "完整 OS 冷缓存测试",
+        "任何线上正式提测或以诊断连接复用替换官方 adapter"
+      ],
+      "user_interpretation_message_id": "01a244c4-a127-7121-9013-237e2e02d2ff",
+      "applicability_update": "用户指出连接模型决定占比解释，并主动收窄对内核 JSON 的否定。随后补充平台为 Python 3.12/PyMySQL 1.0.2，暴露 E01 本地 PyMySQL 1.2.4 与平台依赖不一致。原始数值保留为历史本地观测；不能用 461 ms 或 1.8% 直接宣称平台瓶颈与内核优化上限。E03 在同一内核上对齐依赖后重测。"
+    },
+    {
+      "id": "E02",
+      "status": "completed_local_measurement",
+      "source": "Live public upstream ref check, official driver/adapter inspection and real SQL first/repeat experiment",
+      "student_plan_message_id": "01a244c4-a127-7121-9013-237e2e02d2ff",
+      "implementation_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+      "objective": "先核实主压测是否逐请求新建会话，再检验约 4 ms 差异能否归因于新会话计划未热。",
+      "method": "公开官方分支 remote HEAD 为 c41d1c5005ab8df538765e1a5e477191ddf089e2，核对 adapter、driver、HTTP client、128 条搜索请求。会话实验先建立 A/B 两组连接并设置相同会话参数，预热共享计划；对相同 SQL 顺序执行 A 首次、A 重复、B 首次、B 重复。连接创建完全在四阶段计时之外，统一 SHOW TRACE 和计划统计口径；并发 1/32，各重复 3 轮。",
+      "actual_results_text": "{\n  \"official_connection_model\": \"主压测每请求新建连接；质量检查的 checkpoint_token 路径复用持久快照连接。128 条主压测请求均不含 checkpoint_token。\",\n  \"session_summary\": {\n    \"1\": {\n      \"a_first\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 3.6132262317707666,\n        \"median_sql_roundtrip_ms\": 2.160178999998763,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 3.244223958333333,\n          \"sql_compile\": 0.03698177083333334,\n          \"sql_execute\": 3.1736536458333333\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 3.2411223958333335\n      },\n      \"a_repeat\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 3.5193476354166378,\n        \"median_sql_roundtrip_ms\": 2.035429999999394,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 3.1577994791666666,\n          \"sql_compile\": 0.03378645833333333,\n          \"sql_execute\": 3.0931328125\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 3.1562291666666664\n      },\n      \"b_first\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 3.560075403645816,\n        \"median_sql_roundtrip_ms\": 2.0855930000003298,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 3.189674479166667,\n          \"sql_compile\": 0.0348125,\n          \"sql_execute\": 3.1236510416666667\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 3.1900546875\n      },\n      \"b_repeat\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 3.5045225052082647,\n        \"median_sql_roundtrip_ms\": 2.1174694999999133,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 3.1367708333333333,\n          \"sql_compile\": 0.03392447916666667,\n          \"sql_execute\": 3.071515625\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 3.1379401041666664\n      }\n    },\n    \"32\": {\n      \"a_first\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 11.475003557291474,\n        \"median_sql_roundtrip_ms\": 8.75404449999806,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 6.8636171875,\n          \"sql_compile\": 0.0548515625,\n          \"sql_execute\": 6.769184895833334\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 6.943333333333333\n      },\n      \"a_repeat\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 9.129388369791418,\n        \"median_sql_roundtrip_ms\": 7.0397375000013085,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 4.8176250000000005,\n          \"sql_compile\": 0.03869010416666666,\n          \"sql_execute\": 4.747682291666666\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 4.8378203125\n      },\n      \"b_first\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 8.92184734375027,\n        \"median_sql_roundtrip_ms\": 6.682560000001558,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 4.792880208333333,\n          \"sql_compile\": 0.038828125,\n          \"sql_execute\": 4.720419270833333\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 4.8115546875\n      },\n      \"b_repeat\": {\n        \"n\": 384,\n        \"mean_sql_roundtrip_ms\": 9.262325257812472,\n        \"median_sql_roundtrip_ms\": 7.3144405000000745,\n        \"mean_trace_ms\": {\n          \"com_query_process\": 4.757489583333333,\n          \"sql_compile\": 0.03968229166666667,\n          \"sql_execute\": 4.684838541666667\n        },\n        \"plan_count_complete\": true,\n        \"plan_elapsed_ms_per_query\": 4.7711953125\n      }\n    }\n  },\n  \"validation\": {\n    \"queries\": 3072,\n    \"minimum_recall\": 1.0,\n    \"minimum_ndcg\": 1.0,\n    \"unique_connections\": 1536,\n    \"incomplete_plan_batches\": 0\n  },\n  \"scoring\": \"通过质量与资源等门槛后，公开性能指标为静态 QPS + 更新 QPS；ready P99 的公开上限为 30000 ms，是门槛而非加分项。\"\n}",
+      "failed_or_incomplete_observations": [
+        "An earlier run completed SQL but failed JSON serialization of a datetime in SHOW TRACE. No numeric conclusion is taken from that run; serialization was fixed and the complete run was repeated."
+      ],
+      "agent_interpretation": "旧 9.53/5.32 ms 使用同一计划统计口径，不能归因于统计定义不同。并发 32 时 A 重复为 4.838 ms，而从未搜索过的 B 首次为 4.812 ms；计划编译约 0.04 ms。该结果不支持把原差距解释成约 4 ms 的会话私有计划编译成本。全局缓存、首波访问和 CPU/到达节奏仍未完全分离，不能宣称已精确锁定全部差额。就绪延迟影响更新压测的机制值得验证，但单纯降低已达标的 P99 不直接给公开吞吐计分加分。",
+      "limitations": [
+        "本会话实验使用 PyMySQL 1.2.4；版本对齐另见 E03。",
+        "SHOW TRACE 对各阶段同样开启；此实验用于诊断，不充当正式 QPS。",
+        "新建 B 与重复 A 接近不能排除所有会话元数据成本，只是否定其足以解释原约 4 ms 差距的简单假设。"
+      ],
+      "artifact": {
+        "path": "tests/performance/results/final-20261205-runtime-alignment.json",
+        "sha256": "bd380464cc42f2489211dead4a740893e3d8df0d6f91156b2278d67fbe85c417",
+        "note": "本材料内嵌关键结果；该报告保留逐轮统计、环境、源码校验、profile 与原始记录摘要。"
+      }
+    },
+    {
+      "id": "E03",
+      "status": "completed_local_measurement",
+      "source": "User-supplied platform dependency versions; isolated official PyPI wheel; unchanged local official stack and matched diagnostic harness",
+      "student_context_message_id": "01a244cb-1617-7792-acbd-c83c2ade8b9e",
+      "implementation_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+      "objective": "纠正本地依赖不一致，重新验证逐请求连接开销和主 SQL 占比，而不是把环境变化记作内核优化收益。",
+      "method": "Python 固定为本地 3.12.3，OpenSSL 固定为本地 3.0.13；平台只确认 Python 3.12 和 PyMySQL 1.0.2，OpenSSL 未知。1.0.2 安装到隔离目录，以 PYTHONPATH 指定；原 1.2.4 环境保留。相同二进制、官方源码与固定数据、32 并发、同一个新诊断程序；每版本 HTTP/直连新会话/直连复用各 3 轮，每轮 1000 次。每个版本轮换三种路径顺序；两个版本顺序执行，不并行压测。最后以 1.0.2 跑一轮未改动的官方静态+更新全链路。",
+      "actual_results_text": "{\n  \"runtime_summary\": {\n    \"1.2.4\": {\n      \"http\": {\n        \"rounds\": 3,\n        \"requests\": 3000,\n        \"median_run_mean_ms\": {\n          \"request_ms\": 511.0554844190001\n        },\n        \"finite_batch_qps_values\": [\n          62.396856451962684,\n          61.97934978184717,\n          58.52944000159729\n        ],\n        \"median_finite_batch_qps\": 61.97934978184717,\n        \"median_server_sql_ms\": 9.858025,\n        \"server_sql_share_percent_values\": [\n          1.729685366040956,\n          2.116200555463194,\n          1.814826790320277\n        ],\n        \"minimum_recall\": 1.0,\n        \"minimum_ndcg\": 1.0\n      },\n      \"direct_fresh\": {\n        \"rounds\": 3,\n        \"requests\": 3000,\n        \"median_run_mean_ms\": {\n          \"connection_and_session_ms\": 448.11331068300035,\n          \"sql_roundtrip_ms\": 11.020152030999895,\n          \"request_ms\": 461.71153959900005\n        },\n        \"finite_batch_qps_values\": [\n          67.48861345493407,\n          68.75690844448697,\n          68.9702000944072\n        ],\n        \"median_finite_batch_qps\": 68.75690844448697,\n        \"median_server_sql_ms\": 9.626473,\n        \"server_sql_share_percent_values\": [\n          2.0467563247322262,\n          2.0810775074725485,\n          2.2994497325608942\n        ],\n        \"minimum_recall\": 1.0,\n        \"minimum_ndcg\": 1.0\n      },\n      \"direct_reuse\": {\n        \"rounds\": 3,\n        \"requests\": 3000,\n        \"median_run_mean_ms\": {\n          \"sql_roundtrip_ms\": 11.41282891300007,\n          \"request_ms\": 29.006322002999894\n        },\n        \"finite_batch_qps_values\": [\n          1082.2334737034244,\n          1078.2807823920923,\n          972.7186966290755\n        ],\n        \"median_finite_batch_qps\": 1078.2807823920923,\n        \"median_server_sql_ms\": 6.155028000000001,\n        \"server_sql_share_percent_values\": [\n          21.343377124859362,\n          20.084942170184394,\n          19.84823133763418\n        ],\n        \"minimum_recall\": 1.0,\n        \"minimum_ndcg\": 1.0\n      }\n    },\n    \"1.0.2\": {\n      \"http\": {\n        \"rounds\": 3,\n        \"requests\": 3000,\n        \"median_run_mean_ms\": {\n          \"request_ms\": 462.3073166039993\n        },\n        \"finite_batch_qps_values\": [\n          68.71325054056749,\n          68.85918155473932,\n          67.7772161073855\n        ],\n        \"median_finite_batch_qps\": 68.71325054056749,\n        \"median_server_sql_ms\": 9.130765,\n        \"server_sql_share_percent_values\": [\n          2.094058573659237,\n          1.9799862744508994,\n          1.927027090855887\n        ],\n        \"minimum_recall\": 1.0,\n        \"minimum_ndcg\": 1.0\n      },\n      \"direct_fresh\": {\n        \"rounds\": 3,\n        \"requests\": 3000,\n        \"median_run_mean_ms\": {\n          \"connection_and_session_ms\": 46.17141413099961,\n          \"sql_roundtrip_ms\": 56.594576787999074,\n          \"request_ms\": 133.0990564889995\n        },\n        \"finite_batch_qps_values\": [\n          230.56970569588967,\n          256.77062199559913,\n          237.13373161489463\n        ],\n        \"median_finite_batch_qps\": 237.13373161489463,\n        \"median_server_sql_ms\": 4.273003,\n        \"server_sql_share_percent_values\": [\n          3.2142077856251823,\n          3.2936254915627843,\n          3.2103931558321444\n        ],\n        \"minimum_recall\": 1.0,\n        \"minimum_ndcg\": 1.0\n      },\n      \"direct_reuse\": {\n        \"rounds\": 3,\n        \"requests\": 3000,\n        \"median_run_mean_ms\": {\n          \"sql_roundtrip_ms\": 56.32571274499912,\n          \"request_ms\": 84.41363012000107\n        },\n        \"finite_batch_qps_values\": [\n          379.9861795986609,\n          372.5552543273263,\n          371.7252097709376\n        ],\n        \"median_finite_batch_qps\": 372.5552543273263,\n        \"median_server_sql_ms\": 4.170673,\n        \"server_sql_share_percent_values\": [\n          5.133134917450855,\n          4.940757782920883,\n          4.780466008108401\n        ],\n        \"minimum_recall\": 1.0,\n        \"minimum_ndcg\": 1.0\n      }\n    }\n  },\n  \"environment\": {\n    \"1.2.4\": {\n      \"python\": \"3.12.3\",\n      \"pymysql\": \"1.2.4\",\n      \"pymysql_source\": \"/home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/__init__.py\",\n      \"openssl\": \"OpenSSL 3.0.13 30 Jan 2024\",\n      \"affinity\": [\n        0,\n        1,\n        2,\n        3,\n        4,\n        5,\n        6,\n        7,\n        8,\n        9,\n        10,\n        11,\n        12,\n        13,\n        14,\n        15,\n        16,\n        17,\n        18,\n        19,\n        20,\n        21,\n        22,\n        23,\n        24,\n        25,\n        26,\n        27\n      ]\n    },\n    \"1.0.2\": {\n      \"python\": \"3.12.3\",\n      \"pymysql\": \"1.0.2\",\n      \"pymysql_source\": \"/home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/__init__.py\",\n      \"openssl\": \"OpenSSL 3.0.13 30 Jan 2024\",\n      \"affinity\": [\n        0,\n        1,\n        2,\n        3,\n        4,\n        5,\n        6,\n        7,\n        8,\n        9,\n        10,\n        11,\n        12,\n        13,\n        14,\n        15,\n        16,\n        17,\n        18,\n        19,\n        20,\n        21,\n        22,\n        23,\n        24,\n        25,\n        26,\n        27\n      ]\n    }\n  },\n  \"official_full_stack\": {\n    \"rounds_requested\": 1,\n    \"aggregation\": \"single_round\",\n    \"scoring_mode\": \"qps_sum\",\n    \"score\": 152.65,\n    \"scenarios\": {\n      \"static\": {\n        \"passed\": true,\n        \"rounds_completed\": 1,\n        \"query_qps\": 77.0,\n        \"p99_ms\": 739.8280990000217,\n        \"ready_p99_ms\": null,\n        \"score\": 77.0,\n        \"query_error_rate\": 0.0,\n        \"unfinished_query_rate\": 0.0399002493765586,\n        \"resource_peaks\": {\n          \"rss_bytes\": 355381248,\n          \"backlog\": 0,\n          \"oldest_task_age_seconds\": 0\n        },\n        \"reasons\": []\n      },\n      \"update\": {\n        \"passed\": true,\n        \"rounds_completed\": 1,\n        \"query_qps\": 75.65,\n        \"p99_ms\": 729.5757249999042,\n        \"ready_p99_ms\": 915.9308289999899,\n        \"score\": 75.65,\n        \"query_error_rate\": 0.0,\n        \"unfinished_query_rate\": 0.040583386176284084,\n        \"resource_peaks\": {\n          \"rss_bytes\": 379715584,\n          \"backlog\": 0,\n          \"oldest_task_age_seconds\": 0\n        },\n        \"reasons\": []\n      }\n    },\n    \"performance_passed\": true,\n    \"contest_passed\": false,\n    \"note\": \"Performance rank is static QPS + update QPS after both scenarios pass.\"\n  },\n  \"online_submissions_used\": 0\n}",
+      "agent_interpretation": "两版本同程序对照中，新会话连接+会话初始化的逐轮均值中位数从 448.11 ms 变为 46.17 ms；HTTP 路径从 511.06 ms 变为 462.31 ms，主 SQL 占比为 1.93%–2.09%。1.0.2 复用会话也不再是先前的 27 ms，约为 84.41 ms，不能跨版本套用旧比例。源码显示 1.2.4 默认建立 SSL context，而 1.0.2 未显式配置 SSL 时不创建；1.0.2 HTTP cProfile 仍记录 urllib 默认 HTTPS handler 反复构造 SSL context/加载证书。结果保留了当前公开小负载下检索 SQL 非主要耗时的判断，但修正了连接成本归因。主 SQL 占比不等于全部内核占比，也不能直接当作 QPS 提升上限。",
+      "limitations": [
+        "Python 3.12 minor and PyMySQL 1.0.2 follow the user-reported platform versions; platform Python patch version, OpenSSL, CA bundle and image remain unknown.",
+        "All diagnostics use the public 2000-row four-dimensional fixture, warm shared caches and 32 workers. They do not represent hidden platform data or ranking.",
+        "The WSL host is shared, with no new CPU/memory quota imposed and no OS cache eviction. Sequential runtime arms and three repeats reduce but do not eliminate environmental drift.",
+        "Main-SQL elapsed/request elapsed is not total kernel time and is not a rigorously measured throughput ceiling. Other session SQL, protocol work, queues and overlapping stages remain.",
+        "Finite-batch diagnostic QPS includes different windows from official closed-loop duration QPS. Do not compare their absolute values as contest scores.",
+        "Only one official full-stack run was performed under the aligned dependency. It validates the environment and gates; it is not a kernel before/after comparison.",
+        "No larger data/high-dimensional experiment, readiness five-way split, kernel change or online submission was performed in this turn."
+      ],
+      "artifact": {
+        "path": "tests/performance/results/final-20261205-runtime-alignment.json",
+        "sha256": "bd380464cc42f2489211dead4a740893e3d8df0d6f91156b2278d67fbe85c417",
+        "note": "本材料内嵌关键结果；该报告保留逐轮统计、环境、源码校验、profile 与原始记录摘要。"
+      },
+      "user_interpretation_status": "received",
+      "user_interpretation_message_id": "01a244dc-1b4f-7283-8410-2be3f0c272d4",
+      "interpretation_corrections": "用户决定优先 A/B，暂缓就绪分段。Agent 随后澄清：117 是两场景 QPS 之和，77 只是静态项；直连连接初始化与 HTTP 总请求是不同路径，差值不能直接相减归因；旧主 SQL 计时使用相同统计字段，首次/重复实验没有证明测量定义不一致。用户原话保留，未被静默改写。"
+    },
+    {
+      "id": "E04",
+      "status": "completed_local_measurement",
+      "source": "Actual user A/B plan; unchanged official full-stack executions with fixed PyMySQL 1.0.2; captured host power/frequency observations",
+      "student_plan_message_id": "01a244dc-1b4f-7283-8410-2be3f0c272d4",
+      "reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+      "implementation_commit": "c3cedab31f0a6e1f97329819f9f0ebb59a3267c3",
+      "objective": "按用户预设的 5% 增益、区间、P99 与质量门槛，检验现有内核 JSON 优化是否值得消耗一次线上提测。",
+      "user_acceptance_rule": "A B A B A B，旧/新各三轮；综合 QPS 中位数至少提高 5%，且新区间整体高于旧区间；P99 不恶化超过 5%；就绪 P99 远低于 30000 ms；Recall/NDCG 保持 1.0。达不到收益门槛或区间交叠则不花提测。",
+      "method": "同一台 WSL 主机、Python 3.12.3、隔离 PyMySQL 1.0.2、OpenSSL 3.0.13、官方固定 adapter/driver/数据与 32 查询并发；每轮独立新实例，重新恢复相同数据并等待索引就绪，再按原版官方流程预热与完成初始全量质量检查。每轮前读取校验两个二进制和数据文件，使文件页处于热态。保留全部六轮，报告中位数、观测最小/最大区间和配对变化。临时 Windows 处理器策略将最小/最大状态设为 100%、禁用睿频，并记录电源与频率计数；执行结束后恢复原策略。",
+      "plan_adjustments": [
+        "WSL 没有 cpufreq 硬锁频接口。使用可恢复的 Windows 电源策略并监测，不能宣称硬件频率严格锁定。",
+        "缓存按相同热态流程准备，不清共享 OS 页缓存，也不宣称六轮每个缓存条目完全一致。",
+        "区间定义为三轮实际最小值到最大值，不冒称置信区间；固定交替顺序仍可能受慢时间漂移影响。",
+        "静态和更新 P99 分开比较，同时披露三组配对变化；Agent 额外采用保守检查：任一配对恶化超过 5% 时不直接建议提测。",
+        "5% 是用户选择的预算阈值，不能由每名相差 0.5 分推出更小吞吐增益一定不能改变名次。"
+      ],
+      "not_executed": [
+        "线上提测",
+        "就绪延迟五段分解",
+        "新的内核或官方 adapter 修改",
+        "大数据量/高维负载"
+      ],
+      "user_interpretation_status": "received",
+      "actual_results_text": "{\n  \"order\": [\n    \"A1\",\n    \"B1\",\n    \"A2\",\n    \"B2\",\n    \"A3\",\n    \"B3\"\n  ],\n  \"variants\": {\n    \"A\": {\n      \"labels\": [\n        \"A1\",\n        \"A2\",\n        \"A3\"\n      ],\n      \"qps_sum\": {\n        \"values\": [\n          55.849999999999994,\n          58.0,\n          55.599999999999994\n        ],\n        \"median\": 55.849999999999994,\n        \"minimum\": 55.599999999999994,\n        \"maximum\": 58.0\n      },\n      \"static_qps\": {\n        \"values\": [\n          28.2,\n          29.75,\n          28.45\n        ],\n        \"median\": 28.45,\n        \"minimum\": 28.2,\n        \"maximum\": 29.75\n      },\n      \"update_qps\": {\n        \"values\": [\n          27.65,\n          28.25,\n          27.15\n        ],\n        \"median\": 27.65,\n        \"minimum\": 27.15,\n        \"maximum\": 28.25\n      },\n      \"static_p99_ms\": {\n        \"values\": [\n          1634.0269179999893,\n          1663.1675099999939,\n          1740.752534999956\n        ],\n        \"median\": 1663.1675099999939,\n        \"minimum\": 1634.0269179999893,\n        \"maximum\": 1740.752534999956\n      },\n      \"update_p99_ms\": {\n        \"values\": [\n          1796.3094010000304,\n          1706.0960229998727,\n          1878.8348660000338\n        ],\n        \"median\": 1796.3094010000304,\n        \"minimum\": 1706.0960229998727,\n        \"maximum\": 1878.8348660000338\n      },\n      \"ready_p99_ms\": {\n        \"values\": [\n          1720.124439000017,\n          1498.150361999933,\n          1665.7078700000056\n        ],\n        \"median\": 1665.7078700000056,\n        \"minimum\": 1498.150361999933,\n        \"maximum\": 1720.124439000017\n      },\n      \"minimum_recall\": 1.0,\n      \"minimum_ndcg\": 1.0,\n      \"all_official_gates_pass\": true\n    },\n    \"B\": {\n      \"labels\": [\n        \"B1\",\n        \"B2\",\n        \"B3\"\n      ],\n      \"qps_sum\": {\n        \"values\": [\n          54.5,\n          61.2,\n          60.8\n        ],\n        \"median\": 60.8,\n        \"minimum\": 54.5,\n        \"maximum\": 61.2\n      },\n      \"static_qps\": {\n        \"values\": [\n          28.1,\n          31.2,\n          30.85\n        ],\n        \"median\": 30.85,\n        \"minimum\": 28.1,\n        \"maximum\": 31.2\n      },\n      \"update_qps\": {\n        \"values\": [\n          26.4,\n          30.0,\n          29.95\n        ],\n        \"median\": 29.95,\n        \"minimum\": 26.4,\n        \"maximum\": 30.0\n      },\n      \"static_p99_ms\": {\n        \"values\": [\n          1836.7821079999658,\n          1595.3543109999373,\n          2054.175535000013\n        ],\n        \"median\": 1836.7821079999658,\n        \"minimum\": 1595.3543109999373,\n        \"maximum\": 2054.175535000013\n      },\n      \"update_p99_ms\": {\n        \"values\": [\n          1756.0816980000027,\n          1689.0960680000262,\n          1827.4629560000903\n        ],\n        \"median\": 1756.0816980000027,\n        \"minimum\": 1689.0960680000262,\n        \"maximum\": 1827.4629560000903\n      },\n      \"ready_p99_ms\": {\n        \"values\": [\n          2475.682484999993,\n          1494.4206390000545,\n          2366.1926190002305\n        ],\n        \"median\": 2366.1926190002305,\n        \"minimum\": 1494.4206390000545,\n        \"maximum\": 2475.682484999993\n      },\n      \"minimum_recall\": 1.0,\n      \"minimum_ndcg\": 1.0,\n      \"all_official_gates_pass\": true\n    }\n  },\n  \"paired_comparisons\": [\n    {\n      \"pair\": 1,\n      \"qps_sum_gain_percent\": -2.4171888988361534,\n      \"p99_increase_percent\": {\n        \"static\": 12.408313949206185,\n        \"update\": -2.2394640354068462\n      }\n    },\n    {\n      \"pair\": 2,\n      \"qps_sum_gain_percent\": 5.517241379310356,\n      \"p99_increase_percent\": {\n        \"static\": -4.077352316728266,\n        \"update\": -0.9964242792123157\n      }\n    },\n    {\n      \"pair\": 3,\n      \"qps_sum_gain_percent\": 9.35251798561152,\n      \"p99_increase_percent\": {\n        \"static\": 18.005029072099845,\n        \"update\": -2.7342429571424853\n      }\n    }\n  ],\n  \"median_qps_gain_percent\": 8.863025962399295,\n  \"observed_qps_ranges_overlap\": true,\n  \"median_p99_increase_percent\": {\n    \"static\": 10.438792061298297,\n    \"update\": -2.2394640354068462\n  },\n  \"acceptance_gates\": {\n    \"median_qps_gain_at_least_five_percent\": true,\n    \"new_qps_range_strictly_above_old\": false,\n    \"median_p99_increase_at_most_five_percent\": false,\n    \"every_paired_p99_increase_at_most_five_percent\": false,\n    \"all_recall_ndcg_one\": true,\n    \"all_official_gates_pass\": true,\n    \"ready_p99_below_public_bound\": true\n  },\n  \"all_numeric_gates_pass\": false,\n  \"minimum_ready_margin_factor\": 12.117870600033786,\n  \"host_power_control\": {\n    \"started_at\": \"2026-12-05T06:24:05.8293983+00:00\",\n    \"original_scheme\": \"381b4222-f694-41f0-9685-ff5bb260df2e\",\n    \"temporary_scheme\": \"98475a75-1cc7-4e43-b4fc-d1f9a05a1ceb\",\n    \"restored\": true,\n    \"hardware_frequency_lock_verified\": false,\n    \"frequency_control\": \"Requested processor min/max 100 percent on both hybrid core classes and disabled boost on AC; hardware/thermal clock stability is not guaranteed.\",\n    \"policy_applied\": true,\n    \"wsl_launcher_pid\": 31660,\n    \"launcher_exit_code\": 0,\n    \"finished_at\": \"2026-12-05T07:04:15.0423165+00:00\"\n  },\n  \"host_frequency_summary\": {\n    \"total_samples\": 228,\n    \"sampling_errors\": 2,\n    \"counter_mhz\": {\n      \"minimum\": 2100,\n      \"median\": 2100.0,\n      \"maximum\": 2100\n    },\n    \"observed_power_schemes\": [\n      \"98475a75-1cc7-4e43-b4fc-d1f9a05a1ceb\"\n    ],\n    \"observed_battery_states\": [\n      2\n    ],\n    \"note\": \"OS-reported counters and power policy observations do not independently verify locked physical clocks.\"\n  },\n  \"actual_online_submissions\": 0\n}",
+      "artifact": {
+        "path": "tests/performance/results/final-20261205-alternating-ab.json",
+        "sha256": "651f8f775a8642bf980062fecc1f769d1a22418c9d01475155e47b7dda52f2e7",
+        "note": "关键数值已内嵌；完整报告保留六轮原始汇总、频率观测、方法与源文件哈希。"
+      },
+      "agent_interpretation": "未通过用户设定的完整收益/尾延迟门槛，按预先规则不使用线上提测；完整结果不删轮、不换指标。未达门槛表示本协议未证明足够的端到端收益，不等于数学上证明优化效果为零。",
+      "limitations": [
+        "Only three runs per kernel; observed min/max intervals are not confidence intervals or a significance test.",
+        "A B A B A B follows the user request. Slow time drift/order effects are not fully eliminated.",
+        "Both versions use the same local Python 3.12.3/PyMySQL 1.0.2 and OpenSSL 3.0.13. Platform OpenSSL/image are unconfirmed.",
+        "Temporary Windows min/max processor policy and boost control were applied and restored. Frequency counters are observations, not proof of hardware-locked clocks; WSL lacks cpufreq control.",
+        "Warm-cache preparation is identical by procedure. OS caches are not flushed and exact cache contents are not guaranteed; shared-host interference remains possible.",
+        "QPS is the official static plus update sum. The 117 historical sum and 77 single-scenario value cannot be compared as a performance regression.",
+        "The earlier 448/46 ms figures are direct-connection diagnostics, while 511/462 ms are HTTP requests. Their difference does not by itself establish concurrency amortization or critical-path overlap.",
+        "The previous main-SQL elapsed values used the same metric. The session experiment weakened a cold-session-plan explanation but did not prove measurement-definition inconsistency.",
+        "A 5 percent requirement is the user budget rule. Adjacent leaderboard gaps, not the 0.5 points-per-rank formula alone, determine whether a smaller gain changes rank.",
+        "Failure to satisfy the chosen threshold means no demonstrated submission-worthy gain under this protocol; it does not mathematically prove zero performance effect.",
+        "No production source, official adapter, data, thresholds or online submission were changed by the A/B experiment."
+      ],
+      "user_interpretation_message_id": "01a24507-6281-7f12-954c-22cba5dd3525",
+      "subsequent_interpretation_note": "用户坚持未达门槛不提测，提出资源让步/排队与顺序累积两类解释，选择 A B B A A B 换序复测。Agent 将因果解释保留为假设：三轮跨度不能证明固有方差，QPS 跨度和请求 P99 不是同一分布，当前代码也没有直接修改调度让步。用户原文保留，未被改写成已经得到因果验证。"
+    },
+    {
+      "id": "E05",
+      "status": "completed_local_measurement",
+      "source": "Actual user retrospective and reorder/freeze plan, six real official stack executions and host observations",
+      "student_plan_message_id": "01a24507-6281-7f12-954c-22cba5dd3525",
+      "reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+      "implementation_commit": "c3cedab31f0a6e1f97329819f9f0ebb59a3267c3",
+      "objective": "检验旧/新内核收益对执行位置与时间状态是否敏感，并按用户预设条件决定冻结路线或保留提测资格。",
+      "user_freeze_rules": [
+        "换序后综合 QPS 中位数收益不超过 3%，冻结。",
+        "收益至少 5%，但 P99 仍恶化超过 5%，冻结。",
+        "收益和 P99 检查通过，但本轮任一配对 B 再低于 A，冻结。"
+      ],
+      "retained_submission_rules": "沿用原至少 5% 中位数增益、区间不重叠、P99/质量/就绪限制；3%–5% 未达到提测门槛。没有自动线上提测。",
+      "method": "按 A1 B1 B2 A2 A3 B3 执行同一官方完整自测，分成 AB、BA、AB 三对，先按内核身份识别 A/B 再计算收益。两份二进制、Python 3.12.3/PyMySQL 1.0.2/OpenSSL 3.0.13、固定数据、官方源码、并发、资源与热态准备流程沿用上一轮。旧脚本与报告不改写，新脚本仅改变执行顺序、输出位置与判据说明。临时固定 Windows 处理器电源策略并禁用睿频，持续记录计数，结束恢复原策略。",
+      "plan_adjustments": [
+        "实际上一组六次耗时约 40 分钟，本轮同样按约 40 分钟预估，没有为了半小时目标缩短官方窗口或质量检查。",
+        "A B B A A B 包含两对 AB 和一对 BA，不是完全平衡或随机化设计；不能据此唯一识别顺序偏置。",
+        "本轮六次是预定主分析；旧六次单列，合并十二次只作补充，不用合并数据替换主判据。",
+        "收益不超过 3% 可触发用户的停止规则，但不等于已证明原因就是顺序偏置。",
+        "跨轮 QPS 跨度和请求 P99 分开报告；样本跨度扩大并不逻辑必然导致区间重叠，也不足以证明二者同源。"
+      ],
+      "not_executed": [
+        "线上提测",
+        "新的内核/官方 adapter 修改",
+        "线程让步或内存带宽因果剖析",
+        "就绪延迟五段分解"
+      ],
+      "actual_results_text": "{\n  \"order\": [\n    \"A1\",\n    \"B1\",\n    \"B2\",\n    \"A2\",\n    \"A3\",\n    \"B3\"\n  ],\n  \"variants\": {\n    \"A\": {\n      \"labels\": [\n        \"A1\",\n        \"A2\",\n        \"A3\"\n      ],\n      \"qps_sum\": {\n        \"values\": [\n          60.8,\n          61.0,\n          55.65\n        ],\n        \"median\": 60.8,\n        \"minimum\": 55.65,\n        \"maximum\": 61.0\n      },\n      \"static_qps\": {\n        \"values\": [\n          30.75,\n          30.95,\n          28.45\n        ],\n        \"median\": 30.75,\n        \"minimum\": 28.45,\n        \"maximum\": 30.95\n      },\n      \"update_qps\": {\n        \"values\": [\n          30.05,\n          30.05,\n          27.2\n        ],\n        \"median\": 30.05,\n        \"minimum\": 27.2,\n        \"maximum\": 30.05\n      },\n      \"static_p99_ms\": {\n        \"values\": [\n          1614.916523000005,\n          1639.6530770000481,\n          1658.6860669999623\n        ],\n        \"median\": 1639.6530770000481,\n        \"minimum\": 1614.916523000005,\n        \"maximum\": 1658.6860669999623\n      },\n      \"update_p99_ms\": {\n        \"values\": [\n          1698.4700849999967,\n          1770.9490619999997,\n          1773.3079390000057\n        ],\n        \"median\": 1770.9490619999997,\n        \"minimum\": 1698.4700849999967,\n        \"maximum\": 1773.3079390000057\n      },\n      \"ready_p99_ms\": {\n        \"values\": [\n          1810.7443659999944,\n          2907.53195100001,\n          1896.148261999997\n        ],\n        \"median\": 1896.148261999997,\n        \"minimum\": 1810.7443659999944,\n        \"maximum\": 2907.53195100001\n      },\n      \"minimum_recall\": 1.0,\n      \"minimum_ndcg\": 1.0,\n      \"all_official_gates_pass\": true\n    },\n    \"B\": {\n      \"labels\": [\n        \"B1\",\n        \"B2\",\n        \"B3\"\n      ],\n      \"qps_sum\": {\n        \"values\": [\n          57.099999999999994,\n          59.1,\n          61.25\n        ],\n        \"median\": 59.1,\n        \"minimum\": 57.099999999999994,\n        \"maximum\": 61.25\n      },\n      \"static_qps\": {\n        \"values\": [\n          29.15,\n          30.3,\n          31.0\n        ],\n        \"median\": 30.3,\n        \"minimum\": 29.15,\n        \"maximum\": 31.0\n      },\n      \"update_qps\": {\n        \"values\": [\n          27.95,\n          28.8,\n          30.25\n        ],\n        \"median\": 28.8,\n        \"minimum\": 27.95,\n        \"maximum\": 30.25\n      },\n      \"static_p99_ms\": {\n        \"values\": [\n          1812.8378889999794,\n          1713.765110000054,\n          1590.3972329997487\n        ],\n        \"median\": 1713.765110000054,\n        \"minimum\": 1590.3972329997487,\n        \"maximum\": 1812.8378889999794\n      },\n      \"update_p99_ms\": {\n        \"values\": [\n          1978.381216999992,\n          1711.5434610000193,\n          1798.4929069998543\n        ],\n        \"median\": 1798.4929069998543,\n        \"minimum\": 1711.5434610000193,\n        \"maximum\": 1978.381216999992\n      },\n      \"ready_p99_ms\": {\n        \"values\": [\n          1382.6726379999172,\n          1536.6421549999814,\n          2181.7332050000005\n        ],\n        \"median\": 1536.6421549999814,\n        \"minimum\": 1382.6726379999172,\n        \"maximum\": 2181.7332050000005\n      },\n      \"minimum_recall\": 1.0,\n      \"minimum_ndcg\": 1.0,\n      \"all_official_gates_pass\": true\n    }\n  },\n  \"paired_comparisons\": [\n    {\n      \"pair\": 1,\n      \"chronological_labels\": [\n        \"A1\",\n        \"B1\"\n      ],\n      \"temporal_order\": \"AB\",\n      \"qps_sum_gain_percent\": -6.08552631578948,\n      \"p99_increase_percent\": {\n        \"static\": 12.255826427009309,\n        \"update\": 16.480192054721755\n      }\n    },\n    {\n      \"pair\": 2,\n      \"chronological_labels\": [\n        \"B2\",\n        \"A2\"\n      ],\n      \"temporal_order\": \"BA\",\n      \"qps_sum_gain_percent\": -3.1147540983606503,\n      \"p99_increase_percent\": {\n        \"static\": 4.519982552382551,\n        \"update\": -3.3544500107129838\n      }\n    },\n    {\n      \"pair\": 3,\n      \"chronological_labels\": [\n        \"A3\",\n        \"B3\"\n      ],\n      \"temporal_order\": \"AB\",\n      \"qps_sum_gain_percent\": 10.062893081761004,\n      \"p99_increase_percent\": {\n        \"static\": -4.11704392765091,\n        \"update\": 1.4202253001839527\n      }\n    }\n  ],\n  \"median_qps_gain_percent\": -2.796052631578938,\n  \"observed_qps_ranges_overlap\": true,\n  \"median_p99_increase_percent\": {\n    \"static\": 4.519982552382551,\n    \"update\": 1.5553154854012652\n  },\n  \"acceptance_gates\": {\n    \"median_qps_gain_at_least_five_percent\": false,\n    \"new_qps_range_strictly_above_old\": false,\n    \"median_p99_increase_at_most_five_percent\": true,\n    \"every_paired_p99_increase_at_most_five_percent\": false,\n    \"all_recall_ndcg_one\": true,\n    \"all_official_gates_pass\": true,\n    \"ready_p99_below_public_bound\": true\n  },\n  \"user_freeze_checks\": {\n    \"gain_at_most_three_percent\": true,\n    \"gain_at_least_five_with_median_p99_regression_over_five\": false,\n    \"gain_at_least_five_and_median_p99_pass_but_b_loses_a_pair\": false\n  },\n  \"freeze_route_under_user_rules\": true,\n  \"new_block_numeric_submission_gates_pass\": false,\n  \"three_to_five_percent_gap\": false,\n  \"pair_order_observations\": {\n    \"AB\": [\n      -6.08552631578948,\n      10.062893081761004\n    ],\n    \"BA\": [\n      -3.1147540983606503\n    ]\n  },\n  \"minimum_ready_margin_factor\": 10.318029347771008,\n  \"host_power_control\": {\n    \"started_at\": \"2026-12-05T07:09:00.1501334+00:00\",\n    \"original_scheme\": \"381b4222-f694-41f0-9685-ff5bb260df2e\",\n    \"temporary_scheme\": \"c5124bfb-033b-43bc-931b-24bf9abcfaef\",\n    \"restored\": true,\n    \"hardware_frequency_lock_verified\": false,\n    \"frequency_control\": \"Requested processor min/max 100 percent on both hybrid core classes and disabled boost on AC; hardware/thermal clock stability is not guaranteed.\",\n    \"policy_applied\": true,\n    \"wsl_launcher_pid\": 5000,\n    \"launcher_exit_code\": 0,\n    \"finished_at\": \"2026-12-05T07:49:32.0456125+00:00\"\n  },\n  \"host_frequency_summary\": {\n    \"total_samples\": 230,\n    \"sampling_errors\": 3,\n    \"counter_mhz\": {\n      \"minimum\": 2100,\n      \"median\": 2100,\n      \"maximum\": 2100\n    },\n    \"observed_power_schemes\": [\n      \"c5124bfb-033b-43bc-931b-24bf9abcfaef\"\n    ],\n    \"observed_battery_states\": [\n      2\n    ],\n    \"note\": \"OS-reported counters and power policy observations do not independently verify locked physical clocks.\"\n  },\n  \"actual_online_submissions\": 0,\n  \"comparison_with_prior_block\": {\n    \"artifact\": \"/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/results/final-20261205-alternating-ab.json\",\n    \"sha256\": \"651f8f775a8642bf980062fecc1f769d1a22418c9d01475155e47b7dda52f2e7\",\n    \"prior_order\": [\n      \"A1\",\n      \"B1\",\n      \"A2\",\n      \"B2\",\n      \"A3\",\n      \"B3\"\n    ],\n    \"prior_median_qps_gain_percent\": 8.863025962399295,\n    \"current_median_qps_gain_percent\": -2.796052631578938,\n    \"gain_difference_percentage_points\": -11.659078593978233,\n    \"prior_p99_change_percent\": {\n      \"static\": 10.438792061298297,\n      \"update\": -2.2394640354068462\n    },\n    \"current_p99_change_percent\": {\n      \"static\": 4.519982552382551,\n      \"update\": 1.5553154854012652\n    },\n    \"binaries_official_files_data_and_runtime_unchanged\": true,\n    \"host_control_logic_unchanged\": true,\n    \"note\": \"Only order/destination/decision-metadata changes in orchestration; separate real-time blocks still differ in elapsed time and uncontrolled host state. A gain change does not identify order as the unique cause.\"\n  }\n}",
+      "artifact": {
+        "path": "tests/performance/results/final-20261205-reordered-ab.json",
+        "sha256": "19039a0a1681bc5a1361abecd37f757202a74585e0fb67a41e59e478a6c57edc",
+        "note": "内嵌本轮关键结果与冻结判断；报告保留六次结果、BA 配对方向、之前六次的补充比较、源码差异和环境观测。"
+      },
+      "agent_interpretation": "至少一条用户冻结条件触发，按事先规则冻结这条优化路线，不使用线上提测；停止决定不等于证明优化效果为零或已确定顺序偏置。",
+      "limitations": [
+        "Only three runs per kernel; observed min/max intervals are not confidence intervals or a significance test.",
+        "A B B A A B follows the user request. It contains two AB pairs and only one BA pair; this is not fully balanced or randomized. Time drift and shared-state effects are not fully eliminated.",
+        "Both versions use the same local Python 3.12.3/PyMySQL 1.0.2 and OpenSSL 3.0.13. Platform OpenSSL/image are unconfirmed.",
+        "Temporary Windows min/max processor policy and boost control were applied and restored. Frequency counters are observations, not proof of hardware-locked clocks; WSL lacks cpufreq control.",
+        "Warm-cache preparation is identical by procedure. OS caches are not flushed and exact cache contents are not guaranteed; shared-host interference remains possible.",
+        "QPS is the official static plus update sum. The 117 historical sum and 77 single-scenario value cannot be compared as a performance regression.",
+        "The earlier 448/46 ms figures are direct-connection diagnostics, while 511/462 ms are HTTP requests. Their difference does not by itself establish concurrency amortization or critical-path overlap.",
+        "The previous main-SQL elapsed values used the same metric. The session experiment weakened a cold-session-plan explanation but did not prove measurement-definition inconsistency.",
+        "A 5 percent requirement is the user budget rule. Adjacent leaderboard gaps, not the 0.5 points-per-rank formula alone, determine whether a smaller gain changes rank.",
+        "Failure to satisfy the chosen threshold means no demonstrated submission-worthy gain under this protocol; it does not mathematically prove zero performance effect.",
+        "No production source, official adapter, data, thresholds or online submission were changed by the A/B experiment.",
+        "Six-run QPS spans and request-latency P99 are different statistics; larger observed span and worse P99 do not establish a common cause.",
+        "The kernel patch changes JSON copies/comparisons/traversal, not a directly modified scheduler yield policy. Reduced yielding/bandwidth contention remains an untested hypothesis.",
+        "The median of three runs does not establish that B is intrinsically faster or more variable. No outlier is removed.",
+        "The user requested A B B A A B; one BA pair cannot isolate a position effect from thermal, cache or other temporal variation.",
+        "A gain at or below 3 percent activates the user stopping rule, but does not by itself prove order bias. A 3-to-5 percent result remains below the retained 5 percent submission threshold.",
+        "The original non-overlap and quality gates remain in force for the new block; clearing the three freeze checks alone does not authorize an online submission."
+      ],
+      "decision_status": "user_predeclared_freeze_applied"
+    }
+  ],
+  "limitations": [
+    "材料保留 AP 开始后的实际可见对话和已执行实验，不冒充比赛完整历史。",
+    "用户对前三批结果的复盘与新决策均有原话；Agent 的解释或按预设规则执行的决定不冒充用户后续接受意见。",
+    "每个区块仅三次每版本；最小/最大区间不是置信区间。A B B A A B 也不是完全平衡或随机化实验。",
+    "没有证明资源让步减少、带宽竞争或顺序偏置为唯一原因；换序后收益变化也可能涉及时间漂移和共享主机状态。",
+    "平台 OpenSSL/镜像仍未知；Windows 电源策略和计数器不等于独立验证物理硬锁频，缓存只按统一热态流程准备。",
+    "本轮没有线上提测、没有凭据、隐藏推理、内部指令或伪造结果。",
+    "五项本地实验执行期间未修改生产内核或官方 adapter。提交整理阶段按预设规则恢复 A 内核，生产源码和构建输入与实测 A 基线一致；此次材料提交不宣称完成一次新的二进制构建。"
+  ],
+  "updated_at": "2026-12-05T07:56:33.308083+00:00",
+  "retrospective": {
+    "author": "assistant",
+    "status": "agent_notes_with_user_source_links",
+    "content": "用户将“是否值得一次提测”和“是否永久否定优化”分开，随后用预先声明的换序与冻结条件继续验证。Agent 需要同时守住规则与推断边界：指标改善不等于因果已证实，样本跨度和尾延迟不是同一分布，预算停止条件也不是统计显著性结论。完整数据与失败条件保留，不通过删掉慢轮或改指标包装收益。 换序实验实际触发第一条冻结条件。后续提交选择 A，依据的是预定验收规则和源码一致性，不是将 B 的最高单轮或十二轮合并中位数包装成稳定收益。"
+  },
+  "decisions": [
+    {
+      "author": "user",
+      "source_message_id": "01a244c4-a127-7121-9013-237e2e02d2ff",
+      "decision": "先确认官方连接模型，不急于扩数据或拆就绪延迟；将对 JSON 的永久否定限定到会被覆盖的 adapter 侧。",
+      "stop_conditions": [
+        "扩数据后主 SQL 占比仍低于一成则停止内核检索优化。",
+        "就绪延迟中客户端加连接占七成以上则停止在内核里调该项，转索引构建和批量写入。",
+        "任一方向两小时没有可测改善即停。"
+      ],
+      "timing_context": "用户表示当天剩 5 次提测、24 点截止；Agent 未另行核验平台剩余额度，本轮实际线上提测为 0。"
+    },
+    {
+      "author": "user",
+      "source_message_id": "01a244dc-1b4f-7283-8410-2be3f0c272d4",
+      "decision": "优先按相同 PyMySQL 1.0.2 执行三组交替 A/B；就绪延迟仅在接近门槛或有证据拖累更新 QPS 时重新考虑。",
+      "acceptance_rule": "A B A B A B，旧/新各三轮；综合 QPS 中位数至少提高 5%，且新区间整体高于旧区间；P99 不恶化超过 5%；就绪 P99 远低于 30000 ms；Recall/NDCG 保持 1.0。达不到收益门槛或区间交叠则不花提测。"
+    },
+    {
+      "author": "user",
+      "source_message_id": "01a24507-6281-7f12-954c-22cba5dd3525",
+      "decision": "维持不提测，不因上一轮中位数改善而放宽规则；先 A B B A A B 换序复测，再按三条新条件决定冻结。",
+      "freeze_rules": [
+        "换序后综合 QPS 中位数收益不超过 3%，冻结。",
+        "收益至少 5%，但 P99 仍恶化超过 5%，冻结。",
+        "收益和 P99 检查通过，但本轮任一配对 B 再低于 A，冻结。"
+      ]
+    },
+    {
+      "author": "user",
+      "source_message_id": "01a2452d-bf7b-7851-86e7-b50f9a137132",
+      "decision": "本轮结束后提交当前性能最优版本，并将整理好的 AP 材料一并 push。",
+      "implementation_selection_author": "assistant",
+      "selected_variant": "A",
+      "selection_basis": "按用户已声明的冻结条件排除未稳定达标的 B，采用完整验证的 A 基线。"
+    },
+    {
+      "author": "user",
+      "source_message_id": "01a24533-b44c-7a73-8282-d30929afdb49",
+      "decision": "Agent 完成 push 后提供完整 commit ID 和分支；正式平台测评由用户操作。"
+    }
+  ],
+  "delivery": {
+    "status": "prepared_for_commit_and_push",
+    "authorization_message_id": "01a2452d-bf7b-7851-86e7-b50f9a137132",
+    "selected_variant": "A",
+    "selected_kernel_reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+    "branch": "2026-competition-final",
+    "rationale": "A/B 换序组中位数 60.80/59.10，B 回退 2.80%；三对收益 -6.09%、-3.11%、+10.06%。按预设条件冻结 B，不以单次最高 QPS 替代选版规则。",
+    "validation": "A 在两个区块共六次官方完整自测全部通过；Recall/NDCG 均为 1.0。当前生产源码和构建输入与 A 基线一致，8 个恢复文件的 Git blob 已核对；官方 adapter 保持原样。",
+    "selection_artifact": {
+      "path": "tests/performance/results/final-20261205-submission-selection.json",
+      "sha256": "3fab11505d900cc49c902ae4e06b427f5b3ed97a7d8750a50ef176a3b196acf7"
+    },
+    "formal_platform_submission_status": "user_will_submit_on_platform",
+    "evaluation_scope_message_id": "01a24533-b44c-7a73-8282-d30929afdb49",
+    "conversation_last_included_message_id": "msg_0c51c40e7afafd2e016b13c392356487d08c2ccad306a95208",
+    "limitation": "本地小样本结果不证明全局最优；本提交采用通过既定选择规则的已验证基线。Git push 与正式平台提测是两个独立状态。"
+  }
+}

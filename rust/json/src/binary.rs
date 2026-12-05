@@ -190,7 +190,6 @@ impl<'a> BinaryEntries<'a> {
 impl<'a> Iterator for BinaryEntries<'a> {
     type Item = BinaryResult<(&'a [u8], BinaryValue<'a>)>;
     fn next(&mut self) -> Option<Self::Item> { self.indices.next().map(|index| self.get(index)) }
-    fn nth(&mut self, n: usize) -> Option<Self::Item> { self.indices.nth(n).map(|index| self.get(index)) }
     fn size_hint(&self) -> (usize, Option<usize>) { self.indices.size_hint() }
 }
 impl DoubleEndedIterator for BinaryEntries<'_> {

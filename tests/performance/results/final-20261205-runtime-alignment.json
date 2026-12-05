@@ -1,0 +1,1434 @@
+{
+  "local_only": true,
+  "online_submissions_used": 0,
+  "generated_at": "2026-12-05T14:17:15.195629+08:00",
+  "implementation_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+  "generator_sha256": "130b2876199e494a0fd65c0dc1307a48d78a4e4612a5b619da36cbc007facdb6",
+  "platform_runtime_reported_by_user": {
+    "python": "3.12",
+    "pymysql": "1.0.2",
+    "openssl": "unknown",
+    "source_message_id": "01a244cb-1617-7792-acbd-c83c2ade8b9e"
+  },
+  "official_source_check": {
+    "upstream": "https://github.com/oceanbase/seekdb",
+    "branch": "2026-competition-final",
+    "remote_head_verified": "c41d1c5005ab8df538765e1a5e477191ddf089e2",
+    "verification": "Anonymous git ls-remote during this turn; normalized workspace files compared with git show at this commit.",
+    "database_adapter.py": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+    "benchmark/throughput.py": "ebd4870e90bff79f3cb22f3922cc05995ae056e4929c3a32f5efc2028cae9e72",
+    "benchmark/lib/adapter.py": "16ed22aed7f0a73963ebe1afbe3fd4bb2e7c14c01a12534fb433155f585bd0d4",
+    "data/searches.jsonl": "7626bb51c9459b8f789f927d3868de33b3449101604c4a59e311a94e45ce9730",
+    "data/manifest.json": "2a698c81a7520a95072c2b018db6eb80948710f0e3985c3fe301d382546f79e8",
+    "requests": 128,
+    "requests_with_checkpoint_token": 0
+  },
+  "artifacts": {
+    "runtime_1.2.4": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/runtime-results.json",
+      "bytes": 9998,
+      "sha256": "50d1ade35a0538f41c95a394022805d484f705e49b4d1dc3b90b951546c20ce5"
+    },
+    "requests_1.2.4_http_1": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/http-1-requests.jsonl",
+      "bytes": 75995,
+      "sha256": "2f20dd3334d5b397f156ccd136dc237da3367c7c1b1de61bc2911cb68e458303"
+    },
+    "requests_1.2.4_http_2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/http-2-requests.jsonl",
+      "bytes": 76052,
+      "sha256": "18c782beb605a096dcb3064d9dcff27cd5e58257a5c62777fd17208e1770a0cb"
+    },
+    "requests_1.2.4_http_3": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/http-3-requests.jsonl",
+      "bytes": 75973,
+      "sha256": "3e18d27fb268a024a3fed13f16bc4ebd93f68e052213eae0715a5cd64ad8ca6b"
+    },
+    "requests_1.2.4_direct_fresh_1": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/direct_fresh-1-requests.jsonl",
+      "bytes": 163562,
+      "sha256": "0403cc8765e414def37da80d8e3d9fd8708a2c11e04068a1c8065c57efb0c277"
+    },
+    "requests_1.2.4_direct_fresh_2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/direct_fresh-2-requests.jsonl",
+      "bytes": 163660,
+      "sha256": "e69ca57279c6ca8599acd59d27834ad5817575183ddb11a2f0d5510d4842da84"
+    },
+    "requests_1.2.4_direct_fresh_3": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/direct_fresh-3-requests.jsonl",
+      "bytes": 163602,
+      "sha256": "a45064e783b4598471a19e0239a87202c61a7e6845f53f589d4991e4e26d609f"
+    },
+    "requests_1.2.4_direct_reuse_1": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/direct_reuse-1-requests.jsonl",
+      "bytes": 115641,
+      "sha256": "eab1a88f911da52446277de1e32cba9a4c5a364095ebb4d5005b0286ec2665f7"
+    },
+    "requests_1.2.4_direct_reuse_2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/direct_reuse-2-requests.jsonl",
+      "bytes": 115627,
+      "sha256": "eb887d8481b37622114c5f638e57f064c42dc837a1f243e1a5635d36bfcd7d34"
+    },
+    "requests_1.2.4_direct_reuse_3": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime124-20261205/direct_reuse-3-requests.jsonl",
+      "bytes": 115626,
+      "sha256": "315604aa8c48416246447fbf75cf183bebd0938024360216c663303701833b5a"
+    },
+    "runtime_1.0.2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/runtime-results.json",
+      "bytes": 9965,
+      "sha256": "f060428e59f8fca150d65a7a24efc2f1c10f9bbb1ce567c755bcf2306efbe3f5"
+    },
+    "requests_1.0.2_http_1": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/http-1-requests.jsonl",
+      "bytes": 76126,
+      "sha256": "144aabf99cc5a8a4bc571f0915909183869b77aaba0615acaa6751145e16d28f"
+    },
+    "requests_1.0.2_http_2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/http-2-requests.jsonl",
+      "bytes": 76107,
+      "sha256": "70bc16a85e059ae8f40e15c2cd7c94bec1058761df95298fc94f9ff306a0da9f"
+    },
+    "requests_1.0.2_http_3": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/http-3-requests.jsonl",
+      "bytes": 76101,
+      "sha256": "2874e3f2ca4e4df70ea25add84be700484b0d5ba3bf263e7728569380ff0d8f0"
+    },
+    "requests_1.0.2_direct_fresh_1": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/direct_fresh-1-requests.jsonl",
+      "bytes": 164142,
+      "sha256": "f5f3590fa7262cb7028fe7f3c8b088d1ed76953590ba676a5117d3b7f4a12b98"
+    },
+    "requests_1.0.2_direct_fresh_2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/direct_fresh-2-requests.jsonl",
+      "bytes": 164019,
+      "sha256": "e1c50001f7935d2dab28aa17619ab88704a968880e6f27f787f20743338ef3bb"
+    },
+    "requests_1.0.2_direct_fresh_3": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/direct_fresh-3-requests.jsonl",
+      "bytes": 163998,
+      "sha256": "7b58a703ae3aad4d0b2bc894673270ea484cc96fd087d6382274502d9cff343b"
+    },
+    "requests_1.0.2_direct_reuse_1": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/direct_reuse-1-requests.jsonl",
+      "bytes": 115782,
+      "sha256": "3a84bee10dfc4e8a47b7ea36987f3e9bde8521e1aeb48b756b7ba5568e4c1a8f"
+    },
+    "requests_1.0.2_direct_reuse_2": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/direct_reuse-2-requests.jsonl",
+      "bytes": 115810,
+      "sha256": "793f2735da7cda1e6728335f0fef0d054a8fa23e9bdd37aa63673482790b336e"
+    },
+    "requests_1.0.2_direct_reuse_3": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-runtime102-20261205/direct_reuse-3-requests.jsonl",
+      "bytes": 115811,
+      "sha256": "7a4cc1c00a62b39c82e398989d5e9de1c74bf24c2847e5604571904931e1a0bc"
+    },
+    "session_timing": {
+      "path": "/home/fbd2451702/seekdb-final-results/ap-session-check-v124/session-timing.json",
+      "bytes": 1620663,
+      "sha256": "a9438e6a61cdc5e6cd5d65fa18987536313287342857131969400cf3e29524a8"
+    },
+    "official_summary": {
+      "path": "/home/fbd2451702/seekdb-final-results/runtime102-official/benchmark/summary.json",
+      "bytes": 1110,
+      "sha256": "295ba09dd0abaebf6a0c4e0e81b3fdd9a8f988d4a5c5d4fd9b730773597e4a4e"
+    }
+  },
+  "runtime_arms": {
+    "1.2.4": {
+      "local_only": true,
+      "online_submissions_used": 0,
+      "fixture_rows": 2000,
+      "dimension": 4,
+      "source_sha256": "36fec182ba6f991347360f1cf690f147bc83c9e730335dee18d3965f53b867f7",
+      "environment": {
+        "python": "3.12.3",
+        "pymysql": "1.2.4",
+        "pymysql_source": "/home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/__init__.py",
+        "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "cases": [
+        {
+          "mode": "http",
+          "repeat": 1,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 62.396856451962684,
+          "metrics": {
+            "request_ms": {
+              "n": 1000,
+              "mean": 509.44646772200025,
+              "median": 484.09004450000026,
+              "p99": 945.40164,
+              "minimum": 234.00616899999704,
+              "maximum": 1067.3432370000028
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 8811821,
+            "CPU_TIME": 8710791
+          },
+          "server_sql_elapsed_ms": 8.811821,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_fresh",
+          "repeat": 1,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 67.48861345493407,
+          "metrics": {
+            "connection_and_session_ms": {
+              "n": 1000,
+              "mean": 456.4181333599996,
+              "median": 448.63374999999195,
+              "p99": 681.1147479999988,
+              "minimum": 205.8169860000021,
+              "maximum": 744.0742829999891
+            },
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 11.020152030999895,
+              "median": 8.067022500007681,
+              "p99": 48.21393800000351,
+              "minimum": 3.2459229999943773,
+              "maximum": 65.35695899999894
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 470.3282400390001,
+              "median": 460.83867100000475,
+              "p99": 698.7337500000024,
+              "minimum": 215.0827520000007,
+              "maximum": 764.9462210000024
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 9626473,
+            "CPU_TIME": 9538340
+          },
+          "server_sql_elapsed_ms": 9.626473,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_reuse",
+          "repeat": 1,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 1082.2334737034244,
+          "metrics": {
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 11.41282891300007,
+              "median": 8.633685999996032,
+              "p99": 35.855836999999724,
+              "minimum": 2.592364000008729,
+              "maximum": 46.325641999999334
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 28.83811668600012,
+              "median": 26.751126000000625,
+              "p99": 58.99306799999238,
+              "minimum": 8.865370999998845,
+              "maximum": 70.95483899999522
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 6155028,
+            "CPU_TIME": 6113021
+          },
+          "server_sql_elapsed_ms": 6.155028000000001,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_reuse",
+          "repeat": 2,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 1078.2807823920923,
+          "metrics": {
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 10.998709442999925,
+              "median": 8.52802949999898,
+              "p99": 35.02459199999919,
+              "minimum": 2.5473849999997356,
+              "maximum": 45.048319000002834
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 29.006322002999894,
+              "median": 26.971348999992983,
+              "p99": 58.66834200000426,
+              "minimum": 8.687960000003159,
+              "maximum": 77.35212099998989
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 5825903,
+            "CPU_TIME": 5791369
+          },
+          "server_sql_elapsed_ms": 5.825903,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_fresh",
+          "repeat": 2,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 68.75690844448697,
+          "metrics": {
+            "connection_and_session_ms": {
+              "n": 1000,
+              "mean": 448.11331068300035,
+              "median": 435.2095390000059,
+              "p99": 694.6286210000068,
+              "minimum": 215.32211200000972,
+              "maximum": 788.3125339999992
+            },
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 11.018292079000247,
+              "median": 7.953082000000222,
+              "p99": 50.094448999999486,
+              "minimum": 3.26653500000873,
+              "maximum": 66.69585500000608
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 461.71153959900005,
+              "median": 449.9228409999958,
+              "p99": 714.6335350000044,
+              "minimum": 221.4151720000075,
+              "maximum": 794.5207719999985
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 9608575,
+            "CPU_TIME": 9512680
+          },
+          "server_sql_elapsed_ms": 9.608575,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "http",
+          "repeat": 2,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 61.97934978184717,
+          "metrics": {
+            "request_ms": {
+              "n": 1000,
+              "mean": 511.0554844190001,
+              "median": 492.21912599999484,
+              "p99": 949.6260190000072,
+              "minimum": 225.61788800001636,
+              "maximum": 1016.8164359999992
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 10814959,
+            "CPU_TIME": 10702239
+          },
+          "server_sql_elapsed_ms": 10.814959,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_fresh",
+          "repeat": 3,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 68.9702000944072,
+          "metrics": {
+            "connection_and_session_ms": {
+              "n": 1000,
+              "mean": 445.09070048399985,
+              "median": 431.7004735000154,
+              "p99": 710.1824380000039,
+              "minimum": 163.5467300000073,
+              "maximum": 862.0906059999811
+            },
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 12.225699021999844,
+              "median": 9.294589000006681,
+              "p99": 53.10331199999041,
+              "minimum": 3.3060780000084833,
+              "maximum": 79.22833800000717
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 460.56614545800005,
+              "median": 448.6995975000099,
+              "p99": 719.8143710000124,
+              "minimum": 169.36349399998107,
+              "maximum": 873.4855799999934
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 10590487,
+            "CPU_TIME": 10487415
+          },
+          "server_sql_elapsed_ms": 10.590487,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "http",
+          "repeat": 3,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 58.52944000159729,
+          "metrics": {
+            "request_ms": {
+              "n": 1000,
+              "mean": 543.19371152,
+              "median": 511.39844800000844,
+              "p99": 998.5945239999978,
+              "minimum": 132.87261499999659,
+              "maximum": 1071.0257220000017
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 9858025,
+            "CPU_TIME": 9771772
+          },
+          "server_sql_elapsed_ms": 9.858025,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_reuse",
+          "repeat": 3,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 972.7186966290755,
+          "metrics": {
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 12.387861438999977,
+              "median": 9.332017500000234,
+              "p99": 41.6846210000017,
+              "minimum": 2.6557829999944715,
+              "maximum": 58.442788000007795
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 32.250389926999844,
+              "median": 30.052402999999117,
+              "p99": 71.08548600001541,
+              "minimum": 11.687813000008873,
+              "maximum": 88.97287199999937
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 6401132,
+            "CPU_TIME": 6365358
+          },
+          "server_sql_elapsed_ms": 6.401132,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        }
+      ],
+      "controls": "Only the isolated PyMySQL import path differs between runtime arms; no TLS options, official source, data, budgets or kernel binary changed.",
+      "limitations": [
+        "Finite-batch diagnostic QPS is not the official static-plus-update score.",
+        "Other platform dependencies such as OpenSSL/CA bundle remain unconfirmed.",
+        "Direct contrasts omit HTTP and file audit. Timing validation runs outside request latency."
+      ],
+      "official_source_sha256": {
+        "database_adapter.py": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+        "benchmark/lib/adapter.py": "16ed22aed7f0a73963ebe1afbe3fd4bb2e7c14c01a12534fb433155f585bd0d4",
+        "benchmark/throughput.py": "ebd4870e90bff79f3cb22f3922cc05995ae056e4929c3a32f5efc2028cae9e72"
+      },
+      "binary_sha256": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585",
+      "complete": true,
+      "python_profiles": {
+        "direct_fresh": "         97387 function calls in 0.542 seconds\n\n   Ordered by: cumulative time\n   List reduced from 190 to 40 due to restriction <40>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       30    0.001    0.000    0.542    0.018 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:73(request)\n       60    0.000    0.000    0.406    0.007 {built-in method builtins.next}\n       60    0.000    0.000    0.406    0.007 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:145(connection)\n       30    0.000    0.000    0.404    0.013 /usr/lib/python3.12/contextlib.py:132(__enter__)\n       30    0.001    0.000    0.370    0.012 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:177(__init__)\n       30    0.000    0.000    0.336    0.011 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:387(_create_ssl_ctx)\n       30    0.000    0.000    0.334    0.011 /usr/lib/python3.12/ssl.py:683(create_default_context)\n       30    0.000    0.000    0.328    0.011 /usr/lib/python3.12/ssl.py:529(load_default_certs)\n       30    0.328    0.011    0.328    0.011 {method 'set_default_verify_paths' of '_ssl._SSLContext' objects}\n     1636    0.004    0.000    0.155    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:773(_read_packet)\n      240    0.001    0.000    0.151    0.001 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:161(sql)\n      240    0.000    0.000    0.150    0.001 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/cursors.py:150(execute)\n      240    0.000    0.000    0.148    0.001 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/cursors.py:332(_query)\n     3272    0.002    0.000    0.147    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:823(_read_bytes)\n      240    0.000    0.000    0.146    0.001 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:585(query)\n     3272    0.002    0.000    0.145    0.000 {method 'read' of '_io.BufferedReader' objects}\n      360    0.001    0.000    0.144    0.000 /usr/lib/python3.12/socket.py:693(readinto)\n      360    0.142    0.000    0.142    0.000 {method 'recv_into' of '_socket.socket' objects}\n      240    0.000    0.000    0.139    0.001 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:861(_read_query_result)\n      240    0.001    0.000    0.139    0.001 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:1298(read)\n       30    0.000    0.000    0.033    0.001 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:673(connect)\n       60    0.000    0.000    0.017    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:1380(_read_result_packet)\n       30    0.000    0.000    0.016    0.001 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:167(snapshot)\n       30    0.001    0.000    0.014    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:922(_request_authentication)\n       60    0.001    0.000    0.013    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:1426(_read_rowdata_packet)\n      360    0.000    0.000    0.009    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:849(_write_bytes)\n      360    0.009    0.000    0.009    0.000 {method 'sendall' of '_socket.socket' objects}\n      300    0.001    0.000    0.009    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:879(_execute_command)\n      916    0.003    0.000    0.008    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:1439(_read_row_from_packet)\n       30    0.000    0.000    0.008    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:653(set_character_set)\n       30    0.000    0.000    0.007    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:509(rollback)\n       30    0.000    0.000    0.006    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:1194(_get_server_information)\n       30    0.000    0.000    0.006    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:476(_read_ok_packet)\n       30    0.000    0.000    0.005    0.000 /usr/lib/python3.12/ssl.py:430(__new__)\n       30    0.005    0.000    0.005    0.000 {built-in method __new__ of type object at 0xa45b40}\n       30    0.002    0.000    0.005    0.000 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:65(validate)\n     6816    0.002    0.000    0.005    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/protocol.py:163(read_length_coded_string)\n       60    0.001    0.000    0.005    0.000 /home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py:1458(_get_descriptions)\n       30    0.001    0.000    0.004    0.000 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:209(search_sql)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/socket.py:810(create_connection)\n\n\n",
+        "http": "         50630 function calls in 0.926 seconds\n\n   Ordered by: cumulative time\n   List reduced from 226 to 40 due to restriction <40>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       30    0.000    0.000    0.926    0.031 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:73(request)\n       30    0.001    0.000    0.921    0.031 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/benchmark/lib/adapter.py:27(call)\n       30    0.000    0.000    0.560    0.019 /usr/lib/python3.12/urllib/request.py:496(open)\n       30    0.000    0.000    0.559    0.019 /usr/lib/python3.12/urllib/request.py:525(_open)\n       60    0.000    0.000    0.559    0.009 /usr/lib/python3.12/urllib/request.py:485(_call_chain)\n       30    0.000    0.000    0.559    0.019 /usr/lib/python3.12/urllib/request.py:1372(http_open)\n       30    0.000    0.000    0.559    0.019 /usr/lib/python3.12/urllib/request.py:1303(do_open)\n       30    0.000    0.000    0.551    0.018 /usr/lib/python3.12/http/client.py:1413(getresponse)\n       30    0.000    0.000    0.550    0.018 /usr/lib/python3.12/http/client.py:329(begin)\n       30    0.000    0.000    0.545    0.018 /usr/lib/python3.12/http/client.py:296(_read_status)\n      180    0.000    0.000    0.545    0.003 {method 'readline' of '_io.BufferedReader' objects}\n       31    0.000    0.000    0.545    0.018 /usr/lib/python3.12/socket.py:693(readinto)\n       31    0.545    0.018    0.545    0.018 {method 'recv_into' of '_socket.socket' objects}\n       30    0.001    0.000    0.355    0.012 /usr/lib/python3.12/urllib/request.py:565(build_opener)\n       30    0.000    0.000    0.340    0.011 /usr/lib/python3.12/urllib/request.py:1381(__init__)\n       30    0.000    0.000    0.340    0.011 /usr/lib/python3.12/http/client.py:824(_create_https_context)\n       30    0.000    0.000    0.339    0.011 /usr/lib/python3.12/ssl.py:683(create_default_context)\n       30    0.000    0.000    0.327    0.011 /usr/lib/python3.12/ssl.py:529(load_default_certs)\n       30    0.327    0.011    0.327    0.011 {method 'set_default_verify_paths' of '_ssl._SSLContext' objects}\n      300    0.004    0.000    0.013    0.000 /usr/lib/python3.12/urllib/request.py:434(add_handler)\n       30    0.000    0.000    0.007    0.000 /usr/lib/python3.12/http/client.py:1362(request)\n       30    0.000    0.000    0.007    0.000 /usr/lib/python3.12/http/client.py:1367(_send_request)\n       30    0.000    0.000    0.006    0.000 /usr/lib/python3.12/ssl.py:430(__new__)\n       60    0.006    0.000    0.006    0.000 {built-in method __new__ of type object at 0xa45b40}\n      300    0.006    0.000    0.006    0.000 {built-in method builtins.dir}\n       30    0.002    0.000    0.005    0.000 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:65(validate)\n       30    0.000    0.000    0.005    0.000 /usr/lib/python3.12/http/client.py:1349(endheaders)\n       30    0.000    0.000    0.005    0.000 /usr/lib/python3.12/http/client.py:1111(_send_output)\n       60    0.000    0.000    0.005    0.000 /usr/lib/python3.12/http/client.py:1056(send)\n       30    0.000    0.000    0.005    0.000 <frozen _collections_abc>:804(get)\n       60    0.005    0.000    0.005    0.000 <frozen os>:680(__getitem__)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/http/client.py:1027(connect)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/http/client.py:250(parse_headers)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/socket.py:810(create_connection)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/http/client.py:236(_parse_header_lines)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/email/parser.py:56(parsestr)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/email/parser.py:41(parse)\n       30    0.002    0.000    0.003    0.000 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/benchmark/lib/oracle.py:124(assess)\n       30    0.003    0.000    0.003    0.000 {method 'connect' of '_socket.socket' objects}\n       30    0.000    0.000    0.002    0.000 /usr/lib/python3.12/email/feedparser.py:171(feed)\n\n\n"
+      }
+    },
+    "1.0.2": {
+      "local_only": true,
+      "online_submissions_used": 0,
+      "fixture_rows": 2000,
+      "dimension": 4,
+      "source_sha256": "36fec182ba6f991347360f1cf690f147bc83c9e730335dee18d3965f53b867f7",
+      "environment": {
+        "python": "3.12.3",
+        "pymysql": "1.0.2",
+        "pymysql_source": "/home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/__init__.py",
+        "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "cases": [
+        {
+          "mode": "http",
+          "repeat": 1,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 68.71325054056749,
+          "metrics": {
+            "request_ms": {
+              "n": 1000,
+              "mean": 462.3073166039993,
+              "median": 451.25532599999474,
+              "p99": 786.1989259999973,
+              "minimum": 106.23323599998002,
+              "maximum": 1336.6482079999855
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 9680986,
+            "CPU_TIME": 9551092
+          },
+          "server_sql_elapsed_ms": 9.680986,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_fresh",
+          "repeat": 1,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 230.56970569588967,
+          "metrics": {
+            "connection_and_session_ms": {
+              "n": 1000,
+              "mean": 49.078288735,
+              "median": 47.66606500001558,
+              "p99": 106.08874800004742,
+              "minimum": 28.18795399997498,
+              "maximum": 155.19231100000752
+            },
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 57.02939863100056,
+              "median": 26.99864499999194,
+              "p99": 219.1352860000393,
+              "minimum": 8.41318099998034,
+              "maximum": 254.14032000003317
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 137.06792758399956,
+              "median": 107.87055000000123,
+              "p99": 308.29907399999,
+              "minimum": 72.35818700002028,
+              "maximum": 335.6897400000207
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 4405648,
+            "CPU_TIME": 4377404
+          },
+          "server_sql_elapsed_ms": 4.405648,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_reuse",
+          "repeat": 1,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 379.9861795986609,
+          "metrics": {
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 55.64710205400041,
+              "median": 26.508554499997672,
+              "p99": 191.218149000008,
+              "minimum": 7.44095400000333,
+              "maximum": 212.39403300000959
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 82.74871142700033,
+              "median": 54.69819050003366,
+              "p99": 222.35093699998743,
+              "minimum": 28.340760999981285,
+              "maximum": 242.82386800001632
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 4247603,
+            "CPU_TIME": 4221472
+          },
+          "server_sql_elapsed_ms": 4.247603,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_reuse",
+          "repeat": 2,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 372.5552543273263,
+          "metrics": {
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 56.42602578499884,
+              "median": 26.30221099997243,
+              "p99": 202.93829000002006,
+              "minimum": 6.086399999958303,
+              "maximum": 234.3107449999593
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 84.41363012000107,
+              "median": 55.63901950000627,
+              "p99": 223.831529999984,
+              "minimum": 26.822932000015953,
+              "maximum": 276.79668799999035
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 4170673,
+            "CPU_TIME": 4142231
+          },
+          "server_sql_elapsed_ms": 4.170673,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_fresh",
+          "repeat": 2,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 256.77062199559913,
+          "metrics": {
+            "connection_and_session_ms": {
+              "n": 1000,
+              "mean": 43.660261345000436,
+              "median": 43.31151850001902,
+              "p99": 60.37989399999333,
+              "minimum": 25.743874999989202,
+              "maximum": 67.83798899999738
+            },
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 51.56838094200026,
+              "median": 24.408215000022437,
+              "p99": 181.97493399998166,
+              "minimum": 9.411071999977594,
+              "maximum": 212.91330399998287
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 122.99980706299971,
+              "median": 98.05991049998397,
+              "p99": 252.86194199998135,
+              "minimum": 60.70003499996801,
+              "maximum": 278.838359999952
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 4051153,
+            "CPU_TIME": 4027071
+          },
+          "server_sql_elapsed_ms": 4.051153,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "http",
+          "repeat": 2,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 68.85918155473932,
+          "metrics": {
+            "request_ms": {
+              "n": 1000,
+              "mean": 461.1529442309995,
+              "median": 450.7512079999856,
+              "p99": 768.7472590000084,
+              "minimum": 68.29348999997364,
+              "maximum": 933.0318610000177
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 9130765,
+            "CPU_TIME": 9047182
+          },
+          "server_sql_elapsed_ms": 9.130765,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_fresh",
+          "repeat": 3,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 237.13373161489463,
+          "metrics": {
+            "connection_and_session_ms": {
+              "n": 1000,
+              "mean": 46.17141413099961,
+              "median": 44.05198250000808,
+              "p99": 84.33791099997734,
+              "minimum": 24.30290199998808,
+              "maximum": 180.76959600000464
+            },
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 56.594576787999074,
+              "median": 25.34680600001593,
+              "p99": 267.681261000007,
+              "minimum": 6.868468999982724,
+              "maximum": 318.1345979999719
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 133.0990564889995,
+              "median": 103.12143650000394,
+              "p99": 352.61627699998144,
+              "minimum": 57.25158999996438,
+              "maximum": 384.918655999968
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 4273003,
+            "CPU_TIME": 4246122
+          },
+          "server_sql_elapsed_ms": 4.273003,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "http",
+          "repeat": 3,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 67.7772161073855,
+          "metrics": {
+            "request_ms": {
+              "n": 1000,
+              "mean": 468.74078952300084,
+              "median": 451.1310955000454,
+              "p99": 809.1500129999645,
+              "minimum": 88.00242800003844,
+              "maximum": 1676.9467579999855
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 9032762,
+            "CPU_TIME": 8955759
+          },
+          "server_sql_elapsed_ms": 9.032762,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        {
+          "mode": "direct_reuse",
+          "repeat": 3,
+          "queries": 1000,
+          "concurrency": 32,
+          "finite_batch_qps": 371.7252097709376,
+          "metrics": {
+            "sql_roundtrip_ms": {
+              "n": 1000,
+              "mean": 56.32571274499912,
+              "median": 25.825793499990368,
+              "p99": 205.69825799998398,
+              "minimum": 8.757150000008096,
+              "maximum": 278.6311419999947
+            },
+            "request_ms": {
+              "n": 1000,
+              "mean": 84.5990117520002,
+              "median": 55.04118999999719,
+              "p99": 243.51305900000852,
+              "minimum": 32.11127600002328,
+              "maximum": 311.3110209999945
+            }
+          },
+          "plan_count_ok": true,
+          "plan_totals": {
+            "EXECUTIONS": 1000,
+            "ELAPSED_TIME": 4044227,
+            "CPU_TIME": 4014512
+          },
+          "server_sql_elapsed_ms": 4.044227,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        }
+      ],
+      "controls": "Only the isolated PyMySQL import path differs between runtime arms; no TLS options, official source, data, budgets or kernel binary changed.",
+      "limitations": [
+        "Finite-batch diagnostic QPS is not the official static-plus-update score.",
+        "Other platform dependencies such as OpenSSL/CA bundle remain unconfirmed.",
+        "Direct contrasts omit HTTP and file audit. Timing validation runs outside request latency."
+      ],
+      "official_source_sha256": {
+        "database_adapter.py": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+        "benchmark/lib/adapter.py": "16ed22aed7f0a73963ebe1afbe3fd4bb2e7c14c01a12534fb433155f585bd0d4",
+        "benchmark/throughput.py": "ebd4870e90bff79f3cb22f3922cc05995ae056e4929c3a32f5efc2028cae9e72"
+      },
+      "binary_sha256": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585",
+      "complete": true,
+      "python_profiles": {
+        "direct_fresh": "         102611 function calls in 0.186 seconds\n\n   Ordered by: cumulative time\n   List reduced from 166 to 40 due to restriction <40>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       30    0.001    0.000    0.186    0.006 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:73(request)\n      240    0.000    0.000    0.150    0.001 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:161(sql)\n      240    0.000    0.000    0.148    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/cursors.py:129(execute)\n      240    0.000    0.000    0.147    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/cursors.py:306(_query)\n      240    0.000    0.000    0.145    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:542(query)\n     1606    0.004    0.000    0.141    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:683(_read_packet)\n      240    0.000    0.000    0.138    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:763(_read_query_result)\n      240    0.000    0.000    0.137    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:1154(read)\n     3212    0.002    0.000    0.134    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:728(_read_bytes)\n     3212    0.001    0.000    0.130    0.000 {method 'read' of '_io.BufferedReader' objects}\n      330    0.001    0.000    0.129    0.000 /usr/lib/python3.12/socket.py:693(readinto)\n      330    0.128    0.000    0.128    0.000 {method 'recv_into' of '_socket.socket' objects}\n       60    0.000    0.000    0.054    0.001 {built-in method builtins.next}\n       60    0.000    0.000    0.054    0.001 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:145(connection)\n       30    0.000    0.000    0.053    0.002 /usr/lib/python3.12/contextlib.py:132(__enter__)\n       60    0.000    0.000    0.019    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:1233(_read_result_packet)\n       30    0.001    0.000    0.019    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:165(__init__)\n       30    0.000    0.000    0.018    0.001 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:595(connect)\n       30    0.000    0.000    0.015    0.000 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:167(snapshot)\n       60    0.001    0.000    0.014    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:1266(_read_rowdata_packet)\n       30    0.001    0.000    0.011    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:830(_request_authentication)\n      916    0.003    0.000    0.009    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:1279(_read_row_from_packet)\n      330    0.000    0.000    0.008    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:753(_write_bytes)\n      270    0.001    0.000    0.008    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:787(_execute_command)\n      330    0.008    0.000    0.008    0.000 {method 'sendall' of '_socket.socket' objects}\n       30    0.000    0.000    0.007    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:472(rollback)\n     6816    0.002    0.000    0.006    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/protocol.py:165(read_length_coded_string)\n       30    0.000    0.000    0.006    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:442(_read_ok_packet)\n       60    0.001    0.000    0.005    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:1298(_get_descriptions)\n       30    0.002    0.000    0.005    0.000 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:65(validate)\n       30    0.000    0.000    0.004    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:1053(_get_server_information)\n       30    0.002    0.000    0.003    0.000 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/benchmark/lib/oracle.py:124(assess)\n       30    0.000    0.000    0.003    0.000 /usr/lib/python3.12/socket.py:810(create_connection)\n      240    0.000    0.000    0.003    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/protocol.py:234(__init__)\n      240    0.001    0.000    0.002    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/protocol.py:238(_parse_field_descriptor)\n       30    0.001    0.000    0.002    0.000 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py:209(search_sql)\n     7296    0.001    0.000    0.002    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/protocol.py:147(read_length_encoded_integer)\n     6816    0.002    0.000    0.002    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/protocol.py:62(read)\n       30    0.000    0.000    0.002    0.000 /usr/lib/python3.12/contextlib.py:141(__exit__)\n       30    0.000    0.000    0.002    0.000 /home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py:394(close)\n\n\n",
+        "http": "         50775 function calls in 0.565 seconds\n\n   Ordered by: cumulative time\n   List reduced from 226 to 40 due to restriction <40>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       30    0.000    0.000    0.565    0.019 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:73(request)\n       30    0.001    0.000    0.559    0.019 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/benchmark/lib/adapter.py:27(call)\n       30    0.001    0.000    0.343    0.011 /usr/lib/python3.12/urllib/request.py:565(build_opener)\n       30    0.000    0.000    0.332    0.011 /usr/lib/python3.12/urllib/request.py:1381(__init__)\n       30    0.000    0.000    0.332    0.011 /usr/lib/python3.12/http/client.py:824(_create_https_context)\n       30    0.000    0.000    0.331    0.011 /usr/lib/python3.12/ssl.py:683(create_default_context)\n       30    0.000    0.000    0.324    0.011 /usr/lib/python3.12/ssl.py:529(load_default_certs)\n       30    0.324    0.011    0.324    0.011 {method 'set_default_verify_paths' of '_ssl._SSLContext' objects}\n       30    0.000    0.000    0.211    0.007 /usr/lib/python3.12/urllib/request.py:496(open)\n       30    0.000    0.000    0.210    0.007 /usr/lib/python3.12/urllib/request.py:525(_open)\n       60    0.000    0.000    0.210    0.004 /usr/lib/python3.12/urllib/request.py:485(_call_chain)\n       30    0.000    0.000    0.210    0.007 /usr/lib/python3.12/urllib/request.py:1372(http_open)\n       30    0.000    0.000    0.210    0.007 /usr/lib/python3.12/urllib/request.py:1303(do_open)\n       30    0.000    0.000    0.202    0.007 /usr/lib/python3.12/http/client.py:1413(getresponse)\n       30    0.000    0.000    0.201    0.007 /usr/lib/python3.12/http/client.py:329(begin)\n       30    0.000    0.000    0.190    0.006 /usr/lib/python3.12/http/client.py:296(_read_status)\n      180    0.000    0.000    0.189    0.001 {method 'readline' of '_io.BufferedReader' objects}\n       30    0.000    0.000    0.189    0.006 /usr/lib/python3.12/socket.py:693(readinto)\n       30    0.189    0.006    0.189    0.006 {method 'recv_into' of '_socket.socket' objects}\n       30    0.000    0.000    0.011    0.000 /usr/lib/python3.12/http/client.py:250(parse_headers)\n       30    0.000    0.000    0.010    0.000 /usr/lib/python3.12/http/client.py:236(_parse_header_lines)\n       30    0.000    0.000    0.010    0.000 /usr/lib/python3.12/email/parser.py:56(parsestr)\n       30    0.000    0.000    0.010    0.000 /usr/lib/python3.12/email/parser.py:41(parse)\n      300    0.004    0.000    0.009    0.000 /usr/lib/python3.12/urllib/request.py:434(add_handler)\n       30    0.000    0.000    0.009    0.000 /usr/lib/python3.12/email/feedparser.py:171(feed)\n       60    0.000    0.000    0.009    0.000 /usr/lib/python3.12/email/feedparser.py:176(_call_parse)\n       60    0.000    0.000    0.009    0.000 /usr/lib/python3.12/email/feedparser.py:216(_parsegen)\n       30    0.000    0.000    0.007    0.000 /usr/lib/python3.12/http/client.py:1362(request)\n       30    0.000    0.000    0.007    0.000 /usr/lib/python3.12/http/client.py:1367(_send_request)\n       30    0.000    0.000    0.006    0.000 /usr/lib/python3.12/ssl.py:430(__new__)\n       60    0.006    0.000    0.006    0.000 {built-in method __new__ of type object at 0xa45b40}\n       30    0.000    0.000    0.006    0.000 /usr/lib/python3.12/http/client.py:1349(endheaders)\n       30    0.000    0.000    0.006    0.000 /usr/lib/python3.12/http/client.py:1111(_send_output)\n       60    0.000    0.000    0.005    0.000 /usr/lib/python3.12/http/client.py:1056(send)\n       30    0.002    0.000    0.005    0.000 /mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/runtime_alignment_probe.py:65(validate)\n       30    0.000    0.000    0.005    0.000 /usr/lib/python3.12/http/client.py:1027(connect)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/socket.py:810(create_connection)\n       30    0.000    0.000    0.004    0.000 /usr/lib/python3.12/email/feedparser.py:195(_new_message)\n       60    0.004    0.000    0.004    0.000 /usr/lib/python3.12/email/message.py:150(__init__)\n       30    0.002    0.000    0.003    0.000 /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/benchmark/lib/oracle.py:124(assess)\n\n\n"
+      }
+    }
+  },
+  "runtime_summary": {
+    "1.2.4": {
+      "http": {
+        "rounds": 3,
+        "requests": 3000,
+        "median_run_mean_ms": {
+          "request_ms": 511.0554844190001
+        },
+        "finite_batch_qps_values": [
+          62.396856451962684,
+          61.97934978184717,
+          58.52944000159729
+        ],
+        "median_finite_batch_qps": 61.97934978184717,
+        "median_server_sql_ms": 9.858025,
+        "server_sql_share_percent_values": [
+          1.729685366040956,
+          2.116200555463194,
+          1.814826790320277
+        ],
+        "minimum_recall": 1.0,
+        "minimum_ndcg": 1.0
+      },
+      "direct_fresh": {
+        "rounds": 3,
+        "requests": 3000,
+        "median_run_mean_ms": {
+          "connection_and_session_ms": 448.11331068300035,
+          "sql_roundtrip_ms": 11.020152030999895,
+          "request_ms": 461.71153959900005
+        },
+        "finite_batch_qps_values": [
+          67.48861345493407,
+          68.75690844448697,
+          68.9702000944072
+        ],
+        "median_finite_batch_qps": 68.75690844448697,
+        "median_server_sql_ms": 9.626473,
+        "server_sql_share_percent_values": [
+          2.0467563247322262,
+          2.0810775074725485,
+          2.2994497325608942
+        ],
+        "minimum_recall": 1.0,
+        "minimum_ndcg": 1.0
+      },
+      "direct_reuse": {
+        "rounds": 3,
+        "requests": 3000,
+        "median_run_mean_ms": {
+          "sql_roundtrip_ms": 11.41282891300007,
+          "request_ms": 29.006322002999894
+        },
+        "finite_batch_qps_values": [
+          1082.2334737034244,
+          1078.2807823920923,
+          972.7186966290755
+        ],
+        "median_finite_batch_qps": 1078.2807823920923,
+        "median_server_sql_ms": 6.155028000000001,
+        "server_sql_share_percent_values": [
+          21.343377124859362,
+          20.084942170184394,
+          19.84823133763418
+        ],
+        "minimum_recall": 1.0,
+        "minimum_ndcg": 1.0
+      }
+    },
+    "1.0.2": {
+      "http": {
+        "rounds": 3,
+        "requests": 3000,
+        "median_run_mean_ms": {
+          "request_ms": 462.3073166039993
+        },
+        "finite_batch_qps_values": [
+          68.71325054056749,
+          68.85918155473932,
+          67.7772161073855
+        ],
+        "median_finite_batch_qps": 68.71325054056749,
+        "median_server_sql_ms": 9.130765,
+        "server_sql_share_percent_values": [
+          2.094058573659237,
+          1.9799862744508994,
+          1.927027090855887
+        ],
+        "minimum_recall": 1.0,
+        "minimum_ndcg": 1.0
+      },
+      "direct_fresh": {
+        "rounds": 3,
+        "requests": 3000,
+        "median_run_mean_ms": {
+          "connection_and_session_ms": 46.17141413099961,
+          "sql_roundtrip_ms": 56.594576787999074,
+          "request_ms": 133.0990564889995
+        },
+        "finite_batch_qps_values": [
+          230.56970569588967,
+          256.77062199559913,
+          237.13373161489463
+        ],
+        "median_finite_batch_qps": 237.13373161489463,
+        "median_server_sql_ms": 4.273003,
+        "server_sql_share_percent_values": [
+          3.2142077856251823,
+          3.2936254915627843,
+          3.2103931558321444
+        ],
+        "minimum_recall": 1.0,
+        "minimum_ndcg": 1.0
+      },
+      "direct_reuse": {
+        "rounds": 3,
+        "requests": 3000,
+        "median_run_mean_ms": {
+          "sql_roundtrip_ms": 56.32571274499912,
+          "request_ms": 84.41363012000107
+        },
+        "finite_batch_qps_values": [
+          379.9861795986609,
+          372.5552543273263,
+          371.7252097709376
+        ],
+        "median_finite_batch_qps": 372.5552543273263,
+        "median_server_sql_ms": 4.170673,
+        "server_sql_share_percent_values": [
+          5.133134917450855,
+          4.940757782920883,
+          4.780466008108401
+        ],
+        "minimum_recall": 1.0,
+        "minimum_ndcg": 1.0
+      }
+    }
+  },
+  "dependency_sources": {
+    "1.2.4": {
+      "path": "/home/fbd2451702/seekdb-final-perf/.venv/lib/python3.12/site-packages/pymysql/connections.py",
+      "sha256": "7dfa59d8aef7f66b7cac8d1fcab115964124e3dd7f24f13640ec358c7ed19634",
+      "context": [
+        {
+          "line": 296,
+          "text": "                if ssl_key_password is not None:"
+        },
+        {
+          "line": 297,
+          "text": "                    ssl[\"password\"] = ssl_key_password"
+        },
+        {
+          "line": 298,
+          "text": "            if ssl:"
+        },
+        {
+          "line": 299,
+          "text": "                if not SSL_ENABLED:"
+        },
+        {
+          "line": 300,
+          "text": "                    raise NotImplementedError(\"ssl module not found\")"
+        },
+        {
+          "line": 301,
+          "text": "                self.ssl = True"
+        },
+        {
+          "line": 302,
+          "text": "                self._ssl_required = True"
+        },
+        {
+          "line": 303,
+          "text": "                client_flag |= CLIENT.SSL"
+        },
+        {
+          "line": 304,
+          "text": "                self.ctx = self._create_ssl_ctx(ssl)"
+        },
+        {
+          "line": 305,
+          "text": "            elif SSL_ENABLED:"
+        },
+        {
+          "line": 306,
+          "text": "                # No explicit SSL options specified: use PREFERRED mode."
+        },
+        {
+          "line": 307,
+          "text": "                # Attempt SSL but fall back gracefully if the server doesn't support it."
+        },
+        {
+          "line": 308,
+          "text": "                self.ssl = True"
+        },
+        {
+          "line": 309,
+          "text": "                self._ssl_required = False"
+        },
+        {
+          "line": 310,
+          "text": "                self.ctx = self._create_ssl_ctx({})"
+        },
+        {
+          "line": 311,
+          "text": ""
+        },
+        {
+          "line": 312,
+          "text": "        self.host = host or \"localhost\""
+        },
+        {
+          "line": 313,
+          "text": "        self.port = port or 3306"
+        },
+        {
+          "line": 314,
+          "text": "        if type(self.port) is not int:"
+        }
+      ]
+    },
+    "1.0.2": {
+      "path": "/home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/connections.py",
+      "sha256": "130296a85216971ea46ce78314884c1698c9f7ea72175e34139a2e2a0aeb61f6",
+      "context": [
+        {
+          "line": 278,
+          "text": "                if ssl_key is not None:"
+        },
+        {
+          "line": 279,
+          "text": "                    ssl[\"key\"] = ssl_key"
+        },
+        {
+          "line": 280,
+          "text": "            if ssl:"
+        },
+        {
+          "line": 281,
+          "text": "                if not SSL_ENABLED:"
+        },
+        {
+          "line": 282,
+          "text": "                    raise NotImplementedError(\"ssl module not found\")"
+        },
+        {
+          "line": 283,
+          "text": "                self.ssl = True"
+        },
+        {
+          "line": 284,
+          "text": "                client_flag |= CLIENT.SSL"
+        },
+        {
+          "line": 285,
+          "text": "                self.ctx = self._create_ssl_ctx(ssl)"
+        },
+        {
+          "line": 286,
+          "text": ""
+        },
+        {
+          "line": 287,
+          "text": "        self.host = host or \"localhost\""
+        },
+        {
+          "line": 288,
+          "text": "        self.port = port or 3306"
+        },
+        {
+          "line": 289,
+          "text": "        if type(self.port) is not int:"
+        }
+      ]
+    }
+  },
+  "first_repeat_session_check": {
+    "environment": {
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "pymysql": "1.2.4",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "source_sha256": "783c1989970d837d58b0623bbf2119a5885b1db92b3e1c237e3eaedadda33044",
+    "binary_sha256": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585",
+    "controls": [
+      "Same 128 queries, 2000 rows, four dimensions, official SQL and RR snapshot.",
+      "Warm shared query plans before collecting samples.",
+      "For each query, open sessions A and B before the timing window.",
+      "Run A first, A repeat, B first, B repeat without creating SSL contexts between those phases.",
+      "Both sessions use the official five session SET statements; enable SHOW TRACE equally.",
+      "Measure plan-cache ELAPSED_TIME deltas and per-query SHOW TRACE compilation separately."
+    ],
+    "limitations": [
+      "A first/repeat difference can include shared data-cache locality, not just session-local metadata.",
+      "Native plan elapsed includes server queue/processing; SHOW TRACE begins inside query processing.",
+      "Trace overhead is present equally; this is a causal diagnostic, not an official QPS result.",
+      "No platform dependency versions or private judge image have been confirmed."
+    ],
+    "summary": {
+      "1": {
+        "a_first": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 3.6132262317707666,
+          "median_sql_roundtrip_ms": 2.160178999998763,
+          "mean_trace_ms": {
+            "com_query_process": 3.244223958333333,
+            "sql_compile": 0.03698177083333334,
+            "sql_execute": 3.1736536458333333
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 3.2411223958333335
+        },
+        "a_repeat": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 3.5193476354166378,
+          "median_sql_roundtrip_ms": 2.035429999999394,
+          "mean_trace_ms": {
+            "com_query_process": 3.1577994791666666,
+            "sql_compile": 0.03378645833333333,
+            "sql_execute": 3.0931328125
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 3.1562291666666664
+        },
+        "b_first": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 3.560075403645816,
+          "median_sql_roundtrip_ms": 2.0855930000003298,
+          "mean_trace_ms": {
+            "com_query_process": 3.189674479166667,
+            "sql_compile": 0.0348125,
+            "sql_execute": 3.1236510416666667
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 3.1900546875
+        },
+        "b_repeat": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 3.5045225052082647,
+          "median_sql_roundtrip_ms": 2.1174694999999133,
+          "mean_trace_ms": {
+            "com_query_process": 3.1367708333333333,
+            "sql_compile": 0.03392447916666667,
+            "sql_execute": 3.071515625
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 3.1379401041666664
+        }
+      },
+      "32": {
+        "a_first": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 11.475003557291474,
+          "median_sql_roundtrip_ms": 8.75404449999806,
+          "mean_trace_ms": {
+            "com_query_process": 6.8636171875,
+            "sql_compile": 0.0548515625,
+            "sql_execute": 6.769184895833334
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 6.943333333333333
+        },
+        "a_repeat": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 9.129388369791418,
+          "median_sql_roundtrip_ms": 7.0397375000013085,
+          "mean_trace_ms": {
+            "com_query_process": 4.8176250000000005,
+            "sql_compile": 0.03869010416666666,
+            "sql_execute": 4.747682291666666
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 4.8378203125
+        },
+        "b_first": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 8.92184734375027,
+          "median_sql_roundtrip_ms": 6.682560000001558,
+          "mean_trace_ms": {
+            "com_query_process": 4.792880208333333,
+            "sql_compile": 0.038828125,
+            "sql_execute": 4.720419270833333
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 4.8115546875
+        },
+        "b_repeat": {
+          "n": 384,
+          "mean_sql_roundtrip_ms": 9.262325257812472,
+          "median_sql_roundtrip_ms": 7.3144405000000745,
+          "mean_trace_ms": {
+            "com_query_process": 4.757489583333333,
+            "sql_compile": 0.03968229166666667,
+            "sql_execute": 4.684838541666667
+          },
+          "plan_count_complete": true,
+          "plan_elapsed_ms_per_query": 4.7711953125
+        }
+      }
+    },
+    "validation": {
+      "queries": 3072,
+      "minimum_recall": 1.0,
+      "minimum_ndcg": 1.0,
+      "unique_connections": 1536,
+      "incomplete_plan_batches": 0
+    },
+    "local_socket_type": "socket",
+    "trace_example": [
+      {
+        "Operation": "com_query_process",
+        "StartTime": "2026-12-05 06:03:33.332788",
+        "ElapseTime": "2.569 ms"
+      },
+      {
+        "Operation": "├── mpquery_single_stmt",
+        "StartTime": "2026-12-05 06:03:33.332788",
+        "ElapseTime": "2.569 ms"
+      },
+      {
+        "Operation": "    ├── sql_compile",
+        "StartTime": "2026-12-05 06:03:33.332792",
+        "ElapseTime": "0.037 ms"
+      },
+      {
+        "Operation": "    ├── sql_execute",
+        "StartTime": "2026-12-05 06:03:33.332830",
+        "ElapseTime": "2.494 ms"
+      },
+      {
+        "Operation": "        ├── open",
+        "StartTime": "2026-12-05 06:03:33.332830",
+        "ElapseTime": "0.081 ms"
+      },
+      {
+        "Operation": "        ├── response_result",
+        "StartTime": "2026-12-05 06:03:33.332912",
+        "ElapseTime": "2.347 ms"
+      },
+      {
+        "Operation": "        ├── close",
+        "StartTime": "2026-12-05 06:03:33.335259",
+        "ElapseTime": "0.064 ms"
+      }
+    ],
+    "collection_note": "Collected with local PyMySQL 1.2.4. The original per-run limitations predate the user report of platform Python/PyMySQL versions; keep them as historical metadata.",
+    "failed_attempt": "An earlier run completed SQL but failed JSON serialization of a datetime in SHOW TRACE. No numeric conclusion is taken from that run; serialization was fixed and the complete run was repeated."
+  },
+  "official_full_stack_pymysql102": {
+    "rounds_requested": 1,
+    "aggregation": "single_round",
+    "scoring_mode": "qps_sum",
+    "score": 152.65,
+    "scenarios": {
+      "static": {
+        "passed": true,
+        "rounds_completed": 1,
+        "query_qps": 77.0,
+        "p99_ms": 739.8280990000217,
+        "ready_p99_ms": null,
+        "score": 77.0,
+        "query_error_rate": 0.0,
+        "unfinished_query_rate": 0.0399002493765586,
+        "resource_peaks": {
+          "rss_bytes": 355381248,
+          "backlog": 0,
+          "oldest_task_age_seconds": 0
+        },
+        "reasons": []
+      },
+      "update": {
+        "passed": true,
+        "rounds_completed": 1,
+        "query_qps": 75.65,
+        "p99_ms": 729.5757249999042,
+        "ready_p99_ms": 915.9308289999899,
+        "score": 75.65,
+        "query_error_rate": 0.0,
+        "unfinished_query_rate": 0.040583386176284084,
+        "resource_peaks": {
+          "rss_bytes": 379715584,
+          "backlog": 0,
+          "oldest_task_age_seconds": 0
+        },
+        "reasons": []
+      }
+    },
+    "performance_passed": true,
+    "contest_passed": false,
+    "note": "Performance rank is static QPS + update QPS after both scenarios pass."
+  },
+  "official_full_stack_runtime": {
+    "adapter": {
+      "pid": 45092,
+      "PYTHONPATH": "/home/fbd2451702/seekdb-final-results/runtime-pymysql102",
+      "cmdline": "/home/fbd2451702/seekdb-final-perf/.venv/bin/python -u -B /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/database_adapter.py --config /tmp/mm-stack-tzvq1ecu/database.json"
+    },
+    "throughput": {
+      "pid": 45413,
+      "PYTHONPATH": "/home/fbd2451702/seekdb-final-results/runtime-pymysql102",
+      "cmdline": "/home/fbd2451702/seekdb-final-perf/.venv/bin/python -u -B /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/benchmark/throughput.py --manifest /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/data/manifest.json --adapter /home/fbd2451702/seekdb-final-perf/tests/performance/multimodal_search/config/adapter.local.json --output /tmp/mm-stack-tzvq1ecu/benchmark"
+    }
+  },
+  "pymysql102_wheel": {
+    "package": "PyMySQL",
+    "version": "1.0.2",
+    "filename": "PyMySQL-1.0.2-py3-none-any.whl",
+    "source": "https://files.pythonhosted.org/packages/4f/52/a115fe175028b058df353c5a3d5290b71514a83f67078a6482cff24d6137/PyMySQL-1.0.2-py3-none-any.whl",
+    "sha256": "41fc3a0c5013d5f039639442321185532e3e2c8924687abe6537de157d403641",
+    "bytes": 43828
+  },
+  "interpretation": [
+    "Official load requests create a fresh DB connection; quality checks carrying checkpoint_token reuse a saved snapshot connection.",
+    "The earlier 461 ms connection cost and 1.8 percent main-SQL share are measurements of local PyMySQL 1.2.4, not platform facts.",
+    "Changing only the isolated PyMySQL import aligns the user-reported driver version. It is an environment correction, not a submitted kernel optimization.",
+    "PyMySQL 1.2.4 constructs a default SSL context without explicit SSL arguments; 1.0.2 only creates it when SSL arguments are supplied. No TLS options were changed by this diagnostic.",
+    "For the first/repeat probe at concurrency 32, fresh session B after A repetition is close to repeated A. Plan compilation is approximately 0.04 ms, not the earlier approximately 4 ms difference. Shared cache/arrival/CPU effects are not fully isolated.",
+    "The published performance score is static QPS plus update QPS after gates pass; ready P99 is a gate with a public bound of 30000 ms, not an additive scoring term."
+  ],
+  "limitations": [
+    "Python 3.12 minor and PyMySQL 1.0.2 follow the user-reported platform versions; platform Python patch version, OpenSSL, CA bundle and image remain unknown.",
+    "All diagnostics use the public 2000-row four-dimensional fixture, warm shared caches and 32 workers. They do not represent hidden platform data or ranking.",
+    "The WSL host is shared, with no new CPU/memory quota imposed and no OS cache eviction. Sequential runtime arms and three repeats reduce but do not eliminate environmental drift.",
+    "Main-SQL elapsed/request elapsed is not total kernel time and is not a rigorously measured throughput ceiling. Other session SQL, protocol work, queues and overlapping stages remain.",
+    "Finite-batch diagnostic QPS includes different windows from official closed-loop duration QPS. Do not compare their absolute values as contest scores.",
+    "Only one official full-stack run was performed under the aligned dependency. It validates the environment and gates; it is not a kernel before/after comparison.",
+    "No larger data/high-dimensional experiment, readiness five-way split, kernel change or online submission was performed in this turn."
+  ]
+}

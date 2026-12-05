@@ -66,8 +66,7 @@ int get_native_json_query(const ObExpr &expr,
                           uint16_t index,
                           std::optional<rust::Box<common::json::Query>> &query,
                           bool &is_null,
-                          bool *is_cover_by_error = nullptr,
-                          std::optional<common::ObString> *borrowed_binary = nullptr);
+                          bool *is_cover_by_error = nullptr);
 int get_native_json_path(const ObExpr &expr,
                          ObEvalCtx &ctx,
                          MultimodeAlloctor &allocator,

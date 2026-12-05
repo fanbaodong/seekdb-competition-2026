@@ -1,0 +1,1828 @@
+{
+  "local_only": true,
+  "online_submissions_used": 0,
+  "complete": true,
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2",
+    "A3",
+    "B3"
+  ],
+  "reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+  "implementation_commit": "c3cedab31f0a6e1f97329819f9f0ebb59a3267c3",
+  "submission_head": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+  "binary_sha256": {
+    "A": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+    "B": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585"
+  },
+  "harness_sha256": "e931f63f031338ab350d0a38c489162903da33797ecc019bca4d719d9352b131",
+  "official_sources": {
+    "database_adapter.py": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+    "run_throughput_stack.py": "59ac483d26133d1d7c9f38af27cf2080c3814e6130a40da8e96b8249eeb322f5",
+    "benchmark/lib/adapter.py": "16ed22aed7f0a73963ebe1afbe3fd4bb2e7c14c01a12534fb433155f585bd0d4",
+    "benchmark/lib/oracle.py": "b5570117191c996753230501f937f30902470b3d1e0a6a628a5d976fdb995770",
+    "benchmark/mock_ai.py": "3da70f71a09f36cae9957baa6b1456ca241e6edb442f0a0db9bfcc6a97012b96",
+    "benchmark/throughput.py": "ebd4870e90bff79f3cb22f3922cc05995ae056e4929c3a32f5efc2028cae9e72",
+    "config/adapter.local.json": "ef6ed660e0fe66770172a71e1a7934252c31508f2a9a7cbb7d9b9667dd0d3fb7",
+    "config/database.local.json": "b1cda6f3af0f01170bfd514a9d64b70f10d8fe34ddbb35d677f599e0a903b260"
+  },
+  "manifest_sha256": "2a698c81a7520a95072c2b018db6eb80948710f0e3985c3fe301d382546f79e8",
+  "dataset_checksum": "10cddcc72b724dece49000963b6aa607781364920c2b12a10ae87fd345a8d8bd",
+  "environment": {
+    "python": "3.12.3",
+    "pymysql": "1.0.2",
+    "pymysql_source": "/home/fbd2451702/seekdb-final-results/runtime-pymysql102/pymysql/__init__.py",
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "meminfo": "MemTotal:        7978120 kB\nMemFree:         5138916 kB\nMemAvailable:    6223312 kB\nBuffers:          124640 kB\nCached:          1080008 kB\nSwapCached:            0 kB\nActive:           292196 kB\nInactive:        2004208 kB\nActive(anon):       6520 kB\nInactive(anon):  1105580 kB\nActive(file):     285676 kB\nInactive(file):   898628 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       2097152 kB\nSwapFree:        2097152 kB\nDirty:               324 kB\nWriteback:           152 kB\nAnonPages:       1092252 kB\nMapped:           533504 kB\nShmem:             19776 kB\nKReclaimable:      79256 kB\nSlab:             203800 kB\nSReclaimable:      79256 kB\nSUnreclaim:       124544 kB\nKernelStack:       18016 kB\nPageTables:        26944 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     6086212 kB\nCommitted_AS:    4022232 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       44604 kB\nVmallocChunk:          0 kB\nPercpu:            18048 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      119808 kB\nDirectMap2M:     6019072 kB\nDirectMap1G:    10485760 kB\n",
+    "cpufreq_available": false
+  },
+  "protocol": {
+    "query_concurrency": 32,
+    "write_concurrency": 16,
+    "rows": 2000,
+    "dimensions": 4,
+    "fixed_ports": [
+      2881,
+      19130,
+      18080
+    ],
+    "windows_per_scenario": 2,
+    "window_seconds": 10,
+    "cache": "Warm-state protocol: pre-read and hash both binaries and fixed fixtures before every round; independent new instance; unchanged official dataset reset, index-ready wait, warmup, full initial row/version and quality checks before timed load. No global OS cache eviction; identical cache contents are not claimed.",
+    "power": "Windows wrapper attempts a temporary fixed processor policy with boost disabled and records frequency counters. WSL does not expose a hardware frequency-lock interface; policy is not proof of fixed physical clocks.",
+    "qps_gate": "Current six-run block: preserve median gain >=5 percent and min(B)>max(A); gain <=3 percent triggers the user freeze rule, while 3 to 5 percent remains below the submission threshold.",
+    "latency_gate": "Freeze if median gain >=5 percent but either scenario median P99 worsens >5 percent. Also freeze if median gain >=5 percent and both median P99 checks pass but any adjacent AB/BA pair has B QPS below A. Preserve the earlier conservative paired-P99 check separately.",
+    "quality_gate": "All official gates pass; Recall and NDCG remain exactly 1.0; 20/20 update writes; no query or write errors.",
+    "readiness": "Report maximum ready P99 and margin to public 30000 ms bound; do not treat this metric as an additive score."
+  },
+  "rounds": [
+    {
+      "label": "A1",
+      "variant": "A",
+      "started_at": "2026-12-05T07:09:22.801125+00:00",
+      "load_average": [
+        2.41796875,
+        0.5380859375,
+        0.1767578125
+      ],
+      "free_disk_bytes": 918695677952,
+      "binary_sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+      "fixed_files_verified": 38,
+      "finished_at": "2026-12-05T07:16:00.142871+00:00",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 60.8,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.75,
+            "p99_ms": 1614.916523000005,
+            "ready_p99_ms": null,
+            "score": 30.75,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09425625920471281,
+            "resource_peaks": {
+              "rss_bytes": 340348928,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.05,
+            "p99_ms": 1698.4700849999967,
+            "ready_p99_ms": 1810.7443659999944,
+            "score": 30.05,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.0962406015037594,
+            "resource_peaks": {
+              "rss_bytes": 359698432,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.0947
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "94eb85df7f7c4f9fbf22fc985385737bed5b7d4b20a3982fcc4edab88c5b0ef0",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      },
+      "query_mix": {
+        "static": {
+          "total_queries": 679,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 39,
+            "joint/1pct": 48,
+            "joint/all": 48,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        },
+        "update": {
+          "total_queries": 665,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 41,
+            "joint/all": 48,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        }
+      },
+      "host_observations": {
+        "samples": 37,
+        "sample_errors": 1,
+        "processor_frequency_counter_mhz": {
+          "values": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "median": 2100.0,
+          "minimum": 2100,
+          "maximum": 2100
+        },
+        "total_processor_performance_percent": {
+          "values": [
+            97,
+            98,
+            97,
+            96,
+            94,
+            94,
+            94,
+            94,
+            95,
+            98,
+            94,
+            94,
+            94,
+            98,
+            94,
+            94,
+            95,
+            94,
+            97,
+            97,
+            97,
+            97,
+            97,
+            94,
+            94,
+            95,
+            95,
+            97,
+            98,
+            95,
+            95,
+            96,
+            98,
+            97,
+            95,
+            94
+          ],
+          "median": 95.0,
+          "minimum": 94,
+          "maximum": 98
+        },
+        "all_observed_power_schemes_match": true,
+        "missing_power_scheme_samples": 1,
+        "sample_error_messages": [
+          "已超时 "
+        ],
+        "battery_states": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "B1",
+      "variant": "B",
+      "started_at": "2026-12-05T07:16:01.614726+00:00",
+      "load_average": [
+        4.65283203125,
+        4.392578125,
+        2.1943359375
+      ],
+      "free_disk_bytes": 918152826880,
+      "binary_sha256": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585",
+      "fixed_files_verified": 38,
+      "finished_at": "2026-12-05T07:22:42.372898+00:00",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 57.099999999999994,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 29.15,
+            "p99_ms": 1812.8378889999794,
+            "ready_p99_ms": null,
+            "score": 29.15,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09891808346213292,
+            "resource_peaks": {
+              "rss_bytes": 329842688,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 27.95,
+            "p99_ms": 1978.381216999992,
+            "ready_p99_ms": 1382.6726379999172,
+            "score": 27.95,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10272873194221509,
+            "resource_peaks": {
+              "rss_bytes": 368775168,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "e571abfcf23e58f3ebf3fc4283eda5a0de8e7a5c8a44fe5f902dbf627224a7b5",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      },
+      "query_mix": {
+        "static": {
+          "total_queries": 647,
+          "bucket_counts": {
+            "image_image/0.01pct": 47,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 32,
+            "joint/all": 40,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        },
+        "update": {
+          "total_queries": 623,
+          "bucket_counts": {
+            "image_image/0.01pct": 34,
+            "image_image/0.1pct": 45,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 32,
+            "joint/all": 32,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        }
+      },
+      "host_observations": {
+        "samples": 39,
+        "sample_errors": 0,
+        "processor_frequency_counter_mhz": {
+          "values": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "median": 2100,
+          "minimum": 2100,
+          "maximum": 2100
+        },
+        "total_processor_performance_percent": {
+          "values": [
+            95,
+            94,
+            96,
+            97,
+            97,
+            97,
+            93,
+            94,
+            96,
+            96,
+            95,
+            98,
+            94,
+            95,
+            94,
+            98,
+            94,
+            95,
+            95,
+            97,
+            97,
+            97,
+            97,
+            97,
+            97,
+            96,
+            95,
+            95,
+            94,
+            94,
+            98,
+            95,
+            93,
+            94,
+            98,
+            94,
+            93,
+            95,
+            94
+          ],
+          "median": 95,
+          "minimum": 93,
+          "maximum": 98
+        },
+        "all_observed_power_schemes_match": true,
+        "missing_power_scheme_samples": 0,
+        "sample_error_messages": [],
+        "battery_states": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "B2",
+      "variant": "B",
+      "started_at": "2026-12-05T07:22:43.944006+00:00",
+      "load_average": [
+        5.5146484375,
+        5.3095703125,
+        3.3564453125
+      ],
+      "free_disk_bytes": 917610958848,
+      "binary_sha256": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585",
+      "fixed_files_verified": 38,
+      "finished_at": "2026-12-05T07:29:21.720461+00:00",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 59.1,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.3,
+            "p99_ms": 1713.765110000054,
+            "ready_p99_ms": null,
+            "score": 30.3,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.0955223880597015,
+            "resource_peaks": {
+              "rss_bytes": 361521152,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 28.8,
+            "p99_ms": 1711.5434610000193,
+            "ready_p99_ms": 1536.6421549999814,
+            "score": 28.8,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.1,
+            "resource_peaks": {
+              "rss_bytes": 365056000,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "6dcab67e6b7aa4b10ff6a9e52c9e8b1cb598c270929a065d8a668bcb55d309ab",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      },
+      "query_mix": {
+        "static": {
+          "total_queries": 670,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 46,
+            "joint/all": 48,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        },
+        "update": {
+          "total_queries": 640,
+          "bucket_counts": {
+            "image_image/0.01pct": 45,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 32,
+            "joint/all": 35,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        }
+      },
+      "host_observations": {
+        "samples": 37,
+        "sample_errors": 0,
+        "processor_frequency_counter_mhz": {
+          "values": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "median": 2100,
+          "minimum": 2100,
+          "maximum": 2100
+        },
+        "total_processor_performance_percent": {
+          "values": [
+            95,
+            97,
+            97,
+            97,
+            97,
+            97,
+            94,
+            94,
+            94,
+            94,
+            98,
+            94,
+            94,
+            94,
+            95,
+            98,
+            94,
+            94,
+            96,
+            97,
+            97,
+            97,
+            97,
+            97,
+            94,
+            96,
+            95,
+            93,
+            95,
+            98,
+            94,
+            95,
+            93,
+            98,
+            94,
+            94,
+            96
+          ],
+          "median": 95,
+          "minimum": 93,
+          "maximum": 98
+        },
+        "all_observed_power_schemes_match": true,
+        "missing_power_scheme_samples": 0,
+        "sample_error_messages": [],
+        "battery_states": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "A2",
+      "variant": "A",
+      "started_at": "2026-12-05T07:29:23.130355+00:00",
+      "load_average": [
+        5.7626953125,
+        5.55078125,
+        4.08203125
+      ],
+      "free_disk_bytes": 917069266944,
+      "binary_sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+      "fixed_files_verified": 38,
+      "finished_at": "2026-12-05T07:36:02.539509+00:00",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 61.0,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.95,
+            "p99_ms": 1639.6530770000481,
+            "ready_p99_ms": null,
+            "score": 30.95,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09370424597364568,
+            "resource_peaks": {
+              "rss_bytes": 331452416,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.05,
+            "p99_ms": 1770.9490619999997,
+            "ready_p99_ms": 2907.53195100001,
+            "score": 30.05,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.0962406015037594,
+            "resource_peaks": {
+              "rss_bytes": 359391232,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.0611
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "6c6ca9e364eb76aef097256b0272e43112f87cceca3d466fa06215870508331e",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      },
+      "query_mix": {
+        "static": {
+          "total_queries": 683,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 40,
+            "joint/0.1pct": 40,
+            "joint/1pct": 41,
+            "joint/all": 48,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 34
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        },
+        "update": {
+          "total_queries": 665,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 35,
+            "joint/1pct": 40,
+            "joint/all": 46,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        }
+      },
+      "host_observations": {
+        "samples": 38,
+        "sample_errors": 0,
+        "processor_frequency_counter_mhz": {
+          "values": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "median": 2100.0,
+          "minimum": 2100,
+          "maximum": 2100
+        },
+        "total_processor_performance_percent": {
+          "values": [
+            95,
+            96,
+            98,
+            97,
+            97,
+            96,
+            96,
+            96,
+            95,
+            94,
+            94,
+            98,
+            94,
+            94,
+            94,
+            98,
+            94,
+            96,
+            95,
+            97,
+            97,
+            97,
+            97,
+            97,
+            97,
+            94,
+            95,
+            94,
+            95,
+            94,
+            98,
+            94,
+            94,
+            95,
+            98,
+            96,
+            96,
+            94
+          ],
+          "median": 96.0,
+          "minimum": 94,
+          "maximum": 98
+        },
+        "all_observed_power_schemes_match": true,
+        "missing_power_scheme_samples": 0,
+        "sample_error_messages": [],
+        "battery_states": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "A3",
+      "variant": "A",
+      "started_at": "2026-12-05T07:36:04.013120+00:00",
+      "load_average": [
+        5.13037109375,
+        5.154296875,
+        4.3291015625
+      ],
+      "free_disk_bytes": 916528463872,
+      "binary_sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+      "fixed_files_verified": 38,
+      "finished_at": "2026-12-05T07:42:45.655893+00:00",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 55.65,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 28.45,
+            "p99_ms": 1658.6860669999623,
+            "ready_p99_ms": null,
+            "score": 28.45,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10110584518167456,
+            "resource_peaks": {
+              "rss_bytes": 370126848,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 27.2,
+            "p99_ms": 1773.3079390000057,
+            "ready_p99_ms": 1896.148261999997,
+            "score": 27.2,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10526315789473684,
+            "resource_peaks": {
+              "rss_bytes": 360919040,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "66684b7b97be36e82767be4753ebe27b6fd64d6ada9d86a605f9afd464e63996",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      },
+      "query_mix": {
+        "static": {
+          "total_queries": 633,
+          "bucket_counts": {
+            "image_image/0.01pct": 41,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 32,
+            "joint/all": 32,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        },
+        "update": {
+          "total_queries": 608,
+          "bucket_counts": {
+            "image_image/0.01pct": 32,
+            "image_image/0.1pct": 32,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 32,
+            "joint/1pct": 32,
+            "joint/all": 32,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        }
+      },
+      "host_observations": {
+        "samples": 38,
+        "sample_errors": 1,
+        "processor_frequency_counter_mhz": {
+          "values": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "median": 2100,
+          "minimum": 2100,
+          "maximum": 2100
+        },
+        "total_processor_performance_percent": {
+          "values": [
+            95,
+            95,
+            97,
+            98,
+            97,
+            96,
+            94,
+            94,
+            94,
+            96,
+            96,
+            98,
+            94,
+            94,
+            94,
+            97,
+            95,
+            95,
+            95,
+            95,
+            97,
+            97,
+            97,
+            97,
+            95,
+            96,
+            95,
+            95,
+            94,
+            94,
+            97,
+            96,
+            94,
+            94,
+            97,
+            95,
+            94
+          ],
+          "median": 95,
+          "minimum": 94,
+          "maximum": 98
+        },
+        "all_observed_power_schemes_match": true,
+        "missing_power_scheme_samples": 1,
+        "sample_error_messages": [
+          "已超时 "
+        ],
+        "battery_states": [
+          2
+        ]
+      }
+    },
+    {
+      "label": "B3",
+      "variant": "B",
+      "started_at": "2026-12-05T07:42:47.104556+00:00",
+      "load_average": [
+        5.76220703125,
+        5.59619140625,
+        4.75732421875
+      ],
+      "free_disk_bytes": 915985174528,
+      "binary_sha256": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585",
+      "fixed_files_verified": 38,
+      "finished_at": "2026-12-05T07:49:31.389506+00:00",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 61.25,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 31.0,
+            "p99_ms": 1590.3972329997487,
+            "ready_p99_ms": null,
+            "score": 31.0,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.0935672514619883,
+            "resource_peaks": {
+              "rss_bytes": 334299136,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.25,
+            "p99_ms": 1798.4929069998543,
+            "ready_p99_ms": 2181.7332050000005,
+            "score": 30.25,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09566517189835576,
+            "resource_peaks": {
+              "rss_bytes": 364490752,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.0486
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "cbd5fd0ecd624631ee737497e8a67c4978a99783c55e9e86ff986ec253dbbbae",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      },
+      "query_mix": {
+        "static": {
+          "total_queries": 684,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 44,
+            "joint/1pct": 48,
+            "joint/all": 48,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        },
+        "update": {
+          "total_queries": 669,
+          "bucket_counts": {
+            "image_image/0.01pct": 48,
+            "image_image/0.1pct": 48,
+            "image_image/1pct": 48,
+            "image_image/all": 48,
+            "joint/0.01pct": 32,
+            "joint/0.1pct": 35,
+            "joint/1pct": 42,
+            "joint/all": 48,
+            "text_image/0.01pct": 48,
+            "text_image/0.1pct": 48,
+            "text_image/1pct": 48,
+            "text_image/all": 48,
+            "text_text/0.01pct": 32,
+            "text_text/0.1pct": 32,
+            "text_text/1pct": 32,
+            "text_text/all": 32
+          },
+          "note": "Fixed official query list and cycling rule; the number completed during each timed window can differ with throughput."
+        }
+      },
+      "host_observations": {
+        "samples": 39,
+        "sample_errors": 0,
+        "processor_frequency_counter_mhz": {
+          "values": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "median": 2100,
+          "minimum": 2100,
+          "maximum": 2100
+        },
+        "total_processor_performance_percent": {
+          "values": [
+            95,
+            94,
+            97,
+            97,
+            97,
+            97,
+            95,
+            94,
+            95,
+            95,
+            95,
+            98,
+            95,
+            95,
+            95,
+            97,
+            95,
+            94,
+            94,
+            94,
+            97,
+            97,
+            97,
+            97,
+            97,
+            94,
+            95,
+            96,
+            97,
+            95,
+            98,
+            95,
+            95,
+            95,
+            98,
+            96,
+            94,
+            95,
+            94
+          ],
+          "median": 95,
+          "minimum": 94,
+          "maximum": 98
+        },
+        "all_observed_power_schemes_match": true,
+        "missing_power_scheme_samples": 0,
+        "sample_error_messages": [],
+        "battery_states": [
+          2
+        ]
+      }
+    }
+  ],
+  "started_at": "2026-12-05T07:09:19.851509+00:00",
+  "finished_at": "2026-12-05T07:49:31.391553+00:00",
+  "owned_ports_free_after_test": true,
+  "host_power_control": {
+    "started_at": "2026-12-05T07:09:00.1501334+00:00",
+    "original_scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "temporary_scheme": "c5124bfb-033b-43bc-931b-24bf9abcfaef",
+    "restored": true,
+    "hardware_frequency_lock_verified": false,
+    "frequency_control": "Requested processor min/max 100 percent on both hybrid core classes and disabled boost on AC; hardware/thermal clock stability is not guaranteed.",
+    "policy_applied": true,
+    "wsl_launcher_pid": 5000,
+    "launcher_exit_code": 0,
+    "finished_at": "2026-12-05T07:49:32.0456125+00:00"
+  },
+  "host_frequency_summary": {
+    "total_samples": 230,
+    "sampling_errors": 3,
+    "counter_mhz": {
+      "minimum": 2100,
+      "median": 2100,
+      "maximum": 2100
+    },
+    "observed_power_schemes": [
+      "c5124bfb-033b-43bc-931b-24bf9abcfaef"
+    ],
+    "observed_battery_states": [
+      2
+    ],
+    "note": "OS-reported counters and power policy observations do not independently verify locked physical clocks."
+  },
+  "host_control_script_sha256": "58d1df03a3af8a0a503ec911234427878018e46430dab91f2212beac4b160a42",
+  "host_evidence_files": {
+    "ab-stderr.log": {
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+      "path": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/tmp/final-performance/ap-reordered102-20261205-host/ab-stderr.log"
+    },
+    "ab-stdout.log": {
+      "bytes": 27783,
+      "sha256": "ab3548777fc35b08f308c701b62623ff47e0308bfd14504b859261b04c365487",
+      "path": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/tmp/final-performance/ap-reordered102-20261205-host/ab-stdout.log"
+    },
+    "frequency.jsonl": {
+      "bytes": 725275,
+      "sha256": "b1392e7eee0dade05280662eb633ab8918df8655bdee3fb8c24c292bcb25a0ed",
+      "path": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/tmp/final-performance/ap-reordered102-20261205-host/frequency.jsonl"
+    },
+    "original-processor-policy.txt": {
+      "bytes": 41172,
+      "sha256": "8187da67f48bfd59ce070d047291c775d940930cf750f19c478c18389126f247",
+      "path": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/tmp/final-performance/ap-reordered102-20261205-host/original-processor-policy.txt"
+    },
+    "power-state.json": {
+      "bytes": 562,
+      "sha256": "e391c582ab9bb2445198809313b4ba03b30f7a11426fc2be96485945ff989e5f",
+      "path": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/tmp/final-performance/ap-reordered102-20261205-host/power-state.json"
+    },
+    "test-processor-policy.txt": {
+      "bytes": 41160,
+      "sha256": "a1160cec3dabb367bf8e42620439370b1389bbfe1146aaa11745886eed4abe84",
+      "path": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/tmp/final-performance/ap-reordered102-20261205-host/test-processor-policy.txt"
+    }
+  },
+  "variants": {
+    "A": {
+      "labels": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "qps_sum": {
+        "values": [
+          60.8,
+          61.0,
+          55.65
+        ],
+        "median": 60.8,
+        "minimum": 55.65,
+        "maximum": 61.0
+      },
+      "static_qps": {
+        "values": [
+          30.75,
+          30.95,
+          28.45
+        ],
+        "median": 30.75,
+        "minimum": 28.45,
+        "maximum": 30.95
+      },
+      "update_qps": {
+        "values": [
+          30.05,
+          30.05,
+          27.2
+        ],
+        "median": 30.05,
+        "minimum": 27.2,
+        "maximum": 30.05
+      },
+      "static_p99_ms": {
+        "values": [
+          1614.916523000005,
+          1639.6530770000481,
+          1658.6860669999623
+        ],
+        "median": 1639.6530770000481,
+        "minimum": 1614.916523000005,
+        "maximum": 1658.6860669999623
+      },
+      "update_p99_ms": {
+        "values": [
+          1698.4700849999967,
+          1770.9490619999997,
+          1773.3079390000057
+        ],
+        "median": 1770.9490619999997,
+        "minimum": 1698.4700849999967,
+        "maximum": 1773.3079390000057
+      },
+      "ready_p99_ms": {
+        "values": [
+          1810.7443659999944,
+          2907.53195100001,
+          1896.148261999997
+        ],
+        "median": 1896.148261999997,
+        "minimum": 1810.7443659999944,
+        "maximum": 2907.53195100001
+      },
+      "minimum_recall": 1.0,
+      "minimum_ndcg": 1.0,
+      "all_official_gates_pass": true
+    },
+    "B": {
+      "labels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "qps_sum": {
+        "values": [
+          57.099999999999994,
+          59.1,
+          61.25
+        ],
+        "median": 59.1,
+        "minimum": 57.099999999999994,
+        "maximum": 61.25
+      },
+      "static_qps": {
+        "values": [
+          29.15,
+          30.3,
+          31.0
+        ],
+        "median": 30.3,
+        "minimum": 29.15,
+        "maximum": 31.0
+      },
+      "update_qps": {
+        "values": [
+          27.95,
+          28.8,
+          30.25
+        ],
+        "median": 28.8,
+        "minimum": 27.95,
+        "maximum": 30.25
+      },
+      "static_p99_ms": {
+        "values": [
+          1812.8378889999794,
+          1713.765110000054,
+          1590.3972329997487
+        ],
+        "median": 1713.765110000054,
+        "minimum": 1590.3972329997487,
+        "maximum": 1812.8378889999794
+      },
+      "update_p99_ms": {
+        "values": [
+          1978.381216999992,
+          1711.5434610000193,
+          1798.4929069998543
+        ],
+        "median": 1798.4929069998543,
+        "minimum": 1711.5434610000193,
+        "maximum": 1978.381216999992
+      },
+      "ready_p99_ms": {
+        "values": [
+          1382.6726379999172,
+          1536.6421549999814,
+          2181.7332050000005
+        ],
+        "median": 1536.6421549999814,
+        "minimum": 1382.6726379999172,
+        "maximum": 2181.7332050000005
+      },
+      "minimum_recall": 1.0,
+      "minimum_ndcg": 1.0,
+      "all_official_gates_pass": true
+    }
+  },
+  "paired_comparisons": [
+    {
+      "pair": 1,
+      "chronological_labels": [
+        "A1",
+        "B1"
+      ],
+      "temporal_order": "AB",
+      "qps_sum_gain_percent": -6.08552631578948,
+      "p99_increase_percent": {
+        "static": 12.255826427009309,
+        "update": 16.480192054721755
+      }
+    },
+    {
+      "pair": 2,
+      "chronological_labels": [
+        "B2",
+        "A2"
+      ],
+      "temporal_order": "BA",
+      "qps_sum_gain_percent": -3.1147540983606503,
+      "p99_increase_percent": {
+        "static": 4.519982552382551,
+        "update": -3.3544500107129838
+      }
+    },
+    {
+      "pair": 3,
+      "chronological_labels": [
+        "A3",
+        "B3"
+      ],
+      "temporal_order": "AB",
+      "qps_sum_gain_percent": 10.062893081761004,
+      "p99_increase_percent": {
+        "static": -4.11704392765091,
+        "update": 1.4202253001839527
+      }
+    }
+  ],
+  "median_qps_gain_percent": -2.796052631578938,
+  "observed_qps_ranges_overlap": true,
+  "median_p99_increase_percent": {
+    "static": 4.519982552382551,
+    "update": 1.5553154854012652
+  },
+  "acceptance_gates": {
+    "median_qps_gain_at_least_five_percent": false,
+    "new_qps_range_strictly_above_old": false,
+    "median_p99_increase_at_most_five_percent": true,
+    "every_paired_p99_increase_at_most_five_percent": false,
+    "all_recall_ndcg_one": true,
+    "all_official_gates_pass": true,
+    "ready_p99_below_public_bound": true
+  },
+  "all_numeric_gates_pass": false,
+  "minimum_ready_margin_factor": 10.318029347771008,
+  "report_generated_at": "2026-12-05T07:50:05.483628+00:00",
+  "generator_sha256": "e5afce040026c4b7a27632e35729eb73e730b6084dc51b5d1079f4cfb5aaa6a6",
+  "actual_online_submissions": 0,
+  "limitations": [
+    "Only three runs per kernel; observed min/max intervals are not confidence intervals or a significance test.",
+    "A B B A A B follows the user request. It contains two AB pairs and only one BA pair; this is not fully balanced or randomized. Time drift and shared-state effects are not fully eliminated.",
+    "Both versions use the same local Python 3.12.3/PyMySQL 1.0.2 and OpenSSL 3.0.13. Platform OpenSSL/image are unconfirmed.",
+    "Temporary Windows min/max processor policy and boost control were applied and restored. Frequency counters are observations, not proof of hardware-locked clocks; WSL lacks cpufreq control.",
+    "Warm-cache preparation is identical by procedure. OS caches are not flushed and exact cache contents are not guaranteed; shared-host interference remains possible.",
+    "QPS is the official static plus update sum. The 117 historical sum and 77 single-scenario value cannot be compared as a performance regression.",
+    "The earlier 448/46 ms figures are direct-connection diagnostics, while 511/462 ms are HTTP requests. Their difference does not by itself establish concurrency amortization or critical-path overlap.",
+    "The previous main-SQL elapsed values used the same metric. The session experiment weakened a cold-session-plan explanation but did not prove measurement-definition inconsistency.",
+    "A 5 percent requirement is the user budget rule. Adjacent leaderboard gaps, not the 0.5 points-per-rank formula alone, determine whether a smaller gain changes rank.",
+    "Failure to satisfy the chosen threshold means no demonstrated submission-worthy gain under this protocol; it does not mathematically prove zero performance effect.",
+    "No production source, official adapter, data, thresholds or online submission were changed by the A/B experiment.",
+    "Six-run QPS spans and request-latency P99 are different statistics; larger observed span and worse P99 do not establish a common cause.",
+    "The kernel patch changes JSON copies/comparisons/traversal, not a directly modified scheduler yield policy. Reduced yielding/bandwidth contention remains an untested hypothesis.",
+    "The median of three runs does not establish that B is intrinsically faster or more variable. No outlier is removed.",
+    "The user requested A B B A A B; one BA pair cannot isolate a position effect from thermal, cache or other temporal variation.",
+    "A gain at or below 3 percent activates the user stopping rule, but does not by itself prove order bias. A 3-to-5 percent result remains below the retained 5 percent submission threshold.",
+    "The original non-overlap and quality gates remain in force for the new block; clearing the three freeze checks alone does not authorize an online submission."
+  ],
+  "prior_block_comparison": {
+    "artifact": "/mnt/c/Users/Lenovo/Desktop/数据库大赛/MiniVectorDB/final/tests/performance/results/final-20261205-alternating-ab.json",
+    "sha256": "651f8f775a8642bf980062fecc1f769d1a22418c9d01475155e47b7dda52f2e7",
+    "prior_order": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3"
+    ],
+    "prior_median_qps_gain_percent": 8.863025962399295,
+    "current_median_qps_gain_percent": -2.796052631578938,
+    "gain_difference_percentage_points": -11.659078593978233,
+    "prior_p99_change_percent": {
+      "static": 10.438792061298297,
+      "update": -2.2394640354068462
+    },
+    "current_p99_change_percent": {
+      "static": 4.519982552382551,
+      "update": 1.5553154854012652
+    },
+    "binaries_official_files_data_and_runtime_unchanged": true,
+    "runner_source_changes": [
+      {
+        "line": 1,
+        "before": "\"\"\"Run A B A B A B with the unchanged official stack and PyMySQL 1.0.2.\"\"\"",
+        "after": "\"\"\"Run A B B A A B with the unchanged official stack and PyMySQL 1.0.2.\"\"\""
+      },
+      {
+        "line": 64,
+        "before": "    state=dict(local_only=True,online_submissions_used=0,complete=False,order=['A1','B1','A2','B2','A3','B3'],",
+        "after": "    state=dict(local_only=True,online_submissions_used=0,complete=False,order=['A1','B1','B2','A2','A3','B3'],"
+      },
+      {
+        "line": 78,
+        "before": "            qps_gate='B median sum QPS > A median * 1.05 AND min(B) > max(A); ranges are observed min/max, not confidence intervals.',",
+        "after": "            qps_gate='Current six-run block: preserve median gain >=5 percent and min(B)>max(A); gain <=3 percent triggers the user freeze rule, while 3 to 5 percent remains below the submission threshold.',"
+      },
+      {
+        "line": 79,
+        "before": "            latency_gate='Compare static and update P99 separately; report medians, ranges and all three paired changes. Any paired or median increase above 5 percent prevents an automatic positive recommendation.',",
+        "after": "            latency_gate='Freeze if median gain >=5 percent but either scenario median P99 worsens >5 percent. Also freeze if median gain >=5 percent and both median P99 checks pass but any adjacent AB/BA pair has B QPS below A. Preserve the earlier conservative paired-P99 check separately.',"
+      }
+    ],
+    "host_control_logic_unchanged": true,
+    "note": "Only order/destination/decision-metadata changes in orchestration; separate real-time blocks still differ in elapsed time and uncontrolled host state. A gain change does not identify order as the unique cause."
+  },
+  "user_freeze_checks": {
+    "gain_at_most_three_percent": true,
+    "gain_at_least_five_with_median_p99_regression_over_five": false,
+    "gain_at_least_five_and_median_p99_pass_but_b_loses_a_pair": false
+  },
+  "freeze_route_under_user_rules": true,
+  "new_block_numeric_submission_gates_pass": false,
+  "three_to_five_percent_gap": false,
+  "pair_order_observations": {
+    "AB": [
+      -6.08552631578948,
+      10.062893081761004
+    ],
+    "BA": [
+      -3.1147540983606503
+    ]
+  },
+  "pooled_twelve_runs_descriptive_only": {
+    "variants": {
+      "A": {
+        "qps_sum": {
+          "values": [
+            55.849999999999994,
+            58.0,
+            55.599999999999994,
+            60.8,
+            61.0,
+            55.65
+          ],
+          "median": 56.925,
+          "minimum": 55.599999999999994,
+          "maximum": 61.0
+        },
+        "static_p99_ms": {
+          "values": [
+            1634.0269179999893,
+            1663.1675099999939,
+            1740.752534999956,
+            1614.916523000005,
+            1639.6530770000481,
+            1658.6860669999623
+          ],
+          "median": 1649.1695720000052,
+          "minimum": 1614.916523000005,
+          "maximum": 1740.752534999956
+        },
+        "update_p99_ms": {
+          "values": [
+            1796.3094010000304,
+            1706.0960229998727,
+            1878.8348660000338,
+            1698.4700849999967,
+            1770.9490619999997,
+            1773.3079390000057
+          ],
+          "median": 1772.1285005000027,
+          "minimum": 1698.4700849999967,
+          "maximum": 1878.8348660000338
+        }
+      },
+      "B": {
+        "qps_sum": {
+          "values": [
+            54.5,
+            61.2,
+            60.8,
+            57.099999999999994,
+            59.1,
+            61.25
+          ],
+          "median": 59.95,
+          "minimum": 54.5,
+          "maximum": 61.25
+        },
+        "static_p99_ms": {
+          "values": [
+            1836.7821079999658,
+            1595.3543109999373,
+            2054.175535000013,
+            1812.8378889999794,
+            1713.765110000054,
+            1590.3972329997487
+          ],
+          "median": 1763.3014995000167,
+          "minimum": 1590.3972329997487,
+          "maximum": 2054.175535000013
+        },
+        "update_p99_ms": {
+          "values": [
+            1756.0816980000027,
+            1689.0960680000262,
+            1827.4629560000903,
+            1978.381216999992,
+            1711.5434610000193,
+            1798.4929069998543
+          ],
+          "median": 1777.2873024999285,
+          "minimum": 1689.0960680000262,
+          "maximum": 1978.381216999992
+        }
+      }
+    },
+    "median_qps_gain_percent": 5.31400966183575,
+    "note": "Retains the earlier six runs as context. Does not replace the preregistered current-block freeze or submission decision."
+  }
+}

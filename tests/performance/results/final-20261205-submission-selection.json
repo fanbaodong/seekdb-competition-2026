@@ -1,0 +1,442 @@
+{
+  "prepared_at": "2026-12-05T07:56:32.783882+00:00",
+  "candidate_parent_commit": "d333437f7d4bd8af70c1b60a8a05c37447be69dd",
+  "branch": "2026-competition-final",
+  "selected_variant": "A",
+  "selected_kernel_reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+  "excluded_kernel_optimization_commit": "c3cedab31f0a6e1f97329819f9f0ebb59a3267c3",
+  "preserved_prior_optimization_commit": "dbfe27e5fec16e6bdd69af1a46289dd13c100821",
+  "selection_author": "assistant",
+  "user_authorization_message_id": "01a2452d-bf7b-7851-86e7-b50f9a137132",
+  "reason": "Reordered block median QPS A=60.8, B=59.1: B gain -2.796052631578938 percent triggers the user predeclared freeze rule. Submit the validated A baseline; the measured data do not prove a universal fastest version.",
+  "source_identity": {
+    "all_tracked_production_and_build_inputs_match_reference": true,
+    "tracked_differences_from_reference": [
+      "tests/performance/json_contains_probe.py",
+      "tests/performance/results/final-20261205-kernel.json",
+      "tests/performance/results/final-20261205-pool.json",
+      "tests/performance/vector_filter_probe.py"
+    ],
+    "restored_production_blobs": [
+      {
+        "path": "rust/json/src/binary.rs",
+        "reference_blob": "45a36aa60a152fa91d67577fca5afd576500eccf",
+        "candidate_blob": "45a36aa60a152fa91d67577fca5afd576500eccf"
+      },
+      {
+        "path": "rust/json/src/bridge.rs",
+        "reference_blob": "54a7e786a40c7f99d68516a33fe3843c06454680",
+        "candidate_blob": "54a7e786a40c7f99d68516a33fe3843c06454680"
+      },
+      {
+        "path": "rust/json/src/compare.rs",
+        "reference_blob": "13ae5d7be428b01298342f415d3c2078e3519709",
+        "candidate_blob": "13ae5d7be428b01298342f415d3c2078e3519709"
+      },
+      {
+        "path": "rust/json/src/path.rs",
+        "reference_blob": "7cee2734efe2d15ba20992b4ea8f3c19842f5972",
+        "candidate_blob": "7cee2734efe2d15ba20992b4ea8f3c19842f5972"
+      },
+      {
+        "path": "rust/json/src/tests.rs",
+        "reference_blob": "00fc5bdfb8267419dbd919ab22385a706e20b7ae",
+        "candidate_blob": "00fc5bdfb8267419dbd919ab22385a706e20b7ae"
+      },
+      {
+        "path": "src/sql/engine/expr/ob_expr_json_contains.cpp",
+        "reference_blob": "2d1a5fb757857c3798286a2c0fbfc45593e3fb70",
+        "candidate_blob": "2d1a5fb757857c3798286a2c0fbfc45593e3fb70"
+      },
+      {
+        "path": "src/sql/engine/expr/ob_expr_json_func_helper.cpp",
+        "reference_blob": "39a78819226698382a8231e17fd2dd6ecfa2d5ee",
+        "candidate_blob": "39a78819226698382a8231e17fd2dd6ecfa2d5ee"
+      },
+      {
+        "path": "src/sql/engine/expr/ob_expr_json_native_path.h",
+        "reference_blob": "34a22ce5ca714c5bee156040ba3d23cc6eba7c77",
+        "candidate_blob": "34a22ce5ca714c5bee156040ba3d23cc6eba7c77"
+      }
+    ],
+    "reference_src_tree": "cf78cf1188eed2e4bef34f732b2823e8658f60cc",
+    "reference_rust_tree": "786cb396e1de976f1d9cbad3695b1b2fcbeb7b8a",
+    "official_adapter_sha256": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+    "note": "Only production files were restored. Measurement tools, historical reports and AP evidence are retained. The selected source equals the A source tested in both six-run blocks; no new binary build is claimed for the documentation commit."
+  },
+  "selected_tested_binary_sha256": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+  "baseline_validation_runs": [
+    {
+      "block": "final-20261205-alternating-ab.json",
+      "label": "A1",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 55.849999999999994,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 28.2,
+            "p99_ms": 1634.0269179999893,
+            "ready_p99_ms": null,
+            "score": 28.2,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10191082802547771,
+            "resource_peaks": {
+              "rss_bytes": 336900096,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 27.65,
+            "p99_ms": 1796.3094010000304,
+            "ready_p99_ms": 1720.124439000017,
+            "score": 27.65,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10372771474878444,
+            "resource_peaks": {
+              "rss_bytes": 355123200,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "311b1ba242a08422704bae44b02e0dbe5fb98da86537d7ea03ce67b6c175cc4d",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      }
+    },
+    {
+      "block": "final-20261205-alternating-ab.json",
+      "label": "A2",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 58.0,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 29.75,
+            "p99_ms": 1663.1675099999939,
+            "ready_p99_ms": null,
+            "score": 29.75,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09711684370257967,
+            "resource_peaks": {
+              "rss_bytes": 343101440,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 28.25,
+            "p99_ms": 1706.0960229998727,
+            "ready_p99_ms": 1498.150361999933,
+            "score": 28.25,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10174880763116058,
+            "resource_peaks": {
+              "rss_bytes": 355835904,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.1113
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "f4c3afe9e3b4595f327e45035aa824f301c47974a9bb8d6f99659cffeeb24884",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      }
+    },
+    {
+      "block": "final-20261205-alternating-ab.json",
+      "label": "A3",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 55.599999999999994,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 28.45,
+            "p99_ms": 1740.752534999956,
+            "ready_p99_ms": null,
+            "score": 28.45,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10110584518167456,
+            "resource_peaks": {
+              "rss_bytes": 347996160,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 27.15,
+            "p99_ms": 1878.8348660000338,
+            "ready_p99_ms": 1665.7078700000056,
+            "score": 27.15,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10543657331136738,
+            "resource_peaks": {
+              "rss_bytes": 387407872,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "852eb6341165b6303248a4fdff6a7f576841393a7286d7c7ff8d1379bca9134f",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      }
+    },
+    {
+      "block": "final-20261205-reordered-ab.json",
+      "label": "A1",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 60.8,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.75,
+            "p99_ms": 1614.916523000005,
+            "ready_p99_ms": null,
+            "score": 30.75,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09425625920471281,
+            "resource_peaks": {
+              "rss_bytes": 340348928,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.05,
+            "p99_ms": 1698.4700849999967,
+            "ready_p99_ms": 1810.7443659999944,
+            "score": 30.05,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.0962406015037594,
+            "resource_peaks": {
+              "rss_bytes": 359698432,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.0947
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "94eb85df7f7c4f9fbf22fc985385737bed5b7d4b20a3982fcc4edab88c5b0ef0",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      }
+    },
+    {
+      "block": "final-20261205-reordered-ab.json",
+      "label": "A2",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 61.0,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.95,
+            "p99_ms": 1639.6530770000481,
+            "ready_p99_ms": null,
+            "score": 30.95,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.09370424597364568,
+            "resource_peaks": {
+              "rss_bytes": 331452416,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 30.05,
+            "p99_ms": 1770.9490619999997,
+            "ready_p99_ms": 2907.53195100001,
+            "score": 30.05,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.0962406015037594,
+            "resource_peaks": {
+              "rss_bytes": 359391232,
+              "backlog": 2,
+              "oldest_task_age_seconds": 0.0611
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "6c6ca9e364eb76aef097256b0272e43112f87cceca3d466fa06215870508331e",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      }
+    },
+    {
+      "block": "final-20261205-reordered-ab.json",
+      "label": "A3",
+      "result": {
+        "rounds_requested": 1,
+        "aggregation": "single_round",
+        "scoring_mode": "qps_sum",
+        "score": 55.65,
+        "scenarios": {
+          "static": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 28.45,
+            "p99_ms": 1658.6860669999623,
+            "ready_p99_ms": null,
+            "score": 28.45,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10110584518167456,
+            "resource_peaks": {
+              "rss_bytes": 370126848,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          },
+          "update": {
+            "passed": true,
+            "rounds_completed": 1,
+            "query_qps": 27.2,
+            "p99_ms": 1773.3079390000057,
+            "ready_p99_ms": 1896.148261999997,
+            "score": 27.2,
+            "query_error_rate": 0.0,
+            "unfinished_query_rate": 0.10526315789473684,
+            "resource_peaks": {
+              "rss_bytes": 360919040,
+              "backlog": 0,
+              "oldest_task_age_seconds": 0
+            },
+            "reasons": []
+          }
+        },
+        "performance_passed": true,
+        "contest_passed": false,
+        "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+        "summary_sha256": "66684b7b97be36e82767be4753ebe27b6fd64d6ada9d86a605f9afd464e63996",
+        "quality": {
+          "checkpoints": 6,
+          "all_passed": true,
+          "minimum_recall": 1.0,
+          "minimum_ndcg": 1.0
+        },
+        "writes": {
+          "offered": 20,
+          "committed": 20,
+          "errors": 0
+        },
+        "query_failures": 0
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tests/performance/results/final-20261205-alternating-ab.json",
+      "sha256": "651f8f775a8642bf980062fecc1f769d1a22418c9d01475155e47b7dda52f2e7"
+    },
+    {
+      "path": "tests/performance/results/final-20261205-reordered-ab.json",
+      "sha256": "19039a0a1681bc5a1361abecd37f757202a74585e0fb67a41e59e478a6c57edc"
+    }
+  ],
+  "submission_state": "prepared_for_authorized_commit_and_push",
+  "formal_platform_submission_receipt": null
+}

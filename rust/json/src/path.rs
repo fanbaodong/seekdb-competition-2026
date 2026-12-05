@@ -202,23 +202,6 @@ impl Query {
         ))
     }
 
-    /// Test this candidate against a binary target borrowed for this call only.
-    /// Validation and comparison are shared with the owned-document path.
-    pub fn contained_in_binary(&self, target: &[u8]) -> CompareResult<bool> {
-        crate::compare::without_temporal(
-            self.contained_in_binary_with(target, &mut crate::compare::NoTemporal),
-        )
-    }
-
-    pub fn contained_in_binary_with<C: crate::compare::ScalarComparator>(
-        &self,
-        target: &[u8],
-        scalar: &mut C,
-    ) -> Result<bool, crate::compare::OrderError<C::Error>> {
-        let target = BinaryDocument::new(target)?;
-        crate::compare::contains_with(target.root()?, self.document.root()?, scalar)
-    }
-
     pub fn overlaps(&self, other: &Query) -> CompareResult<bool> {
         crate::compare::without_temporal(self.overlaps_with(other, &mut crate::compare::NoTemporal))
     }
