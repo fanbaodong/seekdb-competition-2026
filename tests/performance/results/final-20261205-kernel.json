@@ -1,0 +1,5151 @@
+{
+  "recorded_at": "2026-12-05T13:05:07.955445+08:00",
+  "local_only": true,
+  "kernel_only": true,
+  "online_submissions_used": 0,
+  "agent_prompt_modified": false,
+  "reference_commit": "d11a56fdf79e27a0f1321fda15ead21b1beae673",
+  "implementation_commit": "c3cedab31f0a6e1f97329819f9f0ebb59a3267c3",
+  "fixed_adapter_upstream_commit": "c41d1c5005ab8df538765e1a5e477191ddf089e2",
+  "binary_sha256": {
+    "reference": "818731a1159ad4155fea0c3965f7870b3772551af34c47138c3b1518c33eeeab",
+    "kernel": "c259d68b26a08eed97173dce3f24ac2de7971815949c31e5b2245b2d04c36585"
+  },
+  "comparison_complete": true,
+  "variants": {
+    "reference": {
+      "rounds": [
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 117.1,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.7,
+              "p99_ms": 976.0413409999273,
+              "ready_p99_ms": null,
+              "score": 58.7,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.051696284329563816,
+              "resource_peaks": {
+                "rss_bytes": 360415232,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.4,
+              "p99_ms": 938.4139320000031,
+              "ready_p99_ms": 534.4378099998721,
+              "score": 58.4,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05194805194805195,
+              "resource_peaks": {
+                "rss_bytes": 396988416,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/kernel-old-1/benchmark",
+          "summary_sha256": "54d6c1e9980e56c0dc7618ae69138cf9a2320b4f8dd28947e7b632b99d6fef62",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 123.95,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 62.45,
+              "p99_ms": 936.9890390000819,
+              "ready_p99_ms": null,
+              "score": 62.45,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.048743335872048744,
+              "resource_peaks": {
+                "rss_bytes": 358002688,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 61.5,
+              "p99_ms": 976.4786700000059,
+              "ready_p99_ms": 1235.7542060001379,
+              "score": 61.5,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.04945904173106646,
+              "resource_peaks": {
+                "rss_bytes": 420483072,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/kernel-old-2/benchmark",
+          "summary_sha256": "a4ec50a6f8051e265c1c5ad85680d982895008d86f35e4c61bf783bded1ef33f",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 117.05,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.9,
+              "p99_ms": 1014.8266390001481,
+              "ready_p99_ms": null,
+              "score": 59.9,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05071315372424723,
+              "resource_peaks": {
+                "rss_bytes": 364822528,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 57.15,
+              "p99_ms": 1009.4501409998884,
+              "ready_p99_ms": 838.9089030001742,
+              "score": 57.15,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05302402651201325,
+              "resource_peaks": {
+                "rss_bytes": 397250560,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/kernel-old-3/benchmark",
+          "summary_sha256": "5f234883f90dcebcf5822639bc899734835baa20500643543ddf4019c5afe355",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        }
+      ],
+      "all_passed": true,
+      "qps_sum_values": [
+        117.1,
+        123.95,
+        117.05
+      ],
+      "median_qps_sum": 117.1,
+      "static_median_p99_ms": 976.0413409999273,
+      "update_median_p99_ms": 976.4786700000059,
+      "ready_median_p99_ms": 838.9089030001742,
+      "maximum_combined_database_adapter_rss_bytes": 420483072
+    },
+    "kernel": {
+      "rounds": [
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 117.95,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.85,
+              "p99_ms": 947.1082190000288,
+              "ready_p99_ms": null,
+              "score": 59.85,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05075337034099921,
+              "resource_peaks": {
+                "rss_bytes": 371687424,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.1,
+              "p99_ms": 1006.7839329999515,
+              "ready_p99_ms": 903.0037489999359,
+              "score": 58.1,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.052202283849918436,
+              "resource_peaks": {
+                "rss_bytes": 392355840,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/kernel-new-1/benchmark",
+          "summary_sha256": "0a1b6f26359ab1661710d1af7efae42be48ca7ddacbf25d4b1d79cbbfe061f7d",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 118.3,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 59.5,
+              "p99_ms": 1049.2505730001085,
+              "ready_p99_ms": null,
+              "score": 59.5,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.051036682615629984,
+              "resource_peaks": {
+                "rss_bytes": 362950656,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.8,
+              "p99_ms": 993.8170299999456,
+              "ready_p99_ms": 803.7361099998179,
+              "score": 58.8,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05161290322580645,
+              "resource_peaks": {
+                "rss_bytes": 402038784,
+                "backlog": 2,
+                "oldest_task_age_seconds": 0.0608
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/kernel-new-2/benchmark",
+          "summary_sha256": "4dfa59d32b46e9fe916b97b04a34f21b36164728e379a6fff7ec4f877d818576",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        },
+        {
+          "rounds_requested": 1,
+          "aggregation": "single_round",
+          "scoring_mode": "qps_sum",
+          "score": 118.55,
+          "scenarios": {
+            "static": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 60.0,
+              "p99_ms": 970.1150040000357,
+              "ready_p99_ms": null,
+              "score": 60.0,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.05063291139240506,
+              "resource_peaks": {
+                "rss_bytes": 367386624,
+                "backlog": 0,
+                "oldest_task_age_seconds": 0
+              },
+              "reasons": []
+            },
+            "update": {
+              "passed": true,
+              "rounds_completed": 1,
+              "query_qps": 58.55,
+              "p99_ms": 967.1250129999862,
+              "ready_p99_ms": 762.1671330002755,
+              "score": 58.55,
+              "query_error_rate": 0.0,
+              "unfinished_query_rate": 0.051821862348178135,
+              "resource_peaks": {
+                "rss_bytes": 394285056,
+                "backlog": 2,
+                "oldest_task_age_seconds": 0.0395
+              },
+              "reasons": []
+            }
+          },
+          "performance_passed": true,
+          "contest_passed": false,
+          "note": "Performance rank is static QPS + update QPS after both scenarios pass.",
+          "artifact_directory": "/home/fbd2451702/seekdb-final-results/kernel-new-3/benchmark",
+          "summary_sha256": "ee3d1901d3105c3e07e215c9fbe30f43df66e9b8a39e4615f250430cb4fa27bd",
+          "quality": {
+            "checkpoints": 6,
+            "all_passed": true,
+            "minimum_bucket_recall": 1.0,
+            "minimum_bucket_ndcg": 1.0
+          },
+          "writes": {
+            "offered": 20,
+            "committed": 20,
+            "errors": 0
+          },
+          "query_failures": 0
+        }
+      ],
+      "all_passed": true,
+      "qps_sum_values": [
+        117.95,
+        118.3,
+        118.55
+      ],
+      "median_qps_sum": 118.3,
+      "static_median_p99_ms": 970.1150040000357,
+      "update_median_p99_ms": 993.8170299999456,
+      "ready_median_p99_ms": 803.7361099998179,
+      "maximum_combined_database_adapter_rss_bytes": 402038784
+    }
+  },
+  "diagnostics": {
+    "reference": {
+      "rounds": [
+        {
+          "label": "kernel-before-1",
+          "json_scan": {
+            "passed": true,
+            "rows": 20000,
+            "checks": [
+              "scalar_constant",
+              "array_constant",
+              "object_constant",
+              "constant_path",
+              "changing_path",
+              "changing_candidate",
+              "unicode",
+              "empty_array",
+              "correlated_parameter",
+              "sql_null_candidate",
+              "sql_null_target",
+              "json_null",
+              "nested_array",
+              "null_then_value",
+              "prepared_reexecute_0",
+              "prepared_reexecute_1",
+              "prepared_reexecute_2",
+              "prepared_reexecute_3",
+              "prepared_reexecute_4",
+              "prepared_reexecute_5",
+              "malformed_candidate",
+              "malformed_path",
+              "wildcard_path",
+              "after_error",
+              "large_lob_target",
+              "large_lob_missing",
+              "json_set_target",
+              "json_remove_target",
+              "partial_update_visible",
+              "partial_update_rollback",
+              "malformed_later_target"
+            ],
+            "expected_error_codes": {
+              "malformed_candidate": 3141,
+              "malformed_path": 3143,
+              "wildcard_path": 3149,
+              "malformed_later_target": 3141
+            },
+            "diagnostic_sql_scans": {
+              "scalar_constant": {
+                "milliseconds": [
+                  9.975607000001219,
+                  10.054298000000017,
+                  10.16084099995851,
+                  10.304128999962359,
+                  10.102549999999155,
+                  10.065860999986853,
+                  10.277179000013348,
+                  10.058527000012418,
+                  10.266673000046467,
+                  10.205367000025944,
+                  10.24722599998995
+                ],
+                "median_ms": 10.16084099995851,
+                "rows_per_second": 1968341.0064266992
+              },
+              "array_constant": {
+                "milliseconds": [
+                  16.19605700000193,
+                  16.320121999967796,
+                  15.93964699998196,
+                  15.738640999984455,
+                  15.343167000025915,
+                  15.955635000011625,
+                  15.807004999999208,
+                  16.053280000051018,
+                  15.573036999967371,
+                  16.155889000003754,
+                  15.776019999975688
+                ],
+                "median_ms": 15.93964699998196,
+                "rows_per_second": 1254732.9310380986
+              },
+              "object_constant": {
+                "milliseconds": [
+                  15.941015000009884,
+                  16.54619900000398,
+                  16.82840500001248,
+                  16.349225999988448,
+                  16.057658000022457,
+                  16.350397999985944,
+                  15.993084000001545,
+                  15.934116999972048,
+                  16.257334999977502,
+                  15.74820399997634,
+                  16.651360999958342
+                ],
+                "median_ms": 16.257334999977502,
+                "rows_per_second": 1230213.9311287906
+              },
+              "constant_path": {
+                "milliseconds": [
+                  13.646628999993027,
+                  13.3189160000029,
+                  13.617268000018612,
+                  13.46928499998512,
+                  13.160614000014448,
+                  13.481640000009065,
+                  13.184550999994826,
+                  13.191091999999571,
+                  13.589494000029845,
+                  13.289096999983485,
+                  13.227098000015758
+                ],
+                "median_ms": 13.3189160000029,
+                "rows_per_second": 1501623.7057126604
+              },
+              "changing_path": {
+                "milliseconds": [
+                  12.106446000018423,
+                  12.115241000003607,
+                  11.895044999960191,
+                  12.25891199999296,
+                  12.102345000016612,
+                  12.088643000026877,
+                  11.85906599999953,
+                  12.056126999993921,
+                  12.500371999976778,
+                  12.021446000005653,
+                  12.107434999961697
+                ],
+                "median_ms": 12.102345000016612,
+                "rows_per_second": 1652572.2907397323
+              },
+              "changing_candidate": {
+                "milliseconds": [
+                  12.222438000037528,
+                  12.140283000007912,
+                  11.966626000003089,
+                  11.898461999976462,
+                  11.653101000035804,
+                  11.996817000010651,
+                  11.800179999966076,
+                  11.860967000018263,
+                  12.037516000020787,
+                  11.753875000010794,
+                  11.773604999973486
+                ],
+                "median_ms": 11.898461999976462,
+                "rows_per_second": 1680889.5132866385
+              },
+              "unicode": {
+                "milliseconds": [
+                  11.333664999995108,
+                  10.647928999958367,
+                  10.506141999996998,
+                  11.03665299996237,
+                  10.940251999954853,
+                  10.59493200000361,
+                  11.172966000003726,
+                  10.94611800004941,
+                  10.56734299999107,
+                  14.046086999996987,
+                  10.982807000004868
+                ],
+                "median_ms": 10.94611800004941,
+                "rows_per_second": 1827131.7740142872
+              },
+              "empty_array": {
+                "milliseconds": [
+                  5.775358999983382,
+                  6.1394109999923785,
+                  5.800570000019434,
+                  6.139104999988376,
+                  5.754018000004635,
+                  5.77772100001539,
+                  5.973598999958085,
+                  5.795125000020107,
+                  6.149636000031933,
+                  5.761602999996285,
+                  5.870985999990808
+                ],
+                "median_ms": 5.800570000019434,
+                "rows_per_second": 3447937.0130750933
+              }
+            }
+          },
+          "ann": {
+            "rows": 20000,
+            "dimensions": 384,
+            "queries": 32,
+            "repetitions": 3,
+            "seed": 20261205,
+            "measurements": {
+              "selectivity_1_in_1": {
+                "count": 20000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 0.5236374999810778,
+                "p99_ms": 0.8016311500142592,
+                "plan_median_ms": 1.2817690000019866,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "--------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+                  ],
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+                  ],
+                  [
+                    "      access([docs.id]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, "
+                  ],
+                  [
+                    "      range_key([docs.__vid_1796445109024449], [docs.__type_18_1796445109599920]), range(MIN,MIN ; MAX,MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  0.6397199999810255,
+                  0.5207929999642147,
+                  0.5294530000128361,
+                  0.5334379999908379,
+                  0.3946479999967778,
+                  0.391907999983232,
+                  0.5857140000102845,
+                  0.3825809999966623,
+                  0.4178820000220185,
+                  0.6704300000137664,
+                  0.43448200000284487,
+                  0.39238299996213755,
+                  0.6891679999512235,
+                  0.41572100002440493,
+                  0.39321500003097754,
+                  0.6421109999905639,
+                  0.5089470000143592,
+                  0.5125810000095044,
+                  0.7349519999593213,
+                  0.492846999975427,
+                  0.600018000000091,
+                  0.5936599999927239,
+                  0.5089609999799904,
+                  0.5759020000368764,
+                  0.6064739999942503,
+                  0.4100110000422319,
+                  0.40528499999936685,
+                  0.5913990000294689,
+                  0.4573410000148215,
+                  0.415176000046813,
+                  0.6031649999727051,
+                  0.40690700001277946,
+                  0.4082909999851836,
+                  0.6627629999798046,
+                  0.4816499999833468,
+                  0.4697230000374475,
+                  0.5944719999888548,
+                  0.5672400000094058,
+                  0.4510880000339057,
+                  0.6867170000077749,
+                  0.4943160000152602,
+                  0.5993990000092708,
+                  0.5802430000017011,
+                  0.4160989999490994,
+                  0.5485479999833842,
+                  0.7548489999749108,
+                  0.6190940000010414,
+                  0.515573999962271,
+                  0.782125000000633,
+                  0.6442699999524848,
+                  0.5264819999979409,
+                  0.6836210000074061,
+                  0.5124740000042038,
+                  0.5084649999957946,
+                  0.7073419999983344,
+                  0.49394699999538716,
+                  0.4111079999802314,
+                  0.7286670000326012,
+                  0.4993339999828095,
+                  0.49183600003743777,
+                  0.7407159999957003,
+                  0.4999079999947753,
+                  0.41718199997831107,
+                  0.6846869999890259,
+                  0.47062300001243784,
+                  0.5593370000269715,
+                  0.6941460000007282,
+                  0.5428970000025402,
+                  0.4415309999785677,
+                  0.8016190000148526,
+                  0.5751360000090244,
+                  0.5667060000291713,
+                  0.7264750000217646,
+                  0.5053830000179005,
+                  0.3978169999641068,
+                  0.7109000000014021,
+                  0.47885800000813106,
+                  0.41772800000217103,
+                  0.6566629999724682,
+                  0.42249099999480677,
+                  0.4826709999861123,
+                  0.8007479999605494,
+                  0.6585369999925206,
+                  0.5095530000289727,
+                  0.8018620000029841,
+                  0.5168910000179494,
+                  0.4777569999987463,
+                  0.6755260000090857,
+                  0.4851630000075602,
+                  0.4346279999936087,
+                  0.7932999999979984,
+                  0.5526129999680052,
+                  0.636664000012388,
+                  0.7060410000008233,
+                  0.4095570000117732,
+                  0.5018839999593183
+                ]
+              },
+              "selectivity_1_in_10": {
+                "count": 2000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 9.860864999978958,
+                "p99_ms": 11.115099949989826,
+                "plan_median_ms": 1.268471999992471,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  10.041161999993164,
+                  10.83718500001396,
+                  10.44900200002985,
+                  10.319085999981326,
+                  10.09326799999144,
+                  10.190502000000379,
+                  9.948957000005976,
+                  9.994047999953182,
+                  10.419314999978724,
+                  9.96291800004201,
+                  9.73841600000469,
+                  9.768699000005654,
+                  11.114131999988786,
+                  10.018209000008937,
+                  10.14418099998693,
+                  10.32552700002043,
+                  9.508514000003743,
+                  10.05063899998504,
+                  9.564585000020998,
+                  9.825012000021616,
+                  10.006938000003629,
+                  10.43328600002269,
+                  9.674785000015618,
+                  10.727248000023337,
+                  9.679934000018875,
+                  9.570571000040218,
+                  9.315306000019064,
+                  9.562119000008806,
+                  9.114401000033467,
+                  10.155859999997574,
+                  10.715704000006099,
+                  9.78077199999916,
+                  10.290050999969935,
+                  9.67520799997601,
+                  9.22361800002136,
+                  8.923656999968443,
+                  9.825541999987308,
+                  9.415364000005866,
+                  10.317471999996997,
+                  10.608220999984042,
+                  9.972256000025936,
+                  9.502656999984538,
+                  10.667981999972653,
+                  11.133491000009599,
+                  10.379542999999103,
+                  9.509089999994558,
+                  9.336490999999114,
+                  8.901040000012017,
+                  9.987504999969588,
+                  10.168130000010933,
+                  10.624877999987348,
+                  10.030598000014379,
+                  9.688180000011926,
+                  10.048419999975522,
+                  9.632597000006626,
+                  10.127336000039122,
+                  10.292859999992743,
+                  10.326582999994116,
+                  9.596451999982492,
+                  9.134383999992224,
+                  10.01550699999143,
+                  9.898227999997289,
+                  10.827043999995567,
+                  9.371087999966221,
+                  8.916607000003296,
+                  9.038721000024452,
+                  10.042214999998578,
+                  9.74114900003542,
+                  10.065876999988177,
+                  9.64559400000553,
+                  9.104850999960945,
+                  9.540081000011469,
+                  10.926266000012674,
+                  9.70408400002043,
+                  9.94868499998347,
+                  9.707743999967988,
+                  11.038477999989027,
+                  10.245969999971294,
+                  9.26710699997102,
+                  9.169476000010945,
+                  8.902045000013459,
+                  9.909245000017108,
+                  9.524260999967282,
+                  9.171955999988768,
+                  9.770810000020447,
+                  9.307038000031298,
+                  8.944079999992027,
+                  9.135948999983157,
+                  9.042183000019577,
+                  9.896187999970607,
+                  9.783598000012717,
+                  9.453274999998484,
+                  9.64306899999201,
+                  9.617623999986336,
+                  10.067343000002893,
+                  10.624992000032307
+                ]
+              },
+              "selectivity_1_in_100": {
+                "count": 200,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 8.265642499964088,
+                "p99_ms": 10.321191649973116,
+                "plan_median_ms": 1.3367859999675602,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  8.020541000007597,
+                  8.352806000004875,
+                  8.371038999996472,
+                  8.360344999971403,
+                  8.594949999974233,
+                  8.193051000034757,
+                  8.015221999983169,
+                  7.55826300002127,
+                  8.052386999963801,
+                  8.045936999963033,
+                  7.78738400003931,
+                  7.66806199999337,
+                  7.792825000024095,
+                  7.888328000035472,
+                  7.595879999996669,
+                  9.021931000006589,
+                  7.880127000021275,
+                  7.8165599999806545,
+                  8.714403999988463,
+                  8.1422439999983,
+                  7.63608399995519,
+                  8.796856999992997,
+                  8.263223999961156,
+                  8.742641999958778,
+                  7.933836999995947,
+                  8.226701000012326,
+                  7.763005000015255,
+                  7.770232999973814,
+                  8.049846999995225,
+                  8.434856999997464,
+                  8.84007899998096,
+                  8.227080999972713,
+                  8.058589000029315,
+                  9.04137399999172,
+                  7.832546999964052,
+                  7.656834999977491,
+                  8.211706999986745,
+                  8.040446999984852,
+                  7.628130999989935,
+                  8.26806099996702,
+                  8.759032999989813,
+                  8.719433999999637,
+                  9.98642799999061,
+                  8.927663999998003,
+                  8.367179999993368,
+                  9.547856000040156,
+                  8.882966000044235,
+                  9.388512999976228,
+                  8.877202000007856,
+                  8.740517000035197,
+                  9.449904000007336,
+                  8.799633000023732,
+                  7.891078999989531,
+                  8.16738600002509,
+                  7.911598000021058,
+                  7.95621200001051,
+                  8.102484999994886,
+                  7.847804000050473,
+                  7.801099999994676,
+                  7.765405000043302,
+                  7.713673000012022,
+                  7.779373000005307,
+                  7.771296999976585,
+                  8.964315000014267,
+                  9.568070000000262,
+                  9.663851999960116,
+                  10.302714999966156,
+                  10.366899000018748,
+                  10.10310499998468,
+                  8.98391100002982,
+                  8.821540000042205,
+                  8.35389399998121,
+                  7.914002999996228,
+                  8.546593999994911,
+                  8.39314199998853,
+                  9.898276999990685,
+                  8.515494000050694,
+                  8.020376999979817,
+                  8.778405000043676,
+                  8.226579999984551,
+                  9.024017999990974,
+                  8.996455999977115,
+                  9.272548000012648,
+                  9.46226299998898,
+                  8.456152999997357,
+                  8.20130900001459,
+                  8.449527999971451,
+                  8.186604000002262,
+                  8.230118999961178,
+                  8.13038400002597,
+                  8.029647999990175,
+                  8.090675000005376,
+                  8.457618000022649,
+                  10.318785999970714,
+                  9.92553699995824,
+                  8.902376999969874
+                ]
+              },
+              "selectivity_1_in_1000": {
+                "count": 20,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.812062499993999,
+                "p99_ms": 9.575106650021326,
+                "plan_median_ms": 1.3533279999933256,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  7.519515000012689,
+                  9.00189099996851,
+                  7.765717000040695,
+                  7.364832000007482,
+                  7.701755999960369,
+                  7.380193000017243,
+                  7.944024999972044,
+                  7.60626900000716,
+                  7.386524000025929,
+                  7.937728000001698,
+                  8.023864999984198,
+                  7.4953069999992294,
+                  8.091138999986924,
+                  8.244001999969441,
+                  7.918555999992805,
+                  8.337347000008322,
+                  8.689547000017228,
+                  7.796931999962453,
+                  7.5411120000126175,
+                  7.862939999995433,
+                  7.827193000025545,
+                  8.030684999994264,
+                  7.4880709999547435,
+                  7.55076600000848,
+                  7.349101999977847,
+                  7.8934059999937745,
+                  7.872748000011143,
+                  8.976894999989327,
+                  8.102370000017345,
+                  7.764633000022059,
+                  7.311109999989185,
+                  7.388691999949515,
+                  7.4532430000431305,
+                  7.477743000038117,
+                  7.322165999994468,
+                  7.858396000017365,
+                  7.5239530000317245,
+                  7.643428999983826,
+                  7.422082000005048,
+                  7.481056999949942,
+                  7.888275000027534,
+                  7.434559999978774,
+                  7.506843999976809,
+                  7.768710999982886,
+                  7.871942999997827,
+                  8.435789000031946,
+                  8.207724999977017,
+                  9.561462000021947,
+                  8.100322000018423,
+                  7.763210999996772,
+                  7.838647000028232,
+                  7.946620999973675,
+                  7.681296999976439,
+                  7.655918000011752,
+                  8.37203399998998,
+                  8.720197000002372,
+                  8.425812999973914,
+                  8.445964000031836,
+                  8.342391999974552,
+                  7.984131000000616,
+                  7.549174999951447,
+                  7.634257000006528,
+                  7.441029000005983,
+                  7.492949000038607,
+                  7.440402999975504,
+                  7.402935000015987,
+                  7.496107000008578,
+                  7.5062360000401895,
+                  7.329420000019127,
+                  7.290389999980107,
+                  7.549459000017578,
+                  7.913274999964415,
+                  8.274657000015395,
+                  8.783405000031053,
+                  8.540478999975676,
+                  8.40769699999555,
+                  9.062300000039158,
+                  9.291769000014938,
+                  9.83435500000951,
+                  9.01518099999521,
+                  8.322241000030317,
+                  7.443059000024732,
+                  7.4040200000240475,
+                  7.386585999995532,
+                  7.607462000009946,
+                  7.617761000005885,
+                  7.461755999997877,
+                  7.30286300000671,
+                  8.342514999981177,
+                  7.759449999980461,
+                  7.9183710000165775,
+                  8.659549000014977,
+                  8.667088999970929,
+                  8.06398600002467,
+                  8.021697999993194,
+                  7.888056000012966
+                ]
+              }
+            },
+            "insert_seconds": 6.132626490999996,
+            "index_seconds": 7.577139947999967,
+            "index_ready_seconds": 0.0374931019999849,
+            "correctness_passed": true
+          }
+        },
+        {
+          "label": "kernel-before-2",
+          "json_scan": {
+            "passed": true,
+            "rows": 20000,
+            "checks": [
+              "scalar_constant",
+              "array_constant",
+              "object_constant",
+              "constant_path",
+              "changing_path",
+              "changing_candidate",
+              "unicode",
+              "empty_array",
+              "correlated_parameter",
+              "sql_null_candidate",
+              "sql_null_target",
+              "json_null",
+              "nested_array",
+              "null_then_value",
+              "prepared_reexecute_0",
+              "prepared_reexecute_1",
+              "prepared_reexecute_2",
+              "prepared_reexecute_3",
+              "prepared_reexecute_4",
+              "prepared_reexecute_5",
+              "malformed_candidate",
+              "malformed_path",
+              "wildcard_path",
+              "after_error",
+              "large_lob_target",
+              "large_lob_missing",
+              "json_set_target",
+              "json_remove_target",
+              "partial_update_visible",
+              "partial_update_rollback",
+              "malformed_later_target"
+            ],
+            "expected_error_codes": {
+              "malformed_candidate": 3141,
+              "malformed_path": 3143,
+              "wildcard_path": 3149,
+              "malformed_later_target": 3141
+            },
+            "diagnostic_sql_scans": {
+              "scalar_constant": {
+                "milliseconds": [
+                  10.63692700000729,
+                  10.473027000045931,
+                  10.675706999961676,
+                  10.35667899998316,
+                  10.307943999976033,
+                  10.926585000049727,
+                  10.694127000022036,
+                  10.521278999988226,
+                  10.732376000021304,
+                  10.709623000025204,
+                  11.008425999989413
+                ],
+                "median_ms": 10.675706999961676,
+                "rows_per_second": 1873412.2246022485
+              },
+              "array_constant": {
+                "milliseconds": [
+                  15.72657200000549,
+                  15.859276000014688,
+                  15.914168999984213,
+                  15.94588300002897,
+                  16.105442999958086,
+                  16.524870000012015,
+                  17.579911999973774,
+                  19.472554999993008,
+                  19.406908999997086,
+                  21.86027200002627,
+                  20.789251999985936
+                ],
+                "median_ms": 16.524870000012015,
+                "rows_per_second": 1210296.964513818
+              },
+              "object_constant": {
+                "milliseconds": [
+                  22.161423999989438,
+                  19.696831000032944,
+                  18.840340999986438,
+                  19.971090000012737,
+                  19.084001000010176,
+                  18.808125999953518,
+                  17.237265000005664,
+                  16.628098000012415,
+                  17.129695999983596,
+                  16.321829000048638,
+                  16.38021899998421
+                ],
+                "median_ms": 18.808125999953518,
+                "rows_per_second": 1063370.1624526244
+              },
+              "constant_path": {
+                "milliseconds": [
+                  14.76310900000044,
+                  13.694326999996065,
+                  13.82229900002585,
+                  14.330236000034802,
+                  13.735170000018115,
+                  13.682830999982798,
+                  13.904770000010558,
+                  13.864594999972724,
+                  14.259313999957612,
+                  13.60468400002901,
+                  13.3515280000438
+                ],
+                "median_ms": 13.82229900002585,
+                "rows_per_second": 1446937.300369685
+              },
+              "changing_path": {
+                "milliseconds": [
+                  12.339021999991928,
+                  12.443810000036137,
+                  12.385632000018632,
+                  12.360136999973292,
+                  12.480043999971713,
+                  12.237164999987726,
+                  12.907982999990963,
+                  12.827375999961532,
+                  12.304390999986481,
+                  12.11527399999568,
+                  12.498496999967301
+                ],
+                "median_ms": 12.385632000018632,
+                "rows_per_second": 1614774.2803895606
+              },
+              "changing_candidate": {
+                "milliseconds": [
+                  12.391331999992872,
+                  12.064022000004115,
+                  12.098637999997663,
+                  12.559280000004946,
+                  12.312693000012587,
+                  11.878093999996509,
+                  12.241555999992215,
+                  12.015329999996993,
+                  12.044105000029504,
+                  11.883149000027515,
+                  11.87236999999186
+                ],
+                "median_ms": 12.064022000004115,
+                "rows_per_second": 1657821.9104700885
+              },
+              "unicode": {
+                "milliseconds": [
+                  10.75795100001642,
+                  11.716485000022203,
+                  11.567925000008472,
+                  11.088571000016145,
+                  11.083228000018153,
+                  11.174387000039587,
+                  11.164335999978903,
+                  10.94680800002834,
+                  10.952099999997245,
+                  11.212902000011127,
+                  11.081444000012652
+                ],
+                "median_ms": 11.088571000016145,
+                "rows_per_second": 1803658.9205201354
+              },
+              "empty_array": {
+                "milliseconds": [
+                  5.824763000020994,
+                  5.891139000027579,
+                  5.956534000006286,
+                  5.905586999972456,
+                  6.031199999995351,
+                  6.199825999999575,
+                  5.892726000013226,
+                  5.799195999998119,
+                  5.8868510000138485,
+                  6.0166709999975865,
+                  6.736137000018516
+                ],
+                "median_ms": 5.905586999972456,
+                "rows_per_second": 3386623.5481914463
+              }
+            }
+          },
+          "ann": {
+            "rows": 20000,
+            "dimensions": 384,
+            "queries": 32,
+            "repetitions": 3,
+            "seed": 20261205,
+            "measurements": {
+              "selectivity_1_in_1": {
+                "count": 20000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 0.5527465000341181,
+                "p99_ms": 0.8644407000360843,
+                "plan_median_ms": 1.183014000048388,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "--------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+                  ],
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+                  ],
+                  [
+                    "      access([docs.id]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, "
+                  ],
+                  [
+                    "      range_key([docs.__vid_1796445188737838], [docs.__type_18_1796445189266934]), range(MIN,MIN ; MAX,MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  0.6290399999215879,
+                  0.5070500000101674,
+                  0.49263300002166943,
+                  0.6839710000576815,
+                  0.5054539999491681,
+                  0.5538990000104604,
+                  0.636541000062607,
+                  0.4961099999718499,
+                  0.5038349999040292,
+                  0.6831180000972381,
+                  0.5252419999806079,
+                  0.5515940000577757,
+                  0.8064000001013483,
+                  0.6528590000698387,
+                  0.5443349999723068,
+                  0.6260249999741063,
+                  0.4627619999837407,
+                  0.39255900003354327,
+                  0.5456750000121247,
+                  0.413769000033426,
+                  0.4753979999350122,
+                  0.6611380000549616,
+                  0.5040670000653336,
+                  0.4923320000216336,
+                  0.5792399999791087,
+                  0.45606599996972363,
+                  0.4000029999815524,
+                  0.7578920000241851,
+                  0.46070600001257844,
+                  0.41875800002344477,
+                  0.7931190000363131,
+                  0.5062330000100701,
+                  0.440517999891199,
+                  0.7118739999896206,
+                  0.6002470000794347,
+                  0.6366329999991649,
+                  0.8676080000213915,
+                  0.6298519999745622,
+                  0.6147919999648366,
+                  0.5784229999790114,
+                  0.43553099999371625,
+                  0.44192500001827284,
+                  0.7981219999919631,
+                  0.41575500006274524,
+                  0.5687230000148702,
+                  0.7293389999176725,
+                  0.636673999906634,
+                  0.5210010000382681,
+                  0.7541469999523542,
+                  0.4492360000085682,
+                  0.41320000002542656,
+                  0.7808350000004793,
+                  0.5496469999570763,
+                  0.5607930000905981,
+                  0.5703590001076009,
+                  0.47397100001944636,
+                  0.40137000007689494,
+                  0.6148530000018582,
+                  0.43870399997558707,
+                  0.41460400007053977,
+                  0.6994490000806763,
+                  0.4947399999082336,
+                  0.4580669999540987,
+                  0.735259000066435,
+                  0.4988760000514958,
+                  0.6547780000119019,
+                  0.6865929999548825,
+                  0.5515230000128213,
+                  0.6367000000864209,
+                  0.8642740000368576,
+                  0.5976269999337092,
+                  0.48111199998857046,
+                  0.6375510000680151,
+                  0.538496999979543,
+                  0.5853850000221428,
+                  0.5959829999255817,
+                  0.5207169999721373,
+                  0.5308230000764524,
+                  0.6007169999975304,
+                  0.5646040000328867,
+                  0.4553169999326201,
+                  0.6422729999258081,
+                  0.5879259999801434,
+                  0.4563910000570104,
+                  0.6609710000020641,
+                  0.4769439999563474,
+                  0.39544200001273566,
+                  0.7853809999005534,
+                  0.6872729999258809,
+                  0.6341519999750744,
+                  0.7844259999956193,
+                  0.5232170000226688,
+                  0.4570779999539809,
+                  0.6487109999397944,
+                  0.5218530000092869,
+                  0.4981209999641578
+                ]
+              },
+              "selectivity_1_in_10": {
+                "count": 2000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 9.428592500000832,
+                "p99_ms": 10.794367300024987,
+                "plan_median_ms": 1.262471000018195,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  9.623842999985754,
+                  9.721936000005371,
+                  10.062218000030043,
+                  10.403046999954313,
+                  10.258272999976725,
+                  10.556136999980481,
+                  9.662777000016831,
+                  10.096446999909858,
+                  9.997610999903372,
+                  9.48521099996924,
+                  9.379850999948758,
+                  9.271864000083951,
+                  9.813815000029535,
+                  9.126354999921205,
+                  9.029086000055031,
+                  9.751143000016782,
+                  9.235896999939541,
+                  8.812016000092626,
+                  10.27272700002868,
+                  9.500070000058258,
+                  9.928945000069689,
+                  8.824752999998964,
+                  10.042158000032941,
+                  8.99276900008772,
+                  8.978404999993472,
+                  9.283381000045665,
+                  9.31508799999392,
+                  9.263769999961369,
+                  9.40539999999146,
+                  9.017569999969055,
+                  9.458949999952893,
+                  10.56917199991858,
+                  9.869458999901326,
+                  9.641453999961414,
+                  10.418552000032832,
+                  10.418488000027537,
+                  10.449739000023328,
+                  9.31692300002851,
+                  9.745098999928814,
+                  10.05996900005357,
+                  10.762501000044722,
+                  10.600577999980487,
+                  9.899221000068792,
+                  9.318521999944096,
+                  9.476797000047554,
+                  9.35618699998031,
+                  9.22824299993863,
+                  8.810075999917899,
+                  9.966146000010667,
+                  9.50996300002771,
+                  10.435742000026949,
+                  9.555633999980273,
+                  9.16771400000016,
+                  9.147889999894687,
+                  9.387052000079166,
+                  9.587166999949659,
+                  10.008953000010479,
+                  9.576756000001296,
+                  9.35555499995644,
+                  9.540055999991637,
+                  9.390712000026724,
+                  9.270162000007076,
+                  8.775958000001083,
+                  8.94158799997058,
+                  8.86701299998549,
+                  9.400237000022571,
+                  10.27362299998913,
+                  9.333380999919427,
+                  8.977411000046231,
+                  9.016081000027043,
+                  9.353605999990577,
+                  10.191097000074478,
+                  9.29123299999901,
+                  9.031847999949605,
+                  9.078685000076803,
+                  11.04418500005977,
+                  10.781219000023157,
+                  10.679439000000457,
+                  9.765914000013254,
+                  9.366728000031799,
+                  9.451785000010204,
+                  9.897826000042187,
+                  9.605143999920074,
+                  9.334062000107224,
+                  9.11691199996767,
+                  8.891928000025473,
+                  8.981212999970012,
+                  9.385782000094878,
+                  8.922113000039644,
+                  8.910991999982798,
+                  10.532749999924818,
+                  9.354107000035583,
+                  9.863014999950792,
+                  9.218637000003582,
+                  9.152485999948112,
+                  9.123531000000185
+                ]
+              },
+              "selectivity_1_in_100": {
+                "count": 200,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 8.015301999989788,
+                "p99_ms": 12.62974905005194,
+                "plan_median_ms": 1.2386779999360442,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  8.416756999963582,
+                  8.304351999981918,
+                  8.106311999995341,
+                  9.350545999950555,
+                  9.17848500000673,
+                  9.301126999957887,
+                  8.288663000030283,
+                  8.490811000001486,
+                  7.7511870000535055,
+                  7.469692999961808,
+                  7.908239000016692,
+                  7.543361999978515,
+                  8.300980000058189,
+                  8.043431000032797,
+                  7.635767000010674,
+                  7.931488000053832,
+                  7.787312000004931,
+                  8.179732999906264,
+                  8.031585000026098,
+                  10.927675999937492,
+                  13.322490000064136,
+                  12.517789999947126,
+                  12.5932890000513,
+                  10.687178000011954,
+                  11.877047999973911,
+                  8.692917999951533,
+                  9.739479000018036,
+                  9.36376200002087,
+                  8.314717999951426,
+                  8.758722999914426,
+                  7.988877999991928,
+                  7.712836999985484,
+                  7.692051000049105,
+                  9.073265999973046,
+                  8.123587000000043,
+                  8.833611000000019,
+                  7.900201999973433,
+                  7.892709999964609,
+                  7.7519689999689945,
+                  7.7459919999682825,
+                  7.881736000058481,
+                  8.250554999904125,
+                  9.22508700000435,
+                  7.947498000021369,
+                  8.494878000078643,
+                  8.180324000022665,
+                  8.04359200003546,
+                  8.40576499990675,
+                  7.698097000002235,
+                  8.032826999965437,
+                  8.273907999978292,
+                  7.716197000036118,
+                  8.029227000065475,
+                  7.788591000007727,
+                  7.630564000010054,
+                  8.251930999904289,
+                  8.758039999975153,
+                  7.9128160000436765,
+                  8.145600000034392,
+                  8.45178899999155,
+                  8.189704999949754,
+                  8.425228999954015,
+                  8.026561999940895,
+                  7.9353410000067015,
+                  7.828638999967552,
+                  8.000570000035623,
+                  7.762940000020535,
+                  7.766772999957539,
+                  7.6805310000054305,
+                  7.941920000007485,
+                  7.974164000074779,
+                  8.287704000053964,
+                  7.8920710000147665,
+                  7.8756310000471785,
+                  8.02484899998035,
+                  7.948777000024165,
+                  7.8945410000414995,
+                  7.9301529999611375,
+                  7.869688999903701,
+                  7.649475999983224,
+                  7.598379999990357,
+                  7.7759539999533445,
+                  7.6744579999967755,
+                  8.221950999995897,
+                  7.814187000008133,
+                  7.960433999983252,
+                  7.880184999976336,
+                  8.092162000025382,
+                  7.7825680000387365,
+                  7.641649999982292,
+                  7.927882999979374,
+                  7.77806199994302,
+                  8.034808000047633,
+                  7.875734999970518,
+                  8.080717999973785,
+                  8.005754999999226
+                ]
+              },
+              "selectivity_1_in_1000": {
+                "count": 20,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.7137354999763375,
+                "p99_ms": 10.892366349980874,
+                "plan_median_ms": 1.2587269999357886,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  7.763101999898936,
+                  7.627901999967435,
+                  7.6404720000482484,
+                  7.458808999899702,
+                  7.774322000045686,
+                  9.010287000023709,
+                  8.11916099996779,
+                  8.051327999964997,
+                  9.093275000054746,
+                  7.978359999924578,
+                  7.871508999983234,
+                  7.8502920000573795,
+                  7.65876599996318,
+                  7.749074999992445,
+                  8.578915000043708,
+                  7.685441000035098,
+                  7.769849999931466,
+                  7.8041839999514195,
+                  7.70969799998511,
+                  8.082871000056002,
+                  7.896926000057647,
+                  7.801976999985527,
+                  7.56893699997363,
+                  7.608466999954544,
+                  8.053184000004876,
+                  7.472643000028256,
+                  7.407327999999325,
+                  7.297198000060234,
+                  7.4009280000382205,
+                  7.318398000052184,
+                  7.431993999944098,
+                  7.287842000096134,
+                  7.538650000014968,
+                  7.714096999961839,
+                  7.556174999990617,
+                  7.261395000000448,
+                  7.377112999961355,
+                  7.259964000013497,
+                  7.200433999969391,
+                  7.4967769999148,
+                  7.262614999945072,
+                  7.261303999939628,
+                  9.760798999991493,
+                  8.850360999986151,
+                  11.40275099999144,
+                  10.86550399998032,
+                  8.73006599999826,
+                  8.32876699996632,
+                  10.666981999975178,
+                  8.365029000060531,
+                  8.16623699995489,
+                  8.878032999973584,
+                  8.33553299992218,
+                  8.737146999919787,
+                  7.951294000008602,
+                  7.8642930000114575,
+                  8.38590299997577,
+                  7.832253999936256,
+                  7.835278000015933,
+                  7.978513000011844,
+                  7.920055999989017,
+                  7.832235000023502,
+                  7.968398000002708,
+                  7.569676999992225,
+                  7.565624999983811,
+                  7.524967999984256,
+                  7.493952000004356,
+                  7.531980999942789,
+                  7.472644000017681,
+                  7.734192000043549,
+                  7.651330000044254,
+                  7.8235050000330375,
+                  7.562256000028356,
+                  7.496482999954424,
+                  7.516524000038771,
+                  7.817521999982091,
+                  7.739402999959566,
+                  7.849199000020235,
+                  7.539554999993925,
+                  8.20071199996164,
+                  7.949221999979272,
+                  7.588261000023522,
+                  7.548241999984384,
+                  7.357652999985476,
+                  7.5520700000879515,
+                  7.538972000020294,
+                  7.555239999987862,
+                  7.622738999998546,
+                  7.686807999903067,
+                  7.674763000068197,
+                  7.955594999998539,
+                  7.821583000009014,
+                  7.713373999990836,
+                  7.528973000034966,
+                  7.476236000002245,
+                  7.435004999933881
+                ]
+              }
+            },
+            "insert_seconds": 6.7784031609999715,
+            "index_seconds": 7.064838540000039,
+            "index_ready_seconds": 0.03715566300002138,
+            "correctness_passed": true
+          }
+        },
+        {
+          "label": "kernel-before-3",
+          "json_scan": {
+            "passed": true,
+            "rows": 20000,
+            "checks": [
+              "scalar_constant",
+              "array_constant",
+              "object_constant",
+              "constant_path",
+              "changing_path",
+              "changing_candidate",
+              "unicode",
+              "empty_array",
+              "correlated_parameter",
+              "sql_null_candidate",
+              "sql_null_target",
+              "json_null",
+              "nested_array",
+              "null_then_value",
+              "prepared_reexecute_0",
+              "prepared_reexecute_1",
+              "prepared_reexecute_2",
+              "prepared_reexecute_3",
+              "prepared_reexecute_4",
+              "prepared_reexecute_5",
+              "malformed_candidate",
+              "malformed_path",
+              "wildcard_path",
+              "after_error",
+              "large_lob_target",
+              "large_lob_missing",
+              "json_set_target",
+              "json_remove_target",
+              "partial_update_visible",
+              "partial_update_rollback",
+              "malformed_later_target"
+            ],
+            "expected_error_codes": {
+              "malformed_candidate": 3141,
+              "malformed_path": 3143,
+              "wildcard_path": 3149,
+              "malformed_later_target": 3141
+            },
+            "diagnostic_sql_scans": {
+              "scalar_constant": {
+                "milliseconds": [
+                  10.787879999952565,
+                  10.867770000004384,
+                  10.565963999965788,
+                  10.584311000002344,
+                  10.933098000009522,
+                  10.90700999998262,
+                  10.63053600000785,
+                  10.631402000058188,
+                  10.641171999964172,
+                  10.735084999964783,
+                  10.926140000037776
+                ],
+                "median_ms": 10.735084999964783,
+                "rows_per_second": 1863049.9898292013
+              },
+              "array_constant": {
+                "milliseconds": [
+                  15.67521399999805,
+                  15.83180000000084,
+                  15.602328999989368,
+                  15.822619999994458,
+                  16.180415000007997,
+                  15.387421000014001,
+                  15.49083299994436,
+                  15.47446500001115,
+                  15.343025999982274,
+                  15.766378999956032,
+                  15.335390000018378
+                ],
+                "median_ms": 15.602328999989368,
+                "rows_per_second": 1281859.9069416898
+              },
+              "object_constant": {
+                "milliseconds": [
+                  15.654744000016763,
+                  15.852369999947769,
+                  15.925463000030504,
+                  16.07631699994272,
+                  15.922157999966657,
+                  16.112230999965504,
+                  15.827790000003006,
+                  15.715551999960553,
+                  15.634664000003795,
+                  16.334307999954945,
+                  15.992967999977736
+                ],
+                "median_ms": 15.922157999966657,
+                "rows_per_second": 1256111.1377014273
+              },
+              "constant_path": {
+                "milliseconds": [
+                  13.567543000021942,
+                  14.187420999974165,
+                  13.327474999982769,
+                  13.394278999953713,
+                  13.382015000047431,
+                  14.197561999935715,
+                  13.366514000040297,
+                  13.197820999948817,
+                  13.227597999957652,
+                  13.059119999979885,
+                  13.539457999968363
+                ],
+                "median_ms": 13.382015000047431,
+                "rows_per_second": 1494543.2358227898
+              },
+              "changing_path": {
+                "milliseconds": [
+                  12.040010000077928,
+                  12.084200000003875,
+                  11.779967000052238,
+                  12.077606999923773,
+                  12.198347000094145,
+                  12.03456999996888,
+                  11.999982000020282,
+                  11.839124000061929,
+                  11.686611999948582,
+                  11.792875999958596,
+                  11.880226000016592
+                ],
+                "median_ms": 11.999982000020282,
+                "rows_per_second": 1666669.1666675997
+              },
+              "changing_candidate": {
+                "milliseconds": [
+                  11.834030999921197,
+                  11.749185999974543,
+                  12.284202000046207,
+                  12.460388000022249,
+                  12.82429500008675,
+                  11.889733999964847,
+                  12.202825999906963,
+                  12.315216999922995,
+                  12.256364999984726,
+                  12.031853000053161,
+                  11.941056999944522
+                ],
+                "median_ms": 12.202825999906963,
+                "rows_per_second": 1638964.6136192128
+              },
+              "unicode": {
+                "milliseconds": [
+                  11.170344999982262,
+                  10.959010999954444,
+                  10.686781000003975,
+                  11.081975000024613,
+                  10.792468999966331,
+                  11.01405600002181,
+                  10.80923699998948,
+                  10.841046999985338,
+                  11.1007680000057,
+                  10.849312999994254,
+                  10.567573000002994
+                ],
+                "median_ms": 10.849312999994254,
+                "rows_per_second": 1843434.6948982477
+              },
+              "empty_array": {
+                "milliseconds": [
+                  6.033800999944106,
+                  5.858252999928482,
+                  5.791213999941647,
+                  5.668474000003698,
+                  6.042145999913373,
+                  5.908814000008533,
+                  5.9026510000421695,
+                  6.013412000015705,
+                  6.177549000085492,
+                  5.757728000048701,
+                  5.839495000032002
+                ],
+                "median_ms": 5.9026510000421695,
+                "rows_per_second": 3388308.06697823
+              }
+            }
+          },
+          "ann": {
+            "rows": 20000,
+            "dimensions": 384,
+            "queries": 32,
+            "repetitions": 3,
+            "seed": 20261205,
+            "measurements": {
+              "selectivity_1_in_1": {
+                "count": 20000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 0.5825354999728916,
+                "p99_ms": 0.9903913000243844,
+                "plan_median_ms": 1.2401730000419775,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "--------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+                  ],
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+                  ],
+                  [
+                    "      access([docs.id]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, "
+                  ],
+                  [
+                    "      range_key([docs.__vid_1796445577230415], [docs.__type_18_1796445577825675]), range(MIN,MIN ; MAX,MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  0.5887080000093192,
+                  0.43726299998070317,
+                  0.8608609999782857,
+                  0.5528110000341258,
+                  0.4496560000006866,
+                  0.5721380000522913,
+                  0.6079149999322908,
+                  0.5763629999364639,
+                  0.40941499992186436,
+                  0.7149859999344699,
+                  0.5727989999968486,
+                  0.6032599999343802,
+                  0.6196340000315104,
+                  0.4508469999109366,
+                  0.47485999994023587,
+                  0.6066780000537619,
+                  0.5207500000778964,
+                  0.44233100004476,
+                  0.881853000009869,
+                  0.6673110000292581,
+                  0.5152979999820673,
+                  0.6577930000730703,
+                  0.6307250000645581,
+                  0.5973229999653995,
+                  1.096113000016885,
+                  0.6590500000811517,
+                  0.6249619999607603,
+                  0.9848270000247794,
+                  0.7104290000370383,
+                  0.558874000034848,
+                  0.8932869999398463,
+                  0.6103760000542024,
+                  0.5529229999865493,
+                  0.7620850000193968,
+                  0.5224149999776273,
+                  0.4927339999767355,
+                  0.6102940000118906,
+                  0.5025949999435397,
+                  0.5153700000164463,
+                  0.9792200000902085,
+                  0.5334140000741172,
+                  0.5397749999929147,
+                  0.7281019999254568,
+                  0.4534400000011374,
+                  0.42480000001887674,
+                  0.6350449999672492,
+                  0.5641540000169698,
+                  0.4123449999724471,
+                  0.6407930000023043,
+                  0.4696550000744537,
+                  0.4589620000388095,
+                  0.709872000015821,
+                  0.6110460000172679,
+                  0.4619249999677777,
+                  0.8439330000555856,
+                  0.48704800008181337,
+                  0.450064000006023,
+                  0.7448180000437787,
+                  0.614798000015071,
+                  0.6460339999421194,
+                  0.7586360000004788,
+                  0.5580470000268178,
+                  0.4723330000615533,
+                  0.5943099999967671,
+                  0.5422389999694133,
+                  0.4833189999544629,
+                  0.6949200000008204,
+                  0.5105189999312643,
+                  0.5612569999584593,
+                  0.6484300000693111,
+                  0.63132200000382,
+                  0.4430069999443731,
+                  0.6026460000612133,
+                  0.4716479999160583,
+                  0.45647800004644523,
+                  0.8175390000815241,
+                  0.718052000024727,
+                  0.6470890000400686,
+                  0.8402459999388157,
+                  0.6535339999800271,
+                  0.4868549999628158,
+                  0.626672999942457,
+                  0.45898100006525056,
+                  0.41523499999129854,
+                  0.773280999965209,
+                  0.7460770000307093,
+                  0.5721130000893027,
+                  0.6160960000443083,
+                  0.43503899996721884,
+                  0.5569149999473666,
+                  0.6772770000225137,
+                  0.4813660000309028,
+                  0.39903699996557407,
+                  0.6602039999279441,
+                  0.39762500000506407,
+                  0.3950369999756731
+                ]
+              },
+              "selectivity_1_in_10": {
+                "count": 2000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 10.28609900004085,
+                "p99_ms": 12.174206999912938,
+                "plan_median_ms": 1.3074599999072234,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  11.261500999921736,
+                  10.228534000020773,
+                  10.168993000092996,
+                  10.293487000012647,
+                  10.213427000053343,
+                  10.773595000046043,
+                  10.515240000017911,
+                  10.364487000060763,
+                  10.031653999931223,
+                  10.474657000031584,
+                  10.781038999994053,
+                  10.288921999972445,
+                  11.178593999943587,
+                  10.213053000029504,
+                  10.143246999973599,
+                  11.811066999939612,
+                  10.786370000005263,
+                  10.280142000056003,
+                  10.295596999981171,
+                  10.202736999985973,
+                  9.829304000049888,
+                  10.520904000031805,
+                  10.257891000037489,
+                  9.743396999965626,
+                  11.194933999945533,
+                  9.684929999934866,
+                  9.38398200003121,
+                  9.709387999919272,
+                  10.330554999995911,
+                  9.46081199992932,
+                  10.314920000041639,
+                  9.850741000036578,
+                  10.802219999959561,
+                  10.029304999989108,
+                  10.998270999948545,
+                  11.983863000068595,
+                  10.001235000004272,
+                  9.443430000033004,
+                  9.972037000011369,
+                  9.755256999937956,
+                  10.481949999984863,
+                  10.53639799999928,
+                  10.564929999986816,
+                  10.086753999985376,
+                  10.953192999977546,
+                  10.283276000109254,
+                  9.851483000034023,
+                  11.34611700001642,
+                  9.800675999940722,
+                  11.048658000049727,
+                  10.55829500000982,
+                  9.671337999975549,
+                  10.82683000004181,
+                  9.492944999919928,
+                  10.268115999906513,
+                  11.20042000002286,
+                  10.797488999969573,
+                  9.99642000010681,
+                  9.73481100004392,
+                  10.579917000086425,
+                  11.385889999928622,
+                  10.914689999935945,
+                  10.170138999910705,
+                  9.807636000005004,
+                  11.049424999896473,
+                  9.53051500005131,
+                  9.686405999900671,
+                  9.418139999979758,
+                  9.120684000095025,
+                  10.434571000018877,
+                  10.078373000055763,
+                  9.359893999999258,
+                  11.581341999999495,
+                  12.670296999999664,
+                  11.311297000020204,
+                  11.881895999977132,
+                  10.751686999924459,
+                  9.361001000002034,
+                  11.189191999960713,
+                  10.35369199996694,
+                  9.401683999954003,
+                  9.881172999939736,
+                  9.731308000027639,
+                  9.99229099988952,
+                  10.26432699995894,
+                  9.644204999972317,
+                  9.804979999898933,
+                  10.579358999962096,
+                  11.097164999910092,
+                  12.096133000000009,
+                  11.665282999956617,
+                  12.148096999908375,
+                  10.875507000037032,
+                  10.153723000030368,
+                  10.507808999932422,
+                  9.854592000010598
+                ]
+              },
+              "selectivity_1_in_100": {
+                "count": 200,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 8.052496000004794,
+                "p99_ms": 10.025798699967936,
+                "plan_median_ms": 1.2513880000142308,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  8.056622999902174,
+                  7.658907000063664,
+                  8.41831299999285,
+                  8.049683000081131,
+                  7.528335999950286,
+                  8.013200999926084,
+                  7.79409000006126,
+                  7.667941999898176,
+                  8.993585000098392,
+                  7.620254000016757,
+                  7.598540000003595,
+                  8.937681000020348,
+                  8.136777999993683,
+                  9.189364999997451,
+                  8.720822999976008,
+                  7.796773999984907,
+                  7.7851610000152505,
+                  8.206067000060102,
+                  8.85219600002074,
+                  8.510990999980095,
+                  8.38123000005453,
+                  8.688878999919325,
+                  10.021147999964342,
+                  9.131565999950908,
+                  8.329991999971753,
+                  9.166155000002618,
+                  8.586990000026162,
+                  8.125127999960569,
+                  8.986122000010255,
+                  8.121781999989253,
+                  7.6798960000132865,
+                  7.871261999980561,
+                  8.571614000061345,
+                  7.837446000053205,
+                  7.741495999994186,
+                  7.696293999970294,
+                  8.067625999956363,
+                  8.05159799995181,
+                  7.8776589999733915,
+                  7.90853099999822,
+                  7.917899999938527,
+                  7.543643000076372,
+                  7.577153000056569,
+                  8.928714000035143,
+                  8.007752000025903,
+                  7.6969010000311755,
+                  7.823140000027706,
+                  8.701189000021259,
+                  8.73293399990871,
+                  7.944065999936356,
+                  9.212053000055676,
+                  8.527818999937153,
+                  8.308596000006219,
+                  7.829947000004722,
+                  8.402356000033251,
+                  7.727055000032124,
+                  7.596939999984897,
+                  7.924414999934015,
+                  9.156838999956562,
+                  7.92567999997118,
+                  8.053394000057779,
+                  8.061225999995258,
+                  8.69955900009245,
+                  7.80503700002555,
+                  7.606889000044248,
+                  8.769039000071643,
+                  7.93311100005667,
+                  8.337253000036071,
+                  7.66901399993003,
+                  10.114162000036231,
+                  8.15263699996649,
+                  8.461260999979459,
+                  8.41497699991578,
+                  8.79812799996671,
+                  8.156689999964328,
+                  8.757155000012062,
+                  8.337876999917171,
+                  8.224165000001449,
+                  8.048996999946212,
+                  8.02389000000403,
+                  8.244935999982772,
+                  7.789193999997224,
+                  7.960432999993827,
+                  8.037595000018882,
+                  7.84004999991339,
+                  7.665323999958673,
+                  7.765338000012889,
+                  8.728196999982174,
+                  7.647105000046395,
+                  7.709427999998297,
+                  7.665041999985078,
+                  8.15351600010672,
+                  7.880320000026586,
+                  7.594368000013674,
+                  7.5629780000099345,
+                  9.270418000028258
+                ]
+              },
+              "selectivity_1_in_1000": {
+                "count": 20,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.865766499946858,
+                "p99_ms": 9.362807100035296,
+                "plan_median_ms": 1.2476210000613719,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  8.054988000026242,
+                  8.181891999925028,
+                  8.132148999948186,
+                  7.49210399999356,
+                  7.801254000014524,
+                  8.22396099999878,
+                  7.956111999988025,
+                  8.337093000022833,
+                  7.9923280000002705,
+                  7.824076000019886,
+                  7.626619999996365,
+                  7.466856000064581,
+                  8.640752000019347,
+                  8.400313000038295,
+                  7.510588999934953,
+                  8.3707469999581,
+                  7.727726999974038,
+                  8.269681999991008,
+                  8.433667999952377,
+                  7.82335899998543,
+                  7.7096390000406245,
+                  7.862373999955707,
+                  7.877965000034237,
+                  8.222978999924635,
+                  9.792817000061405,
+                  7.81184199991003,
+                  7.962261999978182,
+                  7.771424999987175,
+                  7.839246000003186,
+                  7.915714999967349,
+                  7.8691589999380085,
+                  8.088212000075146,
+                  8.047379000004184,
+                  7.745885999952407,
+                  8.279584999968392,
+                  7.801097999958984,
+                  7.4467309999590725,
+                  7.598359000098753,
+                  7.881032000000232,
+                  7.628083999975388,
+                  7.619230999921456,
+                  7.713493999972343,
+                  8.22761699998864,
+                  7.647469999938039,
+                  8.00351399993815,
+                  8.257854000021325,
+                  8.001731999911499,
+                  8.50185000001602,
+                  7.524515000000065,
+                  7.727844999976696,
+                  7.72005499993611,
+                  7.608796999988954,
+                  7.727880000061305,
+                  8.960239000089132,
+                  7.803314000057071,
+                  8.111544000030335,
+                  8.569119999947361,
+                  8.193495999989864,
+                  7.545997999955034,
+                  8.123784999952477,
+                  8.279459000050338,
+                  8.400420000043596,
+                  7.584146999988661,
+                  7.623076999948353,
+                  7.582266999975218,
+                  7.861419999926511,
+                  7.759974999999031,
+                  7.5825229999963994,
+                  7.584697999959644,
+                  7.984402999909435,
+                  7.661758999915946,
+                  8.059700999979214,
+                  8.015179000040007,
+                  7.706181999992623,
+                  7.448913999951401,
+                  7.838760000026923,
+                  7.925180000029286,
+                  7.645581000019774,
+                  7.443486999932247,
+                  7.965668999986519,
+                  8.153441999979805,
+                  8.518142000070839,
+                  8.055288000036853,
+                  8.171732000050724,
+                  7.845393000025069,
+                  7.55552999999054,
+                  7.574470999998084,
+                  9.326560999966205,
+                  9.256857000082164,
+                  7.768826999949852,
+                  7.643734999987828,
+                  9.340175000033923,
+                  8.207426000012674,
+                  7.737686000041322,
+                  8.730841999977201,
+                  7.6876819999824875
+                ]
+              }
+            },
+            "insert_seconds": 6.977002110999933,
+            "index_seconds": 7.785234216999925,
+            "index_ready_seconds": 0.1392460450000499,
+            "correctness_passed": true
+          }
+        }
+      ],
+      "scan_median_ms": {
+        "scalar_constant": 10.675706999961676,
+        "array_constant": 15.93964699998196,
+        "object_constant": 16.257334999977502,
+        "constant_path": 13.382015000047431,
+        "changing_path": 12.102345000016612,
+        "changing_candidate": 12.064022000004115,
+        "unicode": 10.94611800004941,
+        "empty_array": 5.9026510000421695
+      },
+      "ann_median_ms": {
+        "selectivity_1_in_1": 0.5527465000341181,
+        "selectivity_1_in_10": 9.860864999978958,
+        "selectivity_1_in_100": 8.052496000004794,
+        "selectivity_1_in_1000": 7.812062499993999
+      }
+    },
+    "kernel": {
+      "rounds": [
+        {
+          "label": "kernel-scalar-1",
+          "json_scan": {
+            "passed": true,
+            "rows": 20000,
+            "checks": [
+              "scalar_constant",
+              "array_constant",
+              "object_constant",
+              "constant_path",
+              "changing_path",
+              "changing_candidate",
+              "unicode",
+              "empty_array",
+              "correlated_parameter",
+              "sql_null_candidate",
+              "sql_null_target",
+              "json_null",
+              "nested_array",
+              "null_then_value",
+              "prepared_reexecute_0",
+              "prepared_reexecute_1",
+              "prepared_reexecute_2",
+              "prepared_reexecute_3",
+              "prepared_reexecute_4",
+              "prepared_reexecute_5",
+              "malformed_candidate",
+              "malformed_path",
+              "wildcard_path",
+              "after_error",
+              "large_lob_target",
+              "large_lob_missing",
+              "json_set_target",
+              "json_remove_target",
+              "partial_update_visible",
+              "partial_update_rollback",
+              "malformed_later_target"
+            ],
+            "expected_error_codes": {
+              "malformed_candidate": 3141,
+              "malformed_path": 3143,
+              "wildcard_path": 3149,
+              "malformed_later_target": 3141
+            },
+            "diagnostic_sql_scans": {
+              "scalar_constant": {
+                "milliseconds": [
+                  7.049731999927644,
+                  6.920475000015358,
+                  6.879924000031679,
+                  6.803100000070117,
+                  6.773179999981949,
+                  6.861752000077104,
+                  7.183097999927668,
+                  7.807770999988861,
+                  7.198363999918911,
+                  7.092280000051687,
+                  6.886382999937268
+                ],
+                "median_ms": 6.920475000015358,
+                "rows_per_second": 2889975.0378341973
+              },
+              "array_constant": {
+                "milliseconds": [
+                  12.863400000014735,
+                  12.714340999991691,
+                  12.859184000035384,
+                  12.768587999971714,
+                  12.529872000072828,
+                  12.64460799995959,
+                  12.670769000010296,
+                  12.504150000040681,
+                  12.700626999958331,
+                  12.664856000014879,
+                  12.35375400005978
+                ],
+                "median_ms": 12.670769000010296,
+                "rows_per_second": 1578436.162791994
+              },
+              "object_constant": {
+                "milliseconds": [
+                  16.09540399999787,
+                  15.635568999982752,
+                  15.904678999959287,
+                  15.691451999941819,
+                  15.70938700001534,
+                  15.519007999955647,
+                  15.487450000023273,
+                  15.695074000063869,
+                  16.217556000015065,
+                  15.38722299994788,
+                  15.434736999964116
+                ],
+                "median_ms": 15.691451999941819,
+                "rows_per_second": 1274579.305986097
+              },
+              "constant_path": {
+                "milliseconds": [
+                  10.120581999899514,
+                  10.861353999985113,
+                  10.217334999993,
+                  10.076454000000012,
+                  10.460277999982281,
+                  10.248044000036316,
+                  10.068988000057288,
+                  10.427191999951901,
+                  10.436728000058793,
+                  10.195754000051238,
+                  10.602678000054766
+                ],
+                "median_ms": 10.248044000036316,
+                "rows_per_second": 1951591.933048797
+              },
+              "changing_path": {
+                "milliseconds": [
+                  11.350564000053964,
+                  10.623495999993793,
+                  10.598076000064793,
+                  10.736842000028446,
+                  10.93556700004683,
+                  10.672420999981114,
+                  10.61477799999011,
+                  10.68647499994313,
+                  10.535332000017661,
+                  10.468240999898626,
+                  10.92888599998787
+                ],
+                "median_ms": 10.672420999981114,
+                "rows_per_second": 1873989.0414775985
+              },
+              "changing_candidate": {
+                "milliseconds": [
+                  9.3022609999025,
+                  9.354722000011861,
+                  8.753477999903225,
+                  8.99094999999761,
+                  8.85454199999458,
+                  8.81392799999503,
+                  8.642968999993172,
+                  8.830443999954696,
+                  8.875339000042004,
+                  8.764621999944211,
+                  8.492793000073107
+                ],
+                "median_ms": 8.830443999954696,
+                "rows_per_second": 2264891.776687855
+              },
+              "unicode": {
+                "milliseconds": [
+                  7.387817999983781,
+                  7.052365999925314,
+                  7.361252000009699,
+                  7.61915099997168,
+                  7.275626999899032,
+                  7.157714000072701,
+                  7.100304999994478,
+                  7.322449999946912,
+                  7.157937999977548,
+                  7.626301000072999,
+                  7.216190999997707
+                ],
+                "median_ms": 7.275626999899032,
+                "rows_per_second": 2748903.9776609703
+              },
+              "empty_array": {
+                "milliseconds": [
+                  5.671597999935329,
+                  5.42701599999873,
+                  5.550239000058355,
+                  5.822845000011512,
+                  5.77357600002415,
+                  5.566848999933427,
+                  5.417078000050424,
+                  5.351924999899893,
+                  5.592983000042295,
+                  5.384233000086169,
+                  5.5707559999973455
+                ],
+                "median_ms": 5.566848999933427,
+                "rows_per_second": 3592696.6943488456
+              }
+            }
+          },
+          "ann": {
+            "rows": 20000,
+            "dimensions": 384,
+            "queries": 32,
+            "repetitions": 3,
+            "seed": 20261205,
+            "measurements": {
+              "selectivity_1_in_1": {
+                "count": 20000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 0.5686340000465862,
+                "p99_ms": 0.8919804999948145,
+                "plan_median_ms": 1.2782720000359404,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "--------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+                  ],
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+                  ],
+                  [
+                    "      access([docs.id]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, "
+                  ],
+                  [
+                    "      range_key([docs.__vid_1796445550478937], [docs.__type_18_1796445551045765]), range(MIN,MIN ; MAX,MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  0.8010299999341441,
+                  0.42856699997173564,
+                  0.38130899997668166,
+                  0.6436070000290783,
+                  0.6176409999625321,
+                  0.43205099996157514,
+                  0.6571609999355132,
+                  0.4533889999720486,
+                  0.42115499991268734,
+                  0.6896810000398546,
+                  0.4955370000061521,
+                  0.47928300000421586,
+                  0.6795259999989867,
+                  0.5360049999580951,
+                  0.4256690000374874,
+                  0.6505360000801375,
+                  0.5341439999710929,
+                  0.5547420000766579,
+                  0.6434859999444598,
+                  0.5709160000151314,
+                  0.42680800004291086,
+                  0.6468809999660152,
+                  0.4494220000879068,
+                  0.4229879999684272,
+                  0.8551859999670341,
+                  0.5601000000297063,
+                  0.4987020000726261,
+                  0.6664880000926132,
+                  0.4631539999309098,
+                  0.472993000016686,
+                  0.6579699999065269,
+                  0.4545630000620804,
+                  0.39990899995245854,
+                  0.6257920000507511,
+                  0.5985909999708383,
+                  0.6065400000352383,
+                  0.7294570000340173,
+                  0.5378609999979744,
+                  0.5000969999855442,
+                  0.779597000018839,
+                  0.6307670000751386,
+                  0.505555000017921,
+                  0.7184920000327111,
+                  0.5112100000133069,
+                  0.5018140000174753,
+                  0.7708169999887104,
+                  0.6007100000715582,
+                  0.562934000072346,
+                  0.6992759999775444,
+                  0.4745779999666411,
+                  0.5271510000284252,
+                  0.5915300000651769,
+                  0.47410400009084697,
+                  0.558227000055922,
+                  0.8733899999242567,
+                  0.5660970000462839,
+                  0.6000589999075601,
+                  0.614220999977988,
+                  0.46425000005001493,
+                  0.4418370000394134,
+                  0.7057610000629211,
+                  0.5350580000822447,
+                  0.45093599999290745,
+                  0.8748239999931684,
+                  0.5708429999913278,
+                  0.4283370000166542,
+                  0.7963450000261219,
+                  0.6378989999120677,
+                  0.5979140000818006,
+                  0.6634049999547642,
+                  0.45286700003543956,
+                  0.41319800004657736,
+                  0.5948149999994712,
+                  0.49260000002959714,
+                  0.46806499995000195,
+                  0.6456130000742633,
+                  0.6492190000244591,
+                  0.5540939999946204,
+                  0.6408220000366782,
+                  0.4099120000091716,
+                  0.3954589999466407,
+                  0.6942079999134876,
+                  0.45476900004359777,
+                  0.5189380000274468,
+                  0.7270460000654566,
+                  0.6966530000909188,
+                  0.6313480000699201,
+                  0.6625149999308633,
+                  0.5664250001018445,
+                  0.7287039999255285,
+                  0.6130829999619891,
+                  0.42374999998173735,
+                  0.5353560000003199,
+                  1.2179540000261113,
+                  0.7543529999338716,
+                  0.6311820000064472
+                ]
+              },
+              "selectivity_1_in_10": {
+                "count": 2000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 8.87361550002197,
+                "p99_ms": 10.472010000074759,
+                "plan_median_ms": 1.2940529999241335,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  9.602545999996437,
+                  9.472641999991538,
+                  8.92225999996299,
+                  8.916043999988688,
+                  8.99584599994796,
+                  8.767962999968404,
+                  9.558454000057282,
+                  9.01081899996825,
+                  8.465862999969431,
+                  9.720987999912722,
+                  8.86108300005617,
+                  8.284749000040392,
+                  9.017583999934686,
+                  8.726581000018996,
+                  9.043182999903365,
+                  9.47315600001275,
+                  8.92539599999509,
+                  8.772818000011284,
+                  9.223680999980388,
+                  8.968729000002895,
+                  8.719355000039286,
+                  8.289516000104413,
+                  8.82942499993078,
+                  8.416180000040185,
+                  8.818665000035253,
+                  8.786357999952088,
+                  8.953276999932314,
+                  8.575262000022121,
+                  8.241235999889795,
+                  8.4759070000473,
+                  8.233781000058116,
+                  8.59873100000641,
+                  8.137938999993821,
+                  8.869990999983202,
+                  9.70704399992428,
+                  9.290928999917014,
+                  9.210835999965639,
+                  9.012565000034556,
+                  8.228215000031014,
+                  9.025821000022916,
+                  8.460501000058684,
+                  8.122355999944375,
+                  8.98295699994378,
+                  8.443435000003774,
+                  8.19223200005581,
+                  8.471599000017704,
+                  8.483889000103773,
+                  7.956243999956314,
+                  8.954786999993303,
+                  9.441173000027447,
+                  9.539958999994269,
+                  9.78149399998074,
+                  9.26000100002966,
+                  8.768402999976388,
+                  8.877240000060738,
+                  9.316635999994105,
+                  9.075380000012956,
+                  9.449087999996664,
+                  9.056662000034521,
+                  8.423225999990791,
+                  8.996314999990318,
+                  8.777215999998589,
+                  9.203739999975369,
+                  11.003515999959745,
+                  9.382539999933215,
+                  8.733817999996063,
+                  9.26260399990042,
+                  9.049904000107745,
+                  9.974038999985169,
+                  8.833340000023782,
+                  8.395219000021825,
+                  8.427746000052139,
+                  8.770652999942286,
+                  10.252453000020978,
+                  10.052826999981335,
+                  10.444036000080814,
+                  9.243185999935122,
+                  9.69630200006577,
+                  8.776578000038171,
+                  9.247833000017636,
+                  8.647755999959372,
+                  9.02379900003325,
+                  8.210705999999846,
+                  9.493109999993976,
+                  9.225926999988587,
+                  8.661128999960965,
+                  8.54673100002401,
+                  8.505645000013828,
+                  8.146334999992177,
+                  8.441453999921578,
+                  9.725376000005781,
+                  8.637117999910515,
+                  8.818127999916214,
+                  8.481967000079749,
+                  8.506326999963676,
+                  8.159844000033445
+                ]
+              },
+              "selectivity_1_in_100": {
+                "count": 200,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.15793050000002,
+                "p99_ms": 9.093462599958002,
+                "plan_median_ms": 1.2113920000729195,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  7.961159999922529,
+                  7.000513999969371,
+                  7.182885000020178,
+                  7.30640200004018,
+                  7.430065999983526,
+                  7.934099000067363,
+                  6.860973000016202,
+                  7.780627999977696,
+                  7.229314000028353,
+                  6.781173000035778,
+                  6.847275000041009,
+                  6.658314999981485,
+                  6.896471000004567,
+                  6.877738999946814,
+                  7.1329759999798625,
+                  7.224089000033018,
+                  8.174656000051073,
+                  6.755193000003601,
+                  6.877450000047247,
+                  6.669895999948494,
+                  8.584399000028498,
+                  7.759089999922253,
+                  6.747403000076702,
+                  6.952362999982142,
+                  8.192016999942098,
+                  6.8789309999601755,
+                  7.50806200005627,
+                  7.018743999992694,
+                  6.985390999943775,
+                  6.702061000055437,
+                  6.718173999956889,
+                  7.934453000075337,
+                  7.506170000056045,
+                  7.022022000001016,
+                  6.99586099995031,
+                  6.768416999989313,
+                  7.433736999928442,
+                  6.866765000040687,
+                  7.034252999915225,
+                  6.652284999972835,
+                  7.599168000069767,
+                  8.627015000001848,
+                  8.436869000092884,
+                  7.2476189999406415,
+                  7.396610999990116,
+                  7.302985000023909,
+                  6.61090799997055,
+                  6.804536000004191,
+                  9.087016999956177,
+                  7.528626999942389,
+                  7.857993000015995,
+                  9.215928999992684,
+                  7.301993000055518,
+                  7.8421639999533,
+                  8.193724000079783,
+                  8.762074999935976,
+                  7.557231000077991,
+                  7.079932000010558,
+                  7.994221999979345,
+                  7.677578999960133,
+                  7.1921759999895585,
+                  6.981661999930111,
+                  6.815020999965782,
+                  8.34433500006071,
+                  8.244042999990597,
+                  7.418823999955748,
+                  7.130686999971658,
+                  7.031482000002143,
+                  6.737610999948629,
+                  7.478002999960154,
+                  7.832443999973293,
+                  7.433129999981247,
+                  6.689490999974623,
+                  6.593661000010798,
+                  7.305297000016253,
+                  6.810772999983783,
+                  6.812232000015683,
+                  7.079019000002518,
+                  6.55851999999868,
+                  7.331356000008782,
+                  6.883660999960739,
+                  6.961955999940983,
+                  7.369258999915473,
+                  6.855065000081595,
+                  6.913265999969553,
+                  6.4725149999276255,
+                  6.558471000062127,
+                  7.7222139999548745,
+                  7.322480000084397,
+                  7.063544999937221,
+                  7.128544000011061,
+                  7.68948100005673,
+                  8.100839000007909,
+                  6.9986920000246755,
+                  7.50873300000876,
+                  6.968617999973503
+                ]
+              },
+              "selectivity_1_in_1000": {
+                "count": 20,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.033998999986579,
+                "p99_ms": 9.80102080003462,
+                "plan_median_ms": 1.269075000095654,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  7.314329999985603,
+                  6.768994000026396,
+                  6.563372999949024,
+                  7.114339999930053,
+                  7.317434000015055,
+                  6.6411839999318545,
+                  6.888793999905829,
+                  7.048965999956636,
+                  6.844609000040691,
+                  7.956472999921971,
+                  6.966885999986516,
+                  7.048113999985617,
+                  7.385273000068082,
+                  6.943085999978393,
+                  7.088749999979882,
+                  7.838355999979285,
+                  6.856266999989202,
+                  6.746136000060687,
+                  7.019883999987542,
+                  6.619334999982129,
+                  7.8019229999881645,
+                  7.670057999916935,
+                  6.877206000012848,
+                  7.238636000010956,
+                  6.877127000052496,
+                  6.912424000006467,
+                  6.956093999974655,
+                  6.504014000029201,
+                  7.440501999894877,
+                  6.983142999956726,
+                  6.561550000014904,
+                  6.947022000076686,
+                  6.557552000003852,
+                  6.952157000000625,
+                  6.859325000050376,
+                  7.463757999971676,
+                  7.454024000026038,
+                  8.050781999941137,
+                  7.0148720000133835,
+                  6.34792899995773,
+                  6.358681999927285,
+                  7.607305000078668,
+                  6.624642000019776,
+                  6.636488000026475,
+                  6.559641999956511,
+                  7.007681000004595,
+                  7.121456000049875,
+                  6.59415400002672,
+                  7.278704999976071,
+                  7.890309000003981,
+                  8.702005000031932,
+                  6.961408000051961,
+                  7.242731000019376,
+                  7.869011999900977,
+                  6.540298000004441,
+                  6.448838999972395,
+                  6.540386999972725,
+                  6.99615000007725,
+                  7.120056999951885,
+                  6.5802089999351665,
+                  7.280824000076791,
+                  6.932397000014134,
+                  6.643134000000828,
+                  6.7523750000191285,
+                  6.383999000036056,
+                  6.343070999946576,
+                  7.607645999996748,
+                  6.961272000012286,
+                  7.117998000012449,
+                  10.130458000048748,
+                  9.783682000033878,
+                  9.178408000025229,
+                  7.184083999959512,
+                  7.4342789999946035,
+                  7.2348350000766,
+                  6.934242000056656,
+                  8.528696999974272,
+                  7.325121999997464,
+                  7.448574000022745,
+                  6.89449699996203,
+                  7.767000999933771,
+                  7.509206000008817,
+                  7.170566000013423,
+                  7.2236219999695095,
+                  7.720854000012878,
+                  8.797450000088247,
+                  8.632892999912656,
+                  7.772416000079829,
+                  7.077998999989177,
+                  8.061681000071985,
+                  6.97896499991657,
+                  6.546050999986619,
+                  6.528194999987136,
+                  7.371475000013561,
+                  7.428484999991269,
+                  6.766762999973253
+                ]
+              }
+            },
+            "insert_seconds": 6.969076070999904,
+            "index_seconds": 7.7219353010000304,
+            "index_ready_seconds": 0.037762767000003805,
+            "correctness_passed": true
+          }
+        },
+        {
+          "label": "kernel-scalar-2",
+          "json_scan": {
+            "passed": true,
+            "rows": 20000,
+            "checks": [
+              "scalar_constant",
+              "array_constant",
+              "object_constant",
+              "constant_path",
+              "changing_path",
+              "changing_candidate",
+              "unicode",
+              "empty_array",
+              "correlated_parameter",
+              "sql_null_candidate",
+              "sql_null_target",
+              "json_null",
+              "nested_array",
+              "null_then_value",
+              "prepared_reexecute_0",
+              "prepared_reexecute_1",
+              "prepared_reexecute_2",
+              "prepared_reexecute_3",
+              "prepared_reexecute_4",
+              "prepared_reexecute_5",
+              "malformed_candidate",
+              "malformed_path",
+              "wildcard_path",
+              "after_error",
+              "large_lob_target",
+              "large_lob_missing",
+              "json_set_target",
+              "json_remove_target",
+              "partial_update_visible",
+              "partial_update_rollback",
+              "malformed_later_target"
+            ],
+            "expected_error_codes": {
+              "malformed_candidate": 3141,
+              "malformed_path": 3143,
+              "wildcard_path": 3149,
+              "malformed_later_target": 3141
+            },
+            "diagnostic_sql_scans": {
+              "scalar_constant": {
+                "milliseconds": [
+                  7.278947000031621,
+                  7.451837999951749,
+                  7.2104799999124225,
+                  6.95024700007707,
+                  7.0545390000233965,
+                  6.957127999953627,
+                  7.33876300000702,
+                  7.103123999968375,
+                  7.368523999957688,
+                  7.07115000000158,
+                  6.978510999942955
+                ],
+                "median_ms": 7.103123999968375,
+                "rows_per_second": 2815662.5169557855
+              },
+              "array_constant": {
+                "milliseconds": [
+                  12.5128989999439,
+                  12.767590000066775,
+                  12.472601000013128,
+                  12.342601000000286,
+                  12.360608999983924,
+                  12.900390000027073,
+                  12.414514000056442,
+                  12.47394400002122,
+                  12.852672999997594,
+                  13.4750490000215,
+                  12.683734999995977
+                ],
+                "median_ms": 12.5128989999439,
+                "rows_per_second": 1598350.630025038
+              },
+              "object_constant": {
+                "milliseconds": [
+                  15.810115000022051,
+                  15.615166999964458,
+                  15.637549999951261,
+                  15.518500000098356,
+                  15.773126999988563,
+                  15.584381999929064,
+                  15.927421000014874,
+                  15.42762799999764,
+                  15.752229999975498,
+                  15.345203000038055,
+                  16.042362000007415
+                ],
+                "median_ms": 15.637549999951261,
+                "rows_per_second": 1278972.72910797
+              },
+              "constant_path": {
+                "milliseconds": [
+                  10.890187999962109,
+                  11.701252000079876,
+                  11.026411999978336,
+                  10.460036000040418,
+                  10.772768999913751,
+                  10.981203000028472,
+                  10.422896999898512,
+                  10.23065599997608,
+                  11.19066199998997,
+                  10.93803100002333,
+                  10.424499000009746
+                ],
+                "median_ms": 10.890187999962109,
+                "rows_per_second": 1836515.5863305195
+              },
+              "changing_path": {
+                "milliseconds": [
+                  10.893291999991561,
+                  10.714011000004575,
+                  11.036052999997992,
+                  11.084233000019594,
+                  10.793682999974408,
+                  10.710737999943376,
+                  11.484555999913937,
+                  11.118473999999878,
+                  10.806463999983862,
+                  10.865103000014642,
+                  11.053923000076793
+                ],
+                "median_ms": 10.893291999991561,
+                "rows_per_second": 1835992.2785522956
+              },
+              "changing_candidate": {
+                "milliseconds": [
+                  10.020539000038298,
+                  9.093466000081207,
+                  9.051332000012735,
+                  8.873475000086728,
+                  8.888933999969595,
+                  8.673531999988882,
+                  8.883415000013883,
+                  8.629905000020699,
+                  8.846849999940787,
+                  9.013446000039949,
+                  8.704489000024296
+                ],
+                "median_ms": 8.883415000013883,
+                "rows_per_second": 2251386.43190358
+              },
+              "unicode": {
+                "milliseconds": [
+                  7.452516000057585,
+                  7.196842999974251,
+                  7.7613939999992,
+                  7.402139999953761,
+                  7.378394000056687,
+                  7.45795700004237,
+                  7.257402000050206,
+                  7.546359000002667,
+                  7.717327000023033,
+                  7.526024000071629,
+                  7.212461000108306
+                ],
+                "median_ms": 7.452516000057585,
+                "rows_per_second": 2683657.438621462
+              },
+              "empty_array": {
+                "milliseconds": [
+                  5.702452000036828,
+                  5.913035999924432,
+                  5.884279999918363,
+                  5.6060069999830375,
+                  5.566102999978284,
+                  5.868430999953489,
+                  6.335271000011744,
+                  5.895329999930254,
+                  6.114958000011939,
+                  5.843507000008685,
+                  5.555420999939997
+                ],
+                "median_ms": 5.868430999953489,
+                "rows_per_second": 3408065.9720048704
+              }
+            }
+          },
+          "ann": {
+            "rows": 20000,
+            "dimensions": 384,
+            "queries": 32,
+            "repetitions": 3,
+            "seed": 20261205,
+            "measurements": {
+              "selectivity_1_in_1": {
+                "count": 20000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 0.5945175000192648,
+                "p99_ms": 1.1405369000783592,
+                "plan_median_ms": 1.2550540000120236,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "--------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+                  ],
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+                  ],
+                  [
+                    "      access([docs.id]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, "
+                  ],
+                  [
+                    "      range_key([docs.__vid_1796445604481978], [docs.__type_18_1796445605132594]), range(MIN,MIN ; MAX,MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  0.6935540000085894,
+                  0.6099319999748332,
+                  0.4403180000736029,
+                  0.6542419999959748,
+                  0.504802000023119,
+                  0.47629200003029837,
+                  0.712067999984356,
+                  0.5500600000232225,
+                  0.47368399998504174,
+                  0.6146169999965423,
+                  0.5336550000265561,
+                  0.42742900006942364,
+                  0.807505000011588,
+                  0.5201430000170149,
+                  0.47459100005653454,
+                  0.6438210000396793,
+                  0.5941169999914564,
+                  0.4364180000493434,
+                  0.6397490000153994,
+                  0.46837399997912144,
+                  0.40595999996639875,
+                  0.7555189999948198,
+                  0.679498999943462,
+                  0.5485630000521269,
+                  0.8055729999796313,
+                  0.6255750000718763,
+                  0.5366440000216244,
+                  0.7207449999668825,
+                  0.6145209999885992,
+                  0.5826049999768657,
+                  0.6829079999306487,
+                  0.44673900003999734,
+                  0.4299969999692621,
+                  0.7247720000123081,
+                  0.45931399995424727,
+                  0.5949180000470733,
+                  0.7257309999886274,
+                  0.567718000070272,
+                  0.3904039999724773,
+                  0.8898090000002412,
+                  0.5182169999216057,
+                  0.48540000000230066,
+                  0.7959150000260706,
+                  0.4770119999193412,
+                  0.48634000006586575,
+                  0.9388030000536673,
+                  0.6269760000350288,
+                  0.546794999991107,
+                  0.7512000000815533,
+                  0.49794799997471273,
+                  0.5977559999337245,
+                  0.6002180000450608,
+                  0.4147479999119241,
+                  0.4280090000747805,
+                  0.8038990000613921,
+                  0.7434640000383297,
+                  0.5479440000044633,
+                  0.6334220000780988,
+                  0.6028589999687028,
+                  0.4616479999413059,
+                  0.6552670000701255,
+                  0.4263459999265251,
+                  0.430167999979858,
+                  0.6773540000040157,
+                  0.44611700002405996,
+                  0.4788740000094549,
+                  0.8306439999614668,
+                  0.5497250000416898,
+                  0.5709440000600807,
+                  1.21079699999882,
+                  0.6748959999640647,
+                  0.6313840000302662,
+                  0.8497389999320148,
+                  0.5428640000673113,
+                  0.8972099999482452,
+                  1.0594980000178111,
+                  1.1368390000825457,
+                  0.5953469999440131,
+                  0.6583440000440532,
+                  0.41470799999387964,
+                  0.5165569999689978,
+                  0.7714979999491334,
+                  0.6208830000105081,
+                  0.5033649999859335,
+                  0.8474350000824415,
+                  0.5793540000240682,
+                  0.5344570000715976,
+                  0.8042810000006284,
+                  0.7383230000641561,
+                  0.5421749999641179,
+                  0.6014690000029077,
+                  0.5411900000353853,
+                  0.4977840000037759,
+                  0.7699379999621669,
+                  0.45516399995904067,
+                  0.5043680000653694
+                ]
+              },
+              "selectivity_1_in_10": {
+                "count": 2000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 9.211727499973676,
+                "p99_ms": 11.017085549951844,
+                "plan_median_ms": 1.2669049999658455,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  9.844157999964409,
+                  9.644570000091335,
+                  9.341532000007646,
+                  10.54517099998975,
+                  9.693014000049516,
+                  9.627253000076053,
+                  10.201900999959435,
+                  11.003645999949185,
+                  10.09718399996018,
+                  9.65471200004231,
+                  9.299388999920666,
+                  9.388821000015923,
+                  9.538629999951809,
+                  10.25749400002951,
+                  9.492015999967407,
+                  9.189313999968363,
+                  8.942261000015606,
+                  9.073400999909609,
+                  10.428475000026083,
+                  9.546024999963265,
+                  8.66722800003572,
+                  9.041283999977168,
+                  9.628098999996837,
+                  9.170162000032178,
+                  9.329349000040565,
+                  9.128770999950575,
+                  8.877308000023731,
+                  10.03014900004473,
+                  9.36911400003737,
+                  8.682355000019015,
+                  8.799453000051471,
+                  9.874986999989233,
+                  8.875139999986459,
+                  8.965625999962867,
+                  9.128945000043132,
+                  9.603236999964793,
+                  9.248307000007117,
+                  9.123676999934105,
+                  9.030987999949502,
+                  8.519385999989026,
+                  8.591261999981725,
+                  8.743213999991895,
+                  8.72908299993469,
+                  8.635338999965825,
+                  8.795572000053653,
+                  9.052571000097487,
+                  8.763358000010157,
+                  8.737014999951498,
+                  8.914758999935657,
+                  9.01335100002143,
+                  8.333103000040865,
+                  9.407017000057749,
+                  9.133699000017259,
+                  8.79099800010863,
+                  9.317776999978378,
+                  9.038336000003255,
+                  8.994525999924008,
+                  9.458032999987154,
+                  9.3219489999683,
+                  8.46775799993793,
+                  9.55985900009182,
+                  9.172398000032445,
+                  8.744997999997395,
+                  9.67694799999208,
+                  9.814187000074526,
+                  9.682864999945195,
+                  9.264141000016934,
+                  10.138127000004715,
+                  9.783459999994193,
+                  9.022894999930031,
+                  11.272437000002355,
+                  9.352387000035378,
+                  9.571453000035035,
+                  9.633175999965715,
+                  9.200127999974939,
+                  9.182462000012492,
+                  9.561360000020613,
+                  8.712659000025269,
+                  8.932216000061999,
+                  8.719657000028747,
+                  8.68811899999855,
+                  8.700162999957683,
+                  8.875068000065767,
+                  8.891145999996297,
+                  8.842750999974669,
+                  10.75359899994055,
+                  9.89880899999207,
+                  9.055244000023777,
+                  9.223326999972414,
+                  9.893846000068152,
+                  9.34264299996812,
+                  9.426556999983404,
+                  9.45358900003157,
+                  9.109019999982593,
+                  8.735931000046548,
+                  9.619204000046011
+                ]
+              },
+              "selectivity_1_in_100": {
+                "count": 200,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.403805499961891,
+                "p99_ms": 8.99839240000233,
+                "plan_median_ms": 1.2826829999994516,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  8.43059200008156,
+                  8.413032000021303,
+                  7.326282000008177,
+                  8.916944999896259,
+                  7.678868999960287,
+                  7.2044810000306825,
+                  7.061224000040056,
+                  7.18653199999153,
+                  8.418347000088033,
+                  8.493216000033499,
+                  7.688880000046083,
+                  7.175576999998157,
+                  6.74240400007875,
+                  7.815504000063811,
+                  8.095496000009916,
+                  7.077553000044645,
+                  6.670624999969732,
+                  6.953039999984867,
+                  7.899134000012964,
+                  7.009449999941353,
+                  7.536882999943373,
+                  8.278501000063443,
+                  7.376877000069726,
+                  6.934259999979986,
+                  8.825100999956703,
+                  7.93193100003009,
+                  7.6526470000999325,
+                  7.497553999996853,
+                  7.294582999975319,
+                  7.004735999998957,
+                  7.074190999901475,
+                  6.931521999945289,
+                  6.836475000000064,
+                  6.924058999970839,
+                  8.270215000038661,
+                  7.876622999901883,
+                  7.4387550000665215,
+                  7.147981000002801,
+                  7.780130000014651,
+                  6.931010000016613,
+                  6.891435000056845,
+                  7.323706999954993,
+                  8.783094000023084,
+                  7.230599999957121,
+                  6.864519000032487,
+                  6.948688000079528,
+                  7.857442000045012,
+                  8.0259589999514,
+                  8.444137000083174,
+                  9.00111700002526,
+                  8.93357199993261,
+                  7.7075970000350935,
+                  8.018373000027168,
+                  8.574447000000873,
+                  7.035567999992054,
+                  7.160707000025468,
+                  7.666375999974662,
+                  7.325671999979022,
+                  7.680416999960471,
+                  8.074712999928124,
+                  7.610979999981282,
+                  8.998249000001124,
+                  7.391250999944532,
+                  7.594046999997772,
+                  7.275617000004786,
+                  7.353045999934693,
+                  7.596304000003329,
+                  7.350765999944997,
+                  7.358727999985604,
+                  7.962570000017877,
+                  7.4163599999792496,
+                  7.116401999951449,
+                  8.72539899989988,
+                  7.46796800001448,
+                  8.051131999991412,
+                  7.368208000002596,
+                  7.052903000044353,
+                  7.695325999975466,
+                  7.508216000019274,
+                  6.893815000012182,
+                  7.043017000000873,
+                  7.284189999950286,
+                  7.71237599997221,
+                  7.135968999932629,
+                  7.756068999924537,
+                  7.743561999973281,
+                  7.2366919999922175,
+                  7.012458999952287,
+                  7.42565099994863,
+                  7.026250999956574,
+                  7.315872000049239,
+                  6.981234000022596,
+                  7.179086000064672,
+                  6.837141999994856,
+                  7.720451999944089,
+                  7.340168999917296
+                ]
+              },
+              "selectivity_1_in_1000": {
+                "count": 20,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.0687214999907155,
+                "p99_ms": 8.264490399955092,
+                "plan_median_ms": 1.2779529999988881,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  7.075816999986273,
+                  6.8656710000141175,
+                  7.788448999917819,
+                  6.933441999990464,
+                  6.997295000019221,
+                  7.136520000017299,
+                  7.381019000035849,
+                  6.878272999983892,
+                  6.754824000040571,
+                  7.757894999940618,
+                  6.820334000053663,
+                  7.793831000071805,
+                  7.836069999939355,
+                  8.118243000012626,
+                  7.521910000036769,
+                  7.320720000052461,
+                  7.330374000048323,
+                  6.898328000033871,
+                  6.944874999931017,
+                  7.289902000024995,
+                  7.308231000024534,
+                  7.440382000027057,
+                  7.78074300001208,
+                  7.233646999907251,
+                  7.321645000047283,
+                  7.054756000002271,
+                  7.503651999968497,
+                  6.669735999935256,
+                  6.793077999986963,
+                  7.010812000089572,
+                  7.0021410000435935,
+                  6.617108000000371,
+                  7.035631000007925,
+                  7.201398999995945,
+                  7.901596000010613,
+                  7.497934999946665,
+                  7.107841999982156,
+                  6.829611000057412,
+                  6.8707699999777105,
+                  7.50235700002122,
+                  7.149518000005628,
+                  6.834801999957563,
+                  6.972360999952798,
+                  7.080359999918073,
+                  6.897439999988819,
+                  6.99467000004006,
+                  7.383866000054695,
+                  7.300828999973419,
+                  6.953167000006033,
+                  7.331722999992962,
+                  7.631148999962534,
+                  7.444429000088348,
+                  7.290590000025077,
+                  7.038129999955345,
+                  7.116219000067758,
+                  7.4729550000256495,
+                  6.985967999980858,
+                  7.05971899992619,
+                  7.117053999991185,
+                  6.82035799991354,
+                  6.704209999952582,
+                  6.931845999929465,
+                  6.8423930000562905,
+                  7.354329999998299,
+                  6.786289000046963,
+                  7.157204999998612,
+                  6.521007000060308,
+                  6.7981709999003215,
+                  7.567760000029011,
+                  7.665394000014203,
+                  8.239187999947717,
+                  7.322089000012966,
+                  7.499341999960052,
+                  7.913945000041167,
+                  8.04711499995392,
+                  8.745236000095247,
+                  6.997554999998101,
+                  6.86518400004843,
+                  6.4287179999382715,
+                  6.804693999924893,
+                  6.765576000020701,
+                  6.687985999974444,
+                  6.831461999922794,
+                  6.986132999941219,
+                  7.474509999951806,
+                  6.770154999912847,
+                  7.1031489999313635,
+                  6.575216999976874,
+                  7.153467000080127,
+                  6.933527999990474,
+                  6.615069999952539,
+                  7.5123430000303415,
+                  7.061625999995158,
+                  6.721952000020792,
+                  6.7490559999896504,
+                  6.534428000009029
+                ]
+              }
+            },
+            "insert_seconds": 6.815437099000064,
+            "index_seconds": 8.189765292000061,
+            "index_ready_seconds": 0.12098265800000263,
+            "correctness_passed": true
+          }
+        },
+        {
+          "label": "kernel-scalar-3",
+          "json_scan": {
+            "passed": true,
+            "rows": 20000,
+            "checks": [
+              "scalar_constant",
+              "array_constant",
+              "object_constant",
+              "constant_path",
+              "changing_path",
+              "changing_candidate",
+              "unicode",
+              "empty_array",
+              "correlated_parameter",
+              "sql_null_candidate",
+              "sql_null_target",
+              "json_null",
+              "nested_array",
+              "null_then_value",
+              "prepared_reexecute_0",
+              "prepared_reexecute_1",
+              "prepared_reexecute_2",
+              "prepared_reexecute_3",
+              "prepared_reexecute_4",
+              "prepared_reexecute_5",
+              "malformed_candidate",
+              "malformed_path",
+              "wildcard_path",
+              "after_error",
+              "large_lob_target",
+              "large_lob_missing",
+              "json_set_target",
+              "json_remove_target",
+              "partial_update_visible",
+              "partial_update_rollback",
+              "malformed_later_target"
+            ],
+            "expected_error_codes": {
+              "malformed_candidate": 3141,
+              "malformed_path": 3143,
+              "wildcard_path": 3149,
+              "malformed_later_target": 3141
+            },
+            "diagnostic_sql_scans": {
+              "scalar_constant": {
+                "milliseconds": [
+                  7.590681000010591,
+                  8.115425999903891,
+                  7.417378000013741,
+                  6.8663900000274225,
+                  7.058579000045029,
+                  7.392936000087502,
+                  7.622691000051418,
+                  7.163955000009992,
+                  7.178514999964136,
+                  7.146675999933905,
+                  7.264723999924172
+                ],
+                "median_ms": 7.264723999924172,
+                "rows_per_second": 2753029.5714205736
+              },
+              "array_constant": {
+                "milliseconds": [
+                  12.487353999972584,
+                  12.848324999936267,
+                  12.525905999950737,
+                  12.597538000022723,
+                  12.640831999988222,
+                  12.68009200009601,
+                  12.826487000097586,
+                  12.930174000075567,
+                  12.68838099997538,
+                  12.437099999942802,
+                  12.481287000014163
+                ],
+                "median_ms": 12.640831999988222,
+                "rows_per_second": 1582174.3378931573
+              },
+              "object_constant": {
+                "milliseconds": [
+                  15.793449999932818,
+                  15.98793100004059,
+                  15.786790999982259,
+                  15.716686000018854,
+                  15.85240499991869,
+                  15.68517000009706,
+                  15.933010000026115,
+                  15.595985000004475,
+                  15.884389999996529,
+                  15.961410000045362,
+                  16.59834999998111
+                ],
+                "median_ms": 15.85240499991869,
+                "rows_per_second": 1261638.2183083629
+              },
+              "constant_path": {
+                "milliseconds": [
+                  11.477299999910429,
+                  10.720246999994743,
+                  10.887756999977682,
+                  10.62224600002537,
+                  11.027314999978444,
+                  11.937001999967833,
+                  11.304268999992928,
+                  10.811008000018774,
+                  10.881772000061574,
+                  11.118743999986691,
+                  10.412864000045374
+                ],
+                "median_ms": 10.887756999977682,
+                "rows_per_second": 1836925.6404272243
+              },
+              "changing_path": {
+                "milliseconds": [
+                  10.945424999931674,
+                  10.83593999999266,
+                  11.288407999927585,
+                  10.748354000043037,
+                  11.443634999977803,
+                  11.093683000012788,
+                  11.149479000096107,
+                  11.600493000059942,
+                  10.945403999926384,
+                  10.788520999994944,
+                  10.679836000008436
+                ],
+                "median_ms": 10.945424999931674,
+                "rows_per_second": 1827247.4572823667
+              },
+              "changing_candidate": {
+                "milliseconds": [
+                  9.609791000002588,
+                  9.134743999993589,
+                  8.725239000000329,
+                  8.96851200002402,
+                  9.546119999981784,
+                  8.818485000006149,
+                  8.647736999932931,
+                  8.643929000072603,
+                  8.507340999926782,
+                  8.829590000004828,
+                  9.060185999942405
+                ],
+                "median_ms": 8.829590000004828,
+                "rows_per_second": 2265110.8375348193
+              },
+              "unicode": {
+                "milliseconds": [
+                  7.181584000022667,
+                  7.525160999989566,
+                  7.9336549999879935,
+                  7.481207000068935,
+                  7.235431000026438,
+                  7.17583999994531,
+                  7.364367000036509,
+                  7.5224760000764945,
+                  7.3621989999992365,
+                  7.488007999995716,
+                  7.312436999995953
+                ],
+                "median_ms": 7.364367000036509,
+                "rows_per_second": 2715779.916984155
+              },
+              "empty_array": {
+                "milliseconds": [
+                  5.916366999940692,
+                  5.626559000006637,
+                  6.569593999984136,
+                  5.701434999991761,
+                  5.460342999981549,
+                  5.5419199999278135,
+                  6.199222000077498,
+                  6.228131999932884,
+                  5.932425999958468,
+                  5.64476099998501,
+                  5.45322400000714
+                ],
+                "median_ms": 5.701434999991761,
+                "rows_per_second": 3507888.803437889
+              }
+            }
+          },
+          "ann": {
+            "rows": 20000,
+            "dimensions": 384,
+            "queries": 32,
+            "repetitions": 3,
+            "seed": 20261205,
+            "measurements": {
+              "selectivity_1_in_1": {
+                "count": 20000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 0.5322275000025911,
+                "p99_ms": 0.884343650017172,
+                "plan_median_ms": 1.3265979999914634,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "|ID|OPERATOR         |NAME       |EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "--------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX SCAN|docs(idx_v)|1       |7           |"
+                  ],
+                  [
+                    "========================================================"
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter(nil), startup_filter([1 = 1]), rowset=16"
+                  ],
+                  [
+                    "      access([docs.id]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, "
+                  ],
+                  [
+                    "      range_key([docs.__vid_1796445632177040], [docs.__type_18_1796445632695646]), range(MIN,MIN ; MAX,MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  0.5800980000003619,
+                  0.4228850000345119,
+                  0.4185190000498551,
+                  0.5740970000260859,
+                  0.6874900000184425,
+                  0.6108300000278177,
+                  0.5460450000782657,
+                  0.3870959999403567,
+                  0.37483400001292466,
+                  0.5754800000659088,
+                  0.4521820000036314,
+                  0.4029809999792633,
+                  0.6302449999111559,
+                  0.5079029999706108,
+                  0.4168330000311471,
+                  0.663123999970594,
+                  0.6125529999962964,
+                  0.4428610000104527,
+                  0.6834050000179559,
+                  0.6810179999092725,
+                  0.49661200000628014,
+                  0.7486810000045807,
+                  0.5207410000593882,
+                  0.4138540000440116,
+                  0.6402149999757967,
+                  0.46672600001329556,
+                  0.429816999940158,
+                  0.8548869999458475,
+                  0.5346960000451872,
+                  0.5375260000164417,
+                  0.6227699999499237,
+                  0.5022729999382136,
+                  0.5327300000317337,
+                  0.6183110000392844,
+                  0.47832200004904735,
+                  0.44091200004459097,
+                  0.7713259999491129,
+                  0.5798000000822867,
+                  0.5554749999419073,
+                  0.7663180000463399,
+                  0.5317249999734486,
+                  0.438242000086575,
+                  0.8801840000387529,
+                  0.5496310000125959,
+                  0.6439370000634881,
+                  0.600010999960432,
+                  0.5119229999763775,
+                  0.40285500006120856,
+                  0.6974350000064078,
+                  0.4446919999736565,
+                  0.4032709999819417,
+                  0.5655720000277142,
+                  0.3998379999075041,
+                  0.5350269999553348,
+                  0.8006159999922602,
+                  0.5059239999809506,
+                  0.4489899999953195,
+                  0.5518429999256114,
+                  0.40604600008009584,
+                  0.42104099998141464,
+                  0.8837440000206698,
+                  0.5023840000148994,
+                  0.4967380000380217,
+                  0.5807100000083665,
+                  0.4512289999638597,
+                  0.401480999926207,
+                  0.7254280000097424,
+                  0.437963000081254,
+                  0.4188610000710469,
+                  0.6616480000047886,
+                  0.4714619999504066,
+                  0.4185970000207817,
+                  0.6900870000663417,
+                  0.5377109999926688,
+                  0.5954440000550676,
+                  0.6299529999296283,
+                  0.4565640000464555,
+                  0.4301689999692826,
+                  0.6428830000686503,
+                  0.5068140000048516,
+                  0.43557699996199517,
+                  0.5845099999532977,
+                  0.5000539999855391,
+                  0.42184599999472994,
+                  0.8957369999507137,
+                  0.5443499999273627,
+                  0.5009059999565579,
+                  0.5509129999836659,
+                  0.43011499997192004,
+                  0.5470309999964229,
+                  0.5927489999066893,
+                  0.473546000080205,
+                  0.4269600000270657,
+                  0.5847869999797695,
+                  0.46919099997921876,
+                  0.41541600000982726
+                ]
+              },
+              "selectivity_1_in_10": {
+                "count": 2000,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 9.061962000032509,
+                "p99_ms": 11.212417800015826,
+                "plan_median_ms": 1.2379300000020521,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod10\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  9.216878999950495,
+                  9.077959000023839,
+                  9.83673500002169,
+                  9.786070000018299,
+                  11.081576000037785,
+                  9.204564000015125,
+                  10.116921999951956,
+                  9.402184999999008,
+                  8.850425999980871,
+                  9.398895999993329,
+                  8.81571900004019,
+                  8.641154999963874,
+                  9.183535999909509,
+                  8.916344999988723,
+                  8.358780999969895,
+                  8.538069999985964,
+                  8.930747000022166,
+                  8.206266999991385,
+                  9.307372999955987,
+                  8.77310300006684,
+                  9.726182999997945,
+                  9.141232999922977,
+                  10.426949000020613,
+                  9.860122999953091,
+                  9.521005000010518,
+                  9.462500999916301,
+                  8.569772999976522,
+                  8.242714000061824,
+                  10.388505000037185,
+                  8.723174000010658,
+                  9.603840999943714,
+                  9.236039999905188,
+                  8.307157999979609,
+                  8.143259999997099,
+                  8.407837999925505,
+                  8.436931999995068,
+                  10.121629999957804,
+                  8.936436999988473,
+                  11.192519000019274,
+                  10.026628999980858,
+                  9.54637500001354,
+                  9.3503130000272,
+                  9.196149999979752,
+                  9.103072000016255,
+                  9.204065000062656,
+                  8.326639000074465,
+                  8.286741999995684,
+                  8.323899999936657,
+                  8.956034999982876,
+                  9.128556999939974,
+                  11.590494999950351,
+                  9.856366000008165,
+                  9.967817999950057,
+                  11.00995799993143,
+                  8.642174999977215,
+                  8.651042999986203,
+                  8.753017000003638,
+                  10.161650999975791,
+                  9.646809999935613,
+                  10.281108999947719,
+                  8.591804999923625,
+                  9.93367399996714,
+                  10.59482300001946,
+                  8.688039000048775,
+                  9.156641999993553,
+                  9.27789100001064,
+                  9.851978000028794,
+                  9.26190100005897,
+                  9.597620999898027,
+                  8.71805300005235,
+                  8.671834999972816,
+                  8.867596999948546,
+                  8.271588999946289,
+                  8.950969000011355,
+                  8.668530000022656,
+                  9.151836000000912,
+                  8.793796000077236,
+                  9.232601999997314,
+                  8.610295000039514,
+                  8.504411999979311,
+                  8.407003000002078,
+                  8.693085999993855,
+                  8.743439999989278,
+                  8.478668000066136,
+                  9.753411000019696,
+                  8.62158500001442,
+                  9.078558999931374,
+                  8.833535000007942,
+                  8.872969999970337,
+                  8.503614000005655,
+                  9.09353299994109,
+                  8.447161999924901,
+                  8.351467999887063,
+                  9.045965000041178,
+                  9.012865000045167,
+                  8.14272999991772
+                ]
+              },
+              "selectivity_1_in_100": {
+                "count": 200,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 7.08408899998858,
+                "p99_ms": 9.373314599957892,
+                "plan_median_ms": 1.231404999998631,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod100\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  7.370364000053087,
+                  7.277670999997099,
+                  7.2915719999855355,
+                  7.527366000090296,
+                  7.077966999986529,
+                  6.991028000015831,
+                  6.699542000092151,
+                  7.114783000019997,
+                  7.295336999959545,
+                  6.790420000015729,
+                  6.979935000003934,
+                  6.577004000064335,
+                  7.298724000065704,
+                  7.5723270000480625,
+                  7.0132559999365185,
+                  7.203264000054332,
+                  7.083792999992511,
+                  6.7099639999241845,
+                  7.06196800001635,
+                  6.646000999921853,
+                  6.839299999910509,
+                  7.65788999990491,
+                  6.73969699994359,
+                  6.61512000010589,
+                  7.0131139999602965,
+                  6.870049999974981,
+                  6.6260139999485546,
+                  6.595274000005702,
+                  6.706929999950262,
+                  7.142529000020659,
+                  6.996790000016517,
+                  6.7796020000514545,
+                  7.311279999953513,
+                  7.146668000018508,
+                  7.694997000044168,
+                  8.632710000028965,
+                  8.181328999967263,
+                  7.635578000076748,
+                  7.475476999957209,
+                  6.614052000031734,
+                  6.805411000073036,
+                  8.571495999945,
+                  6.964464000020598,
+                  7.231958000033956,
+                  6.934204000003774,
+                  6.762676999983341,
+                  6.60126599996147,
+                  6.633116999978483,
+                  6.579009000006408,
+                  6.952489000013884,
+                  6.8335469999283305,
+                  6.779668000035599,
+                  6.538245000001552,
+                  6.980620000035742,
+                  6.877599000063128,
+                  6.653509999978269,
+                  6.852013999946394,
+                  8.174979000045823,
+                  8.296736000033889,
+                  8.202486000072895,
+                  7.056246000047395,
+                  7.773462000045583,
+                  8.953064000024824,
+                  7.038256000100773,
+                  6.912805000069966,
+                  9.347491999960766,
+                  7.388068999944153,
+                  7.5548360000539105,
+                  7.227175999901192,
+                  7.910177999974621,
+                  7.413627000005363,
+                  6.749671999955353,
+                  7.08438499998465,
+                  7.662800000048264,
+                  8.01796700000068,
+                  7.483480000018972,
+                  7.0794330000580885,
+                  7.458031000055598,
+                  7.393136000018785,
+                  7.034599999997226,
+                  6.918878000078621,
+                  7.587149999949361,
+                  7.255643000007694,
+                  7.59009800003696,
+                  7.401173000062045,
+                  7.0845639999106425,
+                  9.863943999903313,
+                  9.0054689999306,
+                  7.683970000016416,
+                  7.4536219999572495,
+                  6.631045000062841,
+                  6.746197000097709,
+                  8.473256999991463,
+                  7.147959999997511,
+                  6.954534999977113,
+                  6.915236000054392
+                ]
+              },
+              "selectivity_1_in_1000": {
+                "count": 20,
+                "mean_recall": 1.0,
+                "minimum_recall": 1.0,
+                "median_ms": 6.946860499965624,
+                "p99_ms": 9.325617600046595,
+                "plan_median_ms": 1.2376299999914409,
+                "exact_reference_checks": 3,
+                "plan": [
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "|ID|OPERATOR                               |NAME|EST.ROWS|EST.TIME(us)|"
+                  ],
+                  [
+                    "-----------------------------------------------------------------------"
+                  ],
+                  [
+                    "|0 |VECTOR INDEX ADAPTIVE SCAN (PRE-FILTER)|docs|10000   |485635      |"
+                  ],
+                  [
+                    "======================================================================="
+                  ],
+                  [
+                    "Outputs & filters:"
+                  ],
+                  [
+                    "-------------------------------------"
+                  ],
+                  [
+                    "  0 - output([docs.id]), filter([JSON_CONTAINS(docs.tags, '\\\"mod1000\\\"')]), rowset=256"
+                  ],
+                  [
+                    "      access([docs.id], [docs.tags]), partitions(p0)"
+                  ],
+                  [
+                    "      is_index_back=true, is_global_index=false, filter_before_indexback[false], "
+                  ],
+                  [
+                    "      range_key([docs.id]), range(MIN ; MAX)always true"
+                  ]
+                ],
+                "milliseconds": [
+                  8.014149999894471,
+                  6.761427000014919,
+                  6.554262999998173,
+                  7.292191999908937,
+                  7.5619389999701525,
+                  6.730245000085233,
+                  6.512341000075139,
+                  7.482016000039948,
+                  7.11431199999879,
+                  6.523152999989179,
+                  6.745743000010407,
+                  6.9351170000118145,
+                  7.196568999916053,
+                  6.882981999979165,
+                  6.387205000009999,
+                  6.746401999976115,
+                  7.671789000028184,
+                  6.650307000086286,
+                  6.88368500004799,
+                  6.486449000021821,
+                  7.890787000064847,
+                  6.815162999942004,
+                  7.103226000026552,
+                  6.519167999954334,
+                  6.80004999992434,
+                  7.025232000046344,
+                  7.646517000011954,
+                  6.436035999968226,
+                  7.5474400000530295,
+                  7.161938999956874,
+                  6.875986999943962,
+                  6.598659000019325,
+                  7.23929399998724,
+                  6.976795000014135,
+                  6.958843999996134,
+                  6.648532999975032,
+                  6.754141999977037,
+                  6.951998999966236,
+                  7.06320099993718,
+                  9.260601000050883,
+                  7.527233000018896,
+                  8.781431000102202,
+                  7.258424000042396,
+                  6.894316999932926,
+                  7.590324000034343,
+                  8.36348600000747,
+                  6.886513999916133,
+                  7.122417999994468,
+                  6.703639999955158,
+                  7.613446000050317,
+                  10.560932999965189,
+                  7.110609000051227,
+                  7.093800999996347,
+                  6.795818000000509,
+                  6.518263999964802,
+                  7.222592000061923,
+                  6.893575000049168,
+                  7.1863599999915095,
+                  6.871859999932894,
+                  6.345292999981211,
+                  6.664462000003368,
+                  6.814572000052976,
+                  6.738469999959307,
+                  6.307396000011067,
+                  6.381252999972276,
+                  6.510800999990352,
+                  7.209022999973058,
+                  7.7782289999959175,
+                  7.539199000007102,
+                  6.9417219999650115,
+                  7.557402999964324,
+                  6.542749000004733,
+                  7.251324999970166,
+                  6.7117989999587735,
+                  8.366476999981387,
+                  8.182627999985925,
+                  7.732007000072372,
+                  6.56750699999975,
+                  6.856435999907262,
+                  6.700494000028812,
+                  6.478781999931016,
+                  6.656424999960109,
+                  6.860432000053152,
+                  6.761702999938279,
+                  7.036198000037075,
+                  6.525289000023804,
+                  7.772551000016392,
+                  7.0247720000224945,
+                  6.99374499993155,
+                  7.538020999959372,
+                  7.576362000008885,
+                  7.226737999985744,
+                  6.597711000040363,
+                  6.558128000051511,
+                  7.614513000021361,
+                  6.983055999967291
+                ]
+              }
+            },
+            "insert_seconds": 6.919600276999972,
+            "index_seconds": 7.370687650999912,
+            "index_ready_seconds": 0.05412087900003826,
+            "correctness_passed": true
+          }
+        }
+      ],
+      "scan_median_ms": {
+        "scalar_constant": 7.103123999968375,
+        "array_constant": 12.640831999988222,
+        "object_constant": 15.691451999941819,
+        "constant_path": 10.887756999977682,
+        "changing_path": 10.893291999991561,
+        "changing_candidate": 8.830443999954696,
+        "unicode": 7.364367000036509,
+        "empty_array": 5.701434999991761
+      },
+      "ann_median_ms": {
+        "selectivity_1_in_1": 0.5686340000465862,
+        "selectivity_1_in_10": 9.061962000032509,
+        "selectivity_1_in_100": 7.15793050000002,
+        "selectivity_1_in_1000": 7.033998999986579
+      }
+    }
+  },
+  "verification": {
+    "official": {
+      "case_count": 8,
+      "cases": [
+        "multimodal_search.ai_dependency_rollback",
+        "multimodal_search.file_import_formats",
+        "multimodal_search.filter_boundaries",
+        "multimodal_search.rrf_reference",
+        "multimodal_search.typed_embedding_input",
+        "multimodal_search.vector_ann",
+        "multimodal_search.vector_routes",
+        "multimodal_search.vector_transaction"
+      ],
+      "error": null,
+      "failed_cases": [],
+      "slice_count": 1,
+      "slice_index": 0,
+      "success": true
+    },
+    "regression": {
+      "case_count": 7,
+      "cases": [
+        "ai_function.ai_column_retry_strict",
+        "ai_function.ai_column_t1_dml",
+        "ai_function.ai_column_vector_index",
+        "ai_function.ai_column_worker",
+        "vector_index.vector_index_basic",
+        "vector_index.vector_index_rebuild",
+        "vector_index.vector_index_rr_snapshot"
+      ],
+      "error": null,
+      "failed_cases": [],
+      "slice_count": 1,
+      "slice_index": 0,
+      "success": true
+    },
+    "rust_native": {
+      "passed": 123,
+      "failed": 0,
+      "artifact": "/home/fbd2451702/seekdb-final-results/kernel-scalar/rust-native.log",
+      "sha256": "53ae79c0a4c2b64f2e56c7e44213462283c8ca0e32e8edbb33a1d4d83b99ba76"
+    },
+    "compiled_source": {
+      "all_match": true,
+      "normalization": "CRLF to LF for source only; exact published bytes for data",
+      "compiled_files": {
+        "rust/json/src/binary.rs": "cc01588cac379869530f2e2575655f7ced60ac488b6859d74b28064b321f8061",
+        "rust/json/src/bridge.rs": "d79a0a9292868c72a68a95670f8a647f04c4355f08e594f890585d768ef17910",
+        "rust/json/src/compare.rs": "faa6f0c3a09076748b6b2b97bb7f31cc4a35ba611a8480b765495543e0b294e2",
+        "rust/json/src/path.rs": "63cb1bd93109b501fe77ff2ad68e6bc34ba66fe15de5e50364fe9fc030dcd7fe",
+        "rust/json/src/tests.rs": "00c6157627ddab694d63068cfa5276bb76f6dc42548218c924065233f3888b22",
+        "src/share/schema/ob_column_schema.cpp": "08e6bf9f3cd83c8e168115bde63c4a30b7a1a88d225d3d52f334d5c8ae8f6043",
+        "src/sql/engine/basic/ob_file_scan_op.cpp": "88d3f0282a83151a9c5ca754268d2586e5571496e881c6de30540051423137fb",
+        "src/sql/engine/basic/ob_file_scan_utils.cpp": "a9ca8daf6c3ccc745b26c25f21970d152424547e9c5d2c7c05b955a378dfc93d",
+        "src/sql/engine/dml/ob_dml_service.cpp": "10b0eebdb20ee1212125b69c0c34cdbcbc6e7c699d95b69b2294042228d3351f",
+        "src/sql/engine/expr/ob_expr_ai/ob_ai_func_utils.cpp": "8415fe29ddc2f4e4b1a9a06af541c110a1cfb5fd5668410f2c0a97fb1e2f2ea2",
+        "src/sql/engine/expr/ob_expr_ai/ob_ai_func_utils.h": "657f0ad35daf1b478c52da011dddb01b950cd698c8fdb2dda42e419a9c115a53",
+        "src/sql/engine/expr/ob_expr_ai/ob_expr_ai_embed.cpp": "8c8248a6f0596d66248ff6f15f63ffdca8c5d23e10690cbec6be143dca7df372",
+        "src/sql/engine/expr/ob_expr_json_contains.cpp": "bf9e0143a729614fb8f0982b20e0b2809a371b053f4fd66837acd3c98a21e02b",
+        "src/sql/engine/expr/ob_expr_json_func_helper.cpp": "3033bc0512088ef8615fb7a3e8b1ff7b17c886626a9c93dc78ee749b5511684c",
+        "src/sql/engine/expr/ob_expr_json_native_path.h": "7237e3cbf9203650cad684af80e68d962bf47572410c4ab2951e23e369e66794",
+        "src/sql/ob_file_scan_common.h": "590d7868ac1683548529e8b723b3801c1c78bab7d910472ecd40bb72af92b390",
+        "src/sql/resolver/ddl/ob_ai_column_resolver.cpp": "8c50e04bf540469339024c2e6ee229ada97a2bd9e17dffe4a6f2e75ff3a3a269",
+        "src/sql/resolver/dml/ob_dml_resolver.cpp": "d4503966d7777cf5837631bdaecd82b38a44459cefd646af25716d4189e461fc",
+        "src/sql/resolver/dml/ob_select_resolver.cpp": "4f3e27cc7e89c07e11709797106f193c3850800fe5b8e4ab952c061ace20894e"
+      },
+      "unchanged_official_controls": {
+        "tests/performance/multimodal_search/benchmark/mock_ai.py": "3da70f71a09f36cae9957baa6b1456ca241e6edb442f0a0db9bfcc6a97012b96",
+        "tests/performance/multimodal_search/benchmark/throughput.py": "ebd4870e90bff79f3cb22f3922cc05995ae056e4929c3a32f5efc2028cae9e72",
+        "tests/performance/multimodal_search/benchmark/lib/adapter.py": "16ed22aed7f0a73963ebe1afbe3fd4bb2e7c14c01a12534fb433155f585bd0d4",
+        "tests/performance/multimodal_search/benchmark/lib/oracle.py": "b5570117191c996753230501f937f30902470b3d1e0a6a628a5d976fdb995770",
+        "tests/performance/multimodal_search/config/adapter.local.json": "ef6ed660e0fe66770172a71e1a7934252c31508f2a9a7cbb7d9b9667dd0d3fb7",
+        "tests/performance/multimodal_search/config/database.local.json": "b1cda6f3af0f01170bfd514a9d64b70f10d8fe34ddbb35d677f599e0a903b260",
+        "tests/performance/multimodal_search/database_adapter.py": "040426cd9162195b2efa2f5ddc56d9b58ca2b77a5a0f5812831bbdb7e3445c9a",
+        "tests/performance/multimodal_search/run_throughput_stack.py": "59ac483d26133d1d7c9f38af27cf2080c3814e6130a40da8e96b8249eeb322f5"
+      },
+      "official_fixture_files_verified": 30
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "logical_cpus": 28,
+    "pymysql": "1.2.4"
+  },
+  "throughput_order": [
+    "kernel-new-1",
+    "kernel-old-1",
+    "kernel-old-2",
+    "kernel-new-2",
+    "kernel-new-3",
+    "kernel-old-3"
+  ],
+  "kernel_changes": [
+    "Borrow validated per-row binary JSON only for immediate comparison against an already parsed constant; retain owned evaluation for text, partial updates, dynamic/NULL candidates and paths.",
+    "Reuse decoded array metadata and skip to continuations in constant time.",
+    "Compare ordinary JSON strings directly and traverse flat tag/ACL arrays without the general continuation machinery; nested values retain the existing checked traversal."
+  ],
+  "limitations": [
+    "The organizer confirmed that remote evaluation uses a fixed adapter; the former local adapter-only gain of 16.4 percent is excluded.",
+    "Published full-stack data has 2000 rows and four vector dimensions; independent ANN diagnostics have 20000 rows and 384 dimensions. Neither is a formal platform score.",
+    "Fixed local Python adapter and load driver CPU overhead can mask database improvements. End-to-end and SQL-only measurements are reported separately.",
+    "An early baseline diagnostic returned empty ANN results and was excluded. The diagnostic now waits for index visibility and asserts result cardinality and recall. Runs concurrent with compilation and intermediate kernel revisions are excluded.",
+    "Published fixture has no RSS or query-P99 limit; measurements do not certify hidden resource limits.",
+    "The official driver hardcodes contest_passed=false; performance_passed is the local gate."
+  ],
+  "reproduce": [
+    "Build each kernel revision with python3 build.py build -j4 --local_resources=memory=4600 --host_jvm_args=-Xmx1024m --config=line_tables_only seekdb.",
+    "Keep the published database_adapter.py, driver, configuration, data and thresholds identical for both binaries.",
+    "Run tests/performance/multimodal_search/run_throughput_stack.py --binary <binary> --base-dir <owned-new-directory> three times per binary in the recorded interleaved order, saving every emitted results directory.",
+    "For SQL diagnostics, start an isolated instance of each binary and run tests/performance/json_contains_probe.py --rows 20000 --repetitions 11 and tests/performance/vector_filter_probe.py with their output paths."
+  ],
+  "median_qps_sum_improvement_percent": 1.0247651579846417,
+  "throughput_ranges_overlap": true,
+  "scan_median_ms_reduction_percent": {
+    "scalar_constant": 33.46460332796812,
+    "array_constant": 20.69565906947294,
+    "object_constant": 3.4807857501642503,
+    "constant_path": 18.638882112005618,
+    "changing_path": 9.990237429385719,
+    "changing_candidate": 26.803482288479884,
+    "unicode": 32.7216552936551,
+    "empty_array": 3.408908980879455
+  },
+  "ann_median_ms_reduction_percent": {
+    "selectivity_1_in_1": -2.8742832404162533,
+    "selectivity_1_in_10": 8.101753750286145,
+    "selectivity_1_in_100": 11.109170374058442,
+    "selectivity_1_in_1000": 9.959770547253266
+  }
+}
